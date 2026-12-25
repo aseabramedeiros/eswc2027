@@ -1,0 +1,4611 @@
+{
+  "method": "Static source-level reproduction of frozen SBM v6 signatures and formulas; no native SWI-Prolog execution; no neural complement",
+  "scope": "Five independent new FKMs from five distinct contract PDFs, technical specifications and annexes; frozen TBox, DM2 and SBM",
+  "contract_count": 5,
+  "unit_count_per_contract": 40,
+  "pairs": 200,
+  "source_sha256": {
+    "KOA_Service_Contract_TBox.pl": "e2db51bbfa979f503f3566069a1d5c7614b84c4bb88cb116a30b46b8550f9e21",
+    "KOA_ontological_unpacking_v3.pl": "b69c031eff30ce99ca1a081dfcce5f0d36c291aeaf0ea8d2af9d215edfc7a2fd",
+    "KOA_semantic_bridging_v6.pl": "a1339e005ba3a5bd3bb6bdce14f1cccaa9204699a9649f0708e4928df8a16ff9",
+    "KOA_SBM_v6_pilot_evaluator.py": "de4153159ae64693749180a7958734ab6394ec9d1ed43dbfc0b6eec5a3abbd00"
+  },
+  "totals": {
+    "s": 23,
+    "c": 5,
+    "p": 5,
+    "u": 167
+  },
+  "accumulated_45_contracts_v6": {
+    "s": 164,
+    "c": 56,
+    "p": 46,
+    "u": 1534
+  },
+  "coverage": {
+    "new_pairs": 0.165,
+    "prior_pairs": 0.145625,
+    "accumulated_pairs": 0.14777777777777779,
+    "new_classified_contracts": 3,
+    "prior_classified_contracts": 16,
+    "accumulated_classified_contracts": 19,
+    "accumulated_contract_coverage": 0.4222222222222222,
+    "corpus_progress": 0.5056179775280899
+  },
+  "classification_distribution": {
+    "new": {
+      "indeterminate": 2,
+      "critica": 3
+    },
+    "accumulated": {
+      "critica": 12,
+      "alta": 7,
+      "indeterminate": 26
+    }
+  },
+  "checks": {
+    "frozen_models_hashes_match_previous_batch": true,
+    "tbox_exact_prefix_each_new_fkm": true,
+    "all_40_assessments_per_contract": true,
+    "no_parser_diagnostics_or_rejected_records": true,
+    "no_native_prolog_execution": true,
+    "non_exhaustive_norm_reification": true,
+    "OCR_used_for_corrupted_or_image_pages": true,
+    "risk_tables_complete_rows_only": true,
+    "unique_contract_ids": true,
+    "confidentiality_terms_185_2020_and_190_2020_template_only": true
+  },
+  "evaluations": [
+    {
+      "fkm": "/workspace/scratch/ec4d52a764bc/KOA_UFO_contrato_ocs_185_2020.pl",
+      "fkm_sha256": "9aa7188c0099ad480b9995fd489aaae7532babb6a6257c347cd0b3707ea2f6dd",
+      "version": 6,
+      "levels": [],
+      "status": "undetermined",
+      "counts": {
+        "s": 4,
+        "c": 1,
+        "p": 0,
+        "u": 35
+      },
+      "assessments": [
+        {
+          "rule": "b01",
+          "target": [
+            "criterion",
+            "baixa",
+            "apenas_dados_publicos_ou_administrativos"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b02",
+          "target": [
+            "criterion",
+            "baixa",
+            "sem_acesso_ou_somente_leitura"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b03",
+          "target": [
+            "criterion",
+            "baixa",
+            "nao_hospeda_nao_opera"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b04",
+          "target": [
+            "criterion",
+            "baixa",
+            "nao_recebe_contas_privilegiadas"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b05",
+          "target": [
+            "criterion",
+            "baixa",
+            "nao_afeta_servicos_essenciais"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b06",
+          "target": [
+            "criterion",
+            "media",
+            "dados_internos_nao_sensiveis"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b07",
+          "target": [
+            "criterion",
+            "media",
+            "acesso_operacional_restrito"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b08",
+          "target": [
+            "criterion",
+            "media",
+            "nao_hospeda_producao"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b09",
+          "target": [
+            "criterion",
+            "media",
+            "sem_privilegio"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b10",
+          "target": [
+            "criterion",
+            "media",
+            "impacto_local_e_reversivel"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b11",
+          "target": [
+            "criterion",
+            "alta",
+            "dados_pessoais_financeiros_estrategicos"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b12",
+          "target": [
+            "criterion",
+            "alta",
+            "opera_sistemas_de_negocio"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b13",
+          "target": [
+            "criterion",
+            "alta",
+            "opera_producao"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b14",
+          "target": [
+            "criterion",
+            "alta",
+            "pode_receber_acessos_elevados"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b15",
+          "target": [
+            "criterion",
+            "alta",
+            "pode_interromper_servicos_criticos"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b16",
+          "target": [
+            "criterion",
+            "critica",
+            "hospeda_sistemas_dados"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b17",
+          "target": [
+            "criterion",
+            "critica",
+            "opera_identidade_redes_seguranca"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b18",
+          "target": [
+            "criterion",
+            "critica",
+            "detem_chaves_logs_backups"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b19",
+          "target": [
+            "criterion",
+            "critica",
+            "processa_dados_sensiveis_em_escala"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b20",
+          "target": [
+            "criterion",
+            "critica",
+            "impacto_sistemico"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m01",
+          "target": [
+            "matrix",
+            "hospeda_dados_ou_sistemas",
+            "critica"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m02",
+          "target": [
+            "matrix",
+            "opera_identidade_redes_seguranca",
+            "critica"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m03",
+          "target": [
+            "matrix",
+            "processa_dados_pessoais_sigilosos",
+            "alta"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m04",
+          "target": [
+            "matrix",
+            "acesso_privilegiado",
+            "alta"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m05",
+          "target": [
+            "matrix",
+            "pode_parar_servico_essencial",
+            "alta"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m06",
+          "target": [
+            "matrix",
+            "apenas_suporte_administrativo",
+            "baixa"
+          ],
+          "state": "c",
+          "conflict": false,
+          "proofs": [
+            [
+              "e04",
+              "c185_2020_norm_0006",
+              "neg",
+              "exclusive_administrative_support",
+              "install_it_equipment_in_customer_datacenters"
+            ],
+            [
+              "e05",
+              "c185_2020_norm_0004",
+              "neg",
+              "exclusive_administrative_support",
+              "make_technician_available_for_on_site_support"
+            ],
+            [
+              "e24",
+              "c185_2020_norm_0003",
+              "neg",
+              "exclusive_administrative_support",
+              "provide_technical_support"
+            ],
+            [
+              "e24",
+              "c185_2020_norm_0005",
+              "neg",
+              "exclusive_administrative_support",
+              "provide_on_site_technical_support"
+            ],
+            [
+              "e52",
+              "c185_2020_norm_0012",
+              "neg",
+              "exclusive_administrative_support",
+              "provide_software_updates_and_support"
+            ]
+          ]
+        },
+        {
+          "rule": "r01",
+          "target": "relevance",
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q01",
+          "target": [
+            "question",
+            "acesso_dados_sensiveis"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q02",
+          "target": [
+            "question",
+            "suporte_processo_sistema"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q03",
+          "target": [
+            "question",
+            "alocacao_acesso"
+          ],
+          "state": "s",
+          "conflict": false,
+          "proofs": [
+            [
+              "e04",
+              "c185_2020_norm_0006",
+              "pos",
+              "staff_access_it_asset",
+              "install_it_equipment_in_customer_datacenters"
+            ],
+            [
+              "e36",
+              "c185_2020_norm_0007",
+              "pos",
+              "staff_access_it_asset",
+              "allocate_staff_with_it_asset_access_at_bank"
+            ],
+            [
+              "e36",
+              "c185_2020_norm_0007",
+              "pos",
+              "staff_allocated_at_bank",
+              "allocate_staff_with_it_asset_access_at_bank"
+            ]
+          ]
+        },
+        {
+          "rule": "q04",
+          "target": [
+            "question",
+            "criticidade_ativo_acessado"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q05",
+          "target": [
+            "question",
+            "acesso_administrativo"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q06",
+          "target": [
+            "question",
+            "acesso_fisico"
+          ],
+          "state": "s",
+          "conflict": false,
+          "proofs": [
+            [
+              "e04",
+              "c185_2020_norm_0006",
+              "pos",
+              "physical_access_facilities",
+              "install_it_equipment_in_customer_datacenters"
+            ],
+            [
+              "e05",
+              "c185_2020_norm_0004",
+              "pos",
+              "physical_access_facilities",
+              "make_technician_available_for_on_site_support"
+            ],
+            [
+              "e35",
+              "c185_2020_norm_0013",
+              "pos",
+              "physical_access_facilities",
+              "perform_on_site_service"
+            ]
+          ]
+        },
+        {
+          "rule": "q07",
+          "target": [
+            "question",
+            "acesso_area_critica"
+          ],
+          "state": "s",
+          "conflict": false,
+          "proofs": [
+            [
+              "e04",
+              "c185_2020_norm_0006",
+              "pos",
+              "physical_access_critical_area",
+              "install_it_equipment_in_customer_datacenters"
+            ]
+          ]
+        },
+        {
+          "rule": "q08",
+          "target": [
+            "question",
+            "pretensao_subcontratar"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q09",
+          "target": [
+            "question",
+            "direito_auditoria"
+          ],
+          "state": "s",
+          "conflict": false,
+          "proofs": [
+            [
+              "e09",
+              "c185_2020_norm_0002",
+              "pos",
+              "bank_audit_right",
+              "audit_contract_execution"
+            ]
+          ]
+        },
+        {
+          "rule": "q10",
+          "target": [
+            "question",
+            "desativacao_exclusao"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q11",
+          "target": [
+            "question",
+            "seguro_responsabilidade"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q12",
+          "target": [
+            "question",
+            "compartilhamento_dados"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q13",
+          "target": [
+            "question",
+            "subcontratacao_transferencia"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        }
+      ],
+      "witnesses": [
+        {
+          "id": "e04",
+          "scope": "c185_2020_norm_0006",
+          "polarity": "neg",
+          "component": "exclusive_administrative_support",
+          "action": "install_it_equipment_in_customer_datacenters",
+          "source": {
+            "origin": "et",
+            "clause": "c185_2020_norm_0006",
+            "title": "ET 2.1 / ET 16.1 / ET 16.7.1",
+            "text": "2.1. Os equipamentos constantes do objeto destas especificações serão instalados nas Unidades Funcionais do BNDES, conforme a tabela abaixo, sendo obrigatória a prestação dos serviços de implantação, suporte técnico e manutenção corretiva nas referidas localidades: Unidades Funcionais A. Rio de Janeiro (datacenter principal e prédio administrativo) DC1 – Datacenter principal do BNDES EDSERJ - Edifício de Serviços do BNDES Avenida República do Chile 100 Centro - CEP: 20031-917 - Rio de Janeiro – RJ B. Rio de Janeiro (datacenter alternativo e sala de operações) DC2 – Datacenter alternativo do BNDES Avenida Pasteur 138/146 Botafogo - CEP: 22290-903 - Rio de Janeiro - RJ C. Rio de Janeiro (central de atendimento) CAC – Central de Atendimento do BNDES Botafogo Trade Center Rua Professor Álvaro Rodrigues 352, 6º andar Botafogo - CEP: 22280-040 - Rio de Janeiro – RJ D. São Paulo (escritório regional) DESUL – Departamento Regional Sul Av. Presidente Juscelino Kubitsheck 510, 5º andar Vila Nova Conceição - CEP: 04543-906 - São Paulo - SP E. Brasília (escritório regional) DEREG – Departamento de Relações com o Governo Centro Empresarial Parque Cidade SCS B, Quadra 09, Lote C, Torre C, 12° andar Setor Comercial Sul - CEP: 70308-200 - Brasília - DF F. Recife (escritório regional) DENOR – Departamento Regional Nordeste Centro Empresarial Queiroz Galvão Rua Padre Carapuceiro 858, Torre Cícero Dias, 18º e 19º andar Boa Viagem - CEP: 51020-280 - Recife – PE 16.1. O CONTRATADO deverá executar o serviço de implantação de acordo com o plano estabelecido no item 15, tendo sua conclusão dentro do prazo máximo de até 45 (quarenta e cinco) dias corridos a partir da data de convocação para início da implantação para implantar a solução em todas as localidades listadas no item 2.1. 16.7.1. Realizar a instalação completa da solução, incluindo os gravadores, softwares e acessórios. Todos os componentes da solução deverão estar em produção ao término da fase de implantação;",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "install_it_equipment_in_customer_datacenters",
+            "target": "customer_datacenters",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_185_2020",
+            "paragraphs": [
+              5,
+              348,
+              355
+            ],
+            "pdf": "doc_ocs_185_2020",
+            "pages": [
+              18,
+              48
+            ],
+            "items": [
+              "2.1",
+              "16.1",
+              "16.7.1"
+            ],
+            "policy": "required",
+            "rationale": "Instalação física por equipe do prestador dentro de CPD requer presença e acesso ao equipamento; CPD é exemplo expresso de área na questão q07 do DM2, não classificação individual do ativo."
+          }
+        },
+        {
+          "id": "e04",
+          "scope": "c185_2020_norm_0006",
+          "polarity": "pos",
+          "component": "physical_access_critical_area",
+          "action": "install_it_equipment_in_customer_datacenters",
+          "source": {
+            "origin": "et",
+            "clause": "c185_2020_norm_0006",
+            "title": "ET 2.1 / ET 16.1 / ET 16.7.1",
+            "text": "2.1. Os equipamentos constantes do objeto destas especificações serão instalados nas Unidades Funcionais do BNDES, conforme a tabela abaixo, sendo obrigatória a prestação dos serviços de implantação, suporte técnico e manutenção corretiva nas referidas localidades: Unidades Funcionais A. Rio de Janeiro (datacenter principal e prédio administrativo) DC1 – Datacenter principal do BNDES EDSERJ - Edifício de Serviços do BNDES Avenida República do Chile 100 Centro - CEP: 20031-917 - Rio de Janeiro – RJ B. Rio de Janeiro (datacenter alternativo e sala de operações) DC2 – Datacenter alternativo do BNDES Avenida Pasteur 138/146 Botafogo - CEP: 22290-903 - Rio de Janeiro - RJ C. Rio de Janeiro (central de atendimento) CAC – Central de Atendimento do BNDES Botafogo Trade Center Rua Professor Álvaro Rodrigues 352, 6º andar Botafogo - CEP: 22280-040 - Rio de Janeiro – RJ D. São Paulo (escritório regional) DESUL – Departamento Regional Sul Av. Presidente Juscelino Kubitsheck 510, 5º andar Vila Nova Conceição - CEP: 04543-906 - São Paulo - SP E. Brasília (escritório regional) DEREG – Departamento de Relações com o Governo Centro Empresarial Parque Cidade SCS B, Quadra 09, Lote C, Torre C, 12° andar Setor Comercial Sul - CEP: 70308-200 - Brasília - DF F. Recife (escritório regional) DENOR – Departamento Regional Nordeste Centro Empresarial Queiroz Galvão Rua Padre Carapuceiro 858, Torre Cícero Dias, 18º e 19º andar Boa Viagem - CEP: 51020-280 - Recife – PE 16.1. O CONTRATADO deverá executar o serviço de implantação de acordo com o plano estabelecido no item 15, tendo sua conclusão dentro do prazo máximo de até 45 (quarenta e cinco) dias corridos a partir da data de convocação para início da implantação para implantar a solução em todas as localidades listadas no item 2.1. 16.7.1. Realizar a instalação completa da solução, incluindo os gravadores, softwares e acessórios. Todos os componentes da solução deverão estar em produção ao término da fase de implantação;",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "install_it_equipment_in_customer_datacenters",
+            "target": "customer_datacenters",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_185_2020",
+            "paragraphs": [
+              5,
+              348,
+              355
+            ],
+            "pdf": "doc_ocs_185_2020",
+            "pages": [
+              18,
+              48
+            ],
+            "items": [
+              "2.1",
+              "16.1",
+              "16.7.1"
+            ],
+            "policy": "required",
+            "rationale": "Instalação física por equipe do prestador dentro de CPD requer presença e acesso ao equipamento; CPD é exemplo expresso de área na questão q07 do DM2, não classificação individual do ativo."
+          }
+        },
+        {
+          "id": "e04",
+          "scope": "c185_2020_norm_0006",
+          "polarity": "pos",
+          "component": "physical_access_facilities",
+          "action": "install_it_equipment_in_customer_datacenters",
+          "source": {
+            "origin": "et",
+            "clause": "c185_2020_norm_0006",
+            "title": "ET 2.1 / ET 16.1 / ET 16.7.1",
+            "text": "2.1. Os equipamentos constantes do objeto destas especificações serão instalados nas Unidades Funcionais do BNDES, conforme a tabela abaixo, sendo obrigatória a prestação dos serviços de implantação, suporte técnico e manutenção corretiva nas referidas localidades: Unidades Funcionais A. Rio de Janeiro (datacenter principal e prédio administrativo) DC1 – Datacenter principal do BNDES EDSERJ - Edifício de Serviços do BNDES Avenida República do Chile 100 Centro - CEP: 20031-917 - Rio de Janeiro – RJ B. Rio de Janeiro (datacenter alternativo e sala de operações) DC2 – Datacenter alternativo do BNDES Avenida Pasteur 138/146 Botafogo - CEP: 22290-903 - Rio de Janeiro - RJ C. Rio de Janeiro (central de atendimento) CAC – Central de Atendimento do BNDES Botafogo Trade Center Rua Professor Álvaro Rodrigues 352, 6º andar Botafogo - CEP: 22280-040 - Rio de Janeiro – RJ D. São Paulo (escritório regional) DESUL – Departamento Regional Sul Av. Presidente Juscelino Kubitsheck 510, 5º andar Vila Nova Conceição - CEP: 04543-906 - São Paulo - SP E. Brasília (escritório regional) DEREG – Departamento de Relações com o Governo Centro Empresarial Parque Cidade SCS B, Quadra 09, Lote C, Torre C, 12° andar Setor Comercial Sul - CEP: 70308-200 - Brasília - DF F. Recife (escritório regional) DENOR – Departamento Regional Nordeste Centro Empresarial Queiroz Galvão Rua Padre Carapuceiro 858, Torre Cícero Dias, 18º e 19º andar Boa Viagem - CEP: 51020-280 - Recife – PE 16.1. O CONTRATADO deverá executar o serviço de implantação de acordo com o plano estabelecido no item 15, tendo sua conclusão dentro do prazo máximo de até 45 (quarenta e cinco) dias corridos a partir da data de convocação para início da implantação para implantar a solução em todas as localidades listadas no item 2.1. 16.7.1. Realizar a instalação completa da solução, incluindo os gravadores, softwares e acessórios. Todos os componentes da solução deverão estar em produção ao término da fase de implantação;",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "install_it_equipment_in_customer_datacenters",
+            "target": "customer_datacenters",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_185_2020",
+            "paragraphs": [
+              5,
+              348,
+              355
+            ],
+            "pdf": "doc_ocs_185_2020",
+            "pages": [
+              18,
+              48
+            ],
+            "items": [
+              "2.1",
+              "16.1",
+              "16.7.1"
+            ],
+            "policy": "required",
+            "rationale": "Instalação física por equipe do prestador dentro de CPD requer presença e acesso ao equipamento; CPD é exemplo expresso de área na questão q07 do DM2, não classificação individual do ativo."
+          }
+        },
+        {
+          "id": "e04",
+          "scope": "c185_2020_norm_0006",
+          "polarity": "pos",
+          "component": "staff_access_it_asset",
+          "action": "install_it_equipment_in_customer_datacenters",
+          "source": {
+            "origin": "et",
+            "clause": "c185_2020_norm_0006",
+            "title": "ET 2.1 / ET 16.1 / ET 16.7.1",
+            "text": "2.1. Os equipamentos constantes do objeto destas especificações serão instalados nas Unidades Funcionais do BNDES, conforme a tabela abaixo, sendo obrigatória a prestação dos serviços de implantação, suporte técnico e manutenção corretiva nas referidas localidades: Unidades Funcionais A. Rio de Janeiro (datacenter principal e prédio administrativo) DC1 – Datacenter principal do BNDES EDSERJ - Edifício de Serviços do BNDES Avenida República do Chile 100 Centro - CEP: 20031-917 - Rio de Janeiro – RJ B. Rio de Janeiro (datacenter alternativo e sala de operações) DC2 – Datacenter alternativo do BNDES Avenida Pasteur 138/146 Botafogo - CEP: 22290-903 - Rio de Janeiro - RJ C. Rio de Janeiro (central de atendimento) CAC – Central de Atendimento do BNDES Botafogo Trade Center Rua Professor Álvaro Rodrigues 352, 6º andar Botafogo - CEP: 22280-040 - Rio de Janeiro – RJ D. São Paulo (escritório regional) DESUL – Departamento Regional Sul Av. Presidente Juscelino Kubitsheck 510, 5º andar Vila Nova Conceição - CEP: 04543-906 - São Paulo - SP E. Brasília (escritório regional) DEREG – Departamento de Relações com o Governo Centro Empresarial Parque Cidade SCS B, Quadra 09, Lote C, Torre C, 12° andar Setor Comercial Sul - CEP: 70308-200 - Brasília - DF F. Recife (escritório regional) DENOR – Departamento Regional Nordeste Centro Empresarial Queiroz Galvão Rua Padre Carapuceiro 858, Torre Cícero Dias, 18º e 19º andar Boa Viagem - CEP: 51020-280 - Recife – PE 16.1. O CONTRATADO deverá executar o serviço de implantação de acordo com o plano estabelecido no item 15, tendo sua conclusão dentro do prazo máximo de até 45 (quarenta e cinco) dias corridos a partir da data de convocação para início da implantação para implantar a solução em todas as localidades listadas no item 2.1. 16.7.1. Realizar a instalação completa da solução, incluindo os gravadores, softwares e acessórios. Todos os componentes da solução deverão estar em produção ao término da fase de implantação;",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "install_it_equipment_in_customer_datacenters",
+            "target": "customer_datacenters",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_185_2020",
+            "paragraphs": [
+              5,
+              348,
+              355
+            ],
+            "pdf": "doc_ocs_185_2020",
+            "pages": [
+              18,
+              48
+            ],
+            "items": [
+              "2.1",
+              "16.1",
+              "16.7.1"
+            ],
+            "policy": "required",
+            "rationale": "Instalação física por equipe do prestador dentro de CPD requer presença e acesso ao equipamento; CPD é exemplo expresso de área na questão q07 do DM2, não classificação individual do ativo."
+          }
+        },
+        {
+          "id": "e05",
+          "scope": "c185_2020_norm_0004",
+          "polarity": "neg",
+          "component": "exclusive_administrative_support",
+          "action": "make_technician_available_for_on_site_support",
+          "source": {
+            "origin": "et",
+            "clause": "c185_2020_norm_0004",
+            "title": "ET 19.1.3.5",
+            "text": "19.1.3.5. Atendimento, nas dependências do BNDES, para a resolução de problemas de operação, ajustes de configuração e configuração de novas funcionalidades da solução implantada;",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "make_technician_available_for_on_site_support",
+            "target": "customer_facilities",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_185_2020",
+            "paragraphs": [
+              453
+            ],
+            "pdf": "doc_ocs_185_2020",
+            "pages": [
+              56
+            ],
+            "items": [
+              "19.1.3.5"
+            ],
+            "policy": "required",
+            "rationale": "Disponibilidade contratada de técnico nas dependências implica possibilidade de acesso físico, não visita realizada nem alocação permanente."
+          }
+        },
+        {
+          "id": "e05",
+          "scope": "c185_2020_norm_0004",
+          "polarity": "pos",
+          "component": "physical_access_facilities",
+          "action": "make_technician_available_for_on_site_support",
+          "source": {
+            "origin": "et",
+            "clause": "c185_2020_norm_0004",
+            "title": "ET 19.1.3.5",
+            "text": "19.1.3.5. Atendimento, nas dependências do BNDES, para a resolução de problemas de operação, ajustes de configuração e configuração de novas funcionalidades da solução implantada;",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "make_technician_available_for_on_site_support",
+            "target": "customer_facilities",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_185_2020",
+            "paragraphs": [
+              453
+            ],
+            "pdf": "doc_ocs_185_2020",
+            "pages": [
+              56
+            ],
+            "items": [
+              "19.1.3.5"
+            ],
+            "policy": "required",
+            "rationale": "Disponibilidade contratada de técnico nas dependências implica possibilidade de acesso físico, não visita realizada nem alocação permanente."
+          }
+        },
+        {
+          "id": "e09",
+          "scope": "c185_2020_norm_0002",
+          "polarity": "pos",
+          "component": "bank_audit_right",
+          "action": "audit_contract_execution",
+          "source": {
+            "origin": "main",
+            "clause": "c185_2020_norm_0002",
+            "title": "CLÁUSULA DÉCIMA TERCEIRA – OBRIGAÇÕES DO BNDES",
+            "text": "quem caberá o acompanhamento, a fiscalização e a avaliação da execução dos serviços, bem como a liquidação da despesa e o atestado de cumprimento das obrigações assumidas;",
+            "role": "customer",
+            "legal_moment": "right_to_action",
+            "action": "audit_contract_execution",
+            "target": "contract_execution",
+            "condition": "none",
+            "scope": "general",
+            "document": "doc_ocs_185_2020",
+            "pages": [
+              12
+            ],
+            "items": [
+              "CLÁUSULA DÉCIMA TERCEIRA – OBRIGAÇÕES DO BNDES"
+            ],
+            "paragraphs": [
+              105
+            ],
+            "policy": "right",
+            "rationale": "Direito contratual de auditoria no escopo do alvo informado; a faculdade de auditar não é auditoria realizada."
+          }
+        },
+        {
+          "id": "e24",
+          "scope": "c185_2020_norm_0003",
+          "polarity": "neg",
+          "component": "exclusive_administrative_support",
+          "action": "provide_technical_support",
+          "source": {
+            "origin": "et",
+            "clause": "c185_2020_norm_0003",
+            "title": "ET 1.1",
+            "text": "1.1. Aquisição de solução de videovigilância, incluído câmeras IP de alta definição, estação de monitoramento, sistema de gravação e monitoração em tempo real, licenciamento de software, serviço de instalação, treinamento sob demanda, operação assistida, suporte técnico e manutenção corretiva com reposição de equipamentos e componentes defeituosos, conforme condições estabelecidas neste documento.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "provide_technical_support",
+            "target": "customer_it_equipment",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_185_2020",
+            "paragraphs": [
+              3
+            ],
+            "pdf": "doc_ocs_185_2020",
+            "pages": [
+              18
+            ],
+            "items": [
+              "1.1"
+            ],
+            "policy": "required",
+            "rationale": "Suporte técnico excede suporte administrativo sem implicar operação do sistema."
+          }
+        },
+        {
+          "id": "e24",
+          "scope": "c185_2020_norm_0005",
+          "polarity": "neg",
+          "component": "exclusive_administrative_support",
+          "action": "provide_on_site_technical_support",
+          "source": {
+            "origin": "et",
+            "clause": "c185_2020_norm_0005",
+            "title": "ET 19.1.3.5",
+            "text": "19.1.3.5. Atendimento, nas dependências do BNDES, para a resolução de problemas de operação, ajustes de configuração e configuração de novas funcionalidades da solução implantada;",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "provide_on_site_technical_support",
+            "target": "customer_it_equipment",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_185_2020",
+            "paragraphs": [
+              453
+            ],
+            "pdf": "doc_ocs_185_2020",
+            "pages": [
+              56
+            ],
+            "items": [
+              "19.1.3.5"
+            ],
+            "policy": "required",
+            "rationale": "Suporte técnico excede suporte administrativo sem implicar operação do sistema."
+          }
+        },
+        {
+          "id": "e35",
+          "scope": "c185_2020_norm_0013",
+          "polarity": "pos",
+          "component": "physical_access_facilities",
+          "action": "perform_on_site_service",
+          "source": {
+            "origin": "et",
+            "clause": "c185_2020_norm_0013",
+            "title": "ET 17.1",
+            "text": "17.1. Após a emissão do Termo de Recebimento Definitivo da Solução, o CONTRATADO deverá manter, pelo menos, 1 (um) profissional dos alocados durante a fase de implantação na localidade do Rio de Janeiro, pelo período de 20 (vinte) dias para acompanhamento presencial da utilização da solução nas instalações do BNDES;",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "perform_on_site_service",
+            "target": "customer_facilities",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_185_2020",
+            "paragraphs": [
+              403
+            ],
+            "pdf": "doc_ocs_185_2020",
+            "pages": [
+              52
+            ],
+            "items": [
+              "17.1"
+            ],
+            "policy": "required",
+            "rationale": "Presença física expressamente requerida, não visita ocorrida nem área crítica."
+          }
+        },
+        {
+          "id": "e36",
+          "scope": "c185_2020_norm_0007",
+          "polarity": "pos",
+          "component": "staff_access_it_asset",
+          "action": "allocate_staff_with_it_asset_access_at_bank",
+          "source": {
+            "origin": "et",
+            "clause": "c185_2020_norm_0007",
+            "title": "ET 2.1 / ET 16.10.1 / ET 16.10.4",
+            "text": "2.1. Os equipamentos constantes do objeto destas especificações serão instalados nas Unidades Funcionais do BNDES, conforme a tabela abaixo, sendo obrigatória a prestação dos serviços de implantação, suporte técnico e manutenção corretiva nas referidas localidades: Unidades Funcionais A. Rio de Janeiro (datacenter principal e prédio administrativo) DC1 – Datacenter principal do BNDES EDSERJ - Edifício de Serviços do BNDES Avenida República do Chile 100 Centro - CEP: 20031-917 - Rio de Janeiro – RJ B. Rio de Janeiro (datacenter alternativo e sala de operações) DC2 – Datacenter alternativo do BNDES Avenida Pasteur 138/146 Botafogo - CEP: 22290-903 - Rio de Janeiro - RJ C. Rio de Janeiro (central de atendimento) CAC – Central de Atendimento do BNDES Botafogo Trade Center Rua Professor Álvaro Rodrigues 352, 6º andar Botafogo - CEP: 22280-040 - Rio de Janeiro – RJ D. São Paulo (escritório regional) DESUL – Departamento Regional Sul Av. Presidente Juscelino Kubitsheck 510, 5º andar Vila Nova Conceição - CEP: 04543-906 - São Paulo - SP E. Brasília (escritório regional) DEREG – Departamento de Relações com o Governo Centro Empresarial Parque Cidade SCS B, Quadra 09, Lote C, Torre C, 12° andar Setor Comercial Sul - CEP: 70308-200 - Brasília - DF F. Recife (escritório regional) DENOR – Departamento Regional Nordeste Centro Empresarial Queiroz Galvão Rua Padre Carapuceiro 858, Torre Cícero Dias, 18º e 19º andar Boa Viagem - CEP: 51020-280 - Recife – PE 16.10.1. O CONTRATADO deverá disponibilizar, uma equipe técnica especializada na implantação e instalação da solução proposta, composta por, no mínimo 2 (dois) profissionais para a localidade “A” do item 2.1, e de no mínimo 1 (um) profissional para as demais localidades, com certificação do fabricante ou experiência comprovada por meio de atestados ou referências de implantações executadas por estes que possam ser diligenciadas pelo BNDES, para a execução do plano de implantação; 16.10.4. As principais atribuições da equipe técnica de instalação serão: instalar e configurar todos os componentes de “hardware” e “software” da solução, realizar testes para aferição dos recursos e funcionalidades, capacitar os profissionais do BNDES para uso e operação da solução, resolver problemas e incidentes da solução, além de outras tarefas de acordo com as necessidades de serviço apresentadas pelo BNDES e detalhadas no plano de implantação;",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "allocate_staff_with_it_asset_access_at_bank",
+            "target": "customer_it_assets",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_185_2020",
+            "paragraphs": [
+              5,
+              388,
+              392
+            ],
+            "pdf": "doc_ocs_185_2020",
+            "pages": [
+              18,
+              50,
+              51
+            ],
+            "items": [
+              "2.1",
+              "16.10.1",
+              "16.10.4"
+            ],
+            "policy": "required",
+            "rationale": "Alocação e acesso a ativos de TI expressos na mesma obrigação."
+          }
+        },
+        {
+          "id": "e36",
+          "scope": "c185_2020_norm_0007",
+          "polarity": "pos",
+          "component": "staff_allocated_at_bank",
+          "action": "allocate_staff_with_it_asset_access_at_bank",
+          "source": {
+            "origin": "et",
+            "clause": "c185_2020_norm_0007",
+            "title": "ET 2.1 / ET 16.10.1 / ET 16.10.4",
+            "text": "2.1. Os equipamentos constantes do objeto destas especificações serão instalados nas Unidades Funcionais do BNDES, conforme a tabela abaixo, sendo obrigatória a prestação dos serviços de implantação, suporte técnico e manutenção corretiva nas referidas localidades: Unidades Funcionais A. Rio de Janeiro (datacenter principal e prédio administrativo) DC1 – Datacenter principal do BNDES EDSERJ - Edifício de Serviços do BNDES Avenida República do Chile 100 Centro - CEP: 20031-917 - Rio de Janeiro – RJ B. Rio de Janeiro (datacenter alternativo e sala de operações) DC2 – Datacenter alternativo do BNDES Avenida Pasteur 138/146 Botafogo - CEP: 22290-903 - Rio de Janeiro - RJ C. Rio de Janeiro (central de atendimento) CAC – Central de Atendimento do BNDES Botafogo Trade Center Rua Professor Álvaro Rodrigues 352, 6º andar Botafogo - CEP: 22280-040 - Rio de Janeiro – RJ D. São Paulo (escritório regional) DESUL – Departamento Regional Sul Av. Presidente Juscelino Kubitsheck 510, 5º andar Vila Nova Conceição - CEP: 04543-906 - São Paulo - SP E. Brasília (escritório regional) DEREG – Departamento de Relações com o Governo Centro Empresarial Parque Cidade SCS B, Quadra 09, Lote C, Torre C, 12° andar Setor Comercial Sul - CEP: 70308-200 - Brasília - DF F. Recife (escritório regional) DENOR – Departamento Regional Nordeste Centro Empresarial Queiroz Galvão Rua Padre Carapuceiro 858, Torre Cícero Dias, 18º e 19º andar Boa Viagem - CEP: 51020-280 - Recife – PE 16.10.1. O CONTRATADO deverá disponibilizar, uma equipe técnica especializada na implantação e instalação da solução proposta, composta por, no mínimo 2 (dois) profissionais para a localidade “A” do item 2.1, e de no mínimo 1 (um) profissional para as demais localidades, com certificação do fabricante ou experiência comprovada por meio de atestados ou referências de implantações executadas por estes que possam ser diligenciadas pelo BNDES, para a execução do plano de implantação; 16.10.4. As principais atribuições da equipe técnica de instalação serão: instalar e configurar todos os componentes de “hardware” e “software” da solução, realizar testes para aferição dos recursos e funcionalidades, capacitar os profissionais do BNDES para uso e operação da solução, resolver problemas e incidentes da solução, além de outras tarefas de acordo com as necessidades de serviço apresentadas pelo BNDES e detalhadas no plano de implantação;",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "allocate_staff_with_it_asset_access_at_bank",
+            "target": "customer_it_assets",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_185_2020",
+            "paragraphs": [
+              5,
+              388,
+              392
+            ],
+            "pdf": "doc_ocs_185_2020",
+            "pages": [
+              18,
+              50,
+              51
+            ],
+            "items": [
+              "2.1",
+              "16.10.1",
+              "16.10.4"
+            ],
+            "policy": "required",
+            "rationale": "Alocação e acesso a ativos de TI expressos na mesma obrigação."
+          }
+        },
+        {
+          "id": "e52",
+          "scope": "c185_2020_norm_0012",
+          "polarity": "neg",
+          "component": "exclusive_administrative_support",
+          "action": "provide_software_updates_and_support",
+          "source": {
+            "origin": "et",
+            "clause": "c185_2020_norm_0012",
+            "title": "ET 19.1.3.6",
+            "text": "19.1.3.6. Fornecimento das licenças e execução da instalação ou atualização de todas as novas versões ou releases dos componentes da solução, incluindo seus softwares e firmwares, disponibilizados pelo fabricante da solução, bem como a aplicação de correções (patches) dos softwares e firmwares, nas instalações do BNDES;",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "provide_software_updates_and_support",
+            "target": "customer_software_platform",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_185_2020",
+            "paragraphs": [
+              454
+            ],
+            "pdf": "doc_ocs_185_2020",
+            "pages": [
+              56
+            ],
+            "items": [
+              "19.1.3.6"
+            ],
+            "policy": "required",
+            "rationale": "Atualização e suporte de software são atividades técnicas; não implicam acesso administrativo."
+          }
+        }
+      ],
+      "normalized_records": {
+        "main": 2,
+        "et": 13
+      },
+      "rejected_records": {},
+      "parse_diagnostics": [],
+      "excluded_wrong_arity": [],
+      "onboarding": {
+        "main_units": 172,
+        "et_units": 621,
+        "legal_positions": 15,
+        "risk_rows": 9,
+        "ocr_pages": [],
+        "document_pages": 99,
+        "facts": 7057,
+        "pdf_sha256": "4d26b1db30d597a0c979696bd08e9494fcc45b91398851c931362bb485d0ac8c"
+      }
+    },
+    {
+      "fkm": "/workspace/scratch/ec4d52a764bc/KOA_UFO_contrato_ocs_189_2022.pl",
+      "fkm_sha256": "db2520f58d5544df8bdab128204791439f8748ad006076aad2b6cfe40db365b3",
+      "version": 6,
+      "levels": [
+        "critica"
+      ],
+      "status": "one_supported_level",
+      "counts": {
+        "s": 4,
+        "c": 1,
+        "p": 3,
+        "u": 32
+      },
+      "assessments": [
+        {
+          "rule": "b01",
+          "target": [
+            "criterion",
+            "baixa",
+            "apenas_dados_publicos_ou_administrativos"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b02",
+          "target": [
+            "criterion",
+            "baixa",
+            "sem_acesso_ou_somente_leitura"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b03",
+          "target": [
+            "criterion",
+            "baixa",
+            "nao_hospeda_nao_opera"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b04",
+          "target": [
+            "criterion",
+            "baixa",
+            "nao_recebe_contas_privilegiadas"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b05",
+          "target": [
+            "criterion",
+            "baixa",
+            "nao_afeta_servicos_essenciais"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b06",
+          "target": [
+            "criterion",
+            "media",
+            "dados_internos_nao_sensiveis"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b07",
+          "target": [
+            "criterion",
+            "media",
+            "acesso_operacional_restrito"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b08",
+          "target": [
+            "criterion",
+            "media",
+            "nao_hospeda_producao"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b09",
+          "target": [
+            "criterion",
+            "media",
+            "sem_privilegio"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b10",
+          "target": [
+            "criterion",
+            "media",
+            "impacto_local_e_reversivel"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b11",
+          "target": [
+            "criterion",
+            "alta",
+            "dados_pessoais_financeiros_estrategicos"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b12",
+          "target": [
+            "criterion",
+            "alta",
+            "opera_sistemas_de_negocio"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b13",
+          "target": [
+            "criterion",
+            "alta",
+            "opera_producao"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b14",
+          "target": [
+            "criterion",
+            "alta",
+            "pode_receber_acessos_elevados"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b15",
+          "target": [
+            "criterion",
+            "alta",
+            "pode_interromper_servicos_criticos"
+          ],
+          "state": "p",
+          "conflict": false,
+          "proofs": [
+            [
+              "e48",
+              "scenario:risk_189_2022_007",
+              "pos",
+              "possible_service_interruption",
+              ""
+            ]
+          ]
+        },
+        {
+          "rule": "b16",
+          "target": [
+            "criterion",
+            "critica",
+            "hospeda_sistemas_dados"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b17",
+          "target": [
+            "criterion",
+            "critica",
+            "opera_identidade_redes_seguranca"
+          ],
+          "state": "s",
+          "conflict": false,
+          "proofs": [
+            [
+              "e18",
+              "c189_2022_norm_0011",
+              "pos",
+              "operates_networks",
+              "operate_networks"
+            ]
+          ]
+        },
+        {
+          "rule": "b18",
+          "target": [
+            "criterion",
+            "critica",
+            "detem_chaves_logs_backups"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b19",
+          "target": [
+            "criterion",
+            "critica",
+            "processa_dados_sensiveis_em_escala"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b20",
+          "target": [
+            "criterion",
+            "critica",
+            "impacto_sistemico"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m01",
+          "target": [
+            "matrix",
+            "hospeda_dados_ou_sistemas",
+            "critica"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m02",
+          "target": [
+            "matrix",
+            "opera_identidade_redes_seguranca",
+            "critica"
+          ],
+          "state": "s",
+          "conflict": false,
+          "proofs": [
+            [
+              "e18",
+              "c189_2022_norm_0011",
+              "pos",
+              "operates_networks",
+              "operate_networks"
+            ]
+          ]
+        },
+        {
+          "rule": "m03",
+          "target": [
+            "matrix",
+            "processa_dados_pessoais_sigilosos",
+            "alta"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m04",
+          "target": [
+            "matrix",
+            "acesso_privilegiado",
+            "alta"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m05",
+          "target": [
+            "matrix",
+            "pode_parar_servico_essencial",
+            "alta"
+          ],
+          "state": "p",
+          "conflict": false,
+          "proofs": [
+            [
+              "e48",
+              "scenario:risk_189_2022_007",
+              "pos",
+              "possible_service_interruption",
+              ""
+            ]
+          ]
+        },
+        {
+          "rule": "m06",
+          "target": [
+            "matrix",
+            "apenas_suporte_administrativo",
+            "baixa"
+          ],
+          "state": "c",
+          "conflict": false,
+          "proofs": [
+            [
+              "e21",
+              "c189_2022_norm_0008",
+              "neg",
+              "exclusive_administrative_support",
+              "provide_telecommunication_services"
+            ],
+            [
+              "e21",
+              "c189_2022_norm_0009",
+              "neg",
+              "exclusive_administrative_support",
+              "provide_telecommunication_services"
+            ],
+            [
+              "e24",
+              "c189_2022_norm_0012",
+              "neg",
+              "exclusive_administrative_support",
+              "provide_technical_support"
+            ]
+          ]
+        },
+        {
+          "rule": "r01",
+          "target": "relevance",
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q01",
+          "target": [
+            "question",
+            "acesso_dados_sensiveis"
+          ],
+          "state": "s",
+          "conflict": false,
+          "proofs": [
+            [
+              "e49",
+              "c189_2022_norm_0007",
+              "pos",
+              "access_sensitive_data",
+              ""
+            ]
+          ]
+        },
+        {
+          "rule": "q02",
+          "target": [
+            "question",
+            "suporte_processo_sistema"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q03",
+          "target": [
+            "question",
+            "alocacao_acesso"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q04",
+          "target": [
+            "question",
+            "criticidade_ativo_acessado"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q05",
+          "target": [
+            "question",
+            "acesso_administrativo"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q06",
+          "target": [
+            "question",
+            "acesso_fisico"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q07",
+          "target": [
+            "question",
+            "acesso_area_critica"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q08",
+          "target": [
+            "question",
+            "pretensao_subcontratar"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q09",
+          "target": [
+            "question",
+            "direito_auditoria"
+          ],
+          "state": "s",
+          "conflict": false,
+          "proofs": [
+            [
+              "e09",
+              "c189_2022_norm_0002",
+              "pos",
+              "bank_audit_right",
+              "audit_contract_execution"
+            ]
+          ]
+        },
+        {
+          "rule": "q10",
+          "target": [
+            "question",
+            "desativacao_exclusao"
+          ],
+          "state": "p",
+          "conflict": false,
+          "proofs": [
+            [
+              "e50",
+              "unit:('main', 'doc_ocs_189_2022', (87,))",
+              "pos",
+              "formal_offboarding",
+              ""
+            ]
+          ]
+        },
+        {
+          "rule": "q11",
+          "target": [
+            "question",
+            "seguro_responsabilidade"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q12",
+          "target": [
+            "question",
+            "compartilhamento_dados"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q13",
+          "target": [
+            "question",
+            "subcontratacao_transferencia"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        }
+      ],
+      "witnesses": [
+        {
+          "id": "e09",
+          "scope": "c189_2022_norm_0002",
+          "polarity": "pos",
+          "component": "bank_audit_right",
+          "action": "audit_contract_execution",
+          "source": {
+            "origin": "main",
+            "clause": "c189_2022_norm_0002",
+            "title": "CLÁUSULA DÉCIMA QUARTA – OBRIGAÇÕES DO BNDES",
+            "text": "II. designar, como Gestor do Contrato, Fernanda Pereira Goulart, que atualmente exerce a função de Coordenadora de Serviço, a quem caberá o acompanhamento, a fiscalização e a avaliação da execução dos serviços, bem como a liquidação da despesa e o atestado de cumprimento das obrigações assumidas;",
+            "role": "customer",
+            "legal_moment": "right_to_action",
+            "action": "audit_contract_execution",
+            "target": "contract_execution",
+            "condition": "none",
+            "scope": "general",
+            "document": "doc_ocs_189_2022",
+            "pages": [
+              15
+            ],
+            "items": [
+              "CLÁUSULA DÉCIMA QUARTA – OBRIGAÇÕES DO BNDES"
+            ],
+            "paragraphs": [
+              132
+            ],
+            "policy": "right",
+            "rationale": "Direito contratual de auditoria no escopo do alvo informado; a faculdade de auditar não é auditoria realizada."
+          }
+        },
+        {
+          "id": "e18",
+          "scope": "c189_2022_norm_0011",
+          "polarity": "pos",
+          "component": "operates_networks",
+          "action": "operate_networks",
+          "source": {
+            "origin": "et",
+            "clause": "c189_2022_norm_0011",
+            "title": "ET 2.7 / ET 2.11 / ET 2.13",
+            "text": "2.7. Para a prestação dos serviços, a CONTRATADA deverá fornecer toda a infraestrutura necessária para entroncar os links de voz contratados com o provedor de telefonia em nuvem do BNDES, o Phone System da Microsoft, inclusive eventuais equipamentos de borda necessários, suas respectivas licenças e certificados. 2.11. O serviço deverá estar em operação 24 (vinte e quatro) horas por dia, 7 (sete) dias por semana. 2.13. A CONTRATADA deverá implantar de forma adequada a supervisão permanente dos serviços, de modo a obter uma operação correta e eficaz além de prestar assistência técnica para a solução de ocorrências que afetem a operação normal dos serviços prestados, sem ônus adicional para o BNDES.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "operate_networks",
+            "target": "customer_networks",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_189_2022",
+            "paragraphs": [
+              11,
+              12,
+              18,
+              20
+            ],
+            "pdf": "doc_ocs_189_2022",
+            "pages": [
+              22,
+              23
+            ],
+            "items": [
+              "2.7",
+              "pagina_23",
+              "2.11",
+              "2.13"
+            ],
+            "policy": "required",
+            "rationale": "Operação de redes explicitamente requerida; distinta de conectar equipamentos."
+          }
+        },
+        {
+          "id": "e21",
+          "scope": "c189_2022_norm_0008",
+          "polarity": "neg",
+          "component": "exclusive_administrative_support",
+          "action": "provide_telecommunication_services",
+          "source": {
+            "origin": "main",
+            "clause": "c189_2022_norm_0008",
+            "title": "CLÁUSULA PRIMEIRA – OBJETO",
+            "text": "O presente Contrato tem por objeto a prestação de Serviço Telefônico Fixo Comutado (STFC), nas modalidades Local, Longa Distância Nacional (LDN) e Longa Distância Internacional (LDI), conforme especificações constantes do Termo de Referência (Anexo I do Edital do Pregão Eletrônico nº 027/2022 - BNDES) e da proposta apresentada pelo CONTRATADO, respectivamente, Anexos I e II deste Contrato.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "provide_telecommunication_services",
+            "target": "contracted_telecommunication_services",
+            "condition": "none",
+            "scope": "general",
+            "document": "doc_ocs_189_2022",
+            "pages": [
+              1
+            ],
+            "items": [
+              "CLÁUSULA PRIMEIRA – OBJETO"
+            ],
+            "paragraphs": [
+              4
+            ],
+            "policy": "required",
+            "rationale": "Prestar serviços de telecomunicações é atividade técnica, não apenas suporte administrativo; não implica operar a rede interna do contratante."
+          }
+        },
+        {
+          "id": "e21",
+          "scope": "c189_2022_norm_0009",
+          "polarity": "neg",
+          "component": "exclusive_administrative_support",
+          "action": "provide_telecommunication_services",
+          "source": {
+            "origin": "et",
+            "clause": "c189_2022_norm_0009",
+            "title": "ET 1.1",
+            "text": "1.1. Prestação do Serviço Telefônico Fixo Comutado (STFC), nas modalidades Local, Longa Distância Nacional (LDN) e Longa Distância Internacional (LDI).",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "provide_telecommunication_services",
+            "target": "contracted_telecommunication_services",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_189_2022",
+            "paragraphs": [
+              3
+            ],
+            "pdf": "doc_ocs_189_2022",
+            "pages": [
+              22
+            ],
+            "items": [
+              "1.1"
+            ],
+            "policy": "required",
+            "rationale": "Prestar serviços de telecomunicações é atividade técnica, não apenas suporte administrativo; não implica operar a rede interna do contratante."
+          }
+        },
+        {
+          "id": "e24",
+          "scope": "c189_2022_norm_0012",
+          "polarity": "neg",
+          "component": "exclusive_administrative_support",
+          "action": "provide_technical_support",
+          "source": {
+            "origin": "et",
+            "clause": "c189_2022_norm_0012",
+            "title": "ET 2.13",
+            "text": "2.13. A CONTRATADA deverá implantar de forma adequada a supervisão permanente dos serviços, de modo a obter uma operação correta e eficaz além de prestar assistência técnica para a solução de ocorrências que afetem a operação normal dos serviços prestados, sem ônus adicional para o BNDES.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "provide_technical_support",
+            "target": "contracted_technical_support",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_189_2022",
+            "paragraphs": [
+              20
+            ],
+            "pdf": "doc_ocs_189_2022",
+            "pages": [
+              23
+            ],
+            "items": [
+              "2.13"
+            ],
+            "policy": "required",
+            "rationale": "Suporte técnico excede suporte administrativo sem implicar operação do sistema."
+          }
+        },
+        {
+          "id": "e48",
+          "scope": "scenario:risk_189_2022_007",
+          "polarity": "pos",
+          "component": "possible_service_interruption",
+          "action": "",
+          "source": {
+            "cause": "Impossibilidade de execução do serviço de telefonia fixa gerada por ação ou inação da Contratada.",
+            "impact": "Problemas de comunicaçã o dos funcionários do BNDES e aplicação de penalidades e ajustes de pagamento.",
+            "document": "doc_ocs_189_2022",
+            "pages": [
+              43
+            ],
+            "row": 102
+          }
+        },
+        {
+          "id": "e49",
+          "scope": "c189_2022_norm_0007",
+          "polarity": "pos",
+          "component": "access_sensitive_data",
+          "action": "",
+          "source": {
+            "origin": "annex",
+            "clause": "c189_2022_norm_0007",
+            "title": "Anexo IV – Cláusula Primeira",
+            "text": "O RESPONSÁVEL reconhece que, em razão da sua prestação de serviços às EMPRESAS DO SISTEMA BNDES – Contrato OCS nº 0189/2022 (SRM 4400005119), estabelece contato com informações privadas das EMPRESAS DO SISTEMA BNDES, que podem e devem ser conceituadas como segredo de indústria ou de negócio. Estas informações devem ser tratadas confidencialmente sob qualquer condição e não podem ser divulgadas a terceiros não autorizados, aí se incluindo os próprios empregados das EMPRESAS DO SISTEMA BNDES e do RESPONSÁVEL, sem a expressa e escrita autorização do representante legal signatário do Contrato ora referido.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "maintain_confidentiality_of_private_bndes_system_information",
+            "target": "bndes_system_private_information",
+            "condition": "none",
+            "scope": "general",
+            "document": "doc_ocs_189_2022",
+            "pages": [
+              44
+            ],
+            "items": [
+              "clausula_primeira"
+            ],
+            "annex": 4,
+            "assertion": "acknowledges_contact_with_bndes_system_private_information"
+          }
+        },
+        {
+          "id": "e50",
+          "scope": "unit:('main', 'doc_ocs_189_2022', (87,))",
+          "polarity": "pos",
+          "component": "formal_offboarding",
+          "action": "",
+          "source": [
+            {
+              "origin": "main",
+              "clause": "c189_2022_norm_0004",
+              "title": "CLÁUSULA DÉCIMA – OBRIGAÇÕES DO CONTRATADO",
+              "text": "XIII. devolver recursos disponibilizados pelo BNDES, revogar perfis de acesso de seus profissionais, eliminar suas caixas postais e adotar demais providências aplicáveis ao término da vigência deste Contrato;",
+              "role": "provider",
+              "legal_moment": "duty_to_act",
+              "action": "return_customer_resources",
+              "target": "customer_resources",
+              "condition": "at_contract_end_if_provided",
+              "scope": "general",
+              "document": "doc_ocs_189_2022",
+              "pages": [
+                10
+              ],
+              "items": [
+                "CLÁUSULA DÉCIMA – OBRIGAÇÕES DO CONTRATADO"
+              ],
+              "paragraphs": [
+                87
+              ]
+            },
+            {
+              "origin": "main",
+              "clause": "c189_2022_norm_0005",
+              "title": "CLÁUSULA DÉCIMA – OBRIGAÇÕES DO CONTRATADO",
+              "text": "XIII. devolver recursos disponibilizados pelo BNDES, revogar perfis de acesso de seus profissionais, eliminar suas caixas postais e adotar demais providências aplicáveis ao término da vigência deste Contrato;",
+              "role": "provider",
+              "legal_moment": "duty_to_act",
+              "action": "revoke_professional_access_profiles",
+              "target": "provider_staff_access_profiles",
+              "condition": "at_contract_end_if_existing",
+              "scope": "general",
+              "document": "doc_ocs_189_2022",
+              "pages": [
+                10
+              ],
+              "items": [
+                "CLÁUSULA DÉCIMA – OBRIGAÇÕES DO CONTRATADO"
+              ],
+              "paragraphs": [
+                87
+              ]
+            },
+            {
+              "origin": "main",
+              "clause": "c189_2022_norm_0006",
+              "title": "CLÁUSULA DÉCIMA – OBRIGAÇÕES DO CONTRATADO",
+              "text": "XIII. devolver recursos disponibilizados pelo BNDES, revogar perfis de acesso de seus profissionais, eliminar suas caixas postais e adotar demais providências aplicáveis ao término da vigência deste Contrato;",
+              "role": "provider",
+              "legal_moment": "duty_to_act",
+              "action": "delete_professional_mailboxes",
+              "target": "provider_staff_mailboxes",
+              "condition": "at_contract_end_if_existing",
+              "scope": "general",
+              "document": "doc_ocs_189_2022",
+              "pages": [
+                10
+              ],
+              "items": [
+                "CLÁUSULA DÉCIMA – OBRIGAÇÕES DO CONTRATADO"
+              ],
+              "paragraphs": [
+                87
+              ]
+            }
+          ]
+        }
+      ],
+      "normalized_records": {
+        "main": 7,
+        "annex": 1,
+        "et": 9
+      },
+      "rejected_records": {},
+      "parse_diagnostics": [],
+      "excluded_wrong_arity": [],
+      "onboarding": {
+        "main_units": 202,
+        "et_units": 113,
+        "legal_positions": 17,
+        "risk_rows": 9,
+        "ocr_pages": [],
+        "document_pages": 52,
+        "facts": 2638,
+        "pdf_sha256": "e110181030856a9069214fc6cb0955c21229aa44fa10b01e3e69f2616bf4c160"
+      }
+    },
+    {
+      "fkm": "/workspace/scratch/ec4d52a764bc/KOA_UFO_contrato_ocs_189_2025.pl",
+      "fkm_sha256": "bac95c49a861f6e0bdcd059ad08eb8a6c85ab924dc18e93d4c77d03c5a25f3d2",
+      "version": 6,
+      "levels": [
+        "critica"
+      ],
+      "status": "one_supported_level",
+      "counts": {
+        "s": 6,
+        "c": 1,
+        "p": 1,
+        "u": 32
+      },
+      "assessments": [
+        {
+          "rule": "b01",
+          "target": [
+            "criterion",
+            "baixa",
+            "apenas_dados_publicos_ou_administrativos"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b02",
+          "target": [
+            "criterion",
+            "baixa",
+            "sem_acesso_ou_somente_leitura"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b03",
+          "target": [
+            "criterion",
+            "baixa",
+            "nao_hospeda_nao_opera"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b04",
+          "target": [
+            "criterion",
+            "baixa",
+            "nao_recebe_contas_privilegiadas"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b05",
+          "target": [
+            "criterion",
+            "baixa",
+            "nao_afeta_servicos_essenciais"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b06",
+          "target": [
+            "criterion",
+            "media",
+            "dados_internos_nao_sensiveis"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b07",
+          "target": [
+            "criterion",
+            "media",
+            "acesso_operacional_restrito"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b08",
+          "target": [
+            "criterion",
+            "media",
+            "nao_hospeda_producao"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b09",
+          "target": [
+            "criterion",
+            "media",
+            "sem_privilegio"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b10",
+          "target": [
+            "criterion",
+            "media",
+            "impacto_local_e_reversivel"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b11",
+          "target": [
+            "criterion",
+            "alta",
+            "dados_pessoais_financeiros_estrategicos"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b12",
+          "target": [
+            "criterion",
+            "alta",
+            "opera_sistemas_de_negocio"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b13",
+          "target": [
+            "criterion",
+            "alta",
+            "opera_producao"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b14",
+          "target": [
+            "criterion",
+            "alta",
+            "pode_receber_acessos_elevados"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b15",
+          "target": [
+            "criterion",
+            "alta",
+            "pode_interromper_servicos_criticos"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b16",
+          "target": [
+            "criterion",
+            "critica",
+            "hospeda_sistemas_dados"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b17",
+          "target": [
+            "criterion",
+            "critica",
+            "opera_identidade_redes_seguranca"
+          ],
+          "state": "s",
+          "conflict": false,
+          "proofs": [
+            [
+              "e17",
+              "c189_2025_norm_0016",
+              "pos",
+              "operates_identity",
+              "operate_identity_management_systems"
+            ]
+          ]
+        },
+        {
+          "rule": "b18",
+          "target": [
+            "criterion",
+            "critica",
+            "detem_chaves_logs_backups"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b19",
+          "target": [
+            "criterion",
+            "critica",
+            "processa_dados_sensiveis_em_escala"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b20",
+          "target": [
+            "criterion",
+            "critica",
+            "impacto_sistemico"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m01",
+          "target": [
+            "matrix",
+            "hospeda_dados_ou_sistemas",
+            "critica"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m02",
+          "target": [
+            "matrix",
+            "opera_identidade_redes_seguranca",
+            "critica"
+          ],
+          "state": "s",
+          "conflict": false,
+          "proofs": [
+            [
+              "e17",
+              "c189_2025_norm_0016",
+              "pos",
+              "operates_identity",
+              "operate_identity_management_systems"
+            ]
+          ]
+        },
+        {
+          "rule": "m03",
+          "target": [
+            "matrix",
+            "processa_dados_pessoais_sigilosos",
+            "alta"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m04",
+          "target": [
+            "matrix",
+            "acesso_privilegiado",
+            "alta"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m05",
+          "target": [
+            "matrix",
+            "pode_parar_servico_essencial",
+            "alta"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m06",
+          "target": [
+            "matrix",
+            "apenas_suporte_administrativo",
+            "baixa"
+          ],
+          "state": "c",
+          "conflict": false,
+          "proofs": [
+            [
+              "e24",
+              "c189_2025_norm_0008",
+              "neg",
+              "exclusive_administrative_support",
+              "provide_technical_support"
+            ],
+            [
+              "e24",
+              "c189_2025_norm_0009",
+              "neg",
+              "exclusive_administrative_support",
+              "provide_technical_support"
+            ],
+            [
+              "e24",
+              "c189_2025_norm_0011",
+              "neg",
+              "exclusive_administrative_support",
+              "provide_technical_support"
+            ]
+          ]
+        },
+        {
+          "rule": "r01",
+          "target": "relevance",
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q01",
+          "target": [
+            "question",
+            "acesso_dados_sensiveis"
+          ],
+          "state": "s",
+          "conflict": false,
+          "proofs": [
+            [
+              "e49",
+              "c189_2025_norm_0007",
+              "pos",
+              "access_sensitive_data",
+              ""
+            ]
+          ]
+        },
+        {
+          "rule": "q02",
+          "target": [
+            "question",
+            "suporte_processo_sistema"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q03",
+          "target": [
+            "question",
+            "alocacao_acesso"
+          ],
+          "state": "s",
+          "conflict": false,
+          "proofs": [
+            [
+              "e36",
+              "c189_2025_norm_0014",
+              "pos",
+              "staff_access_it_asset",
+              "allocate_staff_with_it_asset_access_at_bank"
+            ],
+            [
+              "e36",
+              "c189_2025_norm_0014",
+              "pos",
+              "staff_allocated_at_bank",
+              "allocate_staff_with_it_asset_access_at_bank"
+            ]
+          ]
+        },
+        {
+          "rule": "q04",
+          "target": [
+            "question",
+            "criticidade_ativo_acessado"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q05",
+          "target": [
+            "question",
+            "acesso_administrativo"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q06",
+          "target": [
+            "question",
+            "acesso_fisico"
+          ],
+          "state": "s",
+          "conflict": false,
+          "proofs": [
+            [
+              "e35",
+              "c189_2025_norm_0010",
+              "pos",
+              "physical_access_facilities",
+              "perform_on_site_service"
+            ],
+            [
+              "e35",
+              "c189_2025_norm_0012",
+              "pos",
+              "physical_access_facilities",
+              "allocate_staff_with_physical_access_to_bank_facilities"
+            ],
+            [
+              "e35",
+              "c189_2025_norm_0013",
+              "pos",
+              "physical_access_facilities",
+              "perform_on_site_service"
+            ]
+          ]
+        },
+        {
+          "rule": "q07",
+          "target": [
+            "question",
+            "acesso_area_critica"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q08",
+          "target": [
+            "question",
+            "pretensao_subcontratar"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q09",
+          "target": [
+            "question",
+            "direito_auditoria"
+          ],
+          "state": "s",
+          "conflict": false,
+          "proofs": [
+            [
+              "e09",
+              "c189_2025_norm_0002",
+              "pos",
+              "bank_audit_right",
+              "audit_contract_execution"
+            ]
+          ]
+        },
+        {
+          "rule": "q10",
+          "target": [
+            "question",
+            "desativacao_exclusao"
+          ],
+          "state": "p",
+          "conflict": false,
+          "proofs": [
+            [
+              "e50",
+              "unit:('main', 'doc_ocs_189_2025', (142,))",
+              "pos",
+              "formal_offboarding",
+              ""
+            ]
+          ]
+        },
+        {
+          "rule": "q11",
+          "target": [
+            "question",
+            "seguro_responsabilidade"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q12",
+          "target": [
+            "question",
+            "compartilhamento_dados"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q13",
+          "target": [
+            "question",
+            "subcontratacao_transferencia"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        }
+      ],
+      "witnesses": [
+        {
+          "id": "e09",
+          "scope": "c189_2025_norm_0002",
+          "polarity": "pos",
+          "component": "bank_audit_right",
+          "action": "audit_contract_execution",
+          "source": {
+            "origin": "main",
+            "clause": "c189_2025_norm_0002",
+            "title": "CLÁUSULA DÉCIMA SEXTA – OBRIGAÇÕES DO BNDES",
+            "text": "II. designar, como Gestor do Contrato, Gustavo Medeiros, que atualmente exerce a função de Coordenador de Serviços da ATI/DESET/GEAT, a quem caberá o acompanhamento, a fiscalização e a avaliação da execução dos serviços, bem como a liquidação da despesa e o atestado de cumprimento das obrigações assumidas;",
+            "role": "customer",
+            "legal_moment": "right_to_action",
+            "action": "audit_contract_execution",
+            "target": "contract_execution",
+            "condition": "none",
+            "scope": "general",
+            "document": "doc_ocs_189_2025",
+            "pages": [
+              23
+            ],
+            "items": [
+              "CLÁUSULA DÉCIMA SEXTA – OBRIGAÇÕES DO BNDES"
+            ],
+            "paragraphs": [
+              220
+            ],
+            "policy": "right",
+            "rationale": "Direito contratual de auditoria no escopo do alvo informado; a faculdade de auditar não é auditoria realizada."
+          }
+        },
+        {
+          "id": "e17",
+          "scope": "c189_2025_norm_0016",
+          "polarity": "pos",
+          "component": "operates_identity",
+          "action": "operate_identity_management_systems",
+          "source": {
+            "origin": "et",
+            "clause": "c189_2025_norm_0016",
+            "title": "ET 7.2.1.1.13 / ET 7.3.7.2.1 / ET 7.4.5.3.1",
+            "text": "7.2.1.1.13 executar requisições de serviço padronizadas, tais como criação de contas de usuário, inclusão/exclusão de contas de usuários em grupos, reset de senhas, dentre outras, nos diversos serviços e ambientes de TIC do BNDES (serviço de diretório, correio eletrônico, ambiente de plataforma alta etc.); Atendimento Nível 3 O serviço deverá ser prestado por apenas uma equipe que terá colaboradores em dois perfis profissionais: Analista de Atendimento de Nível 3 e Supervisor de Atendimento de Nível 3. A Equipe deverá ser organizada para atuar em pilares específicos da plataforma 365 seguindo a especialização requerida em cada um desses pilares, quais sejam: Endpoints; Exchange, Identidades e Acessos, Telefonia e Videoconferência, Sharepoint e Onedrive, Segurança e Compliance, e como último, o pilar de Automação e Scripting. Durante a vigência do contrato, os pilares estabelecidos poderão ser reorganizados para aumentar a sinergia e a eficácia do atendimento. Essas alterações podem incluir a agregação ou subdivisão dos pilares existentes, sempre mantendo o número total de postos conforme estabelecido inicialmente, sem redução ou aumento no número de postos. Segue o escopo das atividades primária de cada pilar: Endpoints: garantir o funcionamento eficaz e seguro dos dispositivos que acessam o Office 365, incluindo celulares. Exchange: manter a integridade e eficiência do Exchange Online, assegurando comunicação contínua e segura. Identidade e Acessos: assegurar o gerenciamento seguro e eficiente das identidades dos usuários e dos controles de acesso. Telefonia e Videoconferência: prover suporte técnico para soluções de comunicação disponibilizados pelo Microsoft Teams. 7.4.5.3.1 Azure Active Directory Admin Center: Para gestão de identidades e acessos.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "operate_identity_management_systems",
+            "target": "customer_identity_systems",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_189_2025",
+            "paragraphs": [
+              74,
+              117,
+              127
+            ],
+            "pdf": "doc_ocs_189_2025",
+            "pages": [
+              53,
+              61,
+              62
+            ],
+            "items": [
+              "7.2.1.1.13",
+              "pagina_61",
+              "7.4.5.3.1"
+            ],
+            "policy": "required",
+            "rationale": "Operação de identidade explicitamente requerida; distinta de remoção local de usuários do SO."
+          }
+        },
+        {
+          "id": "e24",
+          "scope": "c189_2025_norm_0008",
+          "polarity": "neg",
+          "component": "exclusive_administrative_support",
+          "action": "provide_technical_support",
+          "source": {
+            "origin": "main",
+            "clause": "c189_2025_norm_0008",
+            "title": "CLÁUSULA PRIMEIRA – OBJETO",
+            "text": "O presente Contrato tem por objeto a prestação continuada de serviços na operação do Service Desk em 1º, 2º e 3º níveis, com o objetivo de atender às demandas de TI dos usuários internos das Empresas do Sistema BNDES, de forma remota e presencial, bem como os demais processos inerentes aos serviços, de qualidade e na gestão de ativos, incluindo a disponibilização de central de atendimento telefônico, conforme especificações constantes do Termo de Referência (Anexo I do Edital do Pregão Eletrônico nº 007/2025 - BNDES) e da proposta apresentada pelo CONTRATADO, respectivamente, Anexos I e II deste Contrato.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "provide_technical_support",
+            "target": "customer_it_resources",
+            "condition": "none",
+            "scope": "general",
+            "document": "doc_ocs_189_2025",
+            "pages": [
+              1
+            ],
+            "items": [
+              "CLÁUSULA PRIMEIRA – OBJETO"
+            ],
+            "paragraphs": [
+              4
+            ],
+            "policy": "required",
+            "rationale": "Suporte técnico excede suporte administrativo sem implicar operação do sistema."
+          }
+        },
+        {
+          "id": "e24",
+          "scope": "c189_2025_norm_0009",
+          "polarity": "neg",
+          "component": "exclusive_administrative_support",
+          "action": "provide_technical_support",
+          "source": {
+            "origin": "et",
+            "clause": "c189_2025_norm_0009",
+            "title": "ET 6",
+            "text": "para outras equipes. Deve também contribuir para a menor indisponibilidade possível das soluções de TIC do BNDES. Este serviço deverá ser prestado remotamente nas instalações da CONTRATADA que deverão seguir as especificações descritas no item 8. Atendimento de Nível 2 O Atendimento de Nível 2 atuará como suporte de segundo nível, tanto presencial quanto remoto, para incidentes e requisições de serviço que, devido à sua natureza ou complexidade, não estejam dentro do escopo de atribuições da Equipe de Atendimento de Nível 1 ou que não tenham sido resolvidos por essa equipe. Além disso, será responsabilidade desse nível atender demandas, tratar e encaminhar incidentes de alta complexidade, recorrência significativa ou múltiplas ocorrências simultâneas para análise da equipe de suporte especializado N3. Esse processo incluirá procedimentos de apoio na coleta de dados, realização de testes e validação dos procedimentos de resolução desenvolvidos pela equipe N3. O serviço de Atendimento de Nível 2 será composto pelas seguintes equipes: Atendimento Campo – responsável pelo atendimento remoto e presencial de segundo nível dos usuários em geral, doravante denominados Usuários Padrão, no Rio de Janeiro onde concentra 93% dos usuários de TIC do BNDES, focando no atendimento e resolução de incidentes. A descrição do perfil e as principais atribuições deste posto de trabalho estão detalhadas no item 7.3 destas Especificações Técnicas. Atendimento Campo Avançado - responsável pelo atendimento remoto e presencial de segundo nível dos usuários críticos, doravante denominados usuários VIP, na localização do Rio de Janeiro. Um usuário VIP de Service Desk é aquele que recebe atendimento prioritário e personalizado, devido à sua posição estratégica ou impacto direto nos negócios da organização. A descrição do perfil e as principais atribuições dessa equipe de atendimento estão detalhadas no item 7.3 destas Especificações Técnicas. Fixo & Demandas - estruturada como posto de trabalho fixo, com a responsabilidade de garantir suporte técnico e atender demandas que requerem apoio técnico presencial, tanto no Rio de Janeiro quanto nas regionais. Suas funções incluem atendimentos externos extraordinários e suporte técnico em eventos internos, como sessões de",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "provide_technical_support",
+            "target": "customer_it_resources",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_189_2025",
+            "paragraphs": [
+              30
+            ],
+            "pdf": "doc_ocs_189_2025",
+            "pages": [
+              39
+            ],
+            "items": [
+              "pagina_39"
+            ],
+            "policy": "required",
+            "rationale": "Suporte técnico excede suporte administrativo sem implicar operação do sistema."
+          }
+        },
+        {
+          "id": "e24",
+          "scope": "c189_2025_norm_0011",
+          "polarity": "neg",
+          "component": "exclusive_administrative_support",
+          "action": "provide_technical_support",
+          "source": {
+            "origin": "et",
+            "clause": "c189_2025_norm_0011",
+            "title": "ET 4.13.5.1.3",
+            "text": "do impacto de incidentes ocorridos; na identificação e na solução de problemas. Atualmente, o BNDES possui contratos de prestação de assistência técnica, manutenção e garantia de seus equipamentos firmados com diversas empresas especializadas. Sendo assim, a intervenção em hardware na manutenção de equipamentos, prevista no âmbito dessa contratação, restringir-se-á a casos específicos, como upgrades de configuração e substituição de peças e assessórios em equipamentos do BNDES que estejam fora de garantia como microcomputadores, notebooks, impressoras, scanners, multifuncionais etc. Não será exigido da CONTRATADA o fornecimento de peças. Com exceção das Instalações de Contingência, todas as localidades onde o serviço será prestado deverão ter Equipes de Atendimento N2 presenciais. A supervisão dessas equipes se concentrará no município do Rio de Janeiro. Em caso de necessidade, a critério do BNDES, como na abertura de uma nova dependência, as equipes do Rio de Janeiro poderão ser subdivididas e alocadas fisicamente entre as diferentes dependências do BNDES nesse município. Atendimento de Nível 3 Fornecerá suporte técnico especializado de alto nível para incidentes complexos e demandas técnicas avançadas na plataforma Microsoft 365, realizando diagnósticos detalhados de incidentes complexos que afetam os serviços Microsoft 365, incluindo, mas não limitado a, Exchange Online, SharePoint Online, Teams e OneDrive. Desenvolverá automações e scripts para otimizar as operações e respostas de suporte, reduzindo o tempo de resolução de problemas. O serviço de Atendimento de Nível 3 deverá estar estruturado para atuar nos seguintes pilares da plataforma 365 e de automação: Dispositivos (Endpoints) – Garantir o funcionamento eficaz e seguro dos dispositivos no Office 365, incluindo celulares. Exchange – Manter a integridade e eficiência do Exchange Online, assegurando comunicação contínua e segura. Identidades e Acessos – Assegurar o gerenciamento seguro e eficiente das identidades dos usuários e dos controles de acesso.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "provide_technical_support",
+            "target": "customer_systems",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_189_2025",
+            "paragraphs": [
+              35
+            ],
+            "pdf": "doc_ocs_189_2025",
+            "pages": [
+              41
+            ],
+            "items": [
+              "pagina_41"
+            ],
+            "policy": "required",
+            "rationale": "Suporte técnico excede suporte administrativo sem implicar operação do sistema."
+          }
+        },
+        {
+          "id": "e35",
+          "scope": "c189_2025_norm_0010",
+          "polarity": "pos",
+          "component": "physical_access_facilities",
+          "action": "perform_on_site_service",
+          "source": {
+            "origin": "et",
+            "clause": "c189_2025_norm_0010",
+            "title": "ET 6",
+            "text": "para outras equipes. Deve também contribuir para a menor indisponibilidade possível das soluções de TIC do BNDES. Este serviço deverá ser prestado remotamente nas instalações da CONTRATADA que deverão seguir as especificações descritas no item 8. Atendimento de Nível 2 O Atendimento de Nível 2 atuará como suporte de segundo nível, tanto presencial quanto remoto, para incidentes e requisições de serviço que, devido à sua natureza ou complexidade, não estejam dentro do escopo de atribuições da Equipe de Atendimento de Nível 1 ou que não tenham sido resolvidos por essa equipe. Além disso, será responsabilidade desse nível atender demandas, tratar e encaminhar incidentes de alta complexidade, recorrência significativa ou múltiplas ocorrências simultâneas para análise da equipe de suporte especializado N3. Esse processo incluirá procedimentos de apoio na coleta de dados, realização de testes e validação dos procedimentos de resolução desenvolvidos pela equipe N3. O serviço de Atendimento de Nível 2 será composto pelas seguintes equipes: Atendimento Campo – responsável pelo atendimento remoto e presencial de segundo nível dos usuários em geral, doravante denominados Usuários Padrão, no Rio de Janeiro onde concentra 93% dos usuários de TIC do BNDES, focando no atendimento e resolução de incidentes. A descrição do perfil e as principais atribuições deste posto de trabalho estão detalhadas no item 7.3 destas Especificações Técnicas. Atendimento Campo Avançado - responsável pelo atendimento remoto e presencial de segundo nível dos usuários críticos, doravante denominados usuários VIP, na localização do Rio de Janeiro. Um usuário VIP de Service Desk é aquele que recebe atendimento prioritário e personalizado, devido à sua posição estratégica ou impacto direto nos negócios da organização. A descrição do perfil e as principais atribuições dessa equipe de atendimento estão detalhadas no item 7.3 destas Especificações Técnicas. Fixo & Demandas - estruturada como posto de trabalho fixo, com a responsabilidade de garantir suporte técnico e atender demandas que requerem apoio técnico presencial, tanto no Rio de Janeiro quanto nas regionais. Suas funções incluem atendimentos externos extraordinários e suporte técnico em eventos internos, como sessões de",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "perform_on_site_service",
+            "target": "customer_facilities",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_189_2025",
+            "paragraphs": [
+              30
+            ],
+            "pdf": "doc_ocs_189_2025",
+            "pages": [
+              39
+            ],
+            "items": [
+              "pagina_39"
+            ],
+            "policy": "required",
+            "rationale": "Presença física expressamente requerida, não visita ocorrida nem área crítica."
+          }
+        },
+        {
+          "id": "e35",
+          "scope": "c189_2025_norm_0012",
+          "polarity": "pos",
+          "component": "physical_access_facilities",
+          "action": "allocate_staff_with_physical_access_to_bank_facilities",
+          "source": {
+            "origin": "et",
+            "clause": "c189_2025_norm_0012",
+            "title": "ET 4.13.5.1.3",
+            "text": "do impacto de incidentes ocorridos; na identificação e na solução de problemas. Atualmente, o BNDES possui contratos de prestação de assistência técnica, manutenção e garantia de seus equipamentos firmados com diversas empresas especializadas. Sendo assim, a intervenção em hardware na manutenção de equipamentos, prevista no âmbito dessa contratação, restringir-se-á a casos específicos, como upgrades de configuração e substituição de peças e assessórios em equipamentos do BNDES que estejam fora de garantia como microcomputadores, notebooks, impressoras, scanners, multifuncionais etc. Não será exigido da CONTRATADA o fornecimento de peças. Com exceção das Instalações de Contingência, todas as localidades onde o serviço será prestado deverão ter Equipes de Atendimento N2 presenciais. A supervisão dessas equipes se concentrará no município do Rio de Janeiro. Em caso de necessidade, a critério do BNDES, como na abertura de uma nova dependência, as equipes do Rio de Janeiro poderão ser subdivididas e alocadas fisicamente entre as diferentes dependências do BNDES nesse município. Atendimento de Nível 3 Fornecerá suporte técnico especializado de alto nível para incidentes complexos e demandas técnicas avançadas na plataforma Microsoft 365, realizando diagnósticos detalhados de incidentes complexos que afetam os serviços Microsoft 365, incluindo, mas não limitado a, Exchange Online, SharePoint Online, Teams e OneDrive. Desenvolverá automações e scripts para otimizar as operações e respostas de suporte, reduzindo o tempo de resolução de problemas. O serviço de Atendimento de Nível 3 deverá estar estruturado para atuar nos seguintes pilares da plataforma 365 e de automação: Dispositivos (Endpoints) – Garantir o funcionamento eficaz e seguro dos dispositivos no Office 365, incluindo celulares. Exchange – Manter a integridade e eficiência do Exchange Online, assegurando comunicação contínua e segura. Identidades e Acessos – Assegurar o gerenciamento seguro e eficiente das identidades dos usuários e dos controles de acesso.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "allocate_staff_with_physical_access_to_bank_facilities",
+            "target": "customer_facilities",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_189_2025",
+            "paragraphs": [
+              35
+            ],
+            "pdf": "doc_ocs_189_2025",
+            "pages": [
+              41
+            ],
+            "items": [
+              "pagina_41"
+            ],
+            "policy": "required",
+            "rationale": "Presença física expressamente requerida, não visita ocorrida nem área crítica."
+          }
+        },
+        {
+          "id": "e35",
+          "scope": "c189_2025_norm_0013",
+          "polarity": "pos",
+          "component": "physical_access_facilities",
+          "action": "perform_on_site_service",
+          "source": {
+            "origin": "et",
+            "clause": "c189_2025_norm_0013",
+            "title": "ET 7.2.1.2.28",
+            "text": "7.2.1.2.28 participar da apuração dos indicadores relacionados aos processos e controles da equipe supervisionada para subsidiar o Gerente do Service Desk e a Gestão de Qualidade na elaboração do Relatório Mensal de Atividades. Atendimento Nível 2 O Atendimento Nível 2 é composto por três equipes: Atendimento Campo, Atendimento Campo Avançado e Fixo & Demandas, de acordo com a cobertura e atuação definidas no item 4.13. A Equipe de Atendimento Campo terá colaboradores em dois perfis profissionais: Técnico de Atendimento Campo e Supervisor de Atendimento Campo. A Equipe de Atendimento Campo Avançado terá colaboradores nos perfis: Técnico de Atendimento Campo Avançado e Supervisor de Atendimento Campo Avançado. A Equipe Fixo & Demandas terá colaboradores nos perfis: Técnico Fixo & Demandas e Supervisor Fixo & Demandas. A seguir a lista de atividades comuns a todos os Técnicos de Nível 2: Realizar atendimento presencial de segundo nível aos usuários de TIC do BNDES, a partir das solicitações recebidas, respeitando os níveis de serviço acordados; Registrar, diagnosticar e solucionar problemas relacionados à microinformática, abrangendo hardware, sistemas operacionais, aplicativos e recursos da plataforma 365, além de executar outras atividades correlatas e compatíveis com o nível de conhecimento do perfil; Contatar, se necessário, o usuário demandante para obter maiores informações, prestar orientações ou agendar atendimentos; Esclarecer dúvidas e orientar usuários a respeito da utilização, disponibilidade, instalação e configuração de softwares, aplicativos, sistemas de informação (tanto aqueles de mercado quanto os desenvolvidos internamente), equipamentos, normas e procedimentos sobre o ambiente tecnológico do BNDES e seu uso; Instalar, desinstalar e configurar equipamentos de TIC, seus componentes e periféricos, tais como microcomputadores,",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "perform_on_site_service",
+            "target": "customer_facilities",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_189_2025",
+            "paragraphs": [
+              110
+            ],
+            "pdf": "doc_ocs_189_2025",
+            "pages": [
+              57
+            ],
+            "items": [
+              "7.2.1.2.28"
+            ],
+            "policy": "required",
+            "rationale": "Presença física expressamente requerida, não visita ocorrida nem área crítica."
+          }
+        },
+        {
+          "id": "e36",
+          "scope": "c189_2025_norm_0014",
+          "polarity": "pos",
+          "component": "staff_access_it_asset",
+          "action": "allocate_staff_with_it_asset_access_at_bank",
+          "source": {
+            "origin": "et",
+            "clause": "c189_2025_norm_0014",
+            "title": "ET 4.13.5.1.3 / ET 7.2.1.2.28",
+            "text": "do impacto de incidentes ocorridos; na identificação e na solução de problemas. Atualmente, o BNDES possui contratos de prestação de assistência técnica, manutenção e garantia de seus equipamentos firmados com diversas empresas especializadas. Sendo assim, a intervenção em hardware na manutenção de equipamentos, prevista no âmbito dessa contratação, restringir-se-á a casos específicos, como upgrades de configuração e substituição de peças e assessórios em equipamentos do BNDES que estejam fora de garantia como microcomputadores, notebooks, impressoras, scanners, multifuncionais etc. Não será exigido da CONTRATADA o fornecimento de peças. Com exceção das Instalações de Contingência, todas as localidades onde o serviço será prestado deverão ter Equipes de Atendimento N2 presenciais. A supervisão dessas equipes se concentrará no município do Rio de Janeiro. Em caso de necessidade, a critério do BNDES, como na abertura de uma nova dependência, as equipes do Rio de Janeiro poderão ser subdivididas e alocadas fisicamente entre as diferentes dependências do BNDES nesse município. Atendimento de Nível 3 Fornecerá suporte técnico especializado de alto nível para incidentes complexos e demandas técnicas avançadas na plataforma Microsoft 365, realizando diagnósticos detalhados de incidentes complexos que afetam os serviços Microsoft 365, incluindo, mas não limitado a, Exchange Online, SharePoint Online, Teams e OneDrive. Desenvolverá automações e scripts para otimizar as operações e respostas de suporte, reduzindo o tempo de resolução de problemas. O serviço de Atendimento de Nível 3 deverá estar estruturado para atuar nos seguintes pilares da plataforma 365 e de automação: Dispositivos (Endpoints) – Garantir o funcionamento eficaz e seguro dos dispositivos no Office 365, incluindo celulares. Exchange – Manter a integridade e eficiência do Exchange Online, assegurando comunicação contínua e segura. Identidades e Acessos – Assegurar o gerenciamento seguro e eficiente das identidades dos usuários e dos controles de acesso. 7.2.1.2.28 participar da apuração dos indicadores relacionados aos processos e controles da equipe supervisionada para subsidiar o Gerente do Service Desk e a Gestão de Qualidade na elaboração do Relatório Mensal de Atividades. Atendimento Nível 2 O Atendimento Nível 2 é composto por três equipes: Atendimento Campo, Atendimento Campo Avançado e Fixo & Demandas, de acordo com a cobertura e atuação definidas no item 4.13. A Equipe de Atendimento Campo terá colaboradores em dois perfis profissionais: Técnico de Atendimento Campo e Supervisor de Atendimento Campo. A Equipe de Atendimento Campo Avançado terá colaboradores nos perfis: Técnico de Atendimento Campo Avançado e Supervisor de Atendimento Campo Avançado. A Equipe Fixo & Demandas terá colaboradores nos perfis: Técnico Fixo & Demandas e Supervisor Fixo & Demandas. A seguir a lista de atividades comuns a todos os Técnicos de Nível 2: Realizar atendimento presencial de segundo nível aos usuários de TIC do BNDES, a partir das solicitações recebidas, respeitando os níveis de serviço acordados; Registrar, diagnosticar e solucionar problemas relacionados à microinformática, abrangendo hardware, sistemas operacionais, aplicativos e recursos da plataforma 365, além de executar outras atividades correlatas e compatíveis com o nível de conhecimento do perfil; Contatar, se necessário, o usuário demandante para obter maiores informações, prestar orientações ou agendar atendimentos; Esclarecer dúvidas e orientar usuários a respeito da utilização, disponibilidade, instalação e configuração de softwares, aplicativos, sistemas de informação (tanto aqueles de mercado quanto os desenvolvidos internamente), equipamentos, normas e procedimentos sobre o ambiente tecnológico do BNDES e seu uso; Instalar, desinstalar e configurar equipamentos de TIC, seus componentes e periféricos, tais como microcomputadores,",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "allocate_staff_with_it_asset_access_at_bank",
+            "target": "customer_it_assets",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_189_2025",
+            "paragraphs": [
+              35,
+              110
+            ],
+            "pdf": "doc_ocs_189_2025",
+            "pages": [
+              41,
+              57
+            ],
+            "items": [
+              "pagina_41",
+              "7.2.1.2.28"
+            ],
+            "policy": "required",
+            "rationale": "Alocação e acesso a ativos de TI expressos na mesma obrigação."
+          }
+        },
+        {
+          "id": "e36",
+          "scope": "c189_2025_norm_0014",
+          "polarity": "pos",
+          "component": "staff_allocated_at_bank",
+          "action": "allocate_staff_with_it_asset_access_at_bank",
+          "source": {
+            "origin": "et",
+            "clause": "c189_2025_norm_0014",
+            "title": "ET 4.13.5.1.3 / ET 7.2.1.2.28",
+            "text": "do impacto de incidentes ocorridos; na identificação e na solução de problemas. Atualmente, o BNDES possui contratos de prestação de assistência técnica, manutenção e garantia de seus equipamentos firmados com diversas empresas especializadas. Sendo assim, a intervenção em hardware na manutenção de equipamentos, prevista no âmbito dessa contratação, restringir-se-á a casos específicos, como upgrades de configuração e substituição de peças e assessórios em equipamentos do BNDES que estejam fora de garantia como microcomputadores, notebooks, impressoras, scanners, multifuncionais etc. Não será exigido da CONTRATADA o fornecimento de peças. Com exceção das Instalações de Contingência, todas as localidades onde o serviço será prestado deverão ter Equipes de Atendimento N2 presenciais. A supervisão dessas equipes se concentrará no município do Rio de Janeiro. Em caso de necessidade, a critério do BNDES, como na abertura de uma nova dependência, as equipes do Rio de Janeiro poderão ser subdivididas e alocadas fisicamente entre as diferentes dependências do BNDES nesse município. Atendimento de Nível 3 Fornecerá suporte técnico especializado de alto nível para incidentes complexos e demandas técnicas avançadas na plataforma Microsoft 365, realizando diagnósticos detalhados de incidentes complexos que afetam os serviços Microsoft 365, incluindo, mas não limitado a, Exchange Online, SharePoint Online, Teams e OneDrive. Desenvolverá automações e scripts para otimizar as operações e respostas de suporte, reduzindo o tempo de resolução de problemas. O serviço de Atendimento de Nível 3 deverá estar estruturado para atuar nos seguintes pilares da plataforma 365 e de automação: Dispositivos (Endpoints) – Garantir o funcionamento eficaz e seguro dos dispositivos no Office 365, incluindo celulares. Exchange – Manter a integridade e eficiência do Exchange Online, assegurando comunicação contínua e segura. Identidades e Acessos – Assegurar o gerenciamento seguro e eficiente das identidades dos usuários e dos controles de acesso. 7.2.1.2.28 participar da apuração dos indicadores relacionados aos processos e controles da equipe supervisionada para subsidiar o Gerente do Service Desk e a Gestão de Qualidade na elaboração do Relatório Mensal de Atividades. Atendimento Nível 2 O Atendimento Nível 2 é composto por três equipes: Atendimento Campo, Atendimento Campo Avançado e Fixo & Demandas, de acordo com a cobertura e atuação definidas no item 4.13. A Equipe de Atendimento Campo terá colaboradores em dois perfis profissionais: Técnico de Atendimento Campo e Supervisor de Atendimento Campo. A Equipe de Atendimento Campo Avançado terá colaboradores nos perfis: Técnico de Atendimento Campo Avançado e Supervisor de Atendimento Campo Avançado. A Equipe Fixo & Demandas terá colaboradores nos perfis: Técnico Fixo & Demandas e Supervisor Fixo & Demandas. A seguir a lista de atividades comuns a todos os Técnicos de Nível 2: Realizar atendimento presencial de segundo nível aos usuários de TIC do BNDES, a partir das solicitações recebidas, respeitando os níveis de serviço acordados; Registrar, diagnosticar e solucionar problemas relacionados à microinformática, abrangendo hardware, sistemas operacionais, aplicativos e recursos da plataforma 365, além de executar outras atividades correlatas e compatíveis com o nível de conhecimento do perfil; Contatar, se necessário, o usuário demandante para obter maiores informações, prestar orientações ou agendar atendimentos; Esclarecer dúvidas e orientar usuários a respeito da utilização, disponibilidade, instalação e configuração de softwares, aplicativos, sistemas de informação (tanto aqueles de mercado quanto os desenvolvidos internamente), equipamentos, normas e procedimentos sobre o ambiente tecnológico do BNDES e seu uso; Instalar, desinstalar e configurar equipamentos de TIC, seus componentes e periféricos, tais como microcomputadores,",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "allocate_staff_with_it_asset_access_at_bank",
+            "target": "customer_it_assets",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_189_2025",
+            "paragraphs": [
+              35,
+              110
+            ],
+            "pdf": "doc_ocs_189_2025",
+            "pages": [
+              41,
+              57
+            ],
+            "items": [
+              "pagina_41",
+              "7.2.1.2.28"
+            ],
+            "policy": "required",
+            "rationale": "Alocação e acesso a ativos de TI expressos na mesma obrigação."
+          }
+        },
+        {
+          "id": "e49",
+          "scope": "c189_2025_norm_0007",
+          "polarity": "pos",
+          "component": "access_sensitive_data",
+          "action": "",
+          "source": {
+            "origin": "annex",
+            "clause": "c189_2025_norm_0007",
+            "title": "Anexo IV – Cláusula Primeira",
+            "text": "O RESPONSÁVEL reconhece que, em razão da sua prestação de serviços às EMPRESAS DO SISTEMA BNDES – Contrato OCS nº 189/2025, estabelece contato com informações privadas das EMPRESAS DO SISTEMA BNDES, que podem e devem ser conceituadas como segredo de indústria ou de negócio. Estas informações devem ser tratadas confidencialmente sob qualquer condição e não podem ser divulgadas a terceiros não autorizados, aí se incluindo os próprios empregados das EMPRESAS DO SISTEMA BNDES e do RESPONSÁVEL, sem a expressa e escrita autorização do representante legal signatário do Contrato ora referido.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "maintain_confidentiality_of_private_bndes_system_information",
+            "target": "bndes_system_private_information",
+            "condition": "none",
+            "scope": "general",
+            "document": "doc_ocs_189_2025",
+            "pages": [
+              172
+            ],
+            "items": [
+              "clausula_primeira"
+            ],
+            "annex": 4,
+            "assertion": "acknowledges_contact_with_bndes_system_private_information"
+          }
+        },
+        {
+          "id": "e50",
+          "scope": "unit:('main', 'doc_ocs_189_2025', (142,))",
+          "polarity": "pos",
+          "component": "formal_offboarding",
+          "action": "",
+          "source": [
+            {
+              "origin": "main",
+              "clause": "c189_2025_norm_0004",
+              "title": "CLÁUSULA DÉCIMA PRIMEIRA – OBRIGAÇÕES DO CONTRATADO",
+              "text": "XXIII. devolver recursos disponibilizados pelo BNDES, revogar perfis de acesso de seus profissionais, eliminar suas caixas postais e adotar demais providências aplicáveis ao término da vigência deste Contrato;",
+              "role": "provider",
+              "legal_moment": "duty_to_act",
+              "action": "return_customer_resources",
+              "target": "customer_resources",
+              "condition": "at_contract_end_if_provided",
+              "scope": "general",
+              "document": "doc_ocs_189_2025",
+              "pages": [
+                15
+              ],
+              "items": [
+                "CLÁUSULA DÉCIMA PRIMEIRA – OBRIGAÇÕES DO CONTRATADO"
+              ],
+              "paragraphs": [
+                142
+              ]
+            },
+            {
+              "origin": "main",
+              "clause": "c189_2025_norm_0005",
+              "title": "CLÁUSULA DÉCIMA PRIMEIRA – OBRIGAÇÕES DO CONTRATADO",
+              "text": "XXIII. devolver recursos disponibilizados pelo BNDES, revogar perfis de acesso de seus profissionais, eliminar suas caixas postais e adotar demais providências aplicáveis ao término da vigência deste Contrato;",
+              "role": "provider",
+              "legal_moment": "duty_to_act",
+              "action": "revoke_professional_access_profiles",
+              "target": "provider_staff_access_profiles",
+              "condition": "at_contract_end_if_existing",
+              "scope": "general",
+              "document": "doc_ocs_189_2025",
+              "pages": [
+                15
+              ],
+              "items": [
+                "CLÁUSULA DÉCIMA PRIMEIRA – OBRIGAÇÕES DO CONTRATADO"
+              ],
+              "paragraphs": [
+                142
+              ]
+            },
+            {
+              "origin": "main",
+              "clause": "c189_2025_norm_0006",
+              "title": "CLÁUSULA DÉCIMA PRIMEIRA – OBRIGAÇÕES DO CONTRATADO",
+              "text": "XXIII. devolver recursos disponibilizados pelo BNDES, revogar perfis de acesso de seus profissionais, eliminar suas caixas postais e adotar demais providências aplicáveis ao término da vigência deste Contrato;",
+              "role": "provider",
+              "legal_moment": "duty_to_act",
+              "action": "delete_professional_mailboxes",
+              "target": "provider_staff_mailboxes",
+              "condition": "at_contract_end_if_existing",
+              "scope": "general",
+              "document": "doc_ocs_189_2025",
+              "pages": [
+                15
+              ],
+              "items": [
+                "CLÁUSULA DÉCIMA PRIMEIRA – OBRIGAÇÕES DO CONTRATADO"
+              ],
+              "paragraphs": [
+                142
+              ]
+            }
+          ]
+        }
+      ],
+      "normalized_records": {
+        "main": 7,
+        "annex": 1,
+        "et": 16
+      },
+      "rejected_records": {},
+      "parse_diagnostics": [],
+      "excluded_wrong_arity": [],
+      "onboarding": {
+        "main_units": 284,
+        "et_units": 564,
+        "legal_positions": 24,
+        "risk_rows": 14,
+        "ocr_pages": [
+          166
+        ],
+        "document_pages": 180,
+        "facts": 7445,
+        "pdf_sha256": "fd90560004fc6fba8afbb5d61c1f7f6b5e1fa53662571f800c1ef6e845497769"
+      }
+    },
+    {
+      "fkm": "/workspace/scratch/ec4d52a764bc/KOA_UFO_contrato_ocs_190_2020.pl",
+      "fkm_sha256": "ab245c3097baafa8710e32982bd411033dd39648b647b0bc8aa815410c98ba6b",
+      "version": 6,
+      "levels": [
+        "critica"
+      ],
+      "status": "one_supported_level",
+      "counts": {
+        "s": 6,
+        "c": 1,
+        "p": 1,
+        "u": 32
+      },
+      "assessments": [
+        {
+          "rule": "b01",
+          "target": [
+            "criterion",
+            "baixa",
+            "apenas_dados_publicos_ou_administrativos"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b02",
+          "target": [
+            "criterion",
+            "baixa",
+            "sem_acesso_ou_somente_leitura"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b03",
+          "target": [
+            "criterion",
+            "baixa",
+            "nao_hospeda_nao_opera"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b04",
+          "target": [
+            "criterion",
+            "baixa",
+            "nao_recebe_contas_privilegiadas"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b05",
+          "target": [
+            "criterion",
+            "baixa",
+            "nao_afeta_servicos_essenciais"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b06",
+          "target": [
+            "criterion",
+            "media",
+            "dados_internos_nao_sensiveis"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b07",
+          "target": [
+            "criterion",
+            "media",
+            "acesso_operacional_restrito"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b08",
+          "target": [
+            "criterion",
+            "media",
+            "nao_hospeda_producao"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b09",
+          "target": [
+            "criterion",
+            "media",
+            "sem_privilegio"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b10",
+          "target": [
+            "criterion",
+            "media",
+            "impacto_local_e_reversivel"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b11",
+          "target": [
+            "criterion",
+            "alta",
+            "dados_pessoais_financeiros_estrategicos"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b12",
+          "target": [
+            "criterion",
+            "alta",
+            "opera_sistemas_de_negocio"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b13",
+          "target": [
+            "criterion",
+            "alta",
+            "opera_producao"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b14",
+          "target": [
+            "criterion",
+            "alta",
+            "pode_receber_acessos_elevados"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b15",
+          "target": [
+            "criterion",
+            "alta",
+            "pode_interromper_servicos_criticos"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b16",
+          "target": [
+            "criterion",
+            "critica",
+            "hospeda_sistemas_dados"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b17",
+          "target": [
+            "criterion",
+            "critica",
+            "opera_identidade_redes_seguranca"
+          ],
+          "state": "s",
+          "conflict": false,
+          "proofs": [
+            [
+              "e18",
+              "c190_2020_norm_0008",
+              "pos",
+              "operates_networks",
+              "operate_networks"
+            ],
+            [
+              "e19",
+              "c190_2020_norm_0011",
+              "pos",
+              "operates_security",
+              "operate_security_controls"
+            ]
+          ]
+        },
+        {
+          "rule": "b18",
+          "target": [
+            "criterion",
+            "critica",
+            "detem_chaves_logs_backups"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b19",
+          "target": [
+            "criterion",
+            "critica",
+            "processa_dados_sensiveis_em_escala"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b20",
+          "target": [
+            "criterion",
+            "critica",
+            "impacto_sistemico"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m01",
+          "target": [
+            "matrix",
+            "hospeda_dados_ou_sistemas",
+            "critica"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m02",
+          "target": [
+            "matrix",
+            "opera_identidade_redes_seguranca",
+            "critica"
+          ],
+          "state": "s",
+          "conflict": false,
+          "proofs": [
+            [
+              "e18",
+              "c190_2020_norm_0008",
+              "pos",
+              "operates_networks",
+              "operate_networks"
+            ],
+            [
+              "e19",
+              "c190_2020_norm_0011",
+              "pos",
+              "operates_security",
+              "operate_security_controls"
+            ]
+          ]
+        },
+        {
+          "rule": "m03",
+          "target": [
+            "matrix",
+            "processa_dados_pessoais_sigilosos",
+            "alta"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m04",
+          "target": [
+            "matrix",
+            "acesso_privilegiado",
+            "alta"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m05",
+          "target": [
+            "matrix",
+            "pode_parar_servico_essencial",
+            "alta"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m06",
+          "target": [
+            "matrix",
+            "apenas_suporte_administrativo",
+            "baixa"
+          ],
+          "state": "c",
+          "conflict": false,
+          "proofs": [
+            [
+              "e04",
+              "c190_2020_norm_0009",
+              "neg",
+              "exclusive_administrative_support",
+              "install_it_equipment_in_customer_datacenters"
+            ],
+            [
+              "e21",
+              "c190_2020_norm_0007",
+              "neg",
+              "exclusive_administrative_support",
+              "provide_telecommunication_services"
+            ],
+            [
+              "e24",
+              "c190_2020_norm_0015",
+              "neg",
+              "exclusive_administrative_support",
+              "provide_technical_support"
+            ]
+          ]
+        },
+        {
+          "rule": "r01",
+          "target": "relevance",
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q01",
+          "target": [
+            "question",
+            "acesso_dados_sensiveis"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q02",
+          "target": [
+            "question",
+            "suporte_processo_sistema"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q03",
+          "target": [
+            "question",
+            "alocacao_acesso"
+          ],
+          "state": "s",
+          "conflict": false,
+          "proofs": [
+            [
+              "e04",
+              "c190_2020_norm_0009",
+              "pos",
+              "staff_access_it_asset",
+              "install_it_equipment_in_customer_datacenters"
+            ],
+            [
+              "e36",
+              "c190_2020_norm_0010",
+              "pos",
+              "staff_access_it_asset",
+              "allocate_staff_with_it_asset_access_at_bank"
+            ],
+            [
+              "e36",
+              "c190_2020_norm_0010",
+              "pos",
+              "staff_allocated_at_bank",
+              "allocate_staff_with_it_asset_access_at_bank"
+            ]
+          ]
+        },
+        {
+          "rule": "q04",
+          "target": [
+            "question",
+            "criticidade_ativo_acessado"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q05",
+          "target": [
+            "question",
+            "acesso_administrativo"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q06",
+          "target": [
+            "question",
+            "acesso_fisico"
+          ],
+          "state": "s",
+          "conflict": false,
+          "proofs": [
+            [
+              "e04",
+              "c190_2020_norm_0009",
+              "pos",
+              "physical_access_facilities",
+              "install_it_equipment_in_customer_datacenters"
+            ]
+          ]
+        },
+        {
+          "rule": "q07",
+          "target": [
+            "question",
+            "acesso_area_critica"
+          ],
+          "state": "s",
+          "conflict": false,
+          "proofs": [
+            [
+              "e04",
+              "c190_2020_norm_0009",
+              "pos",
+              "physical_access_critical_area",
+              "install_it_equipment_in_customer_datacenters"
+            ]
+          ]
+        },
+        {
+          "rule": "q08",
+          "target": [
+            "question",
+            "pretensao_subcontratar"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q09",
+          "target": [
+            "question",
+            "direito_auditoria"
+          ],
+          "state": "s",
+          "conflict": false,
+          "proofs": [
+            [
+              "e09",
+              "c190_2020_norm_0002",
+              "pos",
+              "bank_audit_right",
+              "audit_contract_execution"
+            ]
+          ]
+        },
+        {
+          "rule": "q10",
+          "target": [
+            "question",
+            "desativacao_exclusao"
+          ],
+          "state": "p",
+          "conflict": false,
+          "proofs": [
+            [
+              "e50",
+              "unit:('main', 'doc_ocs_190_2020', (95,))",
+              "pos",
+              "formal_offboarding",
+              ""
+            ]
+          ]
+        },
+        {
+          "rule": "q11",
+          "target": [
+            "question",
+            "seguro_responsabilidade"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q12",
+          "target": [
+            "question",
+            "compartilhamento_dados"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q13",
+          "target": [
+            "question",
+            "subcontratacao_transferencia"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        }
+      ],
+      "witnesses": [
+        {
+          "id": "e04",
+          "scope": "c190_2020_norm_0009",
+          "polarity": "neg",
+          "component": "exclusive_administrative_support",
+          "action": "install_it_equipment_in_customer_datacenters",
+          "source": {
+            "origin": "et",
+            "clause": "c190_2020_norm_0009",
+            "title": "ET 4.18",
+            "text": "4.18. Os equipamentos e circuitos de comunicação alocados para o ITEM A e ITEM B, deverão ser instalados no Datacenter do BNDES localizado no subsolo 2 do EDSERJ – Rio de Janeiro e nas salas de telecomunicações dos Escritórios Regionais localizados em Brasília, São Paulo e Recife.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "install_it_equipment_in_customer_datacenters",
+            "target": "customer_datacenters",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_190_2020",
+            "paragraphs": [
+              68
+            ],
+            "pdf": "doc_ocs_190_2020",
+            "pages": [
+              26
+            ],
+            "items": [
+              "4.18"
+            ],
+            "policy": "required",
+            "rationale": "Instalação física por equipe do prestador dentro de CPD requer presença e acesso ao equipamento; CPD é exemplo expresso de área na questão q07 do DM2, não classificação individual do ativo."
+          }
+        },
+        {
+          "id": "e04",
+          "scope": "c190_2020_norm_0009",
+          "polarity": "pos",
+          "component": "physical_access_critical_area",
+          "action": "install_it_equipment_in_customer_datacenters",
+          "source": {
+            "origin": "et",
+            "clause": "c190_2020_norm_0009",
+            "title": "ET 4.18",
+            "text": "4.18. Os equipamentos e circuitos de comunicação alocados para o ITEM A e ITEM B, deverão ser instalados no Datacenter do BNDES localizado no subsolo 2 do EDSERJ – Rio de Janeiro e nas salas de telecomunicações dos Escritórios Regionais localizados em Brasília, São Paulo e Recife.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "install_it_equipment_in_customer_datacenters",
+            "target": "customer_datacenters",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_190_2020",
+            "paragraphs": [
+              68
+            ],
+            "pdf": "doc_ocs_190_2020",
+            "pages": [
+              26
+            ],
+            "items": [
+              "4.18"
+            ],
+            "policy": "required",
+            "rationale": "Instalação física por equipe do prestador dentro de CPD requer presença e acesso ao equipamento; CPD é exemplo expresso de área na questão q07 do DM2, não classificação individual do ativo."
+          }
+        },
+        {
+          "id": "e04",
+          "scope": "c190_2020_norm_0009",
+          "polarity": "pos",
+          "component": "physical_access_facilities",
+          "action": "install_it_equipment_in_customer_datacenters",
+          "source": {
+            "origin": "et",
+            "clause": "c190_2020_norm_0009",
+            "title": "ET 4.18",
+            "text": "4.18. Os equipamentos e circuitos de comunicação alocados para o ITEM A e ITEM B, deverão ser instalados no Datacenter do BNDES localizado no subsolo 2 do EDSERJ – Rio de Janeiro e nas salas de telecomunicações dos Escritórios Regionais localizados em Brasília, São Paulo e Recife.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "install_it_equipment_in_customer_datacenters",
+            "target": "customer_datacenters",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_190_2020",
+            "paragraphs": [
+              68
+            ],
+            "pdf": "doc_ocs_190_2020",
+            "pages": [
+              26
+            ],
+            "items": [
+              "4.18"
+            ],
+            "policy": "required",
+            "rationale": "Instalação física por equipe do prestador dentro de CPD requer presença e acesso ao equipamento; CPD é exemplo expresso de área na questão q07 do DM2, não classificação individual do ativo."
+          }
+        },
+        {
+          "id": "e04",
+          "scope": "c190_2020_norm_0009",
+          "polarity": "pos",
+          "component": "staff_access_it_asset",
+          "action": "install_it_equipment_in_customer_datacenters",
+          "source": {
+            "origin": "et",
+            "clause": "c190_2020_norm_0009",
+            "title": "ET 4.18",
+            "text": "4.18. Os equipamentos e circuitos de comunicação alocados para o ITEM A e ITEM B, deverão ser instalados no Datacenter do BNDES localizado no subsolo 2 do EDSERJ – Rio de Janeiro e nas salas de telecomunicações dos Escritórios Regionais localizados em Brasília, São Paulo e Recife.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "install_it_equipment_in_customer_datacenters",
+            "target": "customer_datacenters",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_190_2020",
+            "paragraphs": [
+              68
+            ],
+            "pdf": "doc_ocs_190_2020",
+            "pages": [
+              26
+            ],
+            "items": [
+              "4.18"
+            ],
+            "policy": "required",
+            "rationale": "Instalação física por equipe do prestador dentro de CPD requer presença e acesso ao equipamento; CPD é exemplo expresso de área na questão q07 do DM2, não classificação individual do ativo."
+          }
+        },
+        {
+          "id": "e09",
+          "scope": "c190_2020_norm_0002",
+          "polarity": "pos",
+          "component": "bank_audit_right",
+          "action": "audit_contract_execution",
+          "source": {
+            "origin": "main",
+            "clause": "c190_2020_norm_0002",
+            "title": "CLÁUSULA DÉCIMA QUARTA – OBRIGAÇÕES DO BNDES",
+            "text": "II. designar, como Gestor do Contrato, José Maciel Franco Junior, que atualmente exerce a função de Coordenador de Serviços da ATI/DESET/GINF, a quem caberá o acompanhamento, a fiscalização e a avaliação da execução do serviço, bem como a liquidação da despesa e o atestado de cumprimento das obrigações assumidas;",
+            "role": "customer",
+            "legal_moment": "right_to_action",
+            "action": "audit_contract_execution",
+            "target": "contract_execution",
+            "condition": "none",
+            "scope": "general",
+            "document": "doc_ocs_190_2020",
+            "pages": [
+              13
+            ],
+            "items": [
+              "CLÁUSULA DÉCIMA QUARTA – OBRIGAÇÕES DO BNDES"
+            ],
+            "paragraphs": [
+              119
+            ],
+            "policy": "right",
+            "rationale": "Direito contratual de auditoria no escopo do alvo informado; a faculdade de auditar não é auditoria realizada."
+          }
+        },
+        {
+          "id": "e18",
+          "scope": "c190_2020_norm_0008",
+          "polarity": "pos",
+          "component": "operates_networks",
+          "action": "operate_networks",
+          "source": {
+            "origin": "et",
+            "clause": "c190_2020_norm_0008",
+            "title": "ET 8.1.1",
+            "text": "8.1.1. Caberá a cada CONTRATADA o monitoramento da Rede de Acesso à Internet implantada no BNDES, desde o backbone até a porta LAN dos roteadores instalados, 24 (vinte e quatro) horas por dia, 7 (sete) dias por semana, garantindo os níveis de serviço estabelecidos no subitem 8.2.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "operate_networks",
+            "target": "customer_networks",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_190_2020",
+            "paragraphs": [
+              198
+            ],
+            "pdf": "doc_ocs_190_2020",
+            "pages": [
+              37
+            ],
+            "items": [
+              "8.1.1"
+            ],
+            "policy": "required",
+            "rationale": "Operação de redes explicitamente requerida; distinta de conectar equipamentos."
+          }
+        },
+        {
+          "id": "e19",
+          "scope": "c190_2020_norm_0011",
+          "polarity": "pos",
+          "component": "operates_security",
+          "action": "operate_security_controls",
+          "source": {
+            "origin": "et",
+            "clause": "c190_2020_norm_0011",
+            "title": "ET 7.1",
+            "text": "7.1. Cada CONTRATADA deverá prover, uma solução para identificação, tratamento e mitigação de ataques do tipo negação de serviço (DoS – Denial of Service) e do tipo negação de serviço distribuído (DDoS – Distributed Denial of Service). 7.1.1.Estão incluídos nessa categoria de ataques (negação de serviços) aqueles que provocam, por ação maliciosa, a saturação da capacidade dos equipamentos de comunicação em realizar a transmissão ou chaveamento de pacotes IP, bem como aqueles que provocam a saturação de recursos de sistemas (por exemplo, a saturação da tabela de alocação de conexões em equipamentos balanceadores de tráfego ou recursos – memória, CPU, disco etc. – em servidores de rede).",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "operate_security_controls",
+            "target": "customer_security_controls",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_190_2020",
+            "paragraphs": [
+              158
+            ],
+            "pdf": "doc_ocs_190_2020",
+            "pages": [
+              34
+            ],
+            "items": [
+              "7.1"
+            ],
+            "policy": "required",
+            "rationale": "Operação de sistemas/controles de segurança explicitamente requerida; distinta de configuração específica."
+          }
+        },
+        {
+          "id": "e21",
+          "scope": "c190_2020_norm_0007",
+          "polarity": "neg",
+          "component": "exclusive_administrative_support",
+          "action": "provide_telecommunication_services",
+          "source": {
+            "origin": "main",
+            "clause": "c190_2020_norm_0007",
+            "title": "CLÁUSULA PRIMEIRA – OBJETO",
+            "text": "O presente Contrato tem por objeto a prestação de serviços de comunicação de dados para acesso permanente, dedicado, exclusivo e por meio do protocolo IP à rede mundial de computadores Internet, incluindo a instalação, sustentação dos recursos necessários para prestação do serviço, bem como a prestação do serviço de segurança para proteção de acesso à Internet e a prestação do serviço de remanejamento dos equipamentos e circuitos disponibilizados nas instalações do BNDES, conforme especificações constantes do Termo de Referência e da Proposta apresentada pela CONTRATADA, respectivamente, Anexos I e II deste Contrato.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "provide_telecommunication_services",
+            "target": "contracted_telecommunication_services",
+            "condition": "none",
+            "scope": "general",
+            "document": "doc_ocs_190_2020",
+            "pages": [
+              1
+            ],
+            "items": [
+              "CLÁUSULA PRIMEIRA – OBJETO"
+            ],
+            "paragraphs": [
+              3
+            ],
+            "policy": "required",
+            "rationale": "Prestar serviços de telecomunicações é atividade técnica, não apenas suporte administrativo; não implica operar a rede interna do contratante."
+          }
+        },
+        {
+          "id": "e24",
+          "scope": "c190_2020_norm_0015",
+          "polarity": "neg",
+          "component": "exclusive_administrative_support",
+          "action": "provide_technical_support",
+          "source": {
+            "origin": "et",
+            "clause": "c190_2020_norm_0015",
+            "title": "ET 8.1.2",
+            "text": "8.1.2. O serviço de sustentação inclui a disponibilização de uma Central de Atendimento, que também deverá estar disponível 24 (vinte e quatro) horas por dia, 7 (sete) dias por semana, fazendo o registro, acompanhamento, resolução de problemas e esclarecimento de dúvidas.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "provide_technical_support",
+            "target": "contracted_technical_support",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_190_2020",
+            "paragraphs": [
+              199
+            ],
+            "pdf": "doc_ocs_190_2020",
+            "pages": [
+              37
+            ],
+            "items": [
+              "8.1.2"
+            ],
+            "policy": "required",
+            "rationale": "Suporte técnico excede suporte administrativo sem implicar operação do sistema."
+          }
+        },
+        {
+          "id": "e36",
+          "scope": "c190_2020_norm_0010",
+          "polarity": "pos",
+          "component": "staff_access_it_asset",
+          "action": "allocate_staff_with_it_asset_access_at_bank",
+          "source": {
+            "origin": "et",
+            "clause": "c190_2020_norm_0010",
+            "title": "ET 4.18 / ET 6.2.4",
+            "text": "4.18. Os equipamentos e circuitos de comunicação alocados para o ITEM A e ITEM B, deverão ser instalados no Datacenter do BNDES localizado no subsolo 2 do EDSERJ – Rio de Janeiro e nas salas de telecomunicações dos Escritórios Regionais localizados em Brasília, São Paulo e Recife. 6.2.4. Indicação dos técnicos responsáveis pela implantação dos serviços, incluindo informações necessárias para realizar os contatos.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "allocate_staff_with_it_asset_access_at_bank",
+            "target": "customer_it_assets",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_190_2020",
+            "paragraphs": [
+              68,
+              136
+            ],
+            "pdf": "doc_ocs_190_2020",
+            "pages": [
+              26,
+              31
+            ],
+            "items": [
+              "4.18",
+              "6.2.4"
+            ],
+            "policy": "required",
+            "rationale": "Alocação e acesso a ativos de TI expressos na mesma obrigação."
+          }
+        },
+        {
+          "id": "e36",
+          "scope": "c190_2020_norm_0010",
+          "polarity": "pos",
+          "component": "staff_allocated_at_bank",
+          "action": "allocate_staff_with_it_asset_access_at_bank",
+          "source": {
+            "origin": "et",
+            "clause": "c190_2020_norm_0010",
+            "title": "ET 4.18 / ET 6.2.4",
+            "text": "4.18. Os equipamentos e circuitos de comunicação alocados para o ITEM A e ITEM B, deverão ser instalados no Datacenter do BNDES localizado no subsolo 2 do EDSERJ – Rio de Janeiro e nas salas de telecomunicações dos Escritórios Regionais localizados em Brasília, São Paulo e Recife. 6.2.4. Indicação dos técnicos responsáveis pela implantação dos serviços, incluindo informações necessárias para realizar os contatos.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "allocate_staff_with_it_asset_access_at_bank",
+            "target": "customer_it_assets",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_190_2020",
+            "paragraphs": [
+              68,
+              136
+            ],
+            "pdf": "doc_ocs_190_2020",
+            "pages": [
+              26,
+              31
+            ],
+            "items": [
+              "4.18",
+              "6.2.4"
+            ],
+            "policy": "required",
+            "rationale": "Alocação e acesso a ativos de TI expressos na mesma obrigação."
+          }
+        },
+        {
+          "id": "e50",
+          "scope": "unit:('main', 'doc_ocs_190_2020', (95,))",
+          "polarity": "pos",
+          "component": "formal_offboarding",
+          "action": "",
+          "source": [
+            {
+              "origin": "main",
+              "clause": "c190_2020_norm_0004",
+              "title": "CLÁUSULA DÉCIMA PRIMEIRA – OBRIGAÇÕES DA CONTRATADA",
+              "text": "XIV. devolver recursos disponibilizados pelo BNDES, revogar perfis de acesso de seus profissionais, eliminar suas caixas postais e adotar demais providências aplicáveis ao término da vigência do CONTRATO.",
+              "role": "provider",
+              "legal_moment": "duty_to_act",
+              "action": "return_customer_resources",
+              "target": "customer_resources",
+              "condition": "at_contract_end_if_provided",
+              "scope": "general",
+              "document": "doc_ocs_190_2020",
+              "pages": [
+                10
+              ],
+              "items": [
+                "CLÁUSULA DÉCIMA PRIMEIRA – OBRIGAÇÕES DA CONTRATADA"
+              ],
+              "paragraphs": [
+                95
+              ]
+            },
+            {
+              "origin": "main",
+              "clause": "c190_2020_norm_0005",
+              "title": "CLÁUSULA DÉCIMA PRIMEIRA – OBRIGAÇÕES DA CONTRATADA",
+              "text": "XIV. devolver recursos disponibilizados pelo BNDES, revogar perfis de acesso de seus profissionais, eliminar suas caixas postais e adotar demais providências aplicáveis ao término da vigência do CONTRATO.",
+              "role": "provider",
+              "legal_moment": "duty_to_act",
+              "action": "revoke_professional_access_profiles",
+              "target": "provider_staff_access_profiles",
+              "condition": "at_contract_end_if_existing",
+              "scope": "general",
+              "document": "doc_ocs_190_2020",
+              "pages": [
+                10
+              ],
+              "items": [
+                "CLÁUSULA DÉCIMA PRIMEIRA – OBRIGAÇÕES DA CONTRATADA"
+              ],
+              "paragraphs": [
+                95
+              ]
+            },
+            {
+              "origin": "main",
+              "clause": "c190_2020_norm_0006",
+              "title": "CLÁUSULA DÉCIMA PRIMEIRA – OBRIGAÇÕES DA CONTRATADA",
+              "text": "XIV. devolver recursos disponibilizados pelo BNDES, revogar perfis de acesso de seus profissionais, eliminar suas caixas postais e adotar demais providências aplicáveis ao término da vigência do CONTRATO.",
+              "role": "provider",
+              "legal_moment": "duty_to_act",
+              "action": "delete_professional_mailboxes",
+              "target": "provider_staff_mailboxes",
+              "condition": "at_contract_end_if_existing",
+              "scope": "general",
+              "document": "doc_ocs_190_2020",
+              "pages": [
+                10
+              ],
+              "items": [
+                "CLÁUSULA DÉCIMA PRIMEIRA – OBRIGAÇÕES DA CONTRATADA"
+              ],
+              "paragraphs": [
+                95
+              ]
+            }
+          ]
+        }
+      ],
+      "normalized_records": {
+        "main": 7,
+        "et": 10
+      },
+      "rejected_records": {},
+      "parse_diagnostics": [],
+      "excluded_wrong_arity": [],
+      "onboarding": {
+        "main_units": 195,
+        "et_units": 489,
+        "legal_positions": 17,
+        "risk_rows": 6,
+        "ocr_pages": [
+          72,
+          73,
+          74
+        ],
+        "document_pages": 76,
+        "facts": 5994,
+        "pdf_sha256": "b4585aa58e62b6d03f3ad823c510433edbe8e6dff32acad909f1ea917d9aa8b5"
+      }
+    },
+    {
+      "fkm": "/workspace/scratch/ec4d52a764bc/KOA_UFO_contrato_ocs_192_2026.pl",
+      "fkm_sha256": "d109c1f8d0370a2070de34ba47da97a4ee693695eafdd7091c79cfa8a8b04fd6",
+      "version": 6,
+      "levels": [],
+      "status": "undetermined",
+      "counts": {
+        "s": 3,
+        "c": 1,
+        "p": 0,
+        "u": 36
+      },
+      "assessments": [
+        {
+          "rule": "b01",
+          "target": [
+            "criterion",
+            "baixa",
+            "apenas_dados_publicos_ou_administrativos"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b02",
+          "target": [
+            "criterion",
+            "baixa",
+            "sem_acesso_ou_somente_leitura"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b03",
+          "target": [
+            "criterion",
+            "baixa",
+            "nao_hospeda_nao_opera"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b04",
+          "target": [
+            "criterion",
+            "baixa",
+            "nao_recebe_contas_privilegiadas"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b05",
+          "target": [
+            "criterion",
+            "baixa",
+            "nao_afeta_servicos_essenciais"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b06",
+          "target": [
+            "criterion",
+            "media",
+            "dados_internos_nao_sensiveis"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b07",
+          "target": [
+            "criterion",
+            "media",
+            "acesso_operacional_restrito"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b08",
+          "target": [
+            "criterion",
+            "media",
+            "nao_hospeda_producao"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b09",
+          "target": [
+            "criterion",
+            "media",
+            "sem_privilegio"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b10",
+          "target": [
+            "criterion",
+            "media",
+            "impacto_local_e_reversivel"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b11",
+          "target": [
+            "criterion",
+            "alta",
+            "dados_pessoais_financeiros_estrategicos"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b12",
+          "target": [
+            "criterion",
+            "alta",
+            "opera_sistemas_de_negocio"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b13",
+          "target": [
+            "criterion",
+            "alta",
+            "opera_producao"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b14",
+          "target": [
+            "criterion",
+            "alta",
+            "pode_receber_acessos_elevados"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b15",
+          "target": [
+            "criterion",
+            "alta",
+            "pode_interromper_servicos_criticos"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b16",
+          "target": [
+            "criterion",
+            "critica",
+            "hospeda_sistemas_dados"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b17",
+          "target": [
+            "criterion",
+            "critica",
+            "opera_identidade_redes_seguranca"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b18",
+          "target": [
+            "criterion",
+            "critica",
+            "detem_chaves_logs_backups"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b19",
+          "target": [
+            "criterion",
+            "critica",
+            "processa_dados_sensiveis_em_escala"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b20",
+          "target": [
+            "criterion",
+            "critica",
+            "impacto_sistemico"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m01",
+          "target": [
+            "matrix",
+            "hospeda_dados_ou_sistemas",
+            "critica"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m02",
+          "target": [
+            "matrix",
+            "opera_identidade_redes_seguranca",
+            "critica"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m03",
+          "target": [
+            "matrix",
+            "processa_dados_pessoais_sigilosos",
+            "alta"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m04",
+          "target": [
+            "matrix",
+            "acesso_privilegiado",
+            "alta"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m05",
+          "target": [
+            "matrix",
+            "pode_parar_servico_essencial",
+            "alta"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m06",
+          "target": [
+            "matrix",
+            "apenas_suporte_administrativo",
+            "baixa"
+          ],
+          "state": "c",
+          "conflict": false,
+          "proofs": [
+            [
+              "e05",
+              "c192_2026_norm_0010",
+              "neg",
+              "exclusive_administrative_support",
+              "make_technician_available_for_on_site_support"
+            ],
+            [
+              "e24",
+              "c192_2026_norm_0009",
+              "neg",
+              "exclusive_administrative_support",
+              "provide_technical_support"
+            ],
+            [
+              "e52",
+              "c192_2026_norm_0005",
+              "neg",
+              "exclusive_administrative_support",
+              "provide_software_updates_and_support"
+            ],
+            [
+              "e52",
+              "c192_2026_norm_0012",
+              "neg",
+              "exclusive_administrative_support",
+              "provide_software_updates_and_support"
+            ]
+          ]
+        },
+        {
+          "rule": "r01",
+          "target": "relevance",
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q01",
+          "target": [
+            "question",
+            "acesso_dados_sensiveis"
+          ],
+          "state": "s",
+          "conflict": false,
+          "proofs": [
+            [
+              "e49",
+              "c192_2026_norm_0004",
+              "pos",
+              "access_sensitive_data",
+              ""
+            ]
+          ]
+        },
+        {
+          "rule": "q02",
+          "target": [
+            "question",
+            "suporte_processo_sistema"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q03",
+          "target": [
+            "question",
+            "alocacao_acesso"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q04",
+          "target": [
+            "question",
+            "criticidade_ativo_acessado"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q05",
+          "target": [
+            "question",
+            "acesso_administrativo"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q06",
+          "target": [
+            "question",
+            "acesso_fisico"
+          ],
+          "state": "s",
+          "conflict": false,
+          "proofs": [
+            [
+              "e05",
+              "c192_2026_norm_0010",
+              "pos",
+              "physical_access_facilities",
+              "make_technician_available_for_on_site_support"
+            ]
+          ]
+        },
+        {
+          "rule": "q07",
+          "target": [
+            "question",
+            "acesso_area_critica"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q08",
+          "target": [
+            "question",
+            "pretensao_subcontratar"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q09",
+          "target": [
+            "question",
+            "direito_auditoria"
+          ],
+          "state": "s",
+          "conflict": false,
+          "proofs": [
+            [
+              "e09",
+              "c192_2026_norm_0002",
+              "pos",
+              "bank_audit_right",
+              "audit_contract_execution"
+            ]
+          ]
+        },
+        {
+          "rule": "q10",
+          "target": [
+            "question",
+            "desativacao_exclusao"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q11",
+          "target": [
+            "question",
+            "seguro_responsabilidade"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q12",
+          "target": [
+            "question",
+            "compartilhamento_dados"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q13",
+          "target": [
+            "question",
+            "subcontratacao_transferencia"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        }
+      ],
+      "witnesses": [
+        {
+          "id": "e05",
+          "scope": "c192_2026_norm_0010",
+          "polarity": "neg",
+          "component": "exclusive_administrative_support",
+          "action": "make_technician_available_for_on_site_support",
+          "source": {
+            "origin": "et",
+            "clause": "c192_2026_norm_0010",
+            "title": "ET 6.5",
+            "text": "6.5. O serviço de suporte técnico, sempre que necessário, deverá ser prestado nas instalações do BNDES (on-site), em todas as Unidades Funcionais especificadas no item 2 destas especificações técnicas, em regime de 24 horas por 7 dias (24 x 7), inclusive em feriados e finais de semana.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "make_technician_available_for_on_site_support",
+            "target": "customer_facilities",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_192_2026",
+            "paragraphs": [
+              144
+            ],
+            "pdf": "doc_ocs_192_2026",
+            "pages": [
+              38
+            ],
+            "items": [
+              "6.5"
+            ],
+            "policy": "required",
+            "rationale": "Disponibilidade contratada de técnico nas dependências implica possibilidade de acesso físico, não visita realizada nem alocação permanente."
+          }
+        },
+        {
+          "id": "e05",
+          "scope": "c192_2026_norm_0010",
+          "polarity": "pos",
+          "component": "physical_access_facilities",
+          "action": "make_technician_available_for_on_site_support",
+          "source": {
+            "origin": "et",
+            "clause": "c192_2026_norm_0010",
+            "title": "ET 6.5",
+            "text": "6.5. O serviço de suporte técnico, sempre que necessário, deverá ser prestado nas instalações do BNDES (on-site), em todas as Unidades Funcionais especificadas no item 2 destas especificações técnicas, em regime de 24 horas por 7 dias (24 x 7), inclusive em feriados e finais de semana.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "make_technician_available_for_on_site_support",
+            "target": "customer_facilities",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_192_2026",
+            "paragraphs": [
+              144
+            ],
+            "pdf": "doc_ocs_192_2026",
+            "pages": [
+              38
+            ],
+            "items": [
+              "6.5"
+            ],
+            "policy": "required",
+            "rationale": "Disponibilidade contratada de técnico nas dependências implica possibilidade de acesso físico, não visita realizada nem alocação permanente."
+          }
+        },
+        {
+          "id": "e09",
+          "scope": "c192_2026_norm_0002",
+          "polarity": "pos",
+          "component": "bank_audit_right",
+          "action": "audit_contract_execution",
+          "source": {
+            "origin": "main",
+            "clause": "c192_2026_norm_0002",
+            "title": "CLÁUSULA DÉCIMA QUINTA – OBRIGAÇÕES DO BNDES",
+            "text": "II. designar, como Gestor do Contrato, David Silva Boechat, que atualmente exerce a função de Gerente da ATI/DESET/GPRO, a quem caberá o acompanhamento, a fiscalização e a avaliação da execução dos serviços, bem como a liquidação da despesa e o atestado de cumprimento das obrigações assumidas;",
+            "role": "customer",
+            "legal_moment": "right_to_action",
+            "action": "audit_contract_execution",
+            "target": "contract_execution",
+            "condition": "none",
+            "scope": "general",
+            "document": "doc_ocs_192_2026",
+            "pages": [
+              21
+            ],
+            "items": [
+              "CLÁUSULA DÉCIMA QUINTA – OBRIGAÇÕES DO BNDES"
+            ],
+            "paragraphs": [
+              139
+            ],
+            "policy": "right",
+            "rationale": "Direito contratual de auditoria no escopo do alvo informado; a faculdade de auditar não é auditoria realizada."
+          }
+        },
+        {
+          "id": "e24",
+          "scope": "c192_2026_norm_0009",
+          "polarity": "neg",
+          "component": "exclusive_administrative_support",
+          "action": "provide_technical_support",
+          "source": {
+            "origin": "et",
+            "clause": "c192_2026_norm_0009",
+            "title": "ET 6.1",
+            "text": "6.1. O serviço de suporte técnico da CONTRATADA abrangerá o software Windows Defender for Cloud e a suíte Microsoft System Center e seu ecossistema. O serviço de suporte técnico não contempla o suporte técnico do fabricante.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "provide_technical_support",
+            "target": "customer_systems",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_192_2026",
+            "paragraphs": [
+              140
+            ],
+            "pdf": "doc_ocs_192_2026",
+            "pages": [
+              38
+            ],
+            "items": [
+              "6.1"
+            ],
+            "policy": "required",
+            "rationale": "Suporte técnico excede suporte administrativo sem implicar operação do sistema."
+          }
+        },
+        {
+          "id": "e49",
+          "scope": "c192_2026_norm_0004",
+          "polarity": "pos",
+          "component": "access_sensitive_data",
+          "action": "",
+          "source": {
+            "origin": "annex",
+            "clause": "c192_2026_norm_0004",
+            "title": "Anexo IV – Cláusula Primeira",
+            "text": "O RESPONSÁVEL reconhece que, em razão da sua prestação de serviços às EMPRESAS DO SISTEMA BNDES – Contrato OCS nº 192/2026, estabelece contato com informações privadas das EMPRESAS DO SISTEMA BNDES, que podem e devem ser conceituadas como segredo de indústria ou de negócio. Estas informações devem ser tratadas confidencialmente sob qualquer condição e não podem ser divulgadas a terceiros não autorizados, aí se incluindo os próprios empregados das EMPRESAS DO SISTEMA BNDES e do RESPONSÁVEL, sem a expressa e escrita autorização do representante legal signatário do Contrato ora referido.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "maintain_confidentiality_of_private_bndes_system_information",
+            "target": "bndes_system_private_information",
+            "condition": "none",
+            "scope": "general",
+            "document": "doc_ocs_192_2026",
+            "pages": [
+              57
+            ],
+            "items": [
+              "clausula_primeira"
+            ],
+            "annex": 4,
+            "assertion": "acknowledges_contact_with_bndes_system_private_information"
+          }
+        },
+        {
+          "id": "e52",
+          "scope": "c192_2026_norm_0005",
+          "polarity": "neg",
+          "component": "exclusive_administrative_support",
+          "action": "provide_software_updates_and_support",
+          "source": {
+            "origin": "et",
+            "clause": "c192_2026_norm_0005",
+            "title": "ET 1.1",
+            "text": "1.1. Contratação de Software Assurance e licenças para Windows Server e de créditos Azure para serviços de segurança contemplando treinamento, instalação e configuração e suporte técnico da solução.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "provide_software_updates_and_support",
+            "target": "customer_software_platform",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_192_2026",
+            "paragraphs": [
+              2
+            ],
+            "pdf": "doc_ocs_192_2026",
+            "pages": [
+              29
+            ],
+            "items": [
+              "1.1"
+            ],
+            "policy": "required",
+            "rationale": "Atualização e suporte de software são atividades técnicas; não implicam acesso administrativo."
+          }
+        },
+        {
+          "id": "e52",
+          "scope": "c192_2026_norm_0012",
+          "polarity": "neg",
+          "component": "exclusive_administrative_support",
+          "action": "provide_software_updates_and_support",
+          "source": {
+            "origin": "et",
+            "clause": "c192_2026_norm_0012",
+            "title": "ET 3.6",
+            "text": "3.6. Os serviços de garantia de atualização devem contemplar:",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "provide_software_updates_and_support",
+            "target": "customer_software_platform",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_192_2026",
+            "paragraphs": [
+              18
+            ],
+            "pdf": "doc_ocs_192_2026",
+            "pages": [
+              31
+            ],
+            "items": [
+              "3.6"
+            ],
+            "policy": "required",
+            "rationale": "Atualização e suporte de software são atividades técnicas; não implicam acesso administrativo."
+          }
+        }
+      ],
+      "normalized_records": {
+        "main": 3,
+        "annex": 1,
+        "et": 10
+      },
+      "rejected_records": {},
+      "parse_diagnostics": [],
+      "excluded_wrong_arity": [],
+      "onboarding": {
+        "main_units": 207,
+        "et_units": 277,
+        "legal_positions": 14,
+        "risk_rows": 13,
+        "ocr_pages": [
+          48,
+          50,
+          51,
+          52
+        ],
+        "document_pages": 68,
+        "facts": 4118,
+        "pdf_sha256": "f162d47d44701524a6da6eb5ed2862693ffad7764ee1e3938d0653a2e53418f4"
+      }
+    }
+  ]
+}

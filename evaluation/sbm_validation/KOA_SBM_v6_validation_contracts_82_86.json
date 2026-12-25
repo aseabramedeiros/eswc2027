@@ -1,0 +1,3566 @@
+{
+  "method": "Static source-level reproduction of frozen SBM v6 signatures and formulas; no native SWI-Prolog execution; no neural complement",
+  "scope": "Five independent new FKMs from five distinct contract PDFs, technical specifications and annexes; frozen TBox, DM2 and SBM",
+  "contract_count": 5,
+  "unit_count_per_contract": 40,
+  "pairs": 200,
+  "source_sha256": {
+    "KOA_Service_Contract_TBox.pl": "e2db51bbfa979f503f3566069a1d5c7614b84c4bb88cb116a30b46b8550f9e21",
+    "KOA_ontological_unpacking_v3.pl": "b69c031eff30ce99ca1a081dfcce5f0d36c291aeaf0ea8d2af9d215edfc7a2fd",
+    "KOA_semantic_bridging_v6.pl": "a1339e005ba3a5bd3bb6bdce14f1cccaa9204699a9649f0708e4928df8a16ff9",
+    "KOA_SBM_v6_pilot_evaluator.py": "de4153159ae64693749180a7958734ab6394ec9d1ed43dbfc0b6eec5a3abbd00"
+  },
+  "totals": {
+    "s": 11,
+    "c": 5,
+    "p": 3,
+    "u": 181
+  },
+  "accumulated_86_contracts_v6": {
+    "s": 294,
+    "c": 98,
+    "p": 79,
+    "u": 2969
+  },
+  "coverage": {
+    "new_pairs": 0.095,
+    "prior_pairs": 0.13950617283950617,
+    "accumulated_pairs": 0.1369186046511628,
+    "new_classified_contracts": 2,
+    "prior_classified_contracts": 30,
+    "accumulated_classified_contracts": 32,
+    "accumulated_contract_coverage": 0.37209302325581395,
+    "corpus_progress": 0.9662921348314607
+  },
+  "classification_distribution": {
+    "new": {
+      "critica": 1,
+      "indeterminate": 3,
+      "alta": 1
+    },
+    "accumulated": {
+      "critica": 22,
+      "alta": 10,
+      "indeterminate": 54
+    }
+  },
+  "checks": {
+    "frozen_models_hashes_match_previous_batch": true,
+    "tbox_exact_prefix_each_new_fkm": true,
+    "all_40_assessments_per_contract": true,
+    "no_parser_diagnostics_or_rejected_records": true,
+    "no_native_prolog_execution": true,
+    "non_exhaustive_norm_reification": true,
+    "OCR_used_for_corrupted_or_image_pages": true,
+    "risk_tables_complete_rows_only": true,
+    "unique_contract_ids": true,
+    "unique_pdf_hashes_vs_available_previous_hashes": true,
+    "unsigned_or_unconfirmed_annex_terms_not_used_as_signed_evidence": true,
+    "023_2024_and_026_2024_watermarked_or_ocr_risk_matrix_documentary_only": true,
+    "certificate_normalization_limited_to_contracted_lots": true,
+    "network_scope_limited_to_contracted_service": true
+  },
+  "evaluations": [
+    {
+      "fkm": "/workspace/scratch/ec4d52a764bc/KOA_UFO_contrato_ocs_015_2026.pl",
+      "fkm_sha256": "4c20ef3df65339c67b229efbc8391b5f5a7d33377dbb4147be67f1f567ac61e5",
+      "version": 6,
+      "levels": [
+        "critica"
+      ],
+      "status": "one_supported_level",
+      "counts": {
+        "s": 5,
+        "c": 1,
+        "p": 2,
+        "u": 32
+      },
+      "assessments": [
+        {
+          "rule": "b01",
+          "target": [
+            "criterion",
+            "baixa",
+            "apenas_dados_publicos_ou_administrativos"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b02",
+          "target": [
+            "criterion",
+            "baixa",
+            "sem_acesso_ou_somente_leitura"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b03",
+          "target": [
+            "criterion",
+            "baixa",
+            "nao_hospeda_nao_opera"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b04",
+          "target": [
+            "criterion",
+            "baixa",
+            "nao_recebe_contas_privilegiadas"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b05",
+          "target": [
+            "criterion",
+            "baixa",
+            "nao_afeta_servicos_essenciais"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b06",
+          "target": [
+            "criterion",
+            "media",
+            "dados_internos_nao_sensiveis"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b07",
+          "target": [
+            "criterion",
+            "media",
+            "acesso_operacional_restrito"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b08",
+          "target": [
+            "criterion",
+            "media",
+            "nao_hospeda_producao"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b09",
+          "target": [
+            "criterion",
+            "media",
+            "sem_privilegio"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b10",
+          "target": [
+            "criterion",
+            "media",
+            "impacto_local_e_reversivel"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b11",
+          "target": [
+            "criterion",
+            "alta",
+            "dados_pessoais_financeiros_estrategicos"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b12",
+          "target": [
+            "criterion",
+            "alta",
+            "opera_sistemas_de_negocio"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b13",
+          "target": [
+            "criterion",
+            "alta",
+            "opera_producao"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b14",
+          "target": [
+            "criterion",
+            "alta",
+            "pode_receber_acessos_elevados"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b15",
+          "target": [
+            "criterion",
+            "alta",
+            "pode_interromper_servicos_criticos"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b16",
+          "target": [
+            "criterion",
+            "critica",
+            "hospeda_sistemas_dados"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b17",
+          "target": [
+            "criterion",
+            "critica",
+            "opera_identidade_redes_seguranca"
+          ],
+          "state": "s",
+          "conflict": false,
+          "proofs": [
+            [
+              "e18",
+              "c015_2026_norm_0008",
+              "pos",
+              "operates_networks",
+              "operate_customer_networks"
+            ],
+            [
+              "e19",
+              "c015_2026_norm_0009",
+              "pos",
+              "operates_security",
+              "operate_security_controls"
+            ]
+          ]
+        },
+        {
+          "rule": "b18",
+          "target": [
+            "criterion",
+            "critica",
+            "detem_chaves_logs_backups"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b19",
+          "target": [
+            "criterion",
+            "critica",
+            "processa_dados_sensiveis_em_escala"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b20",
+          "target": [
+            "criterion",
+            "critica",
+            "impacto_sistemico"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m01",
+          "target": [
+            "matrix",
+            "hospeda_dados_ou_sistemas",
+            "critica"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m02",
+          "target": [
+            "matrix",
+            "opera_identidade_redes_seguranca",
+            "critica"
+          ],
+          "state": "s",
+          "conflict": false,
+          "proofs": [
+            [
+              "e18",
+              "c015_2026_norm_0008",
+              "pos",
+              "operates_networks",
+              "operate_customer_networks"
+            ],
+            [
+              "e19",
+              "c015_2026_norm_0009",
+              "pos",
+              "operates_security",
+              "operate_security_controls"
+            ]
+          ]
+        },
+        {
+          "rule": "m03",
+          "target": [
+            "matrix",
+            "processa_dados_pessoais_sigilosos",
+            "alta"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m04",
+          "target": [
+            "matrix",
+            "acesso_privilegiado",
+            "alta"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m05",
+          "target": [
+            "matrix",
+            "pode_parar_servico_essencial",
+            "alta"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m06",
+          "target": [
+            "matrix",
+            "apenas_suporte_administrativo",
+            "baixa"
+          ],
+          "state": "c",
+          "conflict": false,
+          "proofs": [
+            [
+              "e04",
+              "c015_2026_norm_0011",
+              "neg",
+              "exclusive_administrative_support",
+              "install_it_equipment_in_customer_datacenters"
+            ],
+            [
+              "e21",
+              "c015_2026_norm_0007",
+              "neg",
+              "exclusive_administrative_support",
+              "provide_telecommunication_services"
+            ],
+            [
+              "e24",
+              "c015_2026_norm_0015",
+              "neg",
+              "exclusive_administrative_support",
+              "provide_technical_support"
+            ]
+          ]
+        },
+        {
+          "rule": "r01",
+          "target": "relevance",
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q01",
+          "target": [
+            "question",
+            "acesso_dados_sensiveis"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q02",
+          "target": [
+            "question",
+            "suporte_processo_sistema"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q03",
+          "target": [
+            "question",
+            "alocacao_acesso"
+          ],
+          "state": "p",
+          "conflict": false,
+          "proofs": [
+            [
+              "e04",
+              "c015_2026_norm_0011",
+              "pos",
+              "staff_access_it_asset",
+              "install_it_equipment_in_customer_datacenters"
+            ]
+          ]
+        },
+        {
+          "rule": "q04",
+          "target": [
+            "question",
+            "criticidade_ativo_acessado"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q05",
+          "target": [
+            "question",
+            "acesso_administrativo"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q06",
+          "target": [
+            "question",
+            "acesso_fisico"
+          ],
+          "state": "s",
+          "conflict": false,
+          "proofs": [
+            [
+              "e04",
+              "c015_2026_norm_0011",
+              "pos",
+              "physical_access_facilities",
+              "install_it_equipment_in_customer_datacenters"
+            ]
+          ]
+        },
+        {
+          "rule": "q07",
+          "target": [
+            "question",
+            "acesso_area_critica"
+          ],
+          "state": "s",
+          "conflict": false,
+          "proofs": [
+            [
+              "e04",
+              "c015_2026_norm_0011",
+              "pos",
+              "physical_access_critical_area",
+              "install_it_equipment_in_customer_datacenters"
+            ]
+          ]
+        },
+        {
+          "rule": "q08",
+          "target": [
+            "question",
+            "pretensao_subcontratar"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q09",
+          "target": [
+            "question",
+            "direito_auditoria"
+          ],
+          "state": "s",
+          "conflict": false,
+          "proofs": [
+            [
+              "e09",
+              "c015_2026_norm_0002",
+              "pos",
+              "bank_audit_right",
+              "audit_contract_execution"
+            ]
+          ]
+        },
+        {
+          "rule": "q10",
+          "target": [
+            "question",
+            "desativacao_exclusao"
+          ],
+          "state": "p",
+          "conflict": false,
+          "proofs": [
+            [
+              "e50",
+              "unit:('main', 'doc_ocs_015_2026', (101,))",
+              "pos",
+              "formal_offboarding",
+              ""
+            ]
+          ]
+        },
+        {
+          "rule": "q11",
+          "target": [
+            "question",
+            "seguro_responsabilidade"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q12",
+          "target": [
+            "question",
+            "compartilhamento_dados"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q13",
+          "target": [
+            "question",
+            "subcontratacao_transferencia"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        }
+      ],
+      "witnesses": [
+        {
+          "id": "e04",
+          "scope": "c015_2026_norm_0011",
+          "polarity": "neg",
+          "component": "exclusive_administrative_support",
+          "action": "install_it_equipment_in_customer_datacenters",
+          "source": {
+            "origin": "et",
+            "clause": "c015_2026_norm_0011",
+            "title": "ET 4.16 / 4.18 – instalação em data center",
+            "text": "4.16. Caberá a cada CONTRATADA realizar as instalações de todos os ECDs e circuitos de comunicação nos locais informados, assumindo todos os custos e qualquer outra responsabilidade decorrente de condições especiais de implantação que porventura possam surgir. 4.18. Os equipamentos e circuitos de comunicação alocados para a prestação dos serviços deverão ser instalados no data center principal do BNDES localizado no subsolo 2 do EDSERJ – Rio de Janeiro e nas salas de telecomunicações dos Escritórios Regionais localizados em Brasília, São Paulo e Recife.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "install_it_equipment_in_customer_datacenters",
+            "target": "customer_datacenters",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_015_2026",
+            "paragraphs": [
+              73,
+              76
+            ],
+            "pdf": "doc_ocs_015_2026",
+            "pages": [
+              34
+            ],
+            "items": [
+              "4.16",
+              "4.18"
+            ],
+            "policy": "required",
+            "rationale": "Instalação física por equipe do prestador dentro de CPD requer presença e acesso ao equipamento; CPD é exemplo expresso de área na questão q07 do DM2, não classificação individual do ativo."
+          }
+        },
+        {
+          "id": "e04",
+          "scope": "c015_2026_norm_0011",
+          "polarity": "pos",
+          "component": "physical_access_critical_area",
+          "action": "install_it_equipment_in_customer_datacenters",
+          "source": {
+            "origin": "et",
+            "clause": "c015_2026_norm_0011",
+            "title": "ET 4.16 / 4.18 – instalação em data center",
+            "text": "4.16. Caberá a cada CONTRATADA realizar as instalações de todos os ECDs e circuitos de comunicação nos locais informados, assumindo todos os custos e qualquer outra responsabilidade decorrente de condições especiais de implantação que porventura possam surgir. 4.18. Os equipamentos e circuitos de comunicação alocados para a prestação dos serviços deverão ser instalados no data center principal do BNDES localizado no subsolo 2 do EDSERJ – Rio de Janeiro e nas salas de telecomunicações dos Escritórios Regionais localizados em Brasília, São Paulo e Recife.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "install_it_equipment_in_customer_datacenters",
+            "target": "customer_datacenters",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_015_2026",
+            "paragraphs": [
+              73,
+              76
+            ],
+            "pdf": "doc_ocs_015_2026",
+            "pages": [
+              34
+            ],
+            "items": [
+              "4.16",
+              "4.18"
+            ],
+            "policy": "required",
+            "rationale": "Instalação física por equipe do prestador dentro de CPD requer presença e acesso ao equipamento; CPD é exemplo expresso de área na questão q07 do DM2, não classificação individual do ativo."
+          }
+        },
+        {
+          "id": "e04",
+          "scope": "c015_2026_norm_0011",
+          "polarity": "pos",
+          "component": "physical_access_facilities",
+          "action": "install_it_equipment_in_customer_datacenters",
+          "source": {
+            "origin": "et",
+            "clause": "c015_2026_norm_0011",
+            "title": "ET 4.16 / 4.18 – instalação em data center",
+            "text": "4.16. Caberá a cada CONTRATADA realizar as instalações de todos os ECDs e circuitos de comunicação nos locais informados, assumindo todos os custos e qualquer outra responsabilidade decorrente de condições especiais de implantação que porventura possam surgir. 4.18. Os equipamentos e circuitos de comunicação alocados para a prestação dos serviços deverão ser instalados no data center principal do BNDES localizado no subsolo 2 do EDSERJ – Rio de Janeiro e nas salas de telecomunicações dos Escritórios Regionais localizados em Brasília, São Paulo e Recife.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "install_it_equipment_in_customer_datacenters",
+            "target": "customer_datacenters",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_015_2026",
+            "paragraphs": [
+              73,
+              76
+            ],
+            "pdf": "doc_ocs_015_2026",
+            "pages": [
+              34
+            ],
+            "items": [
+              "4.16",
+              "4.18"
+            ],
+            "policy": "required",
+            "rationale": "Instalação física por equipe do prestador dentro de CPD requer presença e acesso ao equipamento; CPD é exemplo expresso de área na questão q07 do DM2, não classificação individual do ativo."
+          }
+        },
+        {
+          "id": "e04",
+          "scope": "c015_2026_norm_0011",
+          "polarity": "pos",
+          "component": "staff_access_it_asset",
+          "action": "install_it_equipment_in_customer_datacenters",
+          "source": {
+            "origin": "et",
+            "clause": "c015_2026_norm_0011",
+            "title": "ET 4.16 / 4.18 – instalação em data center",
+            "text": "4.16. Caberá a cada CONTRATADA realizar as instalações de todos os ECDs e circuitos de comunicação nos locais informados, assumindo todos os custos e qualquer outra responsabilidade decorrente de condições especiais de implantação que porventura possam surgir. 4.18. Os equipamentos e circuitos de comunicação alocados para a prestação dos serviços deverão ser instalados no data center principal do BNDES localizado no subsolo 2 do EDSERJ – Rio de Janeiro e nas salas de telecomunicações dos Escritórios Regionais localizados em Brasília, São Paulo e Recife.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "install_it_equipment_in_customer_datacenters",
+            "target": "customer_datacenters",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_015_2026",
+            "paragraphs": [
+              73,
+              76
+            ],
+            "pdf": "doc_ocs_015_2026",
+            "pages": [
+              34
+            ],
+            "items": [
+              "4.16",
+              "4.18"
+            ],
+            "policy": "required",
+            "rationale": "Instalação física por equipe do prestador dentro de CPD requer presença e acesso ao equipamento; CPD é exemplo expresso de área na questão q07 do DM2, não classificação individual do ativo."
+          }
+        },
+        {
+          "id": "e09",
+          "scope": "c015_2026_norm_0002",
+          "polarity": "pos",
+          "component": "bank_audit_right",
+          "action": "audit_contract_execution",
+          "source": {
+            "origin": "main",
+            "clause": "c015_2026_norm_0002",
+            "title": "CLÁUSULA DÉCIMA QUINTA – OBRIGAÇÕES DO BNDES",
+            "text": "II. designar, como Gestor do Contrato, Jose Maciel Franco Junior, que atualmente exerce a função de Coordenador de Serviços da ATI/DESET/GINF, a quem caberá o acompanhamento, a fiscalização e a avaliação da execução dos serviços, bem como a liquidação da despesa e o atestado de cumprimento das obrigações assumidas;",
+            "role": "customer",
+            "legal_moment": "right_to_action",
+            "action": "audit_contract_execution",
+            "target": "contract_execution",
+            "condition": "none",
+            "scope": "general",
+            "document": "doc_ocs_015_2026",
+            "pages": [
+              20
+            ],
+            "items": [
+              "CLÁUSULA DÉCIMA QUINTA – OBRIGAÇÕES DO BNDES"
+            ],
+            "paragraphs": [
+              134
+            ],
+            "policy": "right",
+            "rationale": "Direito contratual de auditoria no escopo do alvo informado; a faculdade de auditar não é auditoria realizada."
+          }
+        },
+        {
+          "id": "e18",
+          "scope": "c015_2026_norm_0008",
+          "polarity": "pos",
+          "component": "operates_networks",
+          "action": "operate_customer_networks",
+          "source": {
+            "origin": "et",
+            "clause": "c015_2026_norm_0008",
+            "title": "ET 5.1.1 / 5.2.1 / 8.3.1 – rede do serviço contratado",
+            "text": "5.1.1. Cada CONTRATADA deverá fornecer 4 (quatro) circuitos de comunicação distintos a serem instalados cada um, nas respectivas Unidades Funcionais do BNDES, conforme detalhamento a seguir: ACESSO INTERNET UNIDADE FUNCIONAL MEIO FÍSICO 1 (um) circuito de 10 Gbps (dez gigabits BNDES – Rio de Janeiro por segundo) full-duplex simétrico 1 (um) circuito de 500 Mbps (quinhentos Fibra óptica megabits por segundo) full-duplex BNDES – Brasília simétrico 1 (um) circuito de 500 Mbps (quinhentos BNDES – São Paulo 5.2.1. O backbone de cada CONTRATADA deverá possuir trânsito IPv4 e IPv6 com, pelo menos: 8.3.1. O serviço de ACESSO INTERNET deverá estar em operação 24 (vinte e quatro) horas por dia, 7 (sete) dias por semana.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "operate_customer_networks",
+            "target": "customer_networks",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_015_2026",
+            "paragraphs": [
+              79,
+              103,
+              267
+            ],
+            "pdf": "doc_ocs_015_2026",
+            "pages": [
+              34,
+              36,
+              50
+            ],
+            "items": [
+              "5.1.1",
+              "5.2.1",
+              "8.3.1"
+            ],
+            "policy": "required",
+            "rationale": "Operação de redes explicitamente requerida; distinta de conectar equipamentos."
+          }
+        },
+        {
+          "id": "e19",
+          "scope": "c015_2026_norm_0009",
+          "polarity": "pos",
+          "component": "operates_security",
+          "action": "operate_security_controls",
+          "source": {
+            "origin": "et",
+            "clause": "c015_2026_norm_0009",
+            "title": "ET 7.1.2 / 7.2.1 / 7.27 – proteção Anti-DDoS do acesso contratado",
+            "text": "7.1.2.Tal solução deverá operar ininterruptamente durante as 24 (vinte e quatro) horas do dia e 7 (sete) dias da semana ao longo do período de vigência contratual. 7.2.1. Cada CONTRATADA deverá possuir, no mínimo, 1 (um) centro de limpeza de tráfego localizado na região sudeste do Brasil e 1 (um) centro de limpeza de tráfego internacional (localizado fora do território nacional). Cada centro deverá possuir capacidade de mitigação de, no mínimo, 30 (trinta) Gbps. 7.27. Cada CONTRATADA deverá permitir ao BNDES a validação off-line, por exemplo, através de relatórios enviados por correio eletrônico para o Gestor do Contrato, das regras para bloqueio ou mitigação de ataques que eventualmente tenham sido aplicadas aos endereços indicados pelo BNDES para serem protegidos pelo serviço. Toda alteração de regra deverá ser efetuada como um chamado de Prioridade Nível 0, conforme a tabela do item",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "operate_security_controls",
+            "target": "customer_security_controls",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_015_2026",
+            "paragraphs": [
+              192,
+              196,
+              229
+            ],
+            "pdf": "doc_ocs_015_2026",
+            "pages": [
+              44,
+              47
+            ],
+            "items": [
+              "7.1.2",
+              "7.2.1",
+              "7.27"
+            ],
+            "policy": "required",
+            "rationale": "Operação de sistemas/controles de segurança explicitamente requerida; distinta de configuração específica."
+          }
+        },
+        {
+          "id": "e21",
+          "scope": "c015_2026_norm_0007",
+          "polarity": "neg",
+          "component": "exclusive_administrative_support",
+          "action": "provide_telecommunication_services",
+          "source": {
+            "origin": "main",
+            "clause": "c015_2026_norm_0007",
+            "title": "CLÁUSULA PRIMEIRA – OBJETO",
+            "text": "O presente Contrato tem por objeto a prestação continuada de serviços de comunicação de dados para acesso à Internet, incluindo a locação de roteadores, implantação e sustentação do serviço, bem como a prestação do serviço de segurança para proteção de acesso à Internet (Anti-DDoS), conforme especificações constantes do Termo de Referência (Anexo I do Edital do Pregão Eletrônico nº 032/2025 - BNDES) e da proposta apresentada pelo CONTRATADO, respectivamente, Anexos I e II deste Contrato.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "provide_telecommunication_services",
+            "target": "contracted_telecommunication_services",
+            "condition": "none",
+            "scope": "general",
+            "document": "doc_ocs_015_2026",
+            "pages": [
+              2
+            ],
+            "items": [
+              "CLÁUSULA PRIMEIRA – OBJETO"
+            ],
+            "paragraphs": [
+              4
+            ],
+            "policy": "required",
+            "rationale": "Prestar serviços de telecomunicações é atividade técnica, não apenas suporte administrativo; não implica operar a rede interna do contratante."
+          }
+        },
+        {
+          "id": "e24",
+          "scope": "c015_2026_norm_0015",
+          "polarity": "neg",
+          "component": "exclusive_administrative_support",
+          "action": "provide_technical_support",
+          "source": {
+            "origin": "et",
+            "clause": "c015_2026_norm_0015",
+            "title": "ET 8.1.1",
+            "text": "8.1.1. Cada CONTRATADA deverá sustentar o ACESSO INTERNET em todas as Unidades Funcionais do BNDES com a garantia do atendimento aos níveis de serviços estabelecidos no item 8.2. Para tal sustentação é crucial a monitoração de toda a rede para acesso à Internet implantada no BNDES, desde o backbone até a porta LAN dos roteadores instalados, 24 (vinte e quatro) horas por dia, 7 (sete) dias por semana.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "provide_technical_support",
+            "target": "contracted_technical_support",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_015_2026",
+            "paragraphs": [
+              238
+            ],
+            "pdf": "doc_ocs_015_2026",
+            "pages": [
+              47
+            ],
+            "items": [
+              "8.1.1"
+            ],
+            "policy": "required",
+            "rationale": "Suporte técnico excede suporte administrativo sem implicar operação do sistema."
+          }
+        },
+        {
+          "id": "e50",
+          "scope": "unit:('main', 'doc_ocs_015_2026', (101,))",
+          "polarity": "pos",
+          "component": "formal_offboarding",
+          "action": "",
+          "source": [
+            {
+              "origin": "main",
+              "clause": "c015_2026_norm_0004",
+              "title": "CLÁUSULA DÉCIMA PRIMEIRA – OBRIGAÇÕES DO CONTRATADO",
+              "text": "XVI. devolver recursos disponibilizados pelo BNDES, revogar perfis de acesso de seus profissionais, eliminar suas caixas postais e adotar demais providências aplicáveis ao término da vigência deste Contrato;",
+              "role": "provider",
+              "legal_moment": "duty_to_act",
+              "action": "return_customer_resources",
+              "target": "customer_resources",
+              "condition": "at_contract_end_if_provided",
+              "scope": "general",
+              "document": "doc_ocs_015_2026",
+              "pages": [
+                14
+              ],
+              "items": [
+                "CLÁUSULA DÉCIMA PRIMEIRA – OBRIGAÇÕES DO CONTRATADO"
+              ],
+              "paragraphs": [
+                101
+              ]
+            },
+            {
+              "origin": "main",
+              "clause": "c015_2026_norm_0005",
+              "title": "CLÁUSULA DÉCIMA PRIMEIRA – OBRIGAÇÕES DO CONTRATADO",
+              "text": "XVI. devolver recursos disponibilizados pelo BNDES, revogar perfis de acesso de seus profissionais, eliminar suas caixas postais e adotar demais providências aplicáveis ao término da vigência deste Contrato;",
+              "role": "provider",
+              "legal_moment": "duty_to_act",
+              "action": "revoke_professional_access_profiles",
+              "target": "provider_staff_access_profiles",
+              "condition": "at_contract_end_if_existing",
+              "scope": "general",
+              "document": "doc_ocs_015_2026",
+              "pages": [
+                14
+              ],
+              "items": [
+                "CLÁUSULA DÉCIMA PRIMEIRA – OBRIGAÇÕES DO CONTRATADO"
+              ],
+              "paragraphs": [
+                101
+              ]
+            },
+            {
+              "origin": "main",
+              "clause": "c015_2026_norm_0006",
+              "title": "CLÁUSULA DÉCIMA PRIMEIRA – OBRIGAÇÕES DO CONTRATADO",
+              "text": "XVI. devolver recursos disponibilizados pelo BNDES, revogar perfis de acesso de seus profissionais, eliminar suas caixas postais e adotar demais providências aplicáveis ao término da vigência deste Contrato;",
+              "role": "provider",
+              "legal_moment": "duty_to_act",
+              "action": "delete_professional_mailboxes",
+              "target": "provider_staff_mailboxes",
+              "condition": "at_contract_end_if_existing",
+              "scope": "general",
+              "document": "doc_ocs_015_2026",
+              "pages": [
+                14
+              ],
+              "items": [
+                "CLÁUSULA DÉCIMA PRIMEIRA – OBRIGAÇÕES DO CONTRATADO"
+              ],
+              "paragraphs": [
+                101
+              ]
+            }
+          ]
+        }
+      ],
+      "normalized_records": {
+        "main": 7,
+        "et": 14
+      },
+      "rejected_records": {},
+      "parse_diagnostics": [],
+      "excluded_wrong_arity": [],
+      "onboarding": {
+        "main_units": 203,
+        "et_units": 533,
+        "legal_positions": 21,
+        "risk_rows": 7,
+        "ocr_pages": [
+          72,
+          73,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          118,
+          119,
+          120,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          168
+        ],
+        "document_pages": 168,
+        "facts": 6752,
+        "pdf_sha256": "58154184a5edcc41a5a1ec05992fe0c364b026ab744016f5356857bea8791f36"
+      }
+    },
+    {
+      "fkm": "/workspace/scratch/ec4d52a764bc/KOA_UFO_contrato_ocs_017_2026.pl",
+      "fkm_sha256": "6e4d8c3236c34273192d190691353fc7267c95a274f64b6aa78e7ee0609d9968",
+      "version": 6,
+      "levels": [],
+      "status": "undetermined",
+      "counts": {
+        "s": 1,
+        "c": 1,
+        "p": 0,
+        "u": 38
+      },
+      "assessments": [
+        {
+          "rule": "b01",
+          "target": [
+            "criterion",
+            "baixa",
+            "apenas_dados_publicos_ou_administrativos"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b02",
+          "target": [
+            "criterion",
+            "baixa",
+            "sem_acesso_ou_somente_leitura"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b03",
+          "target": [
+            "criterion",
+            "baixa",
+            "nao_hospeda_nao_opera"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b04",
+          "target": [
+            "criterion",
+            "baixa",
+            "nao_recebe_contas_privilegiadas"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b05",
+          "target": [
+            "criterion",
+            "baixa",
+            "nao_afeta_servicos_essenciais"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b06",
+          "target": [
+            "criterion",
+            "media",
+            "dados_internos_nao_sensiveis"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b07",
+          "target": [
+            "criterion",
+            "media",
+            "acesso_operacional_restrito"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b08",
+          "target": [
+            "criterion",
+            "media",
+            "nao_hospeda_producao"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b09",
+          "target": [
+            "criterion",
+            "media",
+            "sem_privilegio"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b10",
+          "target": [
+            "criterion",
+            "media",
+            "impacto_local_e_reversivel"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b11",
+          "target": [
+            "criterion",
+            "alta",
+            "dados_pessoais_financeiros_estrategicos"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b12",
+          "target": [
+            "criterion",
+            "alta",
+            "opera_sistemas_de_negocio"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b13",
+          "target": [
+            "criterion",
+            "alta",
+            "opera_producao"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b14",
+          "target": [
+            "criterion",
+            "alta",
+            "pode_receber_acessos_elevados"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b15",
+          "target": [
+            "criterion",
+            "alta",
+            "pode_interromper_servicos_criticos"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b16",
+          "target": [
+            "criterion",
+            "critica",
+            "hospeda_sistemas_dados"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b17",
+          "target": [
+            "criterion",
+            "critica",
+            "opera_identidade_redes_seguranca"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b18",
+          "target": [
+            "criterion",
+            "critica",
+            "detem_chaves_logs_backups"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b19",
+          "target": [
+            "criterion",
+            "critica",
+            "processa_dados_sensiveis_em_escala"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b20",
+          "target": [
+            "criterion",
+            "critica",
+            "impacto_sistemico"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m01",
+          "target": [
+            "matrix",
+            "hospeda_dados_ou_sistemas",
+            "critica"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m02",
+          "target": [
+            "matrix",
+            "opera_identidade_redes_seguranca",
+            "critica"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m03",
+          "target": [
+            "matrix",
+            "processa_dados_pessoais_sigilosos",
+            "alta"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m04",
+          "target": [
+            "matrix",
+            "acesso_privilegiado",
+            "alta"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m05",
+          "target": [
+            "matrix",
+            "pode_parar_servico_essencial",
+            "alta"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m06",
+          "target": [
+            "matrix",
+            "apenas_suporte_administrativo",
+            "baixa"
+          ],
+          "state": "c",
+          "conflict": false,
+          "proofs": [
+            [
+              "e24",
+              "c017_2026_norm_0004",
+              "neg",
+              "exclusive_administrative_support",
+              "provide_technical_support"
+            ],
+            [
+              "e24",
+              "c017_2026_norm_0005",
+              "neg",
+              "exclusive_administrative_support",
+              "provide_technical_support"
+            ],
+            [
+              "e52",
+              "c017_2026_norm_0007",
+              "neg",
+              "exclusive_administrative_support",
+              "provide_software_updates_and_support"
+            ]
+          ]
+        },
+        {
+          "rule": "r01",
+          "target": "relevance",
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q01",
+          "target": [
+            "question",
+            "acesso_dados_sensiveis"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q02",
+          "target": [
+            "question",
+            "suporte_processo_sistema"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q03",
+          "target": [
+            "question",
+            "alocacao_acesso"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q04",
+          "target": [
+            "question",
+            "criticidade_ativo_acessado"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q05",
+          "target": [
+            "question",
+            "acesso_administrativo"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q06",
+          "target": [
+            "question",
+            "acesso_fisico"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q07",
+          "target": [
+            "question",
+            "acesso_area_critica"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q08",
+          "target": [
+            "question",
+            "pretensao_subcontratar"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q09",
+          "target": [
+            "question",
+            "direito_auditoria"
+          ],
+          "state": "s",
+          "conflict": false,
+          "proofs": [
+            [
+              "e09",
+              "c017_2026_norm_0002",
+              "pos",
+              "bank_audit_right",
+              "audit_contract_execution"
+            ]
+          ]
+        },
+        {
+          "rule": "q10",
+          "target": [
+            "question",
+            "desativacao_exclusao"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q11",
+          "target": [
+            "question",
+            "seguro_responsabilidade"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q12",
+          "target": [
+            "question",
+            "compartilhamento_dados"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q13",
+          "target": [
+            "question",
+            "subcontratacao_transferencia"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        }
+      ],
+      "witnesses": [
+        {
+          "id": "e09",
+          "scope": "c017_2026_norm_0002",
+          "polarity": "pos",
+          "component": "bank_audit_right",
+          "action": "audit_contract_execution",
+          "source": {
+            "origin": "main",
+            "clause": "c017_2026_norm_0002",
+            "title": "CLÁUSULA DÉCIMA QUINTA – OBRIGAÇÕES DO BNDES",
+            "text": "II. designar, como Gestor do Contrato, Carlos Roberto Marques Junior, que atualmente exerce a função de coordenador da equipe de plataforma de aplicações da ATI/DESET/GPLAT, a quem caberá o acompanhamento, a fiscalização e a avaliação da execução dos serviços, bem como a liquidação da despesa e o atestado de cumprimento das obrigações assumidas;",
+            "role": "customer",
+            "legal_moment": "right_to_action",
+            "action": "audit_contract_execution",
+            "target": "contract_execution",
+            "condition": "none",
+            "scope": "general",
+            "document": "doc_ocs_017_2026",
+            "pages": [
+              16
+            ],
+            "items": [
+              "CLÁUSULA DÉCIMA QUINTA – OBRIGAÇÕES DO BNDES"
+            ],
+            "paragraphs": [
+              152
+            ],
+            "policy": "right",
+            "rationale": "Direito contratual de auditoria no escopo do alvo informado; a faculdade de auditar não é auditoria realizada."
+          }
+        },
+        {
+          "id": "e24",
+          "scope": "c017_2026_norm_0004",
+          "polarity": "neg",
+          "component": "exclusive_administrative_support",
+          "action": "provide_technical_support",
+          "source": {
+            "origin": "main",
+            "clause": "c017_2026_norm_0004",
+            "title": "CLÁUSULA PRIMEIRA – OBJETO",
+            "text": "O presente Contrato tem por objeto a prestação continuada de serviços de Manutenção e Suporte Técnico dos Produtos da HCLTech que Compõem a Plataforma de Portais do BNDES e do Serviço de Atualização de Versão dos produtos HCLTech utilizados no Site Institucional, conforme especificações constantes do Termo de Referência (Anexo I do Edital do Pregão Eletrônico nº 035/2025 - BNDES) e da proposta apresentada pelo CONTRATADO, respectivamente, Anexos I e II deste Contrato.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "provide_technical_support",
+            "target": "customer_systems",
+            "condition": "none",
+            "scope": "general",
+            "document": "doc_ocs_017_2026",
+            "pages": [
+              1
+            ],
+            "items": [
+              "CLÁUSULA PRIMEIRA – OBJETO"
+            ],
+            "paragraphs": [
+              4
+            ],
+            "policy": "required",
+            "rationale": "Suporte técnico excede suporte administrativo sem implicar operação do sistema."
+          }
+        },
+        {
+          "id": "e24",
+          "scope": "c017_2026_norm_0005",
+          "polarity": "neg",
+          "component": "exclusive_administrative_support",
+          "action": "provide_technical_support",
+          "source": {
+            "origin": "et",
+            "clause": "c017_2026_norm_0005",
+            "title": "ET 3.1.1",
+            "text": "3.1.1. O Serviço de Manutenção e Suporte Técnico envolverá todas as atividades neces- sárias para garantir a operação contínua dos produtos descritos pelo Item 1.1.1, durante a vigência do contrato. A constar como exemplos:",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "provide_technical_support",
+            "target": "customer_systems",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_017_2026",
+            "paragraphs": [
+              24
+            ],
+            "pdf": "doc_ocs_017_2026",
+            "pages": [
+              24
+            ],
+            "items": [
+              "3.1.1"
+            ],
+            "policy": "required",
+            "rationale": "Suporte técnico excede suporte administrativo sem implicar operação do sistema."
+          }
+        },
+        {
+          "id": "e52",
+          "scope": "c017_2026_norm_0007",
+          "polarity": "neg",
+          "component": "exclusive_administrative_support",
+          "action": "provide_software_updates_and_support",
+          "source": {
+            "origin": "et",
+            "clause": "c017_2026_norm_0007",
+            "title": "ET 3.1.1.5",
+            "text": "3.1.1.5. Acesso às novas versões, atualizações e correções dos produtos HCLTech da solução, assim como suporte na implantação, caso solicitado.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "provide_software_updates_and_support",
+            "target": "customer_software_platform",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_017_2026",
+            "paragraphs": [
+              29
+            ],
+            "pdf": "doc_ocs_017_2026",
+            "pages": [
+              24
+            ],
+            "items": [
+              "3.1.1.5"
+            ],
+            "policy": "required",
+            "rationale": "Atualização e suporte de software são atividades técnicas; não implicam acesso administrativo."
+          }
+        }
+      ],
+      "normalized_records": {
+        "main": 5,
+        "et": 12
+      },
+      "rejected_records": {},
+      "parse_diagnostics": [],
+      "excluded_wrong_arity": [],
+      "onboarding": {
+        "main_units": 216,
+        "et_units": 158,
+        "legal_positions": 17,
+        "risk_rows": 10,
+        "ocr_pages": [
+          50
+        ],
+        "document_pages": 50,
+        "facts": 3123,
+        "pdf_sha256": "345c017144ec8ebbaed53f74f6b451c44ab38b7119abe8a85474e8c92eeeeaac"
+      }
+    },
+    {
+      "fkm": "/workspace/scratch/ec4d52a764bc/KOA_UFO_contrato_ocs_022_2025.pl",
+      "fkm_sha256": "f907579bd5ee5173a38bcf30f5bf34608af8c25584f4c8637d8076a31b3451c4",
+      "version": 6,
+      "levels": [],
+      "status": "undetermined",
+      "counts": {
+        "s": 1,
+        "c": 1,
+        "p": 0,
+        "u": 38
+      },
+      "assessments": [
+        {
+          "rule": "b01",
+          "target": [
+            "criterion",
+            "baixa",
+            "apenas_dados_publicos_ou_administrativos"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b02",
+          "target": [
+            "criterion",
+            "baixa",
+            "sem_acesso_ou_somente_leitura"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b03",
+          "target": [
+            "criterion",
+            "baixa",
+            "nao_hospeda_nao_opera"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b04",
+          "target": [
+            "criterion",
+            "baixa",
+            "nao_recebe_contas_privilegiadas"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b05",
+          "target": [
+            "criterion",
+            "baixa",
+            "nao_afeta_servicos_essenciais"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b06",
+          "target": [
+            "criterion",
+            "media",
+            "dados_internos_nao_sensiveis"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b07",
+          "target": [
+            "criterion",
+            "media",
+            "acesso_operacional_restrito"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b08",
+          "target": [
+            "criterion",
+            "media",
+            "nao_hospeda_producao"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b09",
+          "target": [
+            "criterion",
+            "media",
+            "sem_privilegio"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b10",
+          "target": [
+            "criterion",
+            "media",
+            "impacto_local_e_reversivel"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b11",
+          "target": [
+            "criterion",
+            "alta",
+            "dados_pessoais_financeiros_estrategicos"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b12",
+          "target": [
+            "criterion",
+            "alta",
+            "opera_sistemas_de_negocio"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b13",
+          "target": [
+            "criterion",
+            "alta",
+            "opera_producao"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b14",
+          "target": [
+            "criterion",
+            "alta",
+            "pode_receber_acessos_elevados"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b15",
+          "target": [
+            "criterion",
+            "alta",
+            "pode_interromper_servicos_criticos"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b16",
+          "target": [
+            "criterion",
+            "critica",
+            "hospeda_sistemas_dados"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b17",
+          "target": [
+            "criterion",
+            "critica",
+            "opera_identidade_redes_seguranca"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b18",
+          "target": [
+            "criterion",
+            "critica",
+            "detem_chaves_logs_backups"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b19",
+          "target": [
+            "criterion",
+            "critica",
+            "processa_dados_sensiveis_em_escala"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b20",
+          "target": [
+            "criterion",
+            "critica",
+            "impacto_sistemico"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m01",
+          "target": [
+            "matrix",
+            "hospeda_dados_ou_sistemas",
+            "critica"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m02",
+          "target": [
+            "matrix",
+            "opera_identidade_redes_seguranca",
+            "critica"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m03",
+          "target": [
+            "matrix",
+            "processa_dados_pessoais_sigilosos",
+            "alta"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m04",
+          "target": [
+            "matrix",
+            "acesso_privilegiado",
+            "alta"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m05",
+          "target": [
+            "matrix",
+            "pode_parar_servico_essencial",
+            "alta"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m06",
+          "target": [
+            "matrix",
+            "apenas_suporte_administrativo",
+            "baixa"
+          ],
+          "state": "c",
+          "conflict": false,
+          "proofs": [
+            [
+              "e24",
+              "c022_2025_norm_0003",
+              "neg",
+              "exclusive_administrative_support",
+              "provide_technical_support"
+            ],
+            [
+              "e24",
+              "c022_2025_norm_0004",
+              "neg",
+              "exclusive_administrative_support",
+              "provide_technical_support"
+            ],
+            [
+              "e68",
+              "c022_2025_norm_0005",
+              "neg",
+              "exclusive_administrative_support",
+              "maintain_and_update_all_contracted_solution_components"
+            ]
+          ]
+        },
+        {
+          "rule": "r01",
+          "target": "relevance",
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q01",
+          "target": [
+            "question",
+            "acesso_dados_sensiveis"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q02",
+          "target": [
+            "question",
+            "suporte_processo_sistema"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q03",
+          "target": [
+            "question",
+            "alocacao_acesso"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q04",
+          "target": [
+            "question",
+            "criticidade_ativo_acessado"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q05",
+          "target": [
+            "question",
+            "acesso_administrativo"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q06",
+          "target": [
+            "question",
+            "acesso_fisico"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q07",
+          "target": [
+            "question",
+            "acesso_area_critica"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q08",
+          "target": [
+            "question",
+            "pretensao_subcontratar"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q09",
+          "target": [
+            "question",
+            "direito_auditoria"
+          ],
+          "state": "s",
+          "conflict": false,
+          "proofs": [
+            [
+              "e09",
+              "c022_2025_norm_0002",
+              "pos",
+              "bank_audit_right",
+              "audit_contract_execution"
+            ]
+          ]
+        },
+        {
+          "rule": "q10",
+          "target": [
+            "question",
+            "desativacao_exclusao"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q11",
+          "target": [
+            "question",
+            "seguro_responsabilidade"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q12",
+          "target": [
+            "question",
+            "compartilhamento_dados"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q13",
+          "target": [
+            "question",
+            "subcontratacao_transferencia"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        }
+      ],
+      "witnesses": [
+        {
+          "id": "e09",
+          "scope": "c022_2025_norm_0002",
+          "polarity": "pos",
+          "component": "bank_audit_right",
+          "action": "audit_contract_execution",
+          "source": {
+            "origin": "main",
+            "clause": "c022_2025_norm_0002",
+            "title": "9. GESTÃO",
+            "text": "9. GESTÃO: Fica designado Gestor o Sr. Alexandre Britto Goulart, atual Coordenador de Serviço da ATI/DESET/GPRO, a quem caberá o acompanhamento, a fiscalização e a avaliação da execução dos serviços e/ou do objeto contratado, bem como a liquidação da despesa e o atestado de cumprimento das obrigações assumidas. E em caso de ausência do gestor Sr. Daniel da Cunha Schmidt.",
+            "role": "customer",
+            "legal_moment": "right_to_action",
+            "action": "audit_contract_execution",
+            "target": "contract_execution",
+            "condition": "none",
+            "scope": "general",
+            "document": "doc_ocs_022_2025",
+            "pages": [
+              7
+            ],
+            "items": [
+              "9. GESTÃO"
+            ],
+            "paragraphs": [
+              52
+            ],
+            "policy": "right",
+            "rationale": "Direito contratual de auditoria no escopo do alvo informado; a faculdade de auditar não é auditoria realizada."
+          }
+        },
+        {
+          "id": "e24",
+          "scope": "c022_2025_norm_0003",
+          "polarity": "neg",
+          "component": "exclusive_administrative_support",
+          "action": "provide_technical_support",
+          "source": {
+            "origin": "main",
+            "clause": "c022_2025_norm_0003",
+            "title": "1. OBJETO",
+            "text": "1. OBJETO: Prestação de serviços de subscrição de uso, atualização e suporte técnico especializado de Symantec Endpoint Protection (SEP) para servidores, nas condições discriminadas no Termo de Referência e na proposta apresentada pela CONTRATADA (ANEXOS I e II deste CONTRATO).",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "provide_technical_support",
+            "target": "customer_systems",
+            "condition": "none",
+            "scope": "general",
+            "document": "doc_ocs_022_2025",
+            "pages": [
+              2
+            ],
+            "items": [
+              "1. OBJETO"
+            ],
+            "paragraphs": [
+              4
+            ],
+            "policy": "required",
+            "rationale": "Suporte técnico excede suporte administrativo sem implicar operação do sistema."
+          }
+        },
+        {
+          "id": "e24",
+          "scope": "c022_2025_norm_0004",
+          "polarity": "neg",
+          "component": "exclusive_administrative_support",
+          "action": "provide_technical_support",
+          "source": {
+            "origin": "et",
+            "clause": "c022_2025_norm_0004",
+            "title": "ET 4.1",
+            "text": "4.1. O serviço de suporte técnico abrangerá a manutenção e atualização de todos os componentes do SEP.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "provide_technical_support",
+            "target": "customer_systems",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_022_2025",
+            "paragraphs": [
+              17
+            ],
+            "pdf": "doc_ocs_022_2025",
+            "pages": [
+              9
+            ],
+            "items": [
+              "4.1"
+            ],
+            "policy": "required",
+            "rationale": "Suporte técnico excede suporte administrativo sem implicar operação do sistema."
+          }
+        },
+        {
+          "id": "e68",
+          "scope": "c022_2025_norm_0005",
+          "polarity": "neg",
+          "component": "exclusive_administrative_support",
+          "action": "maintain_and_update_all_contracted_solution_components",
+          "source": {
+            "origin": "et",
+            "clause": "c022_2025_norm_0005",
+            "title": "ET 4.1",
+            "text": "4.1. O serviço de suporte técnico abrangerá a manutenção e atualização de todos os componentes do SEP.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "maintain_and_update_all_contracted_solution_components",
+            "target": "customer_security_systems",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_022_2025",
+            "paragraphs": [
+              17
+            ],
+            "pdf": "doc_ocs_022_2025",
+            "pages": [
+              9
+            ],
+            "items": [
+              "4.1"
+            ],
+            "policy": "required",
+            "rationale": "Configuração, implementação e atualização de controles e componentes excedem suporte administrativo; não implicam por si mesmas a sua operação continuada pelo prestador."
+          }
+        }
+      ],
+      "normalized_records": {
+        "main": 3,
+        "et": 9
+      },
+      "rejected_records": {},
+      "parse_diagnostics": [],
+      "excluded_wrong_arity": [],
+      "onboarding": {
+        "main_units": 60,
+        "et_units": 59,
+        "legal_positions": 12,
+        "risk_rows": 9,
+        "ocr_pages": [
+          15,
+          16,
+          17,
+          18,
+          19,
+          23
+        ],
+        "document_pages": 23,
+        "facts": 1177,
+        "pdf_sha256": "11320c176384210c2096905f087b18a04979dff8d157b48f5e392f8bbb84bc21"
+      }
+    },
+    {
+      "fkm": "/workspace/scratch/ec4d52a764bc/KOA_UFO_contrato_ocs_023_2024.pl",
+      "fkm_sha256": "367481ec90e3717debf1e4dcdec1fda23efcf0f800fa369f9bc2882c16c3fed3",
+      "version": 6,
+      "levels": [
+        "alta"
+      ],
+      "status": "one_supported_level",
+      "counts": {
+        "s": 3,
+        "c": 1,
+        "p": 1,
+        "u": 35
+      },
+      "assessments": [
+        {
+          "rule": "b01",
+          "target": [
+            "criterion",
+            "baixa",
+            "apenas_dados_publicos_ou_administrativos"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b02",
+          "target": [
+            "criterion",
+            "baixa",
+            "sem_acesso_ou_somente_leitura"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b03",
+          "target": [
+            "criterion",
+            "baixa",
+            "nao_hospeda_nao_opera"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b04",
+          "target": [
+            "criterion",
+            "baixa",
+            "nao_recebe_contas_privilegiadas"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b05",
+          "target": [
+            "criterion",
+            "baixa",
+            "nao_afeta_servicos_essenciais"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b06",
+          "target": [
+            "criterion",
+            "media",
+            "dados_internos_nao_sensiveis"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b07",
+          "target": [
+            "criterion",
+            "media",
+            "acesso_operacional_restrito"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b08",
+          "target": [
+            "criterion",
+            "media",
+            "nao_hospeda_producao"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b09",
+          "target": [
+            "criterion",
+            "media",
+            "sem_privilegio"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b10",
+          "target": [
+            "criterion",
+            "media",
+            "impacto_local_e_reversivel"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b11",
+          "target": [
+            "criterion",
+            "alta",
+            "dados_pessoais_financeiros_estrategicos"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": [
+            [
+              "e13",
+              "c023_2024_norm_0014",
+              "pos",
+              "personal_data_scope",
+              "process_personal_data"
+            ]
+          ]
+        },
+        {
+          "rule": "b12",
+          "target": [
+            "criterion",
+            "alta",
+            "opera_sistemas_de_negocio"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b13",
+          "target": [
+            "criterion",
+            "alta",
+            "opera_producao"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b14",
+          "target": [
+            "criterion",
+            "alta",
+            "pode_receber_acessos_elevados"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b15",
+          "target": [
+            "criterion",
+            "alta",
+            "pode_interromper_servicos_criticos"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b16",
+          "target": [
+            "criterion",
+            "critica",
+            "hospeda_sistemas_dados"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b17",
+          "target": [
+            "criterion",
+            "critica",
+            "opera_identidade_redes_seguranca"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b18",
+          "target": [
+            "criterion",
+            "critica",
+            "detem_chaves_logs_backups"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b19",
+          "target": [
+            "criterion",
+            "critica",
+            "processa_dados_sensiveis_em_escala"
+          ],
+          "state": "p",
+          "conflict": false,
+          "proofs": [
+            [
+              "e13",
+              "c023_2024_norm_0014",
+              "pos",
+              "processes_data",
+              "process_personal_data"
+            ]
+          ]
+        },
+        {
+          "rule": "b20",
+          "target": [
+            "criterion",
+            "critica",
+            "impacto_sistemico"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m01",
+          "target": [
+            "matrix",
+            "hospeda_dados_ou_sistemas",
+            "critica"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m02",
+          "target": [
+            "matrix",
+            "opera_identidade_redes_seguranca",
+            "critica"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m03",
+          "target": [
+            "matrix",
+            "processa_dados_pessoais_sigilosos",
+            "alta"
+          ],
+          "state": "s",
+          "conflict": false,
+          "proofs": [
+            [
+              "e13",
+              "c023_2024_norm_0014",
+              "pos",
+              "processes_personal_data",
+              "process_personal_data"
+            ]
+          ]
+        },
+        {
+          "rule": "m04",
+          "target": [
+            "matrix",
+            "acesso_privilegiado",
+            "alta"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m05",
+          "target": [
+            "matrix",
+            "pode_parar_servico_essencial",
+            "alta"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m06",
+          "target": [
+            "matrix",
+            "apenas_suporte_administrativo",
+            "baixa"
+          ],
+          "state": "c",
+          "conflict": false,
+          "proofs": [
+            [
+              "e24",
+              "c023_2024_norm_0010",
+              "neg",
+              "exclusive_administrative_support",
+              "provide_technical_support"
+            ]
+          ]
+        },
+        {
+          "rule": "r01",
+          "target": "relevance",
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q01",
+          "target": [
+            "question",
+            "acesso_dados_sensiveis"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q02",
+          "target": [
+            "question",
+            "suporte_processo_sistema"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q03",
+          "target": [
+            "question",
+            "alocacao_acesso"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q04",
+          "target": [
+            "question",
+            "criticidade_ativo_acessado"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q05",
+          "target": [
+            "question",
+            "acesso_administrativo"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q06",
+          "target": [
+            "question",
+            "acesso_fisico"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q07",
+          "target": [
+            "question",
+            "acesso_area_critica"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q08",
+          "target": [
+            "question",
+            "pretensao_subcontratar"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q09",
+          "target": [
+            "question",
+            "direito_auditoria"
+          ],
+          "state": "s",
+          "conflict": false,
+          "proofs": [
+            [
+              "e09",
+              "c023_2024_norm_0002",
+              "pos",
+              "bank_audit_right",
+              "audit_contract_execution"
+            ]
+          ]
+        },
+        {
+          "rule": "q10",
+          "target": [
+            "question",
+            "desativacao_exclusao"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q11",
+          "target": [
+            "question",
+            "seguro_responsabilidade"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q12",
+          "target": [
+            "question",
+            "compartilhamento_dados"
+          ],
+          "state": "s",
+          "conflict": false,
+          "proofs": [
+            [
+              "e38",
+              "c023_2024_norm_0015",
+              "pos",
+              "bank_shares_personal_data_with_provider",
+              "share_personal_data_with_provider"
+            ]
+          ]
+        },
+        {
+          "rule": "q13",
+          "target": [
+            "question",
+            "subcontratacao_transferencia"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        }
+      ],
+      "witnesses": [
+        {
+          "id": "e09",
+          "scope": "c023_2024_norm_0002",
+          "polarity": "pos",
+          "component": "bank_audit_right",
+          "action": "audit_contract_execution",
+          "source": {
+            "origin": "main",
+            "clause": "c023_2024_norm_0002",
+            "title": "CLÁUSULA DÉCIMA QUARTA – OBRIGAÇÕES DO BNDES",
+            "text": "I quem caberá o acompanhamento, a fiscalização e a avaliação da execução dos",
+            "role": "customer",
+            "legal_moment": "right_to_action",
+            "action": "audit_contract_execution",
+            "target": "contract_execution",
+            "condition": "none",
+            "scope": "general",
+            "document": "doc_ocs_023_2024",
+            "pages": [
+              14
+            ],
+            "items": [
+              "CLÁUSULA DÉCIMA QUARTA – OBRIGAÇÕES DO BNDES"
+            ],
+            "paragraphs": [
+              222
+            ],
+            "policy": "right",
+            "rationale": "Direito contratual de auditoria no escopo do alvo informado; a faculdade de auditar não é auditoria realizada."
+          }
+        },
+        {
+          "id": "e13",
+          "scope": "c023_2024_norm_0014",
+          "polarity": "pos",
+          "component": "personal_data_scope",
+          "action": "process_personal_data",
+          "source": {
+            "origin": "et",
+            "clause": "c023_2024_norm_0014",
+            "title": "ET 3.5 / 4.6.1 – validação documental de e-CPF de pessoas físicas",
+            "text": "3.5. Lote III: Certificados digitais padrão ICP-Brasil pessoa física (e-CPF) 4.6.1. A Contratada deve validar os documentos enviados pelo BNDES previamente à emissão dos certificados e garantir que não há pendência documental ou de entendimento processual ou documental junto à Autoridade de Registro (AR) evitando embaraços administrativos para o BNDES no momento da emissão dos certificados.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "process_personal_data",
+            "target": "customer_personal_data",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_023_2024",
+            "paragraphs": [
+              43,
+              140
+            ],
+            "pdf": "doc_ocs_023_2024",
+            "pages": [
+              24,
+              30
+            ],
+            "items": [
+              "3.5",
+              "4.6.1"
+            ],
+            "policy": "required",
+            "rationale": "Processamento de dados qualificados como pessoais no escopo requerido."
+          }
+        },
+        {
+          "id": "e13",
+          "scope": "c023_2024_norm_0014",
+          "polarity": "pos",
+          "component": "processes_data",
+          "action": "process_personal_data",
+          "source": {
+            "origin": "et",
+            "clause": "c023_2024_norm_0014",
+            "title": "ET 3.5 / 4.6.1 – validação documental de e-CPF de pessoas físicas",
+            "text": "3.5. Lote III: Certificados digitais padrão ICP-Brasil pessoa física (e-CPF) 4.6.1. A Contratada deve validar os documentos enviados pelo BNDES previamente à emissão dos certificados e garantir que não há pendência documental ou de entendimento processual ou documental junto à Autoridade de Registro (AR) evitando embaraços administrativos para o BNDES no momento da emissão dos certificados.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "process_personal_data",
+            "target": "customer_personal_data",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_023_2024",
+            "paragraphs": [
+              43,
+              140
+            ],
+            "pdf": "doc_ocs_023_2024",
+            "pages": [
+              24,
+              30
+            ],
+            "items": [
+              "3.5",
+              "4.6.1"
+            ],
+            "policy": "required",
+            "rationale": "Processamento de dados qualificados como pessoais no escopo requerido."
+          }
+        },
+        {
+          "id": "e13",
+          "scope": "c023_2024_norm_0014",
+          "polarity": "pos",
+          "component": "processes_personal_data",
+          "action": "process_personal_data",
+          "source": {
+            "origin": "et",
+            "clause": "c023_2024_norm_0014",
+            "title": "ET 3.5 / 4.6.1 – validação documental de e-CPF de pessoas físicas",
+            "text": "3.5. Lote III: Certificados digitais padrão ICP-Brasil pessoa física (e-CPF) 4.6.1. A Contratada deve validar os documentos enviados pelo BNDES previamente à emissão dos certificados e garantir que não há pendência documental ou de entendimento processual ou documental junto à Autoridade de Registro (AR) evitando embaraços administrativos para o BNDES no momento da emissão dos certificados.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "process_personal_data",
+            "target": "customer_personal_data",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_023_2024",
+            "paragraphs": [
+              43,
+              140
+            ],
+            "pdf": "doc_ocs_023_2024",
+            "pages": [
+              24,
+              30
+            ],
+            "items": [
+              "3.5",
+              "4.6.1"
+            ],
+            "policy": "required",
+            "rationale": "Processamento de dados qualificados como pessoais no escopo requerido."
+          }
+        },
+        {
+          "id": "e24",
+          "scope": "c023_2024_norm_0010",
+          "polarity": "neg",
+          "component": "exclusive_administrative_support",
+          "action": "provide_technical_support",
+          "source": {
+            "origin": "et",
+            "clause": "c023_2024_norm_0010",
+            "title": "ET 3.9.12",
+            "text": "3.9.12.A Contratada deverá prestar efetivo suporte à instalação do software necessário para DE A o funcionamento da solução nas estações de trabalho do BNDES e aos erros encontrados com a solução. A Contratada terá até 1(um) dia útil para iniciar o auxílio do suporte e até 10 (dez) dias úteis para concluir o atendimento.",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "provide_technical_support",
+            "target": "customer_it_equipment",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_023_2024",
+            "paragraphs": [
+              120
+            ],
+            "pdf": "doc_ocs_023_2024",
+            "pages": [
+              29
+            ],
+            "items": [
+              "3.9.12"
+            ],
+            "policy": "required",
+            "rationale": "Suporte técnico excede suporte administrativo sem implicar operação do sistema."
+          }
+        },
+        {
+          "id": "e38",
+          "scope": "c023_2024_norm_0015",
+          "polarity": "pos",
+          "component": "bank_shares_personal_data_with_provider",
+          "action": "share_personal_data_with_provider",
+          "source": {
+            "origin": "et",
+            "clause": "c023_2024_norm_0015",
+            "title": "ET 3.5 / 4.6 – documentação de emissão do e-CPF",
+            "text": "3.5. Lote III: Certificados digitais padrão ICP-Brasil pessoa física (e-CPF) 4.6. O BNDES irá enviar previamente à Contratada cópia eletrônica da documentação necessária para emissão dos certificados digitais e a Contratada terá prazo de até 5 (cinco) dias úteis para análise da documentação e agendamento da validação para emissão dos certificados;",
+            "role": "customer",
+            "legal_moment": "duty_to_act",
+            "action": "share_personal_data_with_provider",
+            "target": "customer_personal_data",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_023_2024",
+            "paragraphs": [
+              43,
+              139
+            ],
+            "pdf": "doc_ocs_023_2024",
+            "pages": [
+              24,
+              30
+            ],
+            "items": [
+              "3.5",
+              "4.6"
+            ],
+            "policy": "required",
+            "rationale": "Compartilhamento de dados pessoais pelo contratante com o prestador, expressamente requerido."
+          }
+        }
+      ],
+      "normalized_records": {
+        "main": 5,
+        "et": 17
+      },
+      "rejected_records": {},
+      "parse_diagnostics": [],
+      "excluded_wrong_arity": [],
+      "onboarding": {
+        "main_units": 316,
+        "et_units": 256,
+        "legal_positions": 22,
+        "risk_rows": 0,
+        "ocr_pages": [
+          27,
+          42,
+          43,
+          44,
+          45
+        ],
+        "document_pages": 56,
+        "facts": 4685,
+        "pdf_sha256": "f046d1ebddec8687040b76936272abc4c348e3197fd3d4e88fbe104a4dd6a17e"
+      }
+    },
+    {
+      "fkm": "/workspace/scratch/ec4d52a764bc/KOA_UFO_contrato_ocs_026_2024.pl",
+      "fkm_sha256": "e7b1f09d0f20ebc9ae95647f67d429db5e3b90cc2b2e9ad07eb2a56a5078d21c",
+      "version": 6,
+      "levels": [],
+      "status": "undetermined",
+      "counts": {
+        "s": 1,
+        "c": 1,
+        "p": 0,
+        "u": 38
+      },
+      "assessments": [
+        {
+          "rule": "b01",
+          "target": [
+            "criterion",
+            "baixa",
+            "apenas_dados_publicos_ou_administrativos"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b02",
+          "target": [
+            "criterion",
+            "baixa",
+            "sem_acesso_ou_somente_leitura"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b03",
+          "target": [
+            "criterion",
+            "baixa",
+            "nao_hospeda_nao_opera"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b04",
+          "target": [
+            "criterion",
+            "baixa",
+            "nao_recebe_contas_privilegiadas"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b05",
+          "target": [
+            "criterion",
+            "baixa",
+            "nao_afeta_servicos_essenciais"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b06",
+          "target": [
+            "criterion",
+            "media",
+            "dados_internos_nao_sensiveis"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b07",
+          "target": [
+            "criterion",
+            "media",
+            "acesso_operacional_restrito"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b08",
+          "target": [
+            "criterion",
+            "media",
+            "nao_hospeda_producao"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b09",
+          "target": [
+            "criterion",
+            "media",
+            "sem_privilegio"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b10",
+          "target": [
+            "criterion",
+            "media",
+            "impacto_local_e_reversivel"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b11",
+          "target": [
+            "criterion",
+            "alta",
+            "dados_pessoais_financeiros_estrategicos"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b12",
+          "target": [
+            "criterion",
+            "alta",
+            "opera_sistemas_de_negocio"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b13",
+          "target": [
+            "criterion",
+            "alta",
+            "opera_producao"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b14",
+          "target": [
+            "criterion",
+            "alta",
+            "pode_receber_acessos_elevados"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b15",
+          "target": [
+            "criterion",
+            "alta",
+            "pode_interromper_servicos_criticos"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b16",
+          "target": [
+            "criterion",
+            "critica",
+            "hospeda_sistemas_dados"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b17",
+          "target": [
+            "criterion",
+            "critica",
+            "opera_identidade_redes_seguranca"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b18",
+          "target": [
+            "criterion",
+            "critica",
+            "detem_chaves_logs_backups"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b19",
+          "target": [
+            "criterion",
+            "critica",
+            "processa_dados_sensiveis_em_escala"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "b20",
+          "target": [
+            "criterion",
+            "critica",
+            "impacto_sistemico"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m01",
+          "target": [
+            "matrix",
+            "hospeda_dados_ou_sistemas",
+            "critica"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m02",
+          "target": [
+            "matrix",
+            "opera_identidade_redes_seguranca",
+            "critica"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m03",
+          "target": [
+            "matrix",
+            "processa_dados_pessoais_sigilosos",
+            "alta"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m04",
+          "target": [
+            "matrix",
+            "acesso_privilegiado",
+            "alta"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m05",
+          "target": [
+            "matrix",
+            "pode_parar_servico_essencial",
+            "alta"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "m06",
+          "target": [
+            "matrix",
+            "apenas_suporte_administrativo",
+            "baixa"
+          ],
+          "state": "c",
+          "conflict": false,
+          "proofs": [
+            [
+              "e24",
+              "c026_2024_norm_0010",
+              "neg",
+              "exclusive_administrative_support",
+              "provide_technical_support"
+            ]
+          ]
+        },
+        {
+          "rule": "r01",
+          "target": "relevance",
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q01",
+          "target": [
+            "question",
+            "acesso_dados_sensiveis"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q02",
+          "target": [
+            "question",
+            "suporte_processo_sistema"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q03",
+          "target": [
+            "question",
+            "alocacao_acesso"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q04",
+          "target": [
+            "question",
+            "criticidade_ativo_acessado"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q05",
+          "target": [
+            "question",
+            "acesso_administrativo"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q06",
+          "target": [
+            "question",
+            "acesso_fisico"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q07",
+          "target": [
+            "question",
+            "acesso_area_critica"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q08",
+          "target": [
+            "question",
+            "pretensao_subcontratar"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q09",
+          "target": [
+            "question",
+            "direito_auditoria"
+          ],
+          "state": "s",
+          "conflict": false,
+          "proofs": [
+            [
+              "e09",
+              "c026_2024_norm_0002",
+              "pos",
+              "bank_audit_right",
+              "audit_contract_execution"
+            ]
+          ]
+        },
+        {
+          "rule": "q10",
+          "target": [
+            "question",
+            "desativacao_exclusao"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q11",
+          "target": [
+            "question",
+            "seguro_responsabilidade"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q12",
+          "target": [
+            "question",
+            "compartilhamento_dados"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        },
+        {
+          "rule": "q13",
+          "target": [
+            "question",
+            "subcontratacao_transferencia"
+          ],
+          "state": "u",
+          "conflict": false,
+          "proofs": []
+        }
+      ],
+      "witnesses": [
+        {
+          "id": "e09",
+          "scope": "c026_2024_norm_0002",
+          "polarity": "pos",
+          "component": "bank_audit_right",
+          "action": "audit_contract_execution",
+          "source": {
+            "origin": "main",
+            "clause": "c026_2024_norm_0002",
+            "title": "CLÁUSULA DÉCIMA QUARTA – OBRIGAÇÕES DO BNDES",
+            "text": "SI quem caberá o acompanhamento, a fiscalização e a avaliação da execução dos",
+            "role": "customer",
+            "legal_moment": "right_to_action",
+            "action": "audit_contract_execution",
+            "target": "contract_execution",
+            "condition": "none",
+            "scope": "general",
+            "document": "doc_ocs_026_2024",
+            "pages": [
+              14
+            ],
+            "items": [
+              "CLÁUSULA DÉCIMA QUARTA – OBRIGAÇÕES DO BNDES"
+            ],
+            "paragraphs": [
+              380
+            ],
+            "policy": "right",
+            "rationale": "Direito contratual de auditoria no escopo do alvo informado; a faculdade de auditar não é auditoria realizada."
+          }
+        },
+        {
+          "id": "e24",
+          "scope": "c026_2024_norm_0010",
+          "polarity": "neg",
+          "component": "exclusive_administrative_support",
+          "action": "provide_technical_support",
+          "source": {
+            "origin": "et",
+            "clause": "c026_2024_norm_0010",
+            "title": "ET 3.9.12",
+            "text": "3.9.12.A Contratada deverá prestar efetivo suporte à instalação do software necessário para A o funcionamento da solução nas estações de trabalho do BNDES e aos erros encontrados U com a solução. A Contratada terá até 1(um) dia útil para iniciar o auxílio do suporte e até 10 (dez) dias úteis para concluir o atendimento. Q",
+            "role": "provider",
+            "legal_moment": "duty_to_act",
+            "action": "provide_technical_support",
+            "target": "customer_it_equipment",
+            "condition": "none",
+            "scope": "general",
+            "document": "et_ocs_026_2024",
+            "paragraphs": [
+              165
+            ],
+            "pdf": "doc_ocs_026_2024",
+            "pages": [
+              29
+            ],
+            "items": [
+              "3.9.12"
+            ],
+            "policy": "required",
+            "rationale": "Suporte técnico excede suporte administrativo sem implicar operação do sistema."
+          }
+        }
+      ],
+      "normalized_records": {
+        "main": 5,
+        "et": 13
+      },
+      "rejected_records": {},
+      "parse_diagnostics": [],
+      "excluded_wrong_arity": [],
+      "onboarding": {
+        "main_units": 528,
+        "et_units": 373,
+        "legal_positions": 18,
+        "risk_rows": 0,
+        "ocr_pages": [
+          20,
+          21,
+          27,
+          31,
+          37,
+          38,
+          39,
+          40,
+          41,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ],
+        "document_pages": 56,
+        "facts": 6953,
+        "pdf_sha256": "ef7ae42eeb84bc6faa82424e0e9da9011c0a911e0ee5800524b4a035be480ca6"
+      }
+    }
+  ]
+}

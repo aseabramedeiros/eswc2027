@@ -1,0 +1,1844 @@
+% KOA | FKM OCS 011/2023 | 2026-12-14
+% Semantic Onboarding + Ontological Unpacking: TBox da Ontologia de Contratos de Servico (UFO_Service_Contract_Ontology.pl).
+% ABox: fatos provenientes exclusivamente deste contrato e de seus anexos.
+% Revisao de padronizacao ontologica e sintatica; sem novas afirmacoes contratuais.
+:- encoding(utf8).
+:- style_check(-discontiguous).
+
+% TBox concreta da ontologia fornecida; sem esquemas livres ou exemplos de instancias.
+class(agent).
+class(relator).
+class(moment).
+class(social_relator).
+class(legal_relator).
+subclass_of(social_relator, relator).
+subclass_of(legal_relator, social_relator).
+class(legal_moment).
+class(legal_entitlement).
+class(legal_burden_or_lack).
+subclass_of(legal_entitlement, legal_moment).
+subclass_of(legal_burden_or_lack, legal_moment).
+class(simple_legal_relator).
+class(complex_legal_relator).
+subclass_of(simple_legal_relator, legal_relator).
+subclass_of(complex_legal_relator, legal_relator).
+class(right).
+class(right_to_action).
+class(right_to_omission).
+class(duty).
+class(duty_to_act).
+class(duty_to_omit).
+subclass_of(right, legal_entitlement).
+subclass_of(right_to_action, right).
+subclass_of(right_to_omission, right).
+subclass_of(duty, legal_burden_or_lack).
+subclass_of(duty_to_act, duty).
+subclass_of(duty_to_omit, duty).
+class(no_right).
+class(no_right_to_action).
+class(no_right_to_omission).
+class(permission).
+class(permission_to_act).
+class(permission_to_omit).
+subclass_of(no_right, legal_burden_or_lack).
+subclass_of(no_right_to_action, no_right).
+subclass_of(no_right_to_omission, no_right).
+subclass_of(permission, legal_entitlement).
+subclass_of(permission_to_act, permission).
+subclass_of(permission_to_omit, permission).
+class(power).
+class(subjection).
+subclass_of(power, legal_entitlement).
+subclass_of(subjection, legal_burden_or_lack).
+class(disability).
+class(immunity).
+subclass_of(disability, legal_burden_or_lack).
+subclass_of(immunity, legal_entitlement).
+class(liberty_relator).
+subclass_of(liberty_relator, complex_legal_relator).
+class(right_duty_relator).
+class(noright_permission_relator).
+class(power_subjection_relator).
+class(disability_immunity_relator).
+subclass_of(right_duty_relator, simple_legal_relator).
+subclass_of(noright_permission_relator, simple_legal_relator).
+subclass_of(power_subjection_relator, simple_legal_relator).
+subclass_of(disability_immunity_relator, simple_legal_relator).
+correlates(right_to_action, duty_to_act).
+correlates(duty_to_act, right_to_action).
+correlates(right_to_omission, duty_to_omit).
+correlates(duty_to_omit, right_to_omission).
+correlates(permission_to_act, no_right_to_action).
+correlates(no_right_to_action, permission_to_act).
+correlates(permission_to_omit, no_right_to_omission).
+correlates(no_right_to_omission, permission_to_omit).
+correlates(power, subjection).
+correlates(subjection, power).
+correlates(disability, immunity).
+correlates(immunity, disability).
+class(service_relation).
+class(service_agreement).
+class(legal_service_agreement).
+subclass_of(service_agreement, service_relation).
+subclass_of(legal_service_agreement, service_agreement).
+class(service_provider_role).
+class(target_customer_role).
+class(hired_service_provider_role).
+class(service_customer_role).
+subclass_of(hired_service_provider_role, service_provider_role).
+subclass_of(service_customer_role, target_customer_role).
+class(hsp_entitlement).
+class(hsp_burden_or_lack).
+class(sc_entitlement).
+class(sc_burden_or_lack).
+subclass_of(hsp_entitlement, legal_entitlement).
+subclass_of(sc_entitlement, legal_entitlement).
+subclass_of(hsp_burden_or_lack, legal_burden_or_lack).
+subclass_of(sc_burden_or_lack, legal_burden_or_lack).
+relator_component(legal_service_agreement, hsp_entitlement).
+relator_component(legal_service_agreement, hsp_burden_or_lack).
+relator_component(legal_service_agreement, sc_entitlement).
+relator_component(legal_service_agreement, sc_burden_or_lack).
+
+% Regras auxiliares da ontologia fornecida.
+subclass_of_trans(C, P) :-
+    subclass_of(C, P).
+subclass_of_trans(C, P) :-
+    subclass_of(C, X),
+    subclass_of_trans(X, P).
+
+is_a(Inst, Classe) :-
+    instance_of(Inst, C0),
+    (   C0 = Classe
+    ;   subclass_of_trans(C0, Classe)
+    ).
+
+is_entitlement(Inst) :-
+    instance_of(Inst, C),
+    subclass_of_trans(C, legal_entitlement).
+
+is_burden_or_lack(Inst) :-
+    instance_of(Inst, C),
+    subclass_of_trans(C, legal_burden_or_lack).
+
+correlative_class(LMClass, CorrelateClass) :-
+    correlates(LMClass, CorrelateClass).
+
+% ===== 2) ABox: instancias e relacoes juridicas do contrato =====
+% Registro documental historico deste mesmo contrato: KOA_Contrato_OCS_011_2023_-_Multiplus_(BIG-IP).pl
+% contract_id: contrato_ocs_011_2023
+
+instance_of(contrato_ocs_011_2023, legal_service_agreement).
+
+instance_of(banco_nacional_de_desenvolvimento_economico_e_social_bndes, agent).
+instance_of(multitecnologia_servicos_de_informatica_ltda_me, agent).
+
+plays_role(banco_nacional_de_desenvolvimento_economico_e_social_bndes, service_customer_role, contrato_ocs_011_2023).
+plays_role(multitecnologia_servicos_de_informatica_ltda_me, hired_service_provider_role, contrato_ocs_011_2023).
+
+clause_of(clausula_primeira_objeto, contrato_ocs_011_2023).
+clause_of(clausula_segunda_vigencia, contrato_ocs_011_2023).
+clause_of(clausula_terceira_local_prazo_condicoes_execucao_objeto, contrato_ocs_011_2023).
+clause_of(clausula_quarta_niveis_servico, contrato_ocs_011_2023).
+clause_of(clausula_quinta_recebimento_objeto, contrato_ocs_011_2023).
+clause_of(clausula_sexta_preco, contrato_ocs_011_2023).
+clause_of(clausula_setima_pagamento, contrato_ocs_011_2023).
+clause_of(clausula_oitava_equilibrio_economico_financeiro_contrato, contrato_ocs_011_2023).
+clause_of(clausula_nona_matriz_riscos, contrato_ocs_011_2023).
+clause_of(clausula_decima_obrigações_contratado, contrato_ocs_011_2023).
+clause_of(clausula_decima_primeira_conduta_etica_contratado_bndes, contrato_ocs_011_2023).
+clause_of(clausula_decima_segunda_sigilo_informacoes, contrato_ocs_011_2023).
+clause_of(clausula_decima_terceira_acesso_protecao_dados_pessoais, contrato_ocs_011_2023).
+clause_of(clausula_decima_quarta_obrigacoes_bndes, contrato_ocs_011_2023).
+clause_of(clausula_decima_quinta_equidade_genero_valorizacao_diversidade, contrato_ocs_011_2023).
+clause_of(clausula_decima_sexta_cessao_contrato_credito_sucessao_subcontratacao, contrato_ocs_011_2023).
+clause_of(clausula_decima_setima_penalidades, contrato_ocs_011_2023).
+clause_of(clausula_decima_oitava_alteracoes_contratuais, contrato_ocs_011_2023).
+clause_of(clausula_decima_nona_extincao_contrato, contrato_ocs_011_2023).
+clause_of(clausula_vigesima_disposicoes_finais, contrato_ocs_011_2023).
+clause_of(clausula_vigesima_primeira_foro, contrato_ocs_011_2023).
+
+legal_relation_instance(clausula_primeira_objeto, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, provide_technical_support).
+legal_relation_instance(clausula_primeira_objeto, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, provide_mentoring).
+legal_relation_instance(clausula_primeira_objeto, right_to_action, banco_nacional_de_desenvolvimento_economico_e_social_bndes, receive_technical_support).
+legal_relation_instance(clausula_primeira_objeto, right_to_action, banco_nacional_de_desenvolvimento_economico_e_social_bndes, receive_mentoring).
+legal_relation_instance(clausula_segunda_vigencia, duty_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, comply_with_contract_term).
+legal_relation_instance(clausula_segunda_vigencia, right_to_action, banco_nacional_de_desenvolvimento_economico_e_social_bndes, expect_contract_term_compliance).
+legal_relation_instance(clausula_terceira_local_prazo_condicoes_execucao_objeto, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, execute_object).
+legal_relation_instance(clausula_terceira_local_prazo_condicoes_execucao_objeto, right_to_action, banco_nacional_de_desenvolvimento_economico_e_social_bndes, expect_execution_according_specs).
+legal_relation_instance(clausula_quarta_niveis_servico, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, execute_services_according_to_standards).
+legal_relation_instance(clausula_quarta_niveis_servico, power, banco_nacional_de_desenvolvimento_economico_e_social_bndes, apply_price_reduction_indices).
+legal_relation_instance(clausula_quarta_niveis_servico, subjection, multitecnologia_servicos_de_informatica_ltda_me, be_subject_to_price_reduction).
+legal_relation_instance(clausula_quarta_niveis_servico, right_to_action, banco_nacional_de_desenvolvimento_economico_e_social_bndes, demand_execution_according_to_standards).
+legal_relation_instance(clausula_quarta_niveis_servico, power, banco_nacional_de_desenvolvimento_economico_e_social_bndes, apply_penalties).
+legal_relation_instance(clausula_quarta_niveis_servico, subjection, multitecnologia_servicos_de_informatica_ltda_me, be_subject_to_penalties).
+legal_relation_instance(clausula_quinta_recebimento_objeto, duty_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, effect_receipt_of_object).
+legal_relation_instance(clausula_quinta_recebimento_objeto, right_to_action, banco_nacional_de_desenvolvimento_economico_e_social_bndes, effect_receipt_of_object).
+legal_relation_instance(clausula_sexta_preco, duty_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, pay_contracted_party).
+legal_relation_instance(clausula_sexta_preco, right_to_action, multitecnologia_servicos_de_informatica_ltda_me, receive_payment_from_bndes).
+legal_relation_instance(clausula_sexta_preco, no_right_to_action, multitecnologia_servicos_de_informatica_ltda_me, no_right_to_indemnification).
+legal_relation_instance(clausula_sexta_preco, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, bear_cost_of_quantification_errors).
+legal_relation_instance(clausula_sexta_preco, subjection, multitecnologia_servicos_de_informatica_ltda_me, be_subjected_to_proportional_payment_reduction).
+legal_relation_instance(clausula_setima_pagamento, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, apresentar_documento_fiscal).
+legal_relation_instance(clausula_setima_pagamento, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, encaminhar_documento_digital).
+legal_relation_instance(clausula_setima_pagamento, duty_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, efetuar_pagamento).
+legal_relation_instance(clausula_setima_pagamento, right_to_action, banco_nacional_de_desenvolvimento_economico_e_social_bndes, deduzir_pagamentos).
+legal_relation_instance(clausula_setima_pagamento, right_to_action, banco_nacional_de_desenvolvimento_economico_e_social_bndes, rejeitar_documento_fiscal).
+legal_relation_instance(clausula_setima_pagamento, power, banco_nacional_de_desenvolvimento_economico_e_social_bndes, descontar_valor_pagamento).
+legal_relation_instance(clausula_setima_pagamento, duty_to_omit, banco_nacional_de_desenvolvimento_economico_e_social_bndes, nao_interromper_pagamento).
+legal_relation_instance(clausula_oitava_equilibrio_economico_financeiro_contrato, right_to_action, multitecnologia_servicos_de_informatica_ltda_me, request_price_adjustment).
+legal_relation_instance(clausula_oitava_equilibrio_economico_financeiro_contrato, right_to_action, banco_nacional_de_desenvolvimento_economico_e_social_bndes, request_price_adjustment).
+legal_relation_instance(clausula_oitava_equilibrio_economico_financeiro_contrato, no_right_to_action, multitecnologia_servicos_de_informatica_ltda_me, request_price_adjustment_after_deadline).
+legal_relation_instance(clausula_oitava_equilibrio_economico_financeiro_contrato, power, banco_nacional_de_desenvolvimento_economico_e_social_bndes, negotiate_price_reduction).
+legal_relation_instance(clausula_oitava_equilibrio_economico_financeiro_contrato, duty_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, analyze_price_adjustment_request).
+legal_relation_instance(clausula_oitava_equilibrio_economico_financeiro_contrato, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, present_information).
+legal_relation_instance(clausula_oitava_equilibrio_economico_financeiro_contrato, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, request_price_adjustment).
+legal_relation_instance(clausula_oitava_equilibrio_economico_financeiro_contrato, subjection, multitecnologia_servicos_de_informatica_ltda_me, negotiate_price_reduction).
+legal_relation_instance(clausula_nona_matriz_riscos, duty_to_omit, banco_nacional_de_desenvolvimento_economico_e_social_bndes, not_celebrate_additives_due_contracted_party_risk).
+legal_relation_instance(clausula_nona_matriz_riscos, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, respect_equilibrum_clause_when_readjusting).
+legal_relation_instance(clausula_nona_matriz_riscos, duty_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, respect_equilibrum_clause_when_readjusting).
+legal_relation_instance(clausula_nona_matriz_riscos, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, absorb_risks).
+legal_relation_instance(clausula_nona_matriz_riscos, duty_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, absorb_risks).
+legal_relation_instance(clausula_nona_matriz_riscos, right_to_action, multitecnologia_servicos_de_informatica_ltda_me, manage_risks).
+legal_relation_instance(clausula_nona_matriz_riscos, right_to_action, banco_nacional_de_desenvolvimento_economico_e_social_bndes, manage_risks).
+legal_relation_instance(clausula_decima_obrigações_contratado, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, maintain_conditions_of_qualification).
+legal_relation_instance(clausula_decima_obrigações_contratado, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, communicate_imposition_of_penalty).
+legal_relation_instance(clausula_decima_obrigações_contratado, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, repair_correct_remove_reconstruct_or_replace).
+legal_relation_instance(clausula_decima_obrigações_contratado, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, repair_damages_and_losses).
+legal_relation_instance(clausula_decima_obrigações_contratado, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, pay_charges_and_taxes).
+legal_relation_instance(clausula_decima_obrigações_contratado, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, assume_full_responsibility).
+legal_relation_instance(clausula_decima_obrigações_contratado, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, providenciar_perante_receita_federal).
+legal_relation_instance(clausula_decima_obrigações_contratado, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, allow_inspections).
+legal_relation_instance(clausula_decima_obrigações_contratado, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, obey_instructions_and_procedures).
+legal_relation_instance(clausula_decima_obrigações_contratado, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, designate_representative).
+legal_relation_instance(clausula_decima_primeira_conduta_etica_contratado_bndes, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, maintain_integrity_public_private_relations).
+legal_relation_instance(clausula_decima_primeira_conduta_etica_contratado_bndes, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, act_in_good_faith).
+legal_relation_instance(clausula_decima_primeira_conduta_etica_contratado_bndes, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, conduct_ethically).
+legal_relation_instance(clausula_decima_primeira_conduta_etica_contratado_bndes, duty_to_omit, multitecnologia_servicos_de_informatica_ltda_me, not_offer_undue_advantage).
+legal_relation_instance(clausula_decima_primeira_conduta_etica_contratado_bndes, duty_to_omit, multitecnologia_servicos_de_informatica_ltda_me, prevent_favoritism).
+legal_relation_instance(clausula_decima_primeira_conduta_etica_contratado_bndes, duty_to_omit, multitecnologia_servicos_de_informatica_ltda_me, not_allocate_family_members).
+legal_relation_instance(clausula_decima_primeira_conduta_etica_contratado_bndes, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, observe_bndes_policies).
+legal_relation_instance(clausula_decima_primeira_conduta_etica_contratado_bndes, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, adopt_sustainable_practices).
+legal_relation_instance(clausula_decima_primeira_conduta_etica_contratado_bndes, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, remove_agents_immediately).
+legal_relation_instance(clausula_decima_primeira_conduta_etica_contratado_bndes, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, communicate_fact_to_bndes).
+legal_relation_instance(clausula_decima_segunda_sigilo_informacoes, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, comply_bndes_info_security).
+legal_relation_instance(clausula_decima_segunda_sigilo_informacoes, duty_to_omit, multitecnologia_servicos_de_informatica_ltda_me, not_access_bndes_confidential_info).
+legal_relation_instance(clausula_decima_segunda_sigilo_informacoes, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, maintain_confidentiality_of_info).
+legal_relation_instance(clausula_decima_segunda_sigilo_informacoes, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, limit_access_to_information).
+legal_relation_instance(clausula_decima_segunda_sigilo_informacoes, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, inform_bndes_of_breaches).
+legal_relation_instance(clausula_decima_segunda_sigilo_informacoes, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, return_bndes_material).
+legal_relation_instance(clausula_decima_segunda_sigilo_informacoes, duty_to_omit, multitecnologia_servicos_de_informatica_ltda_me, not_use_confidential_info_after_contract).
+legal_relation_instance(clausula_decima_segunda_sigilo_informacoes, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, present_confidentiality_terms).
+legal_relation_instance(clausula_decima_segunda_sigilo_informacoes, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, observe_confidentiality_term).
+legal_relation_instance(clausula_decima_terceira_acesso_protecao_dados_pessoais, duty_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, protect_freedom_and_privacy_rights).
+legal_relation_instance(clausula_decima_terceira_acesso_protecao_dados_pessoais, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, adopt_security_measures).
+legal_relation_instance(clausula_decima_terceira_acesso_protecao_dados_pessoais, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, follow_bndes_instructions).
+legal_relation_instance(clausula_decima_terceira_acesso_protecao_dados_pessoais, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, maintain_data_confidentiality).
+legal_relation_instance(clausula_decima_terceira_acesso_protecao_dados_pessoais, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, securely_store_data).
+legal_relation_instance(clausula_decima_terceira_acesso_protecao_dados_pessoais, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, inform_employees_about_data_terms).
+legal_relation_instance(clausula_decima_terceira_acesso_protecao_dados_pessoais, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, provide_data_access_system).
+legal_relation_instance(clausula_decima_terceira_acesso_protecao_dados_pessoais, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, inform_bndes_of_requests).
+legal_relation_instance(clausula_decima_terceira_acesso_protecao_dados_pessoais, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, maintain_data_operation_records).
+legal_relation_instance(clausula_decima_terceira_acesso_protecao_dados_pessoais, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, communicate_data_incident).
+legal_relation_instance(clausula_decima_quarta_obrigacoes_bndes, duty_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, make_payments_to_contracted_party).
+legal_relation_instance(clausula_decima_quarta_obrigacoes_bndes, duty_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, designate_contract_manager).
+legal_relation_instance(clausula_decima_quarta_obrigacoes_bndes, duty_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, designate_contract_manager_substitute).
+legal_relation_instance(clausula_decima_quarta_obrigacoes_bndes, duty_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, designate_contract_inspector).
+legal_relation_instance(clausula_decima_quarta_obrigacoes_bndes, duty_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, provide_access_to_code_of_ethics).
+legal_relation_instance(clausula_decima_quarta_obrigacoes_bndes, duty_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, provide_necessary_information).
+legal_relation_instance(clausula_decima_quarta_obrigacoes_bndes, duty_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, communicate_instructions).
+legal_relation_instance(clausula_decima_quarta_obrigacoes_bndes, duty_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, communicate_administrative_procedure).
+legal_relation_instance(clausula_decima_quarta_obrigacoes_bndes, duty_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, communicate_penalty).
+legal_relation_instance(clausula_decima_quarta_obrigacoes_bndes, power, banco_nacional_de_desenvolvimento_economico_e_social_bndes, alter_contract_manager).
+legal_relation_instance(clausula_decima_quinta_equidade_genero_valorizacao_diversidade, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, provide_evidence_of_no_discrimination).
+legal_relation_instance(clausula_decima_quinta_equidade_genero_valorizacao_diversidade, power, banco_nacional_de_desenvolvimento_economico_e_social_bndes, suspend_contract_execution).
+legal_relation_instance(clausula_decima_quinta_equidade_genero_valorizacao_diversidade, right_to_action, banco_nacional_de_desenvolvimento_economico_e_social_bndes, request_evidence_of_no_discrimination).
+legal_relation_instance(clausula_decima_quinta_equidade_genero_valorizacao_diversidade, disability, multitecnologia_servicos_de_informatica_ltda_me, continue_contract_execution_during_suspension).
+legal_relation_instance(clausula_decima_sexta_cessao_contrato_credito_sucessao_subcontratacao, duty_to_omit, multitecnologia_servicos_de_informatica_ltda_me, not_assign_contract).
+legal_relation_instance(clausula_decima_sexta_cessao_contrato_credito_sucessao_subcontratacao, no_right_to_action, multitecnologia_servicos_de_informatica_ltda_me, assign_contract).
+legal_relation_instance(clausula_decima_sexta_cessao_contrato_credito_sucessao_subcontratacao, duty_to_omit, multitecnologia_servicos_de_informatica_ltda_me, not_issue_credit_title).
+legal_relation_instance(clausula_decima_sexta_cessao_contrato_credito_sucessao_subcontratacao, no_right_to_action, multitecnologia_servicos_de_informatica_ltda_me, issue_credit_title).
+legal_relation_instance(clausula_decima_sexta_cessao_contrato_credito_sucessao_subcontratacao, duty_to_omit, multitecnologia_servicos_de_informatica_ltda_me, not_subcontract_contract_object).
+legal_relation_instance(clausula_decima_sexta_cessao_contrato_credito_sucessao_subcontratacao, no_right_to_action, multitecnologia_servicos_de_informatica_ltda_me, subcontract_contract_object).
+legal_relation_instance(clausula_decima_sexta_cessao_contrato_credito_sucessao_subcontratacao, power, banco_nacional_de_desenvolvimento_economico_e_social_bndes, analyze_risks_of_succession).
+legal_relation_instance(clausula_decima_sexta_cessao_contrato_credito_sucessao_subcontratacao, permission_to_act, multitecnologia_servicos_de_informatica_ltda_me, corporate_restructuring).
+legal_relation_instance(clausula_decima_setima_penalidades, subjection, multitecnologia_servicos_de_informatica_ltda_me, be_subject_to_penalties).
+legal_relation_instance(clausula_decima_setima_penalidades, power, banco_nacional_de_desenvolvimento_economico_e_social_bndes, deduct_debts_from_credits).
+legal_relation_instance(clausula_decima_setima_penalidades, power, banco_nacional_de_desenvolvimento_economico_e_social_bndes, apply_penalties).
+legal_relation_instance(clausula_decima_setima_penalidades, duty_to_act, multitecnologia_servicos_de_informatica_ltda_me, observe_law_12846_2013).
+legal_relation_instance(clausula_decima_setima_penalidades, duty_to_omit, multitecnologia_servicos_de_informatica_ltda_me, omit_illegal_acts).
+legal_relation_instance(clausula_decima_oitava_alteracoes_contratuais, permission_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, alter_contract).
+legal_relation_instance(clausula_decima_oitava_alteracoes_contratuais, duty_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, formalize_contract_alteration).
+legal_relation_instance(clausula_decima_oitava_alteracoes_contratuais, duty_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, compensate_damages).
+legal_relation_instance(clausula_decima_oitava_alteracoes_contratuais, subjection, banco_nacional_de_desenvolvimento_economico_e_social_bndes, be_held_liable_for_damages).
+legal_relation_instance(clausula_decima_nona_extincao_contrato, duty_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, notify_breach).
+legal_relation_instance(clausula_decima_nona_extincao_contrato, power, banco_nacional_de_desenvolvimento_economico_e_social_bndes, terminate_contract_agreed).
+legal_relation_instance(clausula_decima_nona_extincao_contrato, power, banco_nacional_de_desenvolvimento_economico_e_social_bndes, suspend_contract_execution).
+legal_relation_instance(clausula_decima_nona_extincao_contrato, right_to_action, banco_nacional_de_desenvolvimento_economico_e_social_bndes, terminate_contract_breach).
+legal_relation_instance(clausula_decima_nona_extincao_contrato, right_to_action, banco_nacional_de_desenvolvimento_economico_e_social_bndes, terminate_contract_force_majeure).
+legal_relation_instance(clausula_vigesima_disposicoes_finais, right_to_action, banco_nacional_de_desenvolvimento_economico_e_social_bndes, exercise_rights).
+legal_relation_instance(clausula_vigesima_disposicoes_finais, no_right_to_omission, banco_nacional_de_desenvolvimento_economico_e_social_bndes, waive_rights).
+legal_relation_instance(clausula_vigesima_primeira_foro, subjection, banco_nacional_de_desenvolvimento_economico_e_social_bndes, subject_to_rio_de_janeiro_jurisdiction).
+legal_relation_instance(clausula_vigesima_primeira_foro, immunity, banco_nacional_de_desenvolvimento_economico_e_social_bndes, immune_from_other_jurisdictions).
+
+% --- Action catalog (local to this contract grounding) ---
+action_type(absorb_risks).
+action_label(absorb_risks, 'Absorb risks allocated in risk matrix').
+action_type(act_in_good_faith).
+action_label(act_in_good_faith, 'Act in good faith').
+action_type(adopt_security_measures).
+action_label(adopt_security_measures, 'Adopt security measures').
+action_type(adopt_sustainable_practices).
+action_label(adopt_sustainable_practices, 'Adopt sustainable practices').
+action_type(allow_inspections).
+action_label(allow_inspections, 'Allow inspections').
+action_type(alter_contract).
+action_label(alter_contract, 'Alter contract').
+action_type(alter_contract_manager).
+action_label(alter_contract_manager, 'Alter contract manager').
+action_type(analyze_price_adjustment_request).
+action_label(analyze_price_adjustment_request, 'Analyze price adjustment request').
+action_type(analyze_risks_of_succession).
+action_label(analyze_risks_of_succession, 'Analyze risks of succession').
+action_type(apply_penalties).
+action_label(apply_penalties, 'Apply penalties').
+action_type(apply_price_reduction_indices).
+action_label(apply_price_reduction_indices, 'Apply price reduction indices').
+action_type(apresentar_documento_fiscal).
+action_label(apresentar_documento_fiscal, 'Present fiscal document').
+action_type(assign_contract).
+action_label(assign_contract, 'No right to assign').
+action_type(assume_full_responsibility).
+action_label(assume_full_responsibility, 'Assume responsibility').
+action_type(be_held_liable_for_damages).
+action_label(be_held_liable_for_damages, 'Be held liable for damages').
+action_type(be_subject_to_penalties).
+action_label(be_subject_to_penalties, 'Be subject to penalties').
+action_type(be_subject_to_price_reduction).
+action_label(be_subject_to_price_reduction, 'Be subject to price reduction').
+action_type(be_subjected_to_proportional_payment_reduction).
+action_label(be_subjected_to_proportional_payment_reduction, 'Subject to reduced payment').
+action_type(bear_cost_of_quantification_errors).
+action_label(bear_cost_of_quantification_errors, 'Bear cost of errors').
+action_type(communicate_administrative_procedure).
+action_label(communicate_administrative_procedure, 'Communicate administrative procedure').
+action_type(communicate_data_incident).
+action_label(communicate_data_incident, 'Communicate data incident').
+action_type(communicate_fact_to_bndes).
+action_label(communicate_fact_to_bndes, 'Communicate fact to BNDES').
+action_type(communicate_imposition_of_penalty).
+action_label(communicate_imposition_of_penalty, 'Communicate penalty').
+action_type(communicate_instructions).
+action_label(communicate_instructions, 'Communicate instructions').
+action_type(communicate_penalty).
+action_label(communicate_penalty, 'Communicate penalty').
+action_type(compensate_damages).
+action_label(compensate_damages, 'Compensate damages').
+action_type(comply_bndes_info_security).
+action_label(comply_bndes_info_security, 'Comply with BNDES info security policy').
+action_type(comply_with_contract_term).
+action_label(comply_with_contract_term, 'Comply with contract term').
+action_type(comply_with_security_standards).
+action_label(comply_with_security_standards, 'Comply with security').
+action_type(conduct_ethically).
+action_label(conduct_ethically, 'Conduct ethically').
+action_type(continue_contract_execution_during_suspension).
+action_label(continue_contract_execution_during_suspension, 'Continue contract execution during suspension').
+action_type(corporate_restructuring).
+action_label(corporate_restructuring, 'Perform corporate restructuring').
+action_type(deduct_debts_from_credits).
+action_label(deduct_debts_from_credits, 'Deduct debts from credits').
+action_type(deduzir_pagamentos).
+action_label(deduzir_pagamentos, 'Deduct payments').
+action_type(demand_execution_according_to_standards).
+action_label(demand_execution_according_to_standards, 'Demand execution according to standards').
+action_type(descontar_valor_pagamento).
+action_label(descontar_valor_pagamento, 'Deduct payment value').
+action_type(designate_contract_inspector).
+action_label(designate_contract_inspector, 'Designate contract inspector').
+action_type(designate_contract_manager).
+action_label(designate_contract_manager, 'Designate contract manager').
+action_type(designate_contract_manager_substitute).
+action_label(designate_contract_manager_substitute, 'Designate contract manager substitute').
+action_type(designate_representative).
+action_label(designate_representative, 'Designate representative').
+action_type(efetuar_pagamento).
+action_label(efetuar_pagamento, 'Make Payment').
+action_type(effect_receipt_of_object).
+action_label(effect_receipt_of_object, 'Effect receipt of object').
+action_type(eliminate_personal_data).
+action_label(eliminate_personal_data, 'Eliminate personal data').
+action_type(encaminhar_documento_digital).
+action_label(encaminhar_documento_digital, 'Submit digital document').
+action_type(execute_object).
+action_label(execute_object, 'Execute object').
+action_type(execute_services_according_to_standards).
+action_label(execute_services_according_to_standards, 'Execute services according to standards').
+action_type(exercise_rights).
+action_label(exercise_rights, 'Exercise contractual rights').
+action_type(expect_contract_term_compliance).
+action_label(expect_contract_term_compliance, 'Expect contract term compliance').
+action_type(expect_execution_according_specs).
+action_label(expect_execution_according_specs, 'Expect execution as specified').
+action_type(follow_bndes_instructions).
+action_label(follow_bndes_instructions, 'Follow BNDES instructions').
+action_type(formalize_contract_alteration).
+action_label(formalize_contract_alteration, 'Formalize contract alteration').
+action_type(guarantee_non_infringement).
+action_label(guarantee_non_infringement, 'Guarantee non-infringement').
+action_type(immune_from_other_jurisdictions).
+action_label(immune_from_other_jurisdictions, 'Immune from other jurisdictions').
+action_type(inform_bndes_of_breaches).
+action_label(inform_bndes_of_breaches, 'Inform BNDES of breaches').
+action_type(inform_bndes_of_requests).
+action_label(inform_bndes_of_requests, 'Inform BNDES of requests').
+action_type(inform_employees_about_data_terms).
+action_label(inform_employees_about_data_terms, 'Inform employees about data terms').
+action_type(issue_credit_title).
+action_label(issue_credit_title, 'No right to issue credit title').
+action_type(limit_access_to_information).
+action_label(limit_access_to_information, 'Limit access to information').
+action_type(maintain_conditions_of_qualification).
+action_label(maintain_conditions_of_qualification, 'Maintain conditions of qualification').
+action_type(maintain_confidentiality_of_info).
+action_label(maintain_confidentiality_of_info, 'Maintain confidentiality').
+action_type(maintain_data_confidentiality).
+action_label(maintain_data_confidentiality, 'Maintain data confidentiality').
+action_type(maintain_data_operation_records).
+action_label(maintain_data_operation_records, 'Maintain data operation records').
+action_type(maintain_integrity_public_private_relations).
+action_label(maintain_integrity_public_private_relations, 'Maintain integrity in public-private relations').
+action_type(make_payments_to_contracted_party).
+action_label(make_payments_to_contracted_party, 'Make payments').
+action_type(manage_risks).
+action_label(manage_risks, 'Manage risks allocated in risk matrix').
+action_type(nao_interromper_pagamento).
+action_label(nao_interromper_pagamento, 'Do not interrupt payment').
+action_type(negotiate_price_reduction).
+action_label(negotiate_price_reduction, 'Negotiate price reduction').
+action_type(no_right_to_indemnification).
+action_label(no_right_to_indemnification, 'No right to indemnification').
+action_type(not_access_bndes_confidential_info).
+action_label(not_access_bndes_confidential_info, 'Not access BNDES confidential info').
+action_type(not_allocate_family_members).
+action_label(not_allocate_family_members, 'Not allocate family members').
+action_type(not_assign_contract).
+action_label(not_assign_contract, 'Not assign contract').
+action_type(not_celebrate_additives_due_contracted_party_risk).
+action_label(not_celebrate_additives_due_contracted_party_risk, 'Do not celebrate addenda for risks of the contracted party').
+action_type(not_issue_credit_title).
+action_label(not_issue_credit_title, 'Not issue credit title').
+action_type(not_offer_undue_advantage).
+action_label(not_offer_undue_advantage, 'Not offer undue advantage').
+action_type(not_subcontract_contract_object).
+action_label(not_subcontract_contract_object, 'Not subcontract contract object').
+action_type(not_use_confidential_info_after_contract).
+action_label(not_use_confidential_info_after_contract, 'Not use confidential info after contract').
+action_type(notify_breach).
+action_label(notify_breach, 'Notify of breach').
+action_type(obey_instructions_and_procedures).
+action_label(obey_instructions_and_procedures, 'Obey instructions').
+action_type(observe_bndes_policies).
+action_label(observe_bndes_policies, 'Observe BNDES policies').
+action_type(observe_confidentiality_term).
+action_label(observe_confidentiality_term, 'Observe confidentiality term').
+action_type(observe_law_12846_2013).
+action_label(observe_law_12846_2013, 'Observe Law 12.846/2013').
+action_type(omit_illegal_acts).
+action_label(omit_illegal_acts, 'Omit illegal acts').
+action_type(pay_charges_and_taxes).
+action_label(pay_charges_and_taxes, 'Pay taxes').
+action_type(pay_contracted_party).
+action_label(pay_contracted_party, 'Pay the contracted party').
+action_type(present_confidentiality_terms).
+action_label(present_confidentiality_terms, 'Present confidentiality terms').
+action_type(present_information).
+action_label(present_information, 'Present information to BNDES').
+action_type(prevent_corruption).
+action_label(prevent_corruption, 'Prevent corruption').
+action_type(prevent_favoritism).
+action_label(prevent_favoritism, 'Prevent favoritism').
+action_type(protect_freedom_and_privacy_rights).
+action_label(protect_freedom_and_privacy_rights, 'Protect freedom and privacy rights').
+action_type(provide_access_to_code_of_ethics).
+action_label(provide_access_to_code_of_ethics, 'Provide access to code of ethics').
+action_type(provide_data_access_system).
+action_label(provide_data_access_system, 'Provide data access system').
+action_type(provide_evidence_of_no_discrimination).
+action_label(provide_evidence_of_no_discrimination, 'Provide evidence of no discrimination').
+action_type(provide_mentoring).
+action_label(provide_mentoring, 'Provide mentoring').
+action_type(provide_necessary_information).
+action_label(provide_necessary_information, 'Provide necessary information').
+action_type(provide_technical_support).
+action_label(provide_technical_support, 'Provide technical support').
+action_type(providenciar_perante_receita_federal).
+action_label(providenciar_perante_receita_federal, 'Provide to RFB').
+action_type(receive_instructions).
+action_label(receive_instructions, 'Receive instructions').
+action_type(receive_mentoring).
+action_label(receive_mentoring, 'Receive mentoring').
+action_type(receive_necessary_information).
+action_label(receive_necessary_information, 'Receive necessary information').
+action_type(receive_notification_of_administrative_procedure).
+action_label(receive_notification_of_administrative_procedure, 'Receive notification of procedure').
+action_type(receive_notification_of_penalty).
+action_label(receive_notification_of_penalty, 'Receive penalty notification').
+action_type(receive_payment_from_bndes).
+action_label(receive_payment_from_bndes, 'Receive payment from BNDES').
+action_type(receive_payments_from_bndes).
+action_label(receive_payments_from_bndes, 'Receive payments').
+action_type(receive_technical_support).
+action_label(receive_technical_support, 'Receive technical support').
+action_type(rejeitar_documento_fiscal).
+action_label(rejeitar_documento_fiscal, 'Reject fiscal document').
+action_type(remove_agents_immediately).
+action_label(remove_agents_immediately, 'Remove agents immediately').
+action_type(repair_correct_remove_reconstruct_or_replace).
+action_label(repair_correct_remove_reconstruct_or_replace, 'Repair or replace').
+action_type(repair_damages_and_losses).
+action_label(repair_damages_and_losses, 'Repair damages').
+action_type(request_access_to_code_of_ethics).
+action_label(request_access_to_code_of_ethics, 'Request access to code of ethics').
+action_type(request_evidence_of_no_discrimination).
+action_label(request_evidence_of_no_discrimination, 'Request evidence of no discrimination').
+action_type(request_price_adjustment).
+action_label(request_price_adjustment, 'Request price adjustment').
+action_type(request_price_adjustment_after_deadline).
+action_label(request_price_adjustment_after_deadline, 'Request price adjustment after deadline').
+action_type(require_proof_of_regularity).
+action_label(require_proof_of_regularity, 'Require proof').
+action_type(respect_equilibrum_clause_when_readjusting).
+action_label(respect_equilibrum_clause_when_readjusting, 'Respect economic-financial equilibrium clause').
+action_type(return_bndes_material).
+action_label(return_bndes_material, 'Return BNDES material').
+action_type(right_of_recourse_due_to_damages).
+action_label(right_of_recourse_due_to_damages, 'Right of recourse due to damages').
+action_type(securely_store_data).
+action_label(securely_store_data, 'Securely store data').
+action_type(share_collected_data).
+action_label(share_collected_data, 'Share collected data').
+action_type(subcontract_contract_object).
+action_label(subcontract_contract_object, 'No right to subcontract').
+action_type(subject_to_rio_de_janeiro_jurisdiction).
+action_label(subject_to_rio_de_janeiro_jurisdiction, 'Subject to RJ jurisdiction').
+action_type(submit_information_declaration).
+action_label(submit_information_declaration, 'Submit declaration').
+action_type(suspend_contract_execution).
+action_label(suspend_contract_execution, 'Suspend contract execution').
+action_type(terminate_contract_agreed).
+action_label(terminate_contract_agreed, 'Terminate contract (agreed)').
+action_type(terminate_contract_breach).
+action_label(terminate_contract_breach, 'Terminate for breach').
+action_type(terminate_contract_force_majeure).
+action_label(terminate_contract_force_majeure, 'Terminate due to force majeure').
+action_type(use_collected_data).
+action_label(use_collected_data, 'Use collected data').
+action_type(waive_rights).
+action_label(waive_rights, 'Not waive rights').
+
+% ===== 3) ABox: metadados e clausulas do contrato =====
+contract(contrato_ocs_011_2023).
+contract_metadata(contrato_ocs_011_2023, numero_ocs, '011/2023').
+contract_metadata(contrato_ocs_011_2023, numero_sap, '4400005315').
+contract_metadata(contrato_ocs_011_2023, tipo_contrato, 'CONTRATO DE PRESTAÇÃO DE SERVIÇOS').
+contract_metadata(contrato_ocs_011_2023, partes, ['BANCO NACIONAL DE DESENVOLVIMENTO ECONÔMICO E SOCIAL – BNDES', 'MULTITECNOLOGIA SERVICOS DE INFORMATICA LTDA ME']).
+contract_metadata(contrato_ocs_011_2023, contratante, 'BANCO NACIONAL DE DESENVOLVIMENTO ECONÔMICO E SOCIAL – BNDES').
+contract_metadata(contrato_ocs_011_2023, contratado, 'MULTITECNOLOGIA SERVICOS DE INFORMATICA LTDA ME').
+contract_metadata(contrato_ocs_011_2023, cnpj_contratante, '33.657.248/0001-89').
+contract_metadata(contrato_ocs_011_2023, cnpj_contratado, '18.494.193/0001-40').
+contract_metadata(contrato_ocs_011_2023, procedimento_licitatorio, 'Pregão Eletrônico nº 47/2022 - BNDES').
+contract_metadata(contrato_ocs_011_2023, data_autorizacao, '23/12/2022').
+contract_metadata(contrato_ocs_011_2023, ip_ati_degat, '035/2022').
+contract_metadata(contrato_ocs_011_2023, data_ip_ati_degat, '16/12/2022').
+contract_metadata(contrato_ocs_011_2023, rubrica_orcamentaria, '3101700021').
+contract_metadata(contrato_ocs_011_2023, centro_custo, 'BN00004000').
+contract_metadata(contrato_ocs_011_2023, lei_aplicavel, 'Lei nº 13.303/2016').
+contract_metadata(contrato_ocs_011_2023, regulamento, 'Regulamento Licitações e Contratos do Sistema BNDES').
+contract_clause(contrato_ocs_011_2023, clausula_primeira_objeto, 'CLÁUSULA PRIMEIRA – OBJETO', 'O presente Contrato tem por objeto a prestação de serviços de suporte técnico para o software Big-IP, do fabricante F5, modelo virtual appliance, em conjunto com a prestação do serviço de mentoria para atualização tecnológica da equipe do BNDES, sob demanda, conforme especificações constantes do Termo de Referência (Anexo I do Edital do Pregão Eletrônico nº 47/2022 - BNDES) e da proposta apresentada pelo CONTRATADO, respectivamente, Anexos I e II deste Contrato.').
+contract_clause(contrato_ocs_011_2023, clausula_segunda_vigencia, 'CLÁUSULA SEGUNDA – VIGÊNCIA', 'O presente Contrato terá duração de 30 (trinta) meses, contados a partir de 20/01/2023 ou da data de sua assinatura, o que ocorrer por último.').
+contract_clause(contrato_ocs_011_2023, clausula_terceira_local_prazo_condicoes_execucao_objeto, 'CLÁUSULA TERCEIRA – LOCAL, PRAZO E CONDIÇÕES DE EXECUÇÃO DO OBJETO', 'A execução do objeto contratado respeitará as especificações constantes do Termo de Referência (Anexo I deste Contrato) e da proposta apresentada pelo CONTRATADO, respectivamente, Anexos I e II deste Contrato.').
+contract_clause(contrato_ocs_011_2023, clausula_quarta_niveis_servico, 'CLÁUSULA QUARTA – NÍVEIS DE SERVIÇO', 'Os serviços contratados deverão ser executados de acordo com os padrões de qualidade, disponibilidade e desempenho estipulados pelo BNDES, observados os níveis de serviço descritos no Anexo I (Termo de Referência) deste Contrato. Parágrafo Único O descumprimento dos níveis de serviço acarretará a aplicação dos índices de redução do preço previstos no Anexo I (Termo de Referência) deste Contrato, sem prejuízo da aplicação das penalidades previstas neste Contrato, quando cabíveis.').
+contract_clause(contrato_ocs_011_2023, clausula_quinta_recebimento_objeto, 'CLÁUSULA QUINTA – RECEBIMENTO DO OBJETO', 'O BNDES efetuará o recebimento do objeto, através do Gestor, com o apoio do Fiscal do Contrato, mencionados na Cláusula de Obrigações do BNDES deste Contrato, observado o disposto no Anexo I (Termo de Referência) deste Contrato.').
+contract_clause(contrato_ocs_011_2023, clausula_sexta_preco, 'CLÁUSULA SEXTA – PREÇO', 'O BNDES pagará ao CONTRATADO, pela execução do objeto contratado, o valor de até R$ 1.290.000,00 (um milhão, duzentos e noventa mil reais), conforme proposta apresentada (Anexo II deste Contrato), observado o disposto na Cláusula de Pagamento deste Instrumento.Parágrafo Primeiro No valor ajustado no caput desta Cláusula estão incluídos todos os insumos, encargos trabalhistas e tributos, inclusive contribuições fiscais e parafiscais, bem como quaisquer outras despesas necessárias à execução deste Contrato. Parágrafo Segundo Na hipótese de o objeto ser, a critério do BNDES, parcialmente executado e recebido, os valores previstos nesta Cláusula serão proporcionalmente reduzidos, sem prejuízo da aplicação das penalidades cabíveis. Parágrafo Terceiro Caso o BNDES não demande o total do objeto previsto neste Contrato, não será devida indenização ao CONTRATADO.  Parágrafo Quarto O CONTRATADO deverá arcar com os ônus decorrentes de eventual equívoco no dimensionamento dos quantitativos de sua proposta, devendo complementá-los, caso os quantitativos previstos inicialmente em sua proposta não sejam satisfatórios para o atendimento ao objeto deste Contrato.').
+contract_clause(contrato_ocs_011_2023, clausula_setima_pagamento, 'CLÁUSULA SÉTIMA – PAGAMENTO', 'O BNDES efetuará o pagamento referente ao objeto deste Contrato, mensalmente, por meio de crédito em conta bancária, em até 10 (dez) dias úteis, a contar da data de apresentação do documento fiscal ou equivalente legal (prioritariamente nota fiscal, e nos casos de dispensa da nota fiscal: fatura, boleto bancário com código de barras, recibo de pagamento a autônomo), desde que tenha sido efetuado ateste pelo Gestor do Contrato das obrigações contratuais assumidas pelo CONTRATADO, observado o disposto no Anexo I (Termo de Referência) deste Instrumento. Parágrafo Primeiro O documento fiscal ou equivalente legal deverá ser apresentado ao BNDES no mês de sua emissão e até o dia 25 (vinte e cinco) do mesmo – ou data anterior que viabilize o tempestivo recolhimento de ISS, se a legislação tributária municipal incidente assim exigir – possibilitando o cumprimento, pelo BNDES, das obrigações fiscais principais e acessórias decorrentes deste Contrato. Havendo impedimento legal para o cumprimento desse prazo, o documento fiscal ou equivalente legal deverá ser apresentado até o primeiro dia útil do mês seguinte da prestação do serviço/fornecimento do bem. Parágrafo Segundo A apresentação do documento de cobrança fora do prazo previsto nesta cláusula poderá implicar em sua rejeição e no direito do BNDES se ressarcir, preferencialmente, mediante desconto do valor a ser pago ao CONTRATADO, por qualquer penalidade tributária incidente pelo atraso. Parágrafo Terceiro O primeiro documento fiscal ou equivalente legal terá como objeto de cobrança o período compreendido entre o dia de início da prestação dos serviços e o último dia desse mês, e os documentos fiscais ou equivalentes legais subsequentes terão como referência o período compreendido entre o primeiro e o último dia de cada mês. O último documento fiscal ou equivalente legal, por seu turno, referir-se-á ao período compreendido entre o primeiro dia do último mês da prestação dos serviços e o último dia de serviço prestado. Em todos os casos, o documento fiscal ou equivalente legal só poderá ser emitido e apresentado ao BNDES após a efetiva prestação do serviço, respeitado o disposto no Parágrafo anterior. Parágrafo Quarto Para toda efetivação de pagamento, o Contratado deverá encaminhar o documento fiscal ou equivalente em meio digital para caixa postal eletrônica ou protocolar em sistema eletrônico próprio do BNDES, considerando as orientações do Contratante vigentes na ocasião do pagamento. No caso de emissão de documento fiscal exclusivamente em meio físico o mesmo deverá ser encaminhado ao protocolo do BNDES para devido registro de recebimento. Parágrafo Quinto O documento fiscal ou equivalente legal deverá respeitar a legislação tributária e conter, minimamente, as seguintes informações: I. número da Ordem de Compra/Serviço – OCS; II. número SAP do Contrato; III. número do pedido SAP, a ser informado pelo Gestor do Contrato; IV. número da Folha de Registro de Serviços (FRS), a ser informado pelo Gestor do Contrato; V. descrição detalhada do objeto executado e dos respectivos valores; VI. período de referência da execução do objeto; VII. nome e número do CNPJ do CONTRATADO, cuja regularidade fiscal tenha sido avaliada na fase de habilitação1, bem como o número de inscrição na Fazenda Municipal e/ou Estadual, conforme o caso; VIII. nome, telefone e e-mail do responsável pelo documento fiscal ou equivalente legal; IX. nome e número do banco e da agência, bem como o número da conta corrente do CONTRATADO, vinculada ao CNPJ constante do documento fiscal ou equivalente legal, com respectivos dígitos verificadores; X. tomador do serviço: Banco Nacional de Desenvolvimento Econômico e Social – BNDES; XI. CNPJ do tomador do serviço: 33.657.248/0001-892; XII. local de execução do objeto, emitindo-se um documento fiscal ou equivalente legal para cada Município em que o serviço seja prestado, se for o caso;  XIII. código do serviço, nos termos da lista anexa à Lei Complementar nº 116/2003, em concordância com as informações inseridas na Declaração de Informações para Fornecimento - DIF;  XIV. destaque das retenções tributárias aplicáveis, conforme estabelecido na DIF. Parágrafo Sexto Os pagamentos a serem efetuados em favor do CONTRATADO estarão sujeitos, no que couber, às retenções de tributos, nos termos da legislação tributária e com base nas informações prestadas pelo CONTRATADO. Em casos de dispensa ou benefício fiscal que implique em redução ou eliminação da retenção de tributos, o CONTRATADOfornecerá todos os documentos comprobatórios. Parágrafo Sétimo Caso o CONTRATADO emita documento fiscal ou equivalente legal autorizado por Município diferente daquele onde se localiza o estabelecimento do BNDES tomador do serviço e destinatário da cobrança, deverá providenciar o cadastro junto à Secretaria Municipal de Fazenda ou órgão equivalente do Município do estabelecimento tomador, salvo quando se aplicar uma das exceções constantes dos incisos do artigo 3º da Lei Complementar Federal nº 116/03. A inexistência desse cadastro ou o cadastro em item diverso do faturado não constitui impeditivo ao processo de pagamento, mas um ônus a ser suportado pelo CONTRATADO, uma vez que o BNDES está obrigado a reter na                                                  1 Excluir esse trecho quando for contratado consórcio.  2 Alterar conforme o objeto seja prestado para subsidiárias e/ou para sede ou regionais: Agência Especial de Financiamento Industrial – FINAME, CNPJ nº 33.660.564/0001-00; BNDES Participações S.A. – BNDESPAR, CNPJ nº 00.383.281/0001-09; escritório em Brasília, CNPJ nº 33.657.248/0004-21; escritório no Recife, CNPJ nº 33.657.248/0006-93; escritório em São Paulo, CNPJ nº 33.657.248/0003-40.  fonte a quantia equivalente ao ISS dos serviços faturados, conforme legislação aplicável. Parágrafo Oitavo O documento fiscal ou equivalente legal emitido pelo CONTRATADO deverá estar em conformidade com a legislação do Município onde o CONTRATADO esteja estabelecida, cuja regularidade fiscal foi avaliada na etapa de habilitação, e com as normas regulamentares aprovadas pela Secretaria da Receita Federal do Brasil, especialmente no que tange à retenção de tributos, sob pena de devolução do documento e interrupção do prazo para pagamento. Parágrafo Nono Ao documento fiscal ou equivalente legal deverão ser anexados: I. certidões de regularidade fiscal exigidas na fase de habilitação; II. comprovante de que o CONTRATADO é optante do Simples Nacional, se for o caso; III. em caso de isenção/imunidade tributária, documentos comprobatórios com a indicação do dispositivo legal que ampara a isenção/imunidade; e IV. demais documentos solicitados pelo Gestor do Contrato, necessários ao pagamento do objeto contratado.Parágrafo Décimo Caso sejam verificadas divergências, o BNDES devolverá o documento fiscal ou equivalente legal ao CONTRATADO ou solicitará a emissão de carta de correção, quando cabível, interrompendo-se o prazo de pagamento até que este providencie as medidas saneadoras ou comprove a correção dos dados contestados pelo BNDES.  Parágrafo Décimo Primeiro Além de outras hipóteses previstas em lei ou no Contrato, o BNDES poderá descontar, do montante expresso no documento fiscal ou equivalente legal, os valores referentes a multas, indenizações apuradas em processo administrativo, bem como qualquer obrigação que decorra do descumprimento da legislação pelo CONTRATADO. Parágrafo Décimo Segundo Caso o BNDES não efetue o pagamento na forma prevista nesta Cláusula, em decorrência de fato não atribuível ao CONTRATADO, aos valores devidos serão acrescidos juros de mora de 0,5% (meio por cento) ao mês, pro rata tempore, calculados desde o dia do vencimento até a data da efetiva liquidação. Parágrafo Décimo Terceiro Fica assegurado ao BNDES o direito de deduzir do pagamento devido ao CONTRATADO, por força deste Contrato ou de outro contrato mantido com o BNDES, o valor correspondente aos pagamentos efetuados a maior ou em duplicidade.').
+contract_clause(contrato_ocs_011_2023, clausula_oitava_equilibrio_economico_financeiro_contrato, 'CLÁUSULA OITAVA– EQUILÍBRIO ECONÔMICO-FINANCEIRO DO CONTRATO', 'O BNDES e o CONTRATADO têm direito ao equilíbrio econômico-financeiro do Contrato, em consonância com o inciso XXI, do artigo 37, da Constituição Federal, a ser realizado mediante reajuste ou revisão de preços. Parágrafo Primeiro O reajuste de preços, na forma prevista na legislação, poderá ser requerido pelo CONTRATADO a cada período de 12 (doze) meses, sendo o primeiro contado do dia 06/01/2023, data de apresentação da proposta (Anexo II deste Contrato), e os seguintes, do fato gerador anterior, adotando-se para tanto a aplicação do Índice de Custo de Tecnologia da Informação - ICTI acumulados, sobre o preço referido na Cláusula de Preço deste Instrumento. Parágrafo Segundo A revisão de preços poderá ser realizada por iniciativa do BNDES ou mediante solicitação do CONTRATADO, quando ocorrer fato imprevisível ou previsível, porém, de consequências incalculáveis, retardador ou impeditivo da execução do Contrato, ou ainda em caso de força maior, caso fortuito ou fato do príncipe, configurando álea econômica extraordinária e extracontratual, que onere ou desonere as obrigações pactuadas no presente Instrumento, sendo, porém, vedada nas hipóteses em que o risco seja alocado ao CONTRATADO nos termos da Cláusula de Matriz de Riscos, respeitando-se o seguinte: I. o CONTRATADO deverá formular ao BNDES requerimento para a revisão do Contrato, comprovando a ocorrência do fato gerador;II. a comprovação será realizada por meio de documentos, tais como, atos normativos que criem ou alterem tributos, lista de preço de fabricantes, notas fiscais de aquisição de matérias-primas, de transporte de mercadorias, alusivas à época da elaboração da proposta ou do último reajuste e do momento do pedido de revisão; e III. com o requerimento, o CONTRATADO deverá apresentar planilhas de custos unitários, comparativas entre a data da formulação da proposta ou do último reajuste e o momento do pedido de revisão, contemplando os custos unitários envolvidos e evidenciando o quanto o aumento de preços ocorrido repercute no valor pactuado. Parágrafo Terceiro Independentemente de solicitação, o BNDES poderá convocar o CONTRATADO para negociar a redução dos preços, mantendo o mesmo objeto contratado, na quantidade e nas especificações indicadas na proposta, em virtude da redução dos preços de mercado, ou de itens que compõem o custo, cabendo ao CONTRATADO apresentar as informações solicitadas pelo BNDES.  Parágrafo Quarto O CONTRATADO deverá solicitar o reajuste e/ou a revisão de preços até o encerramento do Contrato, hipótese em que os efeitos financeiros serão concedidos de modo retroativo a partir do fato gerador, observando-se, ainda, que: I. caso o fato gerador do reajuste e/ou da revisão de preços ou a divulgação do índice de reajuste ocorra com antecedência inferior a 60 (sessenta) dias do encerramento do Contrato, o CONTRATADO terá o prazo de 60 (sessenta) dias, a contar do fato gerador ou da data de divulgação do índice, para solicitar o reajuste e/ou a revisão de preços; II. caso a divulgação do índice de reajuste ocorra após o encerramento do Contrato, o CONTRATADO terá o prazo de 60 (sessenta) dias, a contar da data de divulgação do índice, para solicitar o reajuste de preços; III. o BNDES deverá analisar o pedido de reajuste e/ou revisão de preços em até 60 (sessenta) dias, contados da solicitação e da entrega pelo CONTRATADO dos comprovantes de variação dos custos, ficando este prazo suspenso, a critério do BNDES, enquanto o CONTRATADO não apresentar a documentação solicitada para a comprovação da variação de custos; e IV. caso o CONTRATADO não solicite o reajuste e/ou revisão de preços nos prazos fixados acima, operar-se-á a renúncia a eventual direito ao reajuste e/ou à revisão.').
+contract_clause(contrato_ocs_011_2023, clausula_nona_matriz_riscos, 'CLÁUSULA NONA– MATRIZ DE RISCOS', 'O BNDES e o CONTRATADO, tendo como premissa a obtenção do melhor custo contratual mediante a alocação do risco à parte com maior capacidade para geri-lo e absorvê-lo, identificam os riscos decorrentes da relação contratual e, sem prejuízo de outras previsões contratuais, estabelecem os respectivos responsáveis na Matriz de Riscos constante do Anexo III deste Contrato.  Parágrafo Primeiro O reajuste de preço aludido na Matriz de Riscos deve respeitar o disposto na\nCláusula de Equilíbrio Econômico-Financeiro deste Contrato. Parágrafo Segundo É vedada a celebração de aditivos decorrentes de eventos supervenientes alocados, na Matriz de Riscos, como de responsabilidade do CONTRATADO.').
+contract_clause(contrato_ocs_011_2023, clausula_decima_obrigações_contratado, 'CLÁUSULA DÉCIMA – OBRIGAÇÕES DO CONTRATADO', 'Além de outras obrigações estabelecidas neste Instrumento, em seus anexos ou nas leis vigentes, particularmente na Lei nº 13.303/2016, ou que entrarem em vigor, constituem obrigações do CONTRATADO: I. manter durante a vigência deste Contrato todas as condições de habilitação e a ausência de impedimentos exigidas quando da contratação, comprovando-as sempre que solicitado pelo BNDES; II. comunicar a imposição de penalidade que acarrete o impedimento de contratar com o BNDES, bem como a eventual perda dos pressupostos para a licitação; III. reparar, corrigir, remover, reconstruir ou substituir, às suas expensas, no total ou em parte, o objeto do Contrato em que se verificarem vícios, defeitos ou incorreções decorrentes da execução; IV. reparar todos os danos e prejuízos causados ao BNDES ou a terceiros, não restando excluída ou reduzida esta responsabilidade pela presença de fiscalização ou pelo acompanhamento da execução por parte do Gestor do Contrato; V. pagar todos os encargos e tributos, que incidam ou venham a incidir, direta ou indiretamente, sobre o objeto deste Contrato, podendo o BNDES, a qualquer momento, exigir do CONTRATADO a comprovação de sua regularidade;VI. assumir a responsabilidade integral por quaisquer ônus que venham a ser impostos ao BNDES em virtude de documento fiscal que seja emitido em desacordo com a legislação aplicável;VII. providenciar, perante a Receita Federal do Brasil - RFB, comprovando ao BNDES, sua exclusão obrigatória do Simples Nacional, no prazo estipulado pelo artigo 30 da Lei Complementar nº 123/2006, se o CONTRATADO, quando optante: a) extrapolar o limite de receita bruta anual previsto no artigo 3º da Lei Complementar nº 123/2006, ao longo da vigência deste Contrato; ou b) enquadrar-se em alguma das situações previstas no artigo 17 da Lei Complementar nº 123/2006; VIII. permitir vistorias e acompanhamento da execução do objeto pelo Gestor do Contrato; IX. obedecer às instruções e aos procedimentos, estabelecidos pelo BNDES, para a adequada execução do Contrato; X. designar 01 (um) preposto como responsável pelo Contrato firmado com o BNDES, para participar de eventuais reuniões e ser o interlocutor do CONTRATADO, zelando pelo fiel cumprimento das obrigações previstas neste Instrumento; XI. apresentar, em até 10 (dez) dias úteis após a convocação, a Declaração de Informações para Fornecimento - DIF, adequadamente preenchida, sob pena de instauração de procedimento punitivo para aplicação de penalidade, e de retenção tributária, pelo BNDES, nos casos previstos em lei, da alíquota que entender adequada; a) as informações inseridas na Declaração de Informações para Fornecimento – DIF não deverão divergir das constantes do documento fiscal ou equivalente legal; XII. garantir que o objeto do Contrato não infringe quaisquer direitos autorais, patentes ou registros, inclusive marcas, know-how ou trade-secrets, sendo responsável pelos prejuízos, inclusive honorários de advogado, custas e despesas decorrentes de qualquer medida ou processo judicial ou administrativo iniciado em face do BNDES, por acusação da espécie, podendo o CONTRATADO ser instado a intervir no processo;  XIII.  responsabilizar-se pelo cumprimento das normas de segurança das dependências do BNDES por parte dos profissionais alocados na execução dos serviços, quanto ao porte de identificação e à utilização dos acessos indicados pelo BNDES;').
+contract_clause(contrato_ocs_011_2023, clausula_decima_primeira_conduta_etica_contratado_bndes, 'CLÁUSULA DÉCIMA PRIMEIRA – CONDUTA ÉTICA DO CONTRATADO E DO BNDES', 'O CONTRATADO e o BNDES comprometem-se a manter a integridade nas relações público-privadas, agindo de boa-fé e de acordo com os princípios da moralidade administrativa e da impessoalidade, além de pautar sua conduta por preceitos éticos e, em especial, por sua responsabilidade socioambiental. Parágrafo Primeiro Em atendimento ao disposto no caput desta Cláusula, o CONTRATADO obriga-se, inclusive, a: I. não oferecer, prometer, dar, autorizar, solicitar ou aceitar, direta ou indiretamente, qualquer vantagem indevida, seja pecuniária ou de outra natureza, consistente em fraude, ato de corrupção ou qualquer outra violação de dever legal, relacionada com este Contrato, bem como a tomar todas as medidas ao seu alcance para impedir administradores, empregados, agentes, representantes, fornecedores, contratados ou subcontratados, seus ou de suas controladas, de fazê-lo; II. impedir o favorecimento ou a participação de empregado ou dirigente do Sistema BNDES (BNDES e suas subsidiárias) na execução do objeto do presente Contrato; III. providenciar para que não sejam alocados, na execução dos serviços, familiares de dirigente ou empregado do Sistema BNDES, considerando-se familiar o cônjuge, o companheiro ou o parente em linha reta ou colateral, por consanguinidade ou afinidade, até o terceiro grau; IV. observar a Política para Transações com Partes Relacionadas e o Código de Ética do Sistema BNDES vigentes ao tempo da contratação, bem como a Política Corporativa Anticorrupção do Sistema BNDES, assegurando-se de que seus representantes, administradores e todos os profissionais envolvidos na execução do objeto pautem seu comportamento e sua atuação pelos princípios neles constantes; e V. adotar, na execução dos serviços, boas práticas de sustentabilidade ambiental, de otimização de recursos, de redução de desperdícios e de redução da poluição. Parágrafo Segundo O BNDES recomenda, ao CONTRATADO, considerar em suas práticas de gestão a implantação de programa de integridade estruturado, voltado à prevenção, detecção e remediação da ocorrência de fraudes e atos de corrupção. Parágrafo Terceiro Verificada uma das situações mencionadas nos incisos II e III do Parágrafo Primeiro desta Cláusula, compete ao CONTRATADO afastar imediatamente da execução do Contrato os agentes que impliquem a ocorrência dos impedimentos e favorecimentos aludidos, além de comunicar tal fato ao BNDES, sem prejuízo de apuração de sua responsabilidade, caso tenha agido de má-fé. Parágrafo Quarto O CONTRATADO declara ter conhecimento do Código de Ética do Sistema BNDES, bem como da Política Corporativa Anticorrupção do Sistema BNDES, que poderão ser consultados por intermédio do sítio eletrônico www.bndes.gov.br ou requisitados ao Gestor do Contrato. Parágrafo Quinto Eventuais irregularidades ou descumprimentos das normas internas do BNDES ou da legislação vigente podem ser denunciados à Ouvidoria por qualquer cidadão através dos seguintes canais: página na internet (www.bndes.gov.br/ouvidoria); correio (Caixa Postal 15054, CEP 20031-120, Rio de Janeiro – RJ); e telefone (0800 702 6307).').
+contract_clause(contrato_ocs_011_2023, clausula_decima_segunda_sigilo_informacoes, 'CLÁUSULA DÉCIMA SEGUNDA – SIGILO DAS INFORMAÇÕES', 'Cabe ao CONTRATADO cumprir as seguintes regras de sigilo e assegurar a aceitação e adesão às mesmas por profissionais que integrem ou venham a integrar a sua equipe na prestação do objeto deste Contrato, as quais perdurarão, inclusive, após a cessação do vínculo contratual e da prestação dos serviços: I. cumprir as diretrizes e normas da Política Corporativa de Segurança da Informação do BNDES, necessárias para assegurar a integridade e o sigilo das informações;  II. não acessar informações sigilosas do BNDES, salvo quando previamente autorizado por escrito; III. sempre que tiver acesso às informações mencionadas no inciso anterior: a) manter sigilo dessas informações, não podendo copiá-las, reproduzi-las, retê-las ou praticar qualquer outra forma de uso que não seja imprescindível para a adequada prestação do objeto deste Contrato; b) limitar o acesso às informações aos profissionais envolvidos na prestação dos serviços objeto deste Contrato, os quais deverão estar cientes da natureza sigilosa das informações e das obrigações e responsabilidades decorrentes do uso dessas informações; e c) informar imediatamente ao BNDES qualquer violação das regras de sigilo ora estabelecidas que tenha ocorrido por sua ação ou omissão, independentemente da existência de dolo, bem como dos profissionais envolvidos, adotando todas as orientações do BNDES para remediar a violação; IV. entregar ao BNDES, ao término da vigência deste Contrato, todo e qualquer material de propriedade deste, inclusive notas pessoais envolvendo matéria sigilosa e registro de documentos de qualquer natureza que tenham sido criados, usados ou mantidos sob seu controle ou posse, assumindo o compromisso de não utilizar qualquer informação sigilosa a que teve acesso no âmbito deste Contrato;  V. apresentar, antes do início da prestação dos serviços, Termos de Confidencialidade, conforme minuta constante do Anexo V (Minuta de Termo de Confidencialidade para Profissionais) deste Contrato, assinados pelos profissionais que acessarão informações sigilosas, devendo referida obrigação ser também cumprida por ocasião de substituição desses profissionais; e VI. observar o disposto no Termo de Confidencialidade assinado por seu Representante Legal constante do Anexo IV (Termo de Confidencialidade para Representante Legal) deste Contrato.').
+contract_clause(contrato_ocs_011_2023, clausula_decima_terceira_acesso_protecao_dados_pessoais, 'CLÁUSULA DÉCIMA TERCEIRA – ACESSO E PROTEÇÃO DE DADOS PESSOAIS', 'As partes assumem o compromisso de proteger os direitos fundamentais de liberdade e de privacidade, relativos ao tratamento de dados pessoais, nos meios físicos e digitais, devendo, para tanto, adotar medidas corretas de segurança sob o aspecto técnico, jurídico e administrativo, e observar que:   I. Eventual tratamento de dados em razão do presente Contrato deverá ser realizado conforme os parâmetros previstos na legislação, especialmente na Lei n° 13.709/2018 – Lei Geral de Proteção de Dados - LGPD, dentro de propósitos legítimos, específicos, explícitos e informados ao titular;  II. O tratamento será limitado às atividades necessárias ao atingimento das finalidades contratuais e, caso seja necessário, ao cumprimento de suas obrigações legais ou regulatórias, sejam de ordem principal ou acessória, observando-se que, em caso de necessidade de coleta de dados pessoais, esta será realizada mediante prévia aprovação do BNDES, responsabilizando-se o CONTRATADO por obter o consentimento dos titulares, salvo nos casos em que a legislação dispense tal medida; III. O CONTRATADO deverá seguir as instruções recebidas do BNDES em relação ao tratamento de dados pessoais; IV. O CONTRATADO se responsabilizará como “Controlador de dados” no caso do tratamento de dados para o cumprimento de suas obrigações legais ou regulatórias, devendo obedecer aos parâmetros previstos na legislação; V. Os dados coletados somente poderão ser utilizados pelas partes, seus representantes, empregados e prestadores de serviços diretamente alocados na execução contratual, sendo que, em hipótese alguma, poderão ser compartilhados ou utilizados para outros fins, sem a prévia autorização do BNDES, ou caso haja alguma ordem judicial, observando-se as medidas legalmente previstas para tanto; VI. O CONTRATADO deve manter a confidencialidade dos dados pessoais obtidos em razão do presente contrato, devendo adotar as medidas técnicas e administrativas adequadas e necessárias, visando assegurar a proteção dos dados, nos termos do artigo 46 da LGPD, de modo a garantir um nível apropriado de segurança e a prevenção e mitigação de eventuais riscos; VII. Os dados deverão ser armazenados de maneira segura pelo CONTRATADO, que utilizará recursos de segurança da informação e tecnologia adequados, inclusive quanto a mecanismos de detecção e prevenção de ataques cibernéticos e incidentes de segurança da informação.  VIII. O CONTRATADO dará conhecimento formal para seus empregados e/ou prestadores de serviço acerca das disposições previstas nesta Cláusula e na Cláusula de Sigilo das Informações, responsabilizando-se por eventual uso indevido dos dados pessoais, bem como por quaisquer falhas nos sistemas por ela empregados para o tratamento dos dados. IX. O BNDES possui direito de regresso em face do CONTRATADO em razão de eventuais danos causados por este em decorrência do descumprimento das responsabilidades e obrigações previstas no âmbito deste contrato e da Lei Geral de Proteção de Dados Pessoais; X. O CONTRATADO deverá disponibilizar ao titular do dado um canal ou sistema em que seja garantida consulta facilitada e gratuita sobre a forma, a duração do tratamento e a integralidade de seus dados pessoais. XI. O CONTRATADO deverá informar imediatamente ao BNDES todas as solicitações recebidas em razão do exercício dos direitos pelo titular dos dados relacionados a este Contrato, seguindo as orientações fixadas pelo BNDES e pela legislação em vigor para o adequado endereçamento das demandas. XII. O CONTRATADO deverá manter registro de todas as operações de tratamento de dados pessoais que realizar no âmbito do Contrato disponibilizando, sempre que solicitado pelo BNDES, as informações necessárias à produção do Relatório de Impacto de Dados Pessoais, disposto no artigo 5º, XVII, da Lei Geral de Proteção de Dados Pessoais. XIII. Qualquer incidente que implique em violação ou risco de violação ou vazamento de dados pessoais deverá ser prontamente comunicado ao BNDES, informando-se também todas as providências adotadas e os dados pessoais eventualmente afetados, cabendo ao CONTRATADO disponibilizar as informações e documentos solicitados e colaborar com qualquer investigação ou auditoria que venha a ser realizada. XIV. Ao final da vigência do Contrato, o CONTRATADO deverá eliminar de sua base de informações todo e qualquer dado pessoal que tenha tido acesso em razão da execução do objeto contratado, salvo quando tenha que manter a informação para o cumprimento de obrigação legal. Parágrafo Primeiro  As Partes reconhecem que, se durante a execução do Contrato armazenarem, coletarem, tratarem ou de qualquer outra forma processarem dados pessoais, no sentido dado pela legislação vigente aplicável, o BNDES será considerado “Controlador de Dados”, e o CONTRATADO “Operador” ou “Processador de Dados”, salvo nas situações expressas em contrário nesse Contrato. Contudo, caso o CONTRATADOdescumpra as obrigações prevista na legislação de proteção de dados ou as instruções do BNDES, será equiparado a “Controlador de Dados”, inclusive para fins de sua responsabilização por eventuais danos causados. Parágrafo Segundo Caso o CONTRATADO disponibilize dados de terceiros, além das obrigações no caputdesta Cláusula, deve se responsabilizar por eventuais danos que o BNDES venha a sofrer em decorrência de uso indevido de dados pessoais por parte do CONTRATADO, sempre que ficar comprovado que houve falha de segurança técnica e administrativa, descumprimento de regras previstas na legislação de proteção à privacidade e dados pessoais, e das orientações do BNDES, sem prejuízo das penalidades deste contrato. Parágrafo Terceiro A transferência internacional de dados deve se dar em caráter excepcional e na estrita observância da legislação, especialmente, dos artigos 33 a 36 da Lei n° 13.709/2018 e nos normativos do Banco Central do Brasil relativos ao processamento e armazenamento de dados das instituições financeiras, e dependerá de autorização prévia do BNDES ao CONTRATADO.  Parágrafo Quarto A assinatura deste Contrato importa na manifestação de inequívoco consentimento do titular, seja ele pessoa física direta ou indiretamente relacionada ao CONTRATADO, inclusive sócios, representantes legais, empregados, contratados e/ou terceirizados, quando for o caso, dos dados pessoais que tenham se tornados públicos como condição para participação na licitação e para contratação, para tratamento pelo BNDES, na forma da Lei nº 13.709/2018. Poderão ser solicitados pelo BNDES dados pessoais adicionais a fim de viabilizar o cumprimento de obrigação legal. Parágrafo Quinto Os representantes legais signatários do presente autorizam a divulgação dos dados pessoais expressamente contidos nos documentos decorrentes do procedimento de licitação, tais como nome, CPF, e-mail, telefone e cargo, para fins de publicidade das contratações administrativas no site institucional do BNDES e em cumprimento à Lei nº 12.527/ 2011 (Lei de Acesso à Informação). Parágrafo Sexto As partes comprometem-se a coletar o consentimento, quando necessário, conforme previsto na Lei no 13.709/2018 (Lei Geral de Proteção de Dados - LGPD), bem como informar os titulares dos dados pessoais mencionados no presente instrumento, para as finalidades descritas no parágrafo acima.').
+contract_clause(contrato_ocs_011_2023, clausula_decima_quarta_obrigacoes_bndes, 'CLÁUSULA DÉCIMA QUARTA – OBRIGAÇÕES DO BNDES', 'Além de outras obrigações estipuladas neste Instrumento, em seus anexos ou nas leis vigentes, particularmente na Lei nº 13.303/2016, ou que entrarem em vigor, constituem obrigações do BNDES: I. realizar os pagamentos devidos ao CONTRATADO, nas condições estabelecidas neste Contrato; II. designar, como Gestor do Contrato, Eduardo Carneiro da Cunha, que atualmente exerce a função de coordenador de serviços da ATI/DESET/GINF, a quem caberá o acompanhamento, a fiscalização e a avaliação da execução dos serviços, bem como a liquidação da despesa e o atestado de cumprimento das obrigações assumidas; III. designar, como substituto do Gestor do Contrato, para atuar em sua eventual ausência;  IV. alterar, quando conveniente, o Gestor do Contrato e/ou o seu substituto, por outro profissional, mediante comunicação escrita ao CONTRATADO;V. designar o Fiscal do Contrato que auxiliará o Gestor do Contrato no acompanhamento, na fiscalização e na avaliação da execução do objeto;VI.  fornecer ao CONTRATADO, quando solicitado ao Gestor do Contrato, acesso ao Código de Ética do Sistema BNDES, da Política Corporativa Anticorrupção do Sistema BNDES e da Política Corporativa de Segurança da Informação do BNDES;VII. colocar à disposição do CONTRATADO todas as informações necessárias à perfeita execução dos serviços objeto deste Contrato; e VIII. comunicar ao CONTRATADO, por escrito:  a) quaisquer instruções ou procedimentos sobre assuntos relacionados ao Contrato; b) a abertura de procedimento administrativo para a apuração de condutas irregulares do CONTRATADO, concedendo-lhe prazo para defesa; e c) a aplicação de eventual penalidade, nos termos deste Contrato.').
+contract_clause(contrato_ocs_011_2023, clausula_decima_quinta_equidade_genero_valorizacao_diversidade, 'CLÁUSULA DÉCIMA QUINTA – EQUIDADE DE GÊNERO E VALORIZAÇÃO DA DIVERSIDADE O CONTRATADO deverá comprovar, sempre que solicitado pelo BNDES, a inexistência de decisão administrativa final sancionadora, exarada por autoridade ou órgão competente, em razão da prática de atos, pelo próprio CONTRATADO ou dirigentes, administradores ou sócios majoritários, que importem em discriminação de raça ou gênero, trabalho infantil ou trabalho escravo, e de sentença condenatória transitada em julgado, proferida em decorrência dos referidos atos, e, se for o caso, de outros que caracterizem assédio moral ou sexual e importem em crime contra o meio ambiente.   Parágrafo Primeiro Na hipótese de ter havido decisão administrativa e/ou sentença condenatória, nos termos referidos no caput desta Cláusula, a execução do objeto contratual poderá ser suspensa pelo BNDES até a comprovação do cumprimento da reparação imposta ou da reabilitação do CONTRATADO ou de seus dirigentes, conforme o caso. Parágrafo Segundo A comprovação a que se refere o caput desta Cláusula será realizada por meio de declaração, sem prejuízo da verificação do sistema informativo interno do BNDES – Sistema de Gerenciamento do Cadastro de Entidades (N02), acerca da inexistência de sanção em face do CONTRATADO e/ou de seus dirigentes, administradores ou sócios majoritários que impeça a contratação.', 'O CONTRATADO deverá comprovar, sempre que solicitado pelo BNDES, a inexistência de decisão administrativa final sancionadora, exarada por autoridade ou órgão competente, em razão da prática de atos, pelo próprio CONTRATADO ou dirigentes, administradores ou sócios majoritários, que importem em discriminação de raça ou gênero, trabalho infantil ou trabalho escravo, e de sentença condenatória transitada em julgado, proferida em decorrência dos referidos atos, e, se for o caso, de outros que caracterizem assédio moral ou sexual e importem em crime contra o meio ambiente.   Parágrafo Primeiro Na hipótese de ter havido decisão administrativa e/ou sentença condenatória, nos termos referidos no caput desta Cláusula, a execução do objeto contratual poderá ser suspensa pelo BNDES até a comprovação do cumprimento da reparação imposta ou da reabilitação do CONTRATADO ou de seus dirigentes, conforme o caso. Parágrafo Segundo A comprovação a que se refere o caput desta Cláusula será realizada por meio de declaração, sem prejuízo da verificação do sistema informativo interno do BNDES – Sistema de Gerenciamento do Cadastro de Entidades (N02), acerca da inexistência de sanção em face do CONTRATADO e/ou de seus dirigentes, administradores ou sócios majoritários que impeça a contratação.').
+contract_clause(contrato_ocs_011_2023, clausula_decima_sexta_cessao_contrato_credito_sucessao_subcontratacao, 'CLÁUSULA DÉCIMA SEXTA – CESSÃO DE CONTRATO OU DE CRÉDITO, SUCESSÃO CONTRATUAL E SUBCONTRATAÇÃO  É vedada a cessão deste Contrato, total ou parcialmente, ou de qualquer crédito dele decorrente, bem como a emissão, por parte do CONTRATADO, de qualquer título de crédito em razão do mesmo. Parágrafo Primeiro É admitida a sucessão contratual nas hipóteses em que o CONTRATADO realizar as operações societárias de fusão, cisão ou incorporação, condicionada aos seguintes requisitos: I. aquiescência prévia do BNDES, que analisará eventuais riscos ou prejuízos decorrentes de tal alteração contratual; e II. manutenção de todas as condições contratuais e requisitos de habilitação originais. Parágrafo Segundo Caso ocorra a sucessão contratual admitida no Parágrafo anterior, o sucessor assumirá integralmente a posição do sucedido, passando a ser responsável pela execução do presente Contrato, fazendo jus, por conseguinte, ao recebimento dos créditos dele decorrentes. Parágrafo Terceiro É vedada a subcontratação para a execução do objeto deste Contrato.', 'É vedada a cessão deste Contrato, total ou parcialmente, ou de qualquer crédito dele decorrente, bem como a emissão, por parte do CONTRATADO, de qualquer título de crédito em razão do mesmo. Parágrafo Primeiro É admitida a sucessão contratual nas hipóteses em que o CONTRATADO realizar as operações societárias de fusão, cisão ou incorporação, condicionada aos seguintes requisitos: I. aquiescência prévia do BNDES, que analisará eventuais riscos ou prejuízos decorrentes de tal alteração contratual; e II. manutenção de todas as condições contratuais e requisitos de habilitação originais. Parágrafo Segundo Caso ocorra a sucessão contratual admitida no Parágrafo anterior, o sucessor assumirá integralmente a posição do sucedido, passando a ser responsável pela execução do presente Contrato, fazendo jus, por conseguinte, ao recebimento dos créditos dele decorrentes. Parágrafo Terceiro É vedada a subcontratação para a execução do objeto deste Contrato.').
+contract_clause(contrato_ocs_011_2023, clausula_decima_setima_penalidades, 'CLÁUSULA DÉCIMA SÉTIMA – PENALIDADES Em caso de inexecução total ou parcial do Contrato, inclusive de descumprimento de exigência expressamente formulada pelo BNDES ou de inobservância de qualquer obrigação legal, bem como em caso de mora, sem motivo justificado, o CONTRATADO ficará sujeito às seguintes penalidades: I. advertência; II. multa, de acordo com o Anexo I (Termo de Referência); e III. suspensão temporária de participação em licitação e impedimento de contratar com o BNDES, por prazo não superior a 2 (dois) anos, apurado de acordo com a gravidade da infração. Parágrafo PrimeiroAs penalidades serão aplicadas observadas as normas do Regulamento de Licitações e Contratos do SISTEMA BNDES.  Parágrafo Segundo Contra a decisão de aplicação de penalidade, o CONTRATADO poderá requerer a reconsideração para a decisão de advertência, ou interpor o recurso cabível para as demais penalidades, na forma e no prazo previstos no Regulamento de Licitações e Contratos do SISTEMA BNDES. Parágrafo Terceiro A imposição de penalidade prevista nesta Cláusula não impede a extinção do Contratopelo BNDES, nos termos da legislação aplicável e da Cláusula de Extinção do Contrato.  Parágrafo Quarto  A multa poderá ser aplicada juntamente com as demais penalidades. Parágrafo Quinto  A multa aplicada ao CONTRATADO e os prejuízos causados ao BNDES serão deduzidos de quaisquer créditos a ele devidos, ressalvada a possibilidade de cobrança judicial da diferença eventualmente não coberta pelos mencionados créditos. Parágrafo Sexto  No caso de atos lesivos à Administração Pública, nacional ou estrangeira, observar-se-ão os termos da Lei nº 12.846/2013. Parágrafo Sétimo A celebração de Termo de Ajustamento de Conduta prevista no Regulamento de Licitações e Contratos do Sistema BNDES não importa em renúncia às penalidades prevista neste Contrato e no Anexo I (Termo de Referência). Parágrafo Oitavo A sanção prevista no inciso III desta Cláusula também poderá ser aplicada às sociedades ou profissionais que: I. tenham sofrido condenação definitiva por praticarem, por meios dolosos, fraude fiscal no recolhimento de quaisquer tributos; II. tenham praticado atos ilícitos visando frustrar os objetivos da licitação; III. demonstrem não possuir idoneidade para contratar com o BNDES em virtude de atos ilícitos praticados.', 'Em caso de inexecução total ou parcial do Contrato, inclusive de descumprimento de exigência expressamente formulada pelo BNDES ou de inobservância de qualquer obrigação legal, bem como em caso de mora, sem motivo justificado, o CONTRATADO ficará sujeito às seguintes penalidades: I. advertência; II. multa, de acordo com o Anexo I (Termo de Referência); e III. suspensão temporária de participação em licitação e impedimento de contratar com o BNDES, por prazo não superior a 2 (dois) anos, apurado de acordo com a gravidade da infração. Parágrafo PrimeiroAs penalidades serão aplicadas observadas as normas do Regulamento de Licitações e Contratos do SISTEMA BNDES.  Parágrafo Segundo Contra a decisão de aplicação de penalidade, o CONTRATADO poderá requerer a reconsideração para a decisão de advertência, ou interpor o recurso cabível para as demais penalidades, na forma e no prazo previstos no Regulamento de Licitações e Contratos do SISTEMA BNDES. Parágrafo Terceiro A imposição de penalidade prevista nesta Cláusula não impede a extinção do Contratopelo BNDES, nos termos da legislação aplicável e da Cláusula de Extinção do Contrato.  Parágrafo Quarto  A multa poderá ser aplicada juntamente com as demais penalidades. Parágrafo Quinto  A multa aplicada ao CONTRATADO e os prejuízos causados ao BNDES serão deduzidos de quaisquer créditos a ele devidos, ressalvada a possibilidade de cobrança judicial da diferença eventualmente não coberta pelos mencionados créditos. Parágrafo Sexto  No caso de atos lesivos à Administração Pública, nacional ou estrangeira, observar-se-ão os termos da Lei nº 12.846/2013. Parágrafo Sétimo A celebração de Termo de Ajustamento de Conduta prevista no Regulamento de Licitações e Contratos do Sistema BNDES não importa em renúncia às penalidades prevista neste Contrato e no Anexo I (Termo de Referência). Parágrafo Oitavo A sanção prevista no inciso III desta Cláusula também poderá ser aplicada às sociedades ou profissionais que: I. tenham sofrido condenação definitiva por praticarem, por meios dolosos, fraude fiscal no recolhimento de quaisquer tributos; II. tenham praticado atos ilícitos visando frustrar os objetivos da licitação; III. demonstrem não possuir idoneidade para contratar com o BNDES em virtude de atos ilícitos praticados.').
+contract_clause(contrato_ocs_011_2023, clausula_decima_oitava_alteracoes_contratuais, 'CLÁUSULA DÉCIMA OITAVA – ALTERAÇÕES CONTRATUAIS  O presente Contrato poderá ser alterado, por acordo entre as partes, nas hipóteses disciplinadas no art. 81 da Lei nº 13.303/2016, entre outras legal ou contratualmente previstas, observando-se que:  I. as alterações devem preservar o equilíbrio econômico-financeiro do Contrato; e II. é vedada a modificação contratual que desnature o objeto da contratação ou afete as condições essenciais previstas no Termo de Referência (Anexo I deste Contrato). Parágrafo Primeiro Em atenção aos princípios que regem as relações contratuais, nas hipóteses em que for imprescindível a alteração deste Contrato para viabilizar sua plena execução, conforme demonstrado em processo administrativo, não caberá a recusa das partes à respectiva formalização, salvo em caso de justo motivo, devidamente comprovado pela parte que o alegar. Parágrafo Segundo       A parte que, injustificadamente, se recusar a promover a alteração contratual indicada no Parágrafo anterior, deverá responder pelos danos eventualmente causados, sem prejuízo das demais consequências previstas neste Instrumento e na legislação vigente.    Parágrafo Terceiro As alterações contratuais serão formalizadas mediante instrumento aditivo, ressalvadas as hipóteses legais que admitem a alteração por apostilamento, os ajustes necessários à eventual correção de erros materiais ou à alteração de dados acessórios do Contrato e alterações de preços decorrentes decorrente de reajuste, repactuação ou revisão de preços causada por alterações na legislação tributária, que poderão ser celebrados por meio epistolar.', 'O presente Contrato poderá ser alterado, por acordo entre as partes, nas hipóteses disciplinadas no art. 81 da Lei nº 13.303/2016, entre outras legal ou contratualmente previstas, observando-se que:  I. as alterações devem preservar o equilíbrio econômico-financeiro do Contrato; e II. é vedada a modificação contratual que desnature o objeto da contratação ou afete as condições essenciais previstas no Termo de Referência (Anexo I deste Contrato). Parágrafo Primeiro Em atenção aos princípios que regem as relações contratuais, nas hipóteses em que for imprescindível a alteração deste Contrato para viabilizar sua plena execução, conforme demonstrado em processo administrativo, não caberá a recusa das partes à respectiva formalização, salvo em caso de justo motivo, devidamente comprovado pela parte que o alegar. Parágrafo Segundo       A parte que, injustificadamente, se recusar a promover a alteração contratual indicada no Parágrafo anterior, deverá responder pelos danos eventualmente causados, sem prejuízo das demais consequências previstas neste Instrumento e na legislação vigente.    Parágrafo Terceiro As alterações contratuais serão formalizadas mediante instrumento aditivo, ressalvadas as hipóteses legais que admitem a alteração por apostilamento, os ajustes necessários à eventual correção de erros materiais ou à alteração de dados acessórios do Contrato e alterações de preços decorrentes decorrente de reajuste, repactuação ou revisão de preços causada por alterações na legislação tributária, que poderão ser celebrados por meio epistolar.').
+contract_clause(contrato_ocs_011_2023, clausula_decima_nona_extincao_contrato, 'CLÁUSULA DÉCIMA NONA – EXTINÇÃO DO CONTRATOO presente Contrato poderá ser extinto de acordo com as hipóteses previstas na legislação, e ainda: I. Consensualmente, formalizada em autorização escrita e fundamentada do BNDES, mediante aviso prévio por escrito, com antecedência mínima de 90 (noventa) dias ou de prazo menor a ser negociado pelas partes à época da rescisão; II. em razão do inadimplemento total ou parcial de qualquer de suas obrigações, cabendo à parte inocente notificar a outra por escrito, assinalando-lhe prazo razoável para o cumprimento das obrigações, quando o mesmo não for previamente fixado neste instrumento ou em seus anexos; III. na ausência de liberação, por parte do BNDES, de área, local ou objeto necessário para a sua execução, nos prazos contratuais; IV. em virtude da suspensão da execução do Contrato, por ordem escrita do BNDES, por prazo superior a 120 (cento e vinte) dias ou ainda por repetidas suspensões que totalizem o mesmo prazo;  V. quando for decretada a falência do CONTRATADO; VI. caso o CONTRATADO perca uma das condições de habilitação exigidas quando da contratação; VII. na hipótese de descumprimento do previsto na Cláusula de Cessão de Contrato ou de Crédito, Sucessão Contratual e Subcontratação; VIII. caso o CONTRATADO seja declarada inidônea pela União, por Estado ou pelo Distrito Federal;  IX. em função da suspensão do direito de o CONTRATADO licitar ou contratar com o BNDES; X. na hipótese de caracterização de ato lesivo à Administração Pública, nos termos da Lei nº 12.846/2013, cometido pelo CONTRATADO no processo de contratação ou por ocasião da execução contratual; XI. em razão da dissolução do CONTRATADO;  XII. quando da ocorrência de caso fortuito ou de força maior, regularmente comprovado, impeditivo da execução do Contrato. Parágrafo Primeiro Caracteriza inadimplemento das obrigações de pagamento pecuniário do presente Contrato, a mora superior a 90 (noventa) dias. Parágrafo Segundo Os casos de extinção contratual convencionados no caput desta Cláusula deverão ser precedidos de notificação escrita à outra parte do Contrato, e de oportunidade de defesa, dispensada a necessidade de interpelação judicial.', 'O presente Contrato poderá ser extinto de acordo com as hipóteses previstas na legislação, e ainda: I. Consensualmente, formalizada em autorização escrita e fundamentada do BNDES, mediante aviso prévio por escrito, com antecedência mínima de 90 (noventa) dias ou de prazo menor a ser negociado pelas partes à época da rescisão; II. em razão do inadimplemento total ou parcial de qualquer de suas obrigações, cabendo à parte inocente notificar a outra por escrito, assinalando-lhe prazo razoável para o cumprimento das obrigações, quando o mesmo não for previamente fixado neste instrumento ou em seus anexos; III. na ausência de liberação, por parte do BNDES, de área, local ou objeto necessário para a sua execução, nos prazos contratuais; IV. em virtude da suspensão da execução do Contrato, por ordem escrita do BNDES, por prazo superior a 120 (cento e vinte) dias ou ainda por repetidas suspensões que totalizem o mesmo prazo;  V. quando for decretada a falência do CONTRATADO; VI. caso o CONTRATADO perca uma das condições de habilitação exigidas quando da contratação; VII. na hipótese de descumprimento do previsto na Cláusula de Cessão de Contrato ou de Crédito, Sucessão Contratual e Subcontratação; VIII. caso o CONTRATADO seja declarada inidônea pela União, por Estado ou pelo Distrito Federal;  IX. em função da suspensão do direito de o CONTRATADO licitar ou contratar com o BNDES; X. na hipótese de caracterização de ato lesivo à Administração Pública, nos termos da Lei nº 12.846/2013, cometido pelo CONTRATADO no processo de contratação ou por ocasião da execução contratual; XI. em razão da dissolução do CONTRATADO;  XII. quando da ocorrência de caso fortuito ou de força maior, regularmente comprovado, impeditivo da execução do Contrato. Parágrafo Primeiro Caracteriza inadimplemento das obrigações de pagamento pecuniário do presente Contrato, a mora superior a 90 (noventa) dias. Parágrafo Segundo Os casos de extinção contratual convencionados no caput desta Cláusula deverão ser precedidos de notificação escrita à outra parte do Contrato, e de oportunidade de defesa, dispensada a necessidade de interpelação judicial.').
+contract_clause(contrato_ocs_011_2023, clausula_vigesima_disposicoes_finais, 'CLÁUSULA VIGÉSIMA – DISPOSIÇÕES FINAIS Este Contrato representa todo o acordo entre as partes com relação ao objeto nele previsto. Parágrafo Primeiro Integram o presente Contrato: Anexo I - Termo de Referência do Pregão Eletrônico nº 47/2022 - BNDES Anexo II - Proposta Anexo III - Matriz de Risco Anexo IV - Termo de Confidencialidade para Representante Legal Anexo V - Minuta de Termo de Confidencialidade para Profissionais Parágrafo Segundo A omissão ou tolerância quanto à exigência do estrito cumprimento das obrigações contratuais ou ao exercício de prerrogativa decorrente deste Contrato não constituirá renúncia ou novação nem impedirá as partes de exercerem os seus direitos a qualquer tempo.', 'Este Contrato representa todo o acordo entre as partes com relação ao objeto nele previsto. Parágrafo Primeiro Integram o presente Contrato: Anexo I - Termo de Referência do Pregão Eletrônico nº 47/2022 - BNDES Anexo II - Proposta Anexo III - Matriz de Risco Anexo IV - Termo de Confidencialidade para Representante Legal Anexo V - Minuta de Termo de Confidencialidade para Profissionais Parágrafo Segundo A omissão ou tolerância quanto à exigência do estrito cumprimento das obrigações contratuais ou ao exercício de prerrogativa decorrente deste Contrato não constituirá renúncia ou novação nem impedirá as partes de exercerem os seus direitos a qualquer tempo.').
+contract_clause(contrato_ocs_011_2023, clausula_vigesima_primeira_foro, 'CLÁUSULA VIGÉSIMA PRIMEIRA – FORO  É competente o foro da cidade do Rio de Janeiro para solucionar eventuais litígios decorrentes deste Contrato, afastado qualquer outro, por mais privilegiado que seja. As partes consideram, para todos os efeitos, a data da última assinatura digital como a data de formalização jurídica deste instrumento. As folhas deste contrato foram conferidas por Necesio Antonio Krapp Tavares, advogado do BNDES, por autorização do representante legal que o assina. _____________________________________________________________________ BANCO NACIONAL DE DESENVOLVIMENTO ECONÔMICO E SOCIAL – BNDES _____________________________________________________________________ MULTITECNOLOGIA SERVICOS DE INFORMATICA LTDA ME      Testemunhas:  _______________________________               _______________________________', 'É competente o foro da cidade do Rio de Janeiro para solucionar eventuais litígios decorrentes deste Contrato, afastado qualquer outro, por mais privilegiado que seja. As partes consideram, para todos os efeitos, a data da última assinatura digital como a data de formalização jurídica deste instrumento. As folhas deste contrato foram conferidas por Necesio Antonio Krapp Tavares, advogado do BNDES, por autorização do representante legal que o assina. _____________________________________________________________________ BANCO NACIONAL DE DESENVOLVIMENTO ECONÔMICO E SOCIAL – BNDES _____________________________________________________________________ MULTITECNOLOGIA SERVICOS DE INFORMATICA LTDA ME      Testemunhas:  _______________________________               _______________________________').
+
+% ===== END =====
+
+
+% ========================================================================
+% 3) SEMANTIC ONBOARDING — ESPECIFICACAO TECNICA (ET), OCS 011/2023
+% ABox documental do mesmo contrato; enriquecimento pela ET.
+% Ground facts, no DM2 criteria or classification. No assertion of performance.
+% Numbering: 1-based DOCX body paragraphs, tables and rows, not pages.
+% General applies to contracted BIG-IP support and demand-based mentoring;
+% conditions are retained, none means no additional trigger, not execution.
+% Tender-only proposals, qualification and blank templates are raw source text,
+% not contractor facts. Ticket priority and procurement risk are not cyber criticality.
+% Contract refers to TR Annex I; supplied ET is titled Annex II. Association by
+% user identification and matching scope; annex hierarchy not independently verified.
+% Source provenance supports contracted scope, not actual access or incidents.
+:- discontiguous clause_of/2, contract_clause/4, legal_relation_instance/4, action_type/1, action_label/2.
+:- discontiguous et_provenance/3, et_clause_scope/2, et_legal_relation/6, et_action_target/3, et_specification/5.
+et_document(et_ocs_011_2023,'ET_ocs_011_2023.docx','493837e097d6856371f5638533b7f7534e6a778c431f97c8dda44652558f0c71').
+et_document_title(et_ocs_011_2023,'ANEXO II – ESPECIFICAÇÕES TÉCNICAS').
+et_document_for_contract(et_ocs_011_2023,contrato_ocs_011_2023).
+et_document_origin(et_ocs_011_2023,user_supplied_technical_specification).
+et_document_link(et_ocs_011_2023,contrato_ocs_011_2023,clausula_primeira_objeto).
+et_document_link(et_ocs_011_2023,contrato_ocs_011_2023,clausula_terceira_local_prazo_condicoes_execucao_objeto).
+et_source_contract_sha256(contrato_ocs_011_2023,'f61655e636c496f42ab047ab73ff51d49468b35d883084b2e2b40b13b88d1904').
+et_applicability_basis(contrato_ocs_011_2023,general,'Objeto da cláusula primeira coincide com o objeto da ET: suporte técnico F5 BIG-IP e mentoria sob demanda.').
+
+% 001 | ET - Objeto e unidades funcionais | DOCX paragraphs 4
+clause_of(et_ocs011_2023_001,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_001,'ET - Objeto e unidades funcionais','Contratação dos serviços de suporte técnico para o software Big-IP, do fabricante F5, modelo virtual appliance, em conjunto com a prestação do serviço de mentoria para atualização tecnológica da equipe do BNDES, sob demanda, pelo período de 30 (trinta) meses, de acordo com as especificações constantes deste documento.').
+et_provenance(et_ocs011_2023_001,et_ocs_011_2023,paragraphs([4])).
+et_clause_scope(et_ocs011_2023_001,general).
+et_legal_relation(et_ocs011_2023_001,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,provide_technical_support,none,general).
+et_action_target(et_ocs011_2023_001,provide_technical_support,customer_big_ip_virtual_appliances).
+legal_relation_instance(et_ocs011_2023_001,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,provide_technical_support).
+
+% 002 | ET - Objeto e unidades funcionais | DOCX paragraphs 4,103,104,108
+clause_of(et_ocs011_2023_002,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_002,'ET - Objeto e unidades funcionais','Contratação dos serviços de suporte técnico para o software Big-IP, do fabricante F5, modelo virtual appliance, em conjunto com a prestação do serviço de mentoria para atualização tecnológica da equipe do BNDES, sob demanda, pelo período de 30 (trinta) meses, de acordo com as especificações constantes deste documento.\nCom objetivo de garantir o correto e eficiente uso dos novos recursos e funcionalidades da solução acrescentados a cada atualização de versão, como, por exemplo, na implantação da funcionalidade WAF, constitui parte integrante do objeto destas especificações o serviço de mentoria.\nO objetivo do serviço de mentoria é manter atualizados os profissionais e colaboradores do BNDES, que atuam no suporte à solução, quanto aos procedimentos de instalação, atualização, configuração e operação das funcionalidades da solução F5 utilizada no BNDES, assim como quanto aos procedimentos de resolução de problemas.\nO BNDES poderá demandar até 3 (três) pacotes de execução do serviço de mentoria ao longo da vigência do contrato. Cada demanda do serviço de mentoria, pacote, terá carga horária de 21 (vinte e uma) horas, sendo até 7 (sete) horas por dia, podendo ser utilizadas em dias alternados ou apenas, de forma parcial, em um período do dia (manhã ou tarde), a critério do BNDES.').
+et_provenance(et_ocs011_2023_002,et_ocs_011_2023,paragraphs([4,103,104,108])).
+et_clause_scope(et_ocs011_2023_002,general).
+et_legal_relation(et_ocs011_2023_002,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,provide_mentoring,upon_customer_mentoring_request,general).
+et_action_target(et_ocs011_2023_002,provide_mentoring,customer_technical_staff).
+
+% 003 | ET - Objeto e unidades funcionais | DOCX paragraphs 8,65
+clause_of(et_ocs011_2023_003,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_003,'ET - Objeto e unidades funcionais','O BNDES possui seu datacenter principal e alternativo no Rio de Janeiro, onde deverão ser prestados os serviços objeto desta especificação técnica, conforme tabela abaixo.\nO serviço de suporte técnico abrangerá todos os softwares e componentes acessórios e deverá ser prestado nas instalações do BNDES, especificadas no item 2, com prazos e tempo de resolução de acordo com as tabelas do item 9.').
+et_provenance(et_ocs011_2023_003,et_ocs_011_2023,paragraphs([8,65])).
+et_clause_scope(et_ocs011_2023_003,general).
+action_type(provide_services_at_customer_datacenters).
+action_label(provide_services_at_customer_datacenters,'Provide services at customer datacenters').
+et_legal_relation(et_ocs011_2023_003,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,provide_services_at_customer_datacenters,none,general).
+et_action_target(et_ocs011_2023_003,provide_services_at_customer_datacenters,customer_datacenters).
+legal_relation_instance(et_ocs011_2023_003,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,provide_services_at_customer_datacenters).
+
+% 004 | ET - Objeto e unidades funcionais | DOCX paragraphs 11
+clause_of(et_ocs011_2023_004,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_004,'ET - Objeto e unidades funcionais','Os virtual appliances que compõem a solução F5 Big-IP poderão ser utilizados em quaisquer servidores de uso do BNDES, localizados em qualquer um dos seus datacenters (Principal e Alternativo). Durante a vigência do CONTRATO o BNDES poderá mover os virtual appliances entre as suas unidades sem prejuízo aos serviços prestados pela CONTRATADA.').
+et_provenance(et_ocs011_2023_004,et_ocs_011_2023,paragraphs([11])).
+et_clause_scope(et_ocs011_2023_004,general).
+action_type(maintain_support_after_customer_appliance_relocation).
+action_label(maintain_support_after_customer_appliance_relocation,'Maintain support after customer appliance relocation').
+et_legal_relation(et_ocs011_2023_004,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,maintain_support_after_customer_appliance_relocation,if_customer_relocates_appliances,general).
+et_action_target(et_ocs011_2023_004,maintain_support_after_customer_appliance_relocation,customer_big_ip_virtual_appliances).
+
+% 005 | ET - Objeto e unidades funcionais | DOCX paragraphs 12
+clause_of(et_ocs011_2023_005,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_005,'ET - Objeto e unidades funcionais','Em relação ao datacenter alternativo (B), poderá haver alteração de endereço dentro do município do Rio de Janeiro na vigência do CONTRATO, devendo ser mantidas as obrigações da CONTRATADA listadas nestas especificações técnicas, sem custos adicionais para o BNDES.').
+et_provenance(et_ocs011_2023_005,et_ocs_011_2023,paragraphs([12])).
+et_clause_scope(et_ocs011_2023_005,general).
+action_type(maintain_obligations_without_extra_cost_after_datacenter_address_change).
+action_label(maintain_obligations_without_extra_cost_after_datacenter_address_change,'Maintain obligations without extra cost after datacenter address change').
+et_legal_relation(et_ocs011_2023_005,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,maintain_obligations_without_extra_cost_after_datacenter_address_change,if_alternate_datacenter_address_changes_within_municipality,general).
+et_action_target(et_ocs011_2023_005,maintain_obligations_without_extra_cost_after_datacenter_address_change,customer_alternate_datacenter).
+
+% 006 | ET - Condições gerais | DOCX paragraphs 15
+clause_of(et_ocs011_2023_006,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_006,'ET - Condições gerais','O BNDES manterá o direito de uso perpétuo de todos os softwares integrantes da solução existente no BNDES, com todas as funcionalidades e versões disponíveis,  quando do término do CONTRATO, mesmo aquelas às quais tenha direito de instalação, mas que ainda não estejam efetivamente instaladas na infraestrutura do BNDES quando do encerramento do CONTRATO.').
+et_provenance(et_ocs011_2023_006,et_ocs_011_2023,paragraphs([15])).
+et_clause_scope(et_ocs011_2023_006,general).
+action_type(retain_perpetual_software_usage_rights).
+action_label(retain_perpetual_software_usage_rights,'Retain perpetual software usage rights').
+et_legal_relation(et_ocs011_2023_006,right_to_action,banco_nacional_de_desenvolvimento_economico_e_social_bndes,retain_perpetual_software_usage_rights,at_contract_end,general).
+et_action_target(et_ocs011_2023_006,retain_perpetual_software_usage_rights,customer_big_ip_software).
+
+% 007 | ET - Condições gerais | DOCX paragraphs 17
+clause_of(et_ocs011_2023_007,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_007,'ET - Condições gerais','Deverão ser fornecidos todos os ajustes em licenças, softwares e opcionais necessários para a manutenção das funcionalidades disponíveis e do correto funcionamento dos virtual appliances, bem como para suas atualizações de versões, conforme permitido dentro do licenciamento vigente.').
+et_provenance(et_ocs011_2023_007,et_ocs_011_2023,paragraphs([17])).
+et_clause_scope(et_ocs011_2023_007,general).
+action_type(supply_necessary_license_and_software_adjustments).
+action_label(supply_necessary_license_and_software_adjustments,'Supply necessary license and software adjustments').
+et_legal_relation(et_ocs011_2023_007,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,supply_necessary_license_and_software_adjustments,within_existing_license_scope,general).
+et_action_target(et_ocs011_2023_007,supply_necessary_license_and_software_adjustments,customer_big_ip_virtual_appliances).
+
+% 008 | ET - Condições gerais | DOCX paragraphs 24
+clause_of(et_ocs011_2023_008,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_008,'ET - Condições gerais','A CONTRATADA deve garantir a contratação, junto ao fabricante, da extensão dos serviços de suporte técnico à solução do BNDES até a data limite de 31/07/2025, data que corresponde ao EoTS (End of Technical Support) da última versão do software a que o BNDES possui direito de atualização (V16.x).').
+et_provenance(et_ocs011_2023_008,et_ocs_011_2023,paragraphs([24])).
+et_clause_scope(et_ocs011_2023_008,general).
+action_type(contract_manufacturer_support_extension).
+action_label(contract_manufacturer_support_extension,'Contract manufacturer support extension').
+et_legal_relation(et_ocs011_2023_008,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,contract_manufacturer_support_extension,none,general).
+et_action_target(et_ocs011_2023_008,contract_manufacturer_support_extension,manufacturer_support).
+legal_relation_instance(et_ocs011_2023_008,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,contract_manufacturer_support_extension).
+
+% 009 | ET - Suporte técnico e atualização | DOCX paragraphs 64,65
+clause_of(et_ocs011_2023_009,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_009,'ET - Suporte técnico e atualização','O serviço de suporte técnico deverá iniciar-se a partir de 20/01/2023, ou da data de assinatura do Contrato, o que ocorrer por último, devendo ser prestado por um período de 30 (trinta) meses.\nO serviço de suporte técnico abrangerá todos os softwares e componentes acessórios e deverá ser prestado nas instalações do BNDES, especificadas no item 2, com prazos e tempo de resolução de acordo com as tabelas do item 9.').
+et_provenance(et_ocs011_2023_009,et_ocs_011_2023,paragraphs([64,65])).
+et_clause_scope(et_ocs011_2023_009,general).
+action_type(provide_support_for_all_software_and_accessories).
+action_label(provide_support_for_all_software_and_accessories,'Provide support for all software and accessories').
+et_legal_relation(et_ocs011_2023_009,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,provide_support_for_all_software_and_accessories,none,general).
+et_action_target(et_ocs011_2023_009,provide_support_for_all_software_and_accessories,customer_big_ip_virtual_appliances).
+legal_relation_instance(et_ocs011_2023_009,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,provide_support_for_all_software_and_accessories).
+
+% 010 | ET - Objeto e unidades funcionais | DOCX paragraphs 8,65,66,69,70,89
+clause_of(et_ocs011_2023_010,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_010,'ET - Objeto e unidades funcionais','O BNDES possui seu datacenter principal e alternativo no Rio de Janeiro, onde deverão ser prestados os serviços objeto desta especificação técnica, conforme tabela abaixo.\nO serviço de suporte técnico abrangerá todos os softwares e componentes acessórios e deverá ser prestado nas instalações do BNDES, especificadas no item 2, com prazos e tempo de resolução de acordo com as tabelas do item 9.\nExcepcionalmente, a critério do BNDES, poderá ser permitido o atendimento remoto.\nO serviço de suporte técnico deverá estar disponível 24 (vinte e quatro) horas por dia, todos os dias da semana, inclusive feriados, e englobará todos os recursos e procedimentos necessários para que qualquer virtual appliance afetado retorne ao seu estado normal de operação.\nA CONTRATADA arcará com todas as despesas com seus técnicos.\nA CONTRATADA deverá designar um profissional responsável pelo acompanhamento dos chamados abertos pelo BNDES. Caberá a este profissional supervisionar os técnicos da CONTRATADA responsáveis pelo atendimento dos chamados abertos pelo BNDES. Este profissional será o contato oficial do BNDES com a CONTRATADA para assuntos relativos aos serviços de suporte técnico.').
+et_provenance(et_ocs011_2023_010,et_ocs_011_2023,paragraphs([8,65,66,69,70,89])).
+et_clause_scope(et_ocs011_2023_010,general).
+action_type(make_technician_available_for_on_site_support).
+action_label(make_technician_available_for_on_site_support,'Make technician available for on site support').
+et_legal_relation(et_ocs011_2023_010,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,make_technician_available_for_on_site_support,none,general).
+et_action_target(et_ocs011_2023_010,make_technician_available_for_on_site_support,bndes_facilities).
+legal_relation_instance(et_ocs011_2023_010,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,make_technician_available_for_on_site_support).
+
+% 011 | ET - Suporte técnico e atualização | DOCX paragraphs 65,66
+clause_of(et_ocs011_2023_011,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_011,'ET - Suporte técnico e atualização','O serviço de suporte técnico abrangerá todos os softwares e componentes acessórios e deverá ser prestado nas instalações do BNDES, especificadas no item 2, com prazos e tempo de resolução de acordo com as tabelas do item 9.\nExcepcionalmente, a critério do BNDES, poderá ser permitido o atendimento remoto.').
+et_provenance(et_ocs011_2023_011,et_ocs_011_2023,paragraphs([65,66])).
+et_clause_scope(et_ocs011_2023_011,general).
+action_type(perform_remote_technical_support).
+action_label(perform_remote_technical_support,'Perform remote technical support').
+et_legal_relation(et_ocs011_2023_011,permission_to_act,multitecnologia_servicos_de_informatica_ltda_me,perform_remote_technical_support,if_bndes_exceptionally_authorizes_remote_support,general).
+et_action_target(et_ocs011_2023_011,perform_remote_technical_support,customer_big_ip_virtual_appliances).
+
+% 012 | ET - Suporte técnico e atualização | DOCX paragraphs 67
+clause_of(et_ocs011_2023_012,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_012,'ET - Suporte técnico e atualização','A CONTRATADA deverá disponibilizar, número telefônico e endereço de correio eletrônico (e-mail) para acionamento do serviço de suporte técnico, que deverá estar disponível 24 (vinte e quatro) horas por dia, 7 (sete) dias por semana, inclusive feriados.').
+et_provenance(et_ocs011_2023_012,et_ocs_011_2023,paragraphs([67])).
+et_clause_scope(et_ocs011_2023_012,general).
+action_type(provide_phone_and_email_support_channels_24x7).
+action_label(provide_phone_and_email_support_channels_24x7,'Provide phone and email support channels 24x7').
+et_legal_relation(et_ocs011_2023_012,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,provide_phone_and_email_support_channels_24x7,none,general).
+et_action_target(et_ocs011_2023_012,provide_phone_and_email_support_channels_24x7,technical_support_channels).
+legal_relation_instance(et_ocs011_2023_012,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,provide_phone_and_email_support_channels_24x7).
+
+% 013 | ET - Suporte técnico e atualização | DOCX paragraphs 69
+clause_of(et_ocs011_2023_013,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_013,'ET - Suporte técnico e atualização','O serviço de suporte técnico deverá estar disponível 24 (vinte e quatro) horas por dia, todos os dias da semana, inclusive feriados, e englobará todos os recursos e procedimentos necessários para que qualquer virtual appliance afetado retorne ao seu estado normal de operação.').
+et_provenance(et_ocs011_2023_013,et_ocs_011_2023,paragraphs([69])).
+et_clause_scope(et_ocs011_2023_013,general).
+action_type(provide_technical_assistance_24x7).
+action_label(provide_technical_assistance_24x7,'Provide technical assistance 24x7').
+et_legal_relation(et_ocs011_2023_013,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,provide_technical_assistance_24x7,none,general).
+et_action_target(et_ocs011_2023_013,provide_technical_assistance_24x7,customer_big_ip_virtual_appliances).
+legal_relation_instance(et_ocs011_2023_013,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,provide_technical_assistance_24x7).
+
+% 014 | ET - Suporte técnico e atualização | DOCX paragraphs 70
+clause_of(et_ocs011_2023_014,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_014,'ET - Suporte técnico e atualização','A CONTRATADA arcará com todas as despesas com seus técnicos.').
+et_provenance(et_ocs011_2023_014,et_ocs_011_2023,paragraphs([70])).
+et_clause_scope(et_ocs011_2023_014,general).
+action_type(cover_technician_expenses).
+action_label(cover_technician_expenses,'Cover technician expenses').
+et_legal_relation(et_ocs011_2023_014,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,cover_technician_expenses,none,general).
+et_action_target(et_ocs011_2023_014,cover_technician_expenses,technical_staff).
+legal_relation_instance(et_ocs011_2023_014,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,cover_technician_expenses).
+
+% 015 | ET - Suporte técnico e atualização | DOCX paragraphs 69,71,73
+clause_of(et_ocs011_2023_015,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_015,'ET - Suporte técnico e atualização','O serviço de suporte técnico deverá estar disponível 24 (vinte e quatro) horas por dia, todos os dias da semana, inclusive feriados, e englobará todos os recursos e procedimentos necessários para que qualquer virtual appliance afetado retorne ao seu estado normal de operação.\nO serviço de suporte técnico envolverá a execução das seguintes atividades, necessárias para garantir a operação contínua da solução:\nResolver quaisquer problemas que limitem ou impeçam o funcionamento;').
+et_provenance(et_ocs011_2023_015,et_ocs_011_2023,paragraphs([69,71,73])).
+et_clause_scope(et_ocs011_2023_015,general).
+action_type(restore_affected_virtual_appliance_normal_operation).
+action_label(restore_affected_virtual_appliance_normal_operation,'Restore affected virtual appliance normal operation').
+et_legal_relation(et_ocs011_2023_015,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,restore_affected_virtual_appliance_normal_operation,if_appliance_affected,general).
+et_action_target(et_ocs011_2023_015,restore_affected_virtual_appliance_normal_operation,customer_big_ip_virtual_appliances).
+
+% 016 | ET - Suporte técnico e atualização | DOCX paragraphs 71,72
+clause_of(et_ocs011_2023_016,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_016,'ET - Suporte técnico e atualização','O serviço de suporte técnico envolverá a execução das seguintes atividades, necessárias para garantir a operação contínua da solução:\nComunicar ao BNDES a descoberta de problemas, bugs, ou limitações em qualquer componente da solução;').
+et_provenance(et_ocs011_2023_016,et_ocs_011_2023,paragraphs([71,72])).
+et_clause_scope(et_ocs011_2023_016,general).
+action_type(communicate_discovered_problems_and_bugs).
+action_label(communicate_discovered_problems_and_bugs,'Communicate discovered problems and bugs').
+et_legal_relation(et_ocs011_2023_016,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,communicate_discovered_problems_and_bugs,if_problem_bug_or_limitation_discovered,general).
+et_action_target(et_ocs011_2023_016,communicate_discovered_problems_and_bugs,customer_big_ip_virtual_appliances).
+
+% 017 | ET - Suporte técnico e atualização | DOCX paragraphs 71,73
+clause_of(et_ocs011_2023_017,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_017,'ET - Suporte técnico e atualização','O serviço de suporte técnico envolverá a execução das seguintes atividades, necessárias para garantir a operação contínua da solução:\nResolver quaisquer problemas que limitem ou impeçam o funcionamento;').
+et_provenance(et_ocs011_2023_017,et_ocs_011_2023,paragraphs([71,73])).
+et_clause_scope(et_ocs011_2023_017,general).
+action_type(resolve_problems_limiting_or_preventing_operation).
+action_label(resolve_problems_limiting_or_preventing_operation,'Resolve problems limiting or preventing operation').
+et_legal_relation(et_ocs011_2023_017,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,resolve_problems_limiting_or_preventing_operation,if_operational_problem,general).
+et_action_target(et_ocs011_2023_017,resolve_problems_limiting_or_preventing_operation,customer_big_ip_virtual_appliances).
+
+% 018 | ET - Suporte técnico e atualização | DOCX paragraphs 71,74
+clause_of(et_ocs011_2023_018,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_018,'ET - Suporte técnico e atualização','O serviço de suporte técnico envolverá a execução das seguintes atividades, necessárias para garantir a operação contínua da solução:\nOrientar e acompanhar a execução de procedimentos de instalação, reinstalação e atualização de software do item ofertado;').
+et_provenance(et_ocs011_2023_018,et_ocs_011_2023,paragraphs([71,74])).
+et_clause_scope(et_ocs011_2023_018,general).
+action_type(guide_and_accompany_software_installation_reinstallation_and_update).
+action_label(guide_and_accompany_software_installation_reinstallation_and_update,'Guide and accompany software installation reinstallation and update').
+et_legal_relation(et_ocs011_2023_018,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,guide_and_accompany_software_installation_reinstallation_and_update,none,general).
+et_action_target(et_ocs011_2023_018,guide_and_accompany_software_installation_reinstallation_and_update,customer_big_ip_software).
+legal_relation_instance(et_ocs011_2023_018,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,guide_and_accompany_software_installation_reinstallation_and_update).
+
+% 019 | ET - Suporte técnico e atualização | DOCX paragraphs 71,75
+clause_of(et_ocs011_2023_019,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_019,'ET - Suporte técnico e atualização','O serviço de suporte técnico envolverá a execução das seguintes atividades, necessárias para garantir a operação contínua da solução:\nRealizar as rotinas de manutenção preventiva e corretiva dos virtual appliances da solução;').
+et_provenance(et_ocs011_2023_019,et_ocs_011_2023,paragraphs([71,75])).
+et_clause_scope(et_ocs011_2023_019,general).
+action_type(perform_preventive_and_corrective_maintenance).
+action_label(perform_preventive_and_corrective_maintenance,'Perform preventive and corrective maintenance').
+et_legal_relation(et_ocs011_2023_019,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,perform_preventive_and_corrective_maintenance,none,general).
+et_action_target(et_ocs011_2023_019,perform_preventive_and_corrective_maintenance,customer_big_ip_virtual_appliances).
+legal_relation_instance(et_ocs011_2023_019,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,perform_preventive_and_corrective_maintenance).
+
+% 020 | ET - Suporte técnico e atualização | DOCX paragraphs 71,76
+clause_of(et_ocs011_2023_020,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_020,'ET - Suporte técnico e atualização','O serviço de suporte técnico envolverá a execução das seguintes atividades, necessárias para garantir a operação contínua da solução:\nAtualização de todas as novas versões ou releases dos virtual appliances, incluindo a obtenção das novas versões junto ao fabricante e sua instalação no ambiente do BNDES. Deve ser possível a atualização para as versões autorizadas pelo licenciamento atual do BNDES, bem como a aplicação de correções (patches) e Hot Fixes dos softwares e firmwares dos virtual appliances, nas instalações do BNDES.').
+et_provenance(et_ocs011_2023_020,et_ocs_011_2023,paragraphs([71,76])).
+et_clause_scope(et_ocs011_2023_020,general).
+action_type(obtain_and_install_virtual_appliance_releases).
+action_label(obtain_and_install_virtual_appliance_releases,'Obtain and install virtual appliance releases').
+et_legal_relation(et_ocs011_2023_020,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,obtain_and_install_virtual_appliance_releases,within_customer_license_scope,general).
+et_action_target(et_ocs011_2023_020,obtain_and_install_virtual_appliance_releases,customer_big_ip_virtual_appliances).
+
+% 021 | ET - Suporte técnico e atualização | DOCX paragraphs 71,76
+clause_of(et_ocs011_2023_021,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_021,'ET - Suporte técnico e atualização','O serviço de suporte técnico envolverá a execução das seguintes atividades, necessárias para garantir a operação contínua da solução:\nAtualização de todas as novas versões ou releases dos virtual appliances, incluindo a obtenção das novas versões junto ao fabricante e sua instalação no ambiente do BNDES. Deve ser possível a atualização para as versões autorizadas pelo licenciamento atual do BNDES, bem como a aplicação de correções (patches) e Hot Fixes dos softwares e firmwares dos virtual appliances, nas instalações do BNDES.').
+et_provenance(et_ocs011_2023_021,et_ocs_011_2023,paragraphs([71,76])).
+et_clause_scope(et_ocs011_2023_021,general).
+action_type(apply_virtual_appliance_software_and_firmware_patches_and_hotfixes).
+action_label(apply_virtual_appliance_software_and_firmware_patches_and_hotfixes,'Apply virtual appliance software and firmware patches and hotfixes').
+et_legal_relation(et_ocs011_2023_021,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,apply_virtual_appliance_software_and_firmware_patches_and_hotfixes,within_customer_license_scope,general).
+et_action_target(et_ocs011_2023_021,apply_virtual_appliance_software_and_firmware_patches_and_hotfixes,customer_big_ip_virtual_appliances).
+
+% 022 | ET - Suporte técnico e atualização | DOCX paragraphs 71,77
+clause_of(et_ocs011_2023_022,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_022,'ET - Suporte técnico e atualização','O serviço de suporte técnico envolverá a execução das seguintes atividades, necessárias para garantir a operação contínua da solução:\nResolução de dúvidas e fornecimento de esclarecimentos relativos à utilização e configuração das funcionalidades dos virtual appliances;').
+et_provenance(et_ocs011_2023_022,et_ocs_011_2023,paragraphs([71,77])).
+et_clause_scope(et_ocs011_2023_022,general).
+action_type(clarify_appliance_usage_and_configuration).
+action_label(clarify_appliance_usage_and_configuration,'Clarify appliance usage and configuration').
+et_legal_relation(et_ocs011_2023_022,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,clarify_appliance_usage_and_configuration,none,general).
+et_action_target(et_ocs011_2023_022,clarify_appliance_usage_and_configuration,customer_big_ip_virtual_appliances).
+legal_relation_instance(et_ocs011_2023_022,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,clarify_appliance_usage_and_configuration).
+
+% 023 | ET - Suporte técnico e atualização | DOCX paragraphs 71,78
+clause_of(et_ocs011_2023_023,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_023,'ET - Suporte técnico e atualização','O serviço de suporte técnico envolverá a execução das seguintes atividades, necessárias para garantir a operação contínua da solução:\nResolução de problemas relativos ao desempenho dos virtual appliances;').
+et_provenance(et_ocs011_2023_023,et_ocs_011_2023,paragraphs([71,78])).
+et_clause_scope(et_ocs011_2023_023,general).
+action_type(resolve_virtual_appliance_performance_issues).
+action_label(resolve_virtual_appliance_performance_issues,'Resolve virtual appliance performance issues').
+et_legal_relation(et_ocs011_2023_023,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,resolve_virtual_appliance_performance_issues,if_performance_issue,general).
+et_action_target(et_ocs011_2023_023,resolve_virtual_appliance_performance_issues,customer_big_ip_virtual_appliances).
+
+% 024 | ET - Suporte técnico e atualização | DOCX paragraphs 79
+clause_of(et_ocs011_2023_024,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_024,'ET - Suporte técnico e atualização','Sempre que solicitado pelo BNDES, a CONTRATADA deverá emitir laudo técnico, assinado por responsável técnico legalmente reconhecido, apontando as causas do problema e as ações necessárias para a sua solução.').
+et_provenance(et_ocs011_2023_024,et_ocs_011_2023,paragraphs([79])).
+et_clause_scope(et_ocs011_2023_024,general).
+action_type(issue_signed_technical_report_on_problem_causes).
+action_label(issue_signed_technical_report_on_problem_causes,'Issue signed technical report on problem causes').
+et_legal_relation(et_ocs011_2023_024,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,issue_signed_technical_report_on_problem_causes,upon_customer_request,general).
+et_action_target(et_ocs011_2023_024,issue_signed_technical_report_on_problem_causes,support_incident_report).
+
+% 025 | ET - Suporte técnico e atualização | DOCX paragraphs 80
+clause_of(et_ocs011_2023_025,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_025,'ET - Suporte técnico e atualização','A CONTRATADA deverá encaminhar ao BNDES, quando solicitado, as novas versões dos virtual appliances, incluindo seus softwares e firmwares, com a descrição de todas as modificações implementadas pelo fabricante. Deverá ser encaminhado também todo o material necessário à atualização dos virtual appliances e à geração de novas licenças, caso seja necessário gerá-las para a nova versão.').
+et_provenance(et_ocs011_2023_025,et_ocs_011_2023,paragraphs([80])).
+et_clause_scope(et_ocs011_2023_025,general).
+action_type(supply_new_versions_with_change_description_and_update_material).
+action_label(supply_new_versions_with_change_description_and_update_material,'Supply new versions with change description and update material').
+et_legal_relation(et_ocs011_2023_025,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,supply_new_versions_with_change_description_and_update_material,upon_customer_request,general).
+et_action_target(et_ocs011_2023_025,supply_new_versions_with_change_description_and_update_material,customer_big_ip_virtual_appliances).
+
+% 026 | ET - Suporte técnico e atualização | DOCX paragraphs 81
+clause_of(et_ocs011_2023_026,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_026,'ET - Suporte técnico e atualização','A CONTRATADA deverá disponibilizar acesso direto ao sítio web do fabricante da solução para a abertura de chamados, para o acompanhamento de chamados encaminhados para o fabricante e para o download de novas versões, releases e correções dos virtual appliances, durante o prazo de vigência do serviço de suporte técnico.').
+et_provenance(et_ocs011_2023_026,et_ocs_011_2023,paragraphs([81])).
+et_clause_scope(et_ocs011_2023_026,general).
+action_type(provide_direct_access_to_manufacturer_support_portal).
+action_label(provide_direct_access_to_manufacturer_support_portal,'Provide direct access to manufacturer support portal').
+et_legal_relation(et_ocs011_2023_026,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,provide_direct_access_to_manufacturer_support_portal,none,general).
+et_action_target(et_ocs011_2023_026,provide_direct_access_to_manufacturer_support_portal,manufacturer_support_portal).
+legal_relation_instance(et_ocs011_2023_026,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,provide_direct_access_to_manufacturer_support_portal).
+
+% 027 | ET - Suporte técnico e atualização | DOCX paragraphs 82,83,84,85,86,87,88
+clause_of(et_ocs011_2023_027,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_027,'ET - Suporte técnico e atualização','Ao final de cada atendimento resultante de abertura de chamado por parte do BNDES, a CONTRATADA deverá emitir laudo técnico, se solicitado pelo BNDES, contendo, no mínimo:\nNúmero do chamado;\nData e hora do chamado;\nData e hora do início e do término do atendimento;\nIdentificação do defeito;\nIdentificação unívoca do virtual appliance (componente que apresentou problema);\nRelação detalhada das providências adotadas, de forma a ser possível reproduzir o procedimento.').
+et_provenance(et_ocs011_2023_027,et_ocs_011_2023,paragraphs([82,83,84,85,86,87,88])).
+et_clause_scope(et_ocs011_2023_027,general).
+action_type(issue_detailed_support_service_report).
+action_label(issue_detailed_support_service_report,'Issue detailed support service report').
+et_legal_relation(et_ocs011_2023_027,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,issue_detailed_support_service_report,after_ticket_service_if_customer_requests,general).
+et_action_target(et_ocs011_2023_027,issue_detailed_support_service_report,support_ticket_report).
+
+% 028 | ET - Suporte técnico e atualização | DOCX paragraphs 89
+clause_of(et_ocs011_2023_028,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_028,'ET - Suporte técnico e atualização','A CONTRATADA deverá designar um profissional responsável pelo acompanhamento dos chamados abertos pelo BNDES. Caberá a este profissional supervisionar os técnicos da CONTRATADA responsáveis pelo atendimento dos chamados abertos pelo BNDES. Este profissional será o contato oficial do BNDES com a CONTRATADA para assuntos relativos aos serviços de suporte técnico.').
+et_provenance(et_ocs011_2023_028,et_ocs_011_2023,paragraphs([89])).
+et_clause_scope(et_ocs011_2023_028,general).
+action_type(appoint_official_support_contact).
+action_label(appoint_official_support_contact,'Appoint official support contact').
+et_legal_relation(et_ocs011_2023_028,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,appoint_official_support_contact,none,general).
+et_action_target(et_ocs011_2023_028,appoint_official_support_contact,technical_staff).
+legal_relation_instance(et_ocs011_2023_028,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,appoint_official_support_contact).
+
+% 029 | ET - Suporte técnico e atualização | DOCX paragraphs 89
+clause_of(et_ocs011_2023_029,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_029,'ET - Suporte técnico e atualização','A CONTRATADA deverá designar um profissional responsável pelo acompanhamento dos chamados abertos pelo BNDES. Caberá a este profissional supervisionar os técnicos da CONTRATADA responsáveis pelo atendimento dos chamados abertos pelo BNDES. Este profissional será o contato oficial do BNDES com a CONTRATADA para assuntos relativos aos serviços de suporte técnico.').
+et_provenance(et_ocs011_2023_029,et_ocs_011_2023,paragraphs([89])).
+et_clause_scope(et_ocs011_2023_029,general).
+action_type(supervise_support_technicians).
+action_label(supervise_support_technicians,'Supervise support technicians').
+et_legal_relation(et_ocs011_2023_029,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,supervise_support_technicians,none,general).
+et_action_target(et_ocs011_2023_029,supervise_support_technicians,technical_staff).
+legal_relation_instance(et_ocs011_2023_029,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,supervise_support_technicians).
+
+% 030 | ET - Suporte técnico e atualização | DOCX paragraphs 90
+clause_of(et_ocs011_2023_030,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_030,'ET - Suporte técnico e atualização','A finalização de cada atendimento só poderá ser efetuada com anuência formal do responsável técnico do BNDES.').
+et_provenance(et_ocs011_2023_030,et_ocs_011_2023,paragraphs([90])).
+et_clause_scope(et_ocs011_2023_030,general).
+action_type(close_support_service_without_customer_formal_consent).
+action_label(close_support_service_without_customer_formal_consent,'Close support service without customer formal consent').
+et_legal_relation(et_ocs011_2023_030,duty_to_omit,multitecnologia_servicos_de_informatica_ltda_me,close_support_service_without_customer_formal_consent,none,general).
+et_action_target(et_ocs011_2023_030,close_support_service_without_customer_formal_consent,support_tickets).
+legal_relation_instance(et_ocs011_2023_030,duty_to_omit,multitecnologia_servicos_de_informatica_ltda_me,close_support_service_without_customer_formal_consent).
+
+% 031 | ET - Suporte técnico e atualização | DOCX paragraphs 92,93,94,95,96,97,98
+clause_of(et_ocs011_2023_031,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_031,'ET - Suporte técnico e atualização','Todos os chamados abertos como parte desse serviço deverão ser registrados pela CONTRATADA e enviados mensalmente ao BNDES como um relatório em formato de uma planilha eletrônica onde conste no mínimo:\ndata e hora em que ocorreu o problema;\ndata e hora da abertura do chamado;\nclassificação da gravidade do problema;\ndescrição do problema;\ncomponentes afetados (quantidade e descrição);\ndata e hora da resolução do problema (fechamento do chamado).').
+et_provenance(et_ocs011_2023_031,et_ocs_011_2023,paragraphs([92,93,94,95,96,97,98])).
+et_clause_scope(et_ocs011_2023_031,general).
+action_type(record_and_report_support_tickets_monthly).
+action_label(record_and_report_support_tickets_monthly,'Record and report support tickets monthly').
+et_legal_relation(et_ocs011_2023_031,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,record_and_report_support_tickets_monthly,none,general).
+et_action_target(et_ocs011_2023_031,record_and_report_support_tickets_monthly,support_tickets).
+legal_relation_instance(et_ocs011_2023_031,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,record_and_report_support_tickets_monthly).
+
+% 032 | ET - Suporte técnico e atualização | DOCX paragraphs 99
+clause_of(et_ocs011_2023_032,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_032,'ET - Suporte técnico e atualização','Essa planilha será validada pelo BNDES. Caso haja divergências, o BNDES irá notificar a CONTRATADA para retificar a planilha.').
+et_provenance(et_ocs011_2023_032,et_ocs_011_2023,paragraphs([99])).
+et_clause_scope(et_ocs011_2023_032,general).
+action_type(validate_monthly_support_ticket_report).
+action_label(validate_monthly_support_ticket_report,'Validate monthly support ticket report').
+et_legal_relation(et_ocs011_2023_032,duty_to_act,banco_nacional_de_desenvolvimento_economico_e_social_bndes,validate_monthly_support_ticket_report,none,general).
+et_action_target(et_ocs011_2023_032,validate_monthly_support_ticket_report,support_ticket_report).
+legal_relation_instance(et_ocs011_2023_032,duty_to_act,banco_nacional_de_desenvolvimento_economico_e_social_bndes,validate_monthly_support_ticket_report).
+
+% 033 | ET - Suporte técnico e atualização | DOCX paragraphs 99
+clause_of(et_ocs011_2023_033,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_033,'ET - Suporte técnico e atualização','Essa planilha será validada pelo BNDES. Caso haja divergências, o BNDES irá notificar a CONTRATADA para retificar a planilha.').
+et_provenance(et_ocs011_2023_033,et_ocs_011_2023,paragraphs([99])).
+et_clause_scope(et_ocs011_2023_033,general).
+action_type(notify_provider_of_report_discrepancies).
+action_label(notify_provider_of_report_discrepancies,'Notify provider of report discrepancies').
+et_legal_relation(et_ocs011_2023_033,duty_to_act,banco_nacional_de_desenvolvimento_economico_e_social_bndes,notify_provider_of_report_discrepancies,if_report_discrepancies,general).
+et_action_target(et_ocs011_2023_033,notify_provider_of_report_discrepancies,support_ticket_report).
+
+% 034 | ET - Mentoria | DOCX paragraphs 105
+clause_of(et_ocs011_2023_034,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_034,'ET - Mentoria','Os treinamentos oficiais do fabricante deverão ser utilizados como referência para a preparação e execução do serviço de mentoria no BNDES.').
+et_provenance(et_ocs011_2023_034,et_ocs_011_2023,paragraphs([105])).
+et_clause_scope(et_ocs011_2023_034,general).
+action_type(use_manufacturer_training_as_mentoring_reference).
+action_label(use_manufacturer_training_as_mentoring_reference,'Use manufacturer training as mentoring reference').
+et_legal_relation(et_ocs011_2023_034,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,use_manufacturer_training_as_mentoring_reference,upon_customer_mentoring_request,general).
+et_action_target(et_ocs011_2023_034,use_manufacturer_training_as_mentoring_reference,mentoring_service).
+
+% 035 | ET - Mentoria | DOCX paragraphs 106
+clause_of(et_ocs011_2023_035,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_035,'ET - Mentoria','A mentoria deverá considerar a configuração de uso aplicada no BNDES e contemplar a aplicabilidade dos novos recursos, melhoria nas configurações e gaps de conhecimento apontados pela equipe do BNDES.').
+et_provenance(et_ocs011_2023_035,et_ocs_011_2023,paragraphs([106])).
+et_clause_scope(et_ocs011_2023_035,general).
+action_type(tailor_mentoring_to_customer_configuration_and_knowledge_gaps).
+action_label(tailor_mentoring_to_customer_configuration_and_knowledge_gaps,'Tailor mentoring to customer configuration and knowledge gaps').
+et_legal_relation(et_ocs011_2023_035,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,tailor_mentoring_to_customer_configuration_and_knowledge_gaps,upon_customer_mentoring_request,general).
+et_action_target(et_ocs011_2023_035,tailor_mentoring_to_customer_configuration_and_knowledge_gaps,mentoring_service).
+
+% 036 | ET - Mentoria | DOCX paragraphs 107
+clause_of(et_ocs011_2023_036,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_036,'ET - Mentoria','Deverá ser realizada por profissionais devidamente capacitados, sendo que tal capacitação poderá ser comprovada por meio de declarações ou certificações emitidas pelos fabricantes ou por meio de experiência profissional, mediante apresentação de atestados ou referências de mentoria ministradas em outros clientes, que possam ser diligenciadas pelo BNDES. Tais comprovações deverão ser apresentadas quando demandado o serviço.').
+et_provenance(et_ocs011_2023_036,et_ocs_011_2023,paragraphs([107])).
+et_clause_scope(et_ocs011_2023_036,general).
+action_type(use_qualified_mentoring_professionals).
+action_label(use_qualified_mentoring_professionals,'Use qualified mentoring professionals').
+et_legal_relation(et_ocs011_2023_036,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,use_qualified_mentoring_professionals,upon_customer_mentoring_request,general).
+et_action_target(et_ocs011_2023_036,use_qualified_mentoring_professionals,mentoring_service).
+
+% 037 | ET - Mentoria | DOCX paragraphs 107
+clause_of(et_ocs011_2023_037,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_037,'ET - Mentoria','Deverá ser realizada por profissionais devidamente capacitados, sendo que tal capacitação poderá ser comprovada por meio de declarações ou certificações emitidas pelos fabricantes ou por meio de experiência profissional, mediante apresentação de atestados ou referências de mentoria ministradas em outros clientes, que possam ser diligenciadas pelo BNDES. Tais comprovações deverão ser apresentadas quando demandado o serviço.').
+et_provenance(et_ocs011_2023_037,et_ocs_011_2023,paragraphs([107])).
+et_clause_scope(et_ocs011_2023_037,general).
+action_type(present_mentoring_professional_qualification_evidence).
+action_label(present_mentoring_professional_qualification_evidence,'Present mentoring professional qualification evidence').
+et_legal_relation(et_ocs011_2023_037,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,present_mentoring_professional_qualification_evidence,upon_customer_mentoring_request,general).
+et_action_target(et_ocs011_2023_037,present_mentoring_professional_qualification_evidence,mentoring_service).
+
+% 038 | ET - Mentoria | DOCX paragraphs 108
+clause_of(et_ocs011_2023_038,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_038,'ET - Mentoria','O BNDES poderá demandar até 3 (três) pacotes de execução do serviço de mentoria ao longo da vigência do contrato. Cada demanda do serviço de mentoria, pacote, terá carga horária de 21 (vinte e uma) horas, sendo até 7 (sete) horas por dia, podendo ser utilizadas em dias alternados ou apenas, de forma parcial, em um período do dia (manhã ou tarde), a critério do BNDES.').
+et_provenance(et_ocs011_2023_038,et_ocs_011_2023,paragraphs([108])).
+et_clause_scope(et_ocs011_2023_038,general).
+action_type(request_up_to_three_mentoring_packages).
+action_label(request_up_to_three_mentoring_packages,'Request up to three mentoring packages').
+et_legal_relation(et_ocs011_2023_038,right_to_action,banco_nacional_de_desenvolvimento_economico_e_social_bndes,request_up_to_three_mentoring_packages,none,general).
+et_action_target(et_ocs011_2023_038,request_up_to_three_mentoring_packages,mentoring_service).
+legal_relation_instance(et_ocs011_2023_038,right_to_action,banco_nacional_de_desenvolvimento_economico_e_social_bndes,request_up_to_three_mentoring_packages).
+
+% 039 | ET - Mentoria | DOCX paragraphs 109
+clause_of(et_ocs011_2023_039,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_039,'ET - Mentoria','O serviço de mentoria poderá ser realizado no formato a distância caso o BNDES venha autorizar. Nesse caso, a CONTRATADA deverá fornecer o ambiente de aprendizado virtual e entregar ao final da mentoria as gravações das sessões.').
+et_provenance(et_ocs011_2023_039,et_ocs_011_2023,paragraphs([109])).
+et_clause_scope(et_ocs011_2023_039,general).
+action_type(deliver_remote_mentoring).
+action_label(deliver_remote_mentoring,'Deliver remote mentoring').
+et_legal_relation(et_ocs011_2023_039,permission_to_act,multitecnologia_servicos_de_informatica_ltda_me,deliver_remote_mentoring,if_bndes_authorizes,general).
+et_action_target(et_ocs011_2023_039,deliver_remote_mentoring,mentoring_service).
+
+% 040 | ET - Mentoria | DOCX paragraphs 109
+clause_of(et_ocs011_2023_040,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_040,'ET - Mentoria','O serviço de mentoria poderá ser realizado no formato a distância caso o BNDES venha autorizar. Nesse caso, a CONTRATADA deverá fornecer o ambiente de aprendizado virtual e entregar ao final da mentoria as gravações das sessões.').
+et_provenance(et_ocs011_2023_040,et_ocs_011_2023,paragraphs([109])).
+et_clause_scope(et_ocs011_2023_040,general).
+action_type(provide_virtual_learning_environment_and_session_recordings).
+action_label(provide_virtual_learning_environment_and_session_recordings,'Provide virtual learning environment and session recordings').
+et_legal_relation(et_ocs011_2023_040,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,provide_virtual_learning_environment_and_session_recordings,if_remote_mentoring_authorized,general).
+et_action_target(et_ocs011_2023_040,provide_virtual_learning_environment_and_session_recordings,mentoring_service).
+
+% 041 | ET - Mentoria | DOCX paragraphs 110,111
+clause_of(et_ocs011_2023_041,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_041,'ET - Mentoria','A CONTRATADA, a partir do chamado para execução do serviço de mentoria para o BNDES, que deverá conter os tópicos a serem cobertos pelo respectivo serviço, deverá submeter à análise do BNDES, em até 15 (quinze) dias corridos:\nUma proposta de material didático e ementa para a atividade de mentoria considerando o disposto no item 8.2 e subitens.').
+et_provenance(et_ocs011_2023_041,et_ocs_011_2023,paragraphs([110,111])).
+et_clause_scope(et_ocs011_2023_041,general).
+action_type(submit_mentoring_proposal_and_syllabus).
+action_label(submit_mentoring_proposal_and_syllabus,'Submit mentoring proposal and syllabus').
+et_legal_relation(et_ocs011_2023_041,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,submit_mentoring_proposal_and_syllabus,within_days_of_mentoring_request(15),general).
+et_action_target(et_ocs011_2023_041,submit_mentoring_proposal_and_syllabus,mentoring_service).
+
+% 042 | ET - Mentoria | DOCX paragraphs 110,112
+clause_of(et_ocs011_2023_042,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_042,'ET - Mentoria','A CONTRATADA, a partir do chamado para execução do serviço de mentoria para o BNDES, que deverá conter os tópicos a serem cobertos pelo respectivo serviço, deverá submeter à análise do BNDES, em até 15 (quinze) dias corridos:\nUma amostra do material didático em formato eletrônico, compatível com a ementa proposta, que será utilizada na mentoria.').
+et_provenance(et_ocs011_2023_042,et_ocs_011_2023,paragraphs([110,112])).
+et_clause_scope(et_ocs011_2023_042,general).
+action_type(submit_sample_mentoring_material).
+action_label(submit_sample_mentoring_material,'Submit sample mentoring material').
+et_legal_relation(et_ocs011_2023_042,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,submit_sample_mentoring_material,within_days_of_mentoring_request(15),general).
+et_action_target(et_ocs011_2023_042,submit_sample_mentoring_material,mentoring_service).
+
+% 043 | ET - Mentoria | DOCX paragraphs 110,113
+clause_of(et_ocs011_2023_043,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_043,'ET - Mentoria','A CONTRATADA, a partir do chamado para execução do serviço de mentoria para o BNDES, que deverá conter os tópicos a serem cobertos pelo respectivo serviço, deverá submeter à análise do BNDES, em até 15 (quinze) dias corridos:\nProposta de carga horária para conteúdo teórico e hands on (atividade prática de configuração, por exemplo).').
+et_provenance(et_ocs011_2023_043,et_ocs_011_2023,paragraphs([110,113])).
+et_clause_scope(et_ocs011_2023_043,general).
+action_type(propose_theory_and_hands_on_hours).
+action_label(propose_theory_and_hands_on_hours,'Propose theory and hands on hours').
+et_legal_relation(et_ocs011_2023_043,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,propose_theory_and_hands_on_hours,within_days_of_mentoring_request(15),general).
+et_action_target(et_ocs011_2023_043,propose_theory_and_hands_on_hours,mentoring_service).
+
+% 044 | ET - Mentoria | DOCX paragraphs 110,114
+clause_of(et_ocs011_2023_044,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_044,'ET - Mentoria','A CONTRATADA, a partir do chamado para execução do serviço de mentoria para o BNDES, que deverá conter os tópicos a serem cobertos pelo respectivo serviço, deverá submeter à análise do BNDES, em até 15 (quinze) dias corridos:\nUma proposta de laboratório virtual para as atividades de hands on (deverá ser um laboratório para cada aluno).').
+et_provenance(et_ocs011_2023_044,et_ocs_011_2023,paragraphs([110,114])).
+et_clause_scope(et_ocs011_2023_044,general).
+action_type(propose_individual_virtual_laboratories).
+action_label(propose_individual_virtual_laboratories,'Propose individual virtual laboratories').
+et_legal_relation(et_ocs011_2023_044,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,propose_individual_virtual_laboratories,within_days_of_mentoring_request(15),general).
+et_action_target(et_ocs011_2023_044,propose_individual_virtual_laboratories,mentoring_service).
+
+% 045 | ET - Mentoria | DOCX paragraphs 110,115
+clause_of(et_ocs011_2023_045,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_045,'ET - Mentoria','A CONTRATADA, a partir do chamado para execução do serviço de mentoria para o BNDES, que deverá conter os tópicos a serem cobertos pelo respectivo serviço, deverá submeter à análise do BNDES, em até 15 (quinze) dias corridos:\nA relação dos profissionais que irão participar da mentoria, doravante denominados consultores, bem como a documentação comprobatória de sua experiência e capacitação junto ao fabricante, se houver, para ministrar treinamentos/mentoria.').
+et_provenance(et_ocs011_2023_045,et_ocs_011_2023,paragraphs([110,115])).
+et_clause_scope(et_ocs011_2023_045,general).
+action_type(submit_mentoring_consultant_list_and_qualification_documents).
+action_label(submit_mentoring_consultant_list_and_qualification_documents,'Submit mentoring consultant list and qualification documents').
+et_legal_relation(et_ocs011_2023_045,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,submit_mentoring_consultant_list_and_qualification_documents,within_days_of_mentoring_request(15),general).
+et_action_target(et_ocs011_2023_045,submit_mentoring_consultant_list_and_qualification_documents,mentoring_service).
+
+% 046 | ET - Mentoria | DOCX paragraphs 116
+clause_of(et_ocs011_2023_046,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_046,'ET - Mentoria','O BNDES, após avaliação da proposta enviada pela CONTRATADA, definirá a data para a execução da mentoria em até 15 (quinze) dias corridos. Caso seja necessária alguma adequação no material ou do profissional destacado para realizar a mentoria, a CONTRATADA terá 15 (quinze) dias corridos, após ser comunicada, para realizar os ajustes e apresentar uma proposta final.').
+et_provenance(et_ocs011_2023_046,et_ocs_011_2023,paragraphs([116])).
+et_clause_scope(et_ocs011_2023_046,general).
+action_type(define_mentoring_execution_date).
+action_label(define_mentoring_execution_date,'Define mentoring execution date').
+et_legal_relation(et_ocs011_2023_046,duty_to_act,banco_nacional_de_desenvolvimento_economico_e_social_bndes,define_mentoring_execution_date,within_days_of_proposal_evaluation(15),general).
+et_action_target(et_ocs011_2023_046,define_mentoring_execution_date,mentoring_service).
+
+% 047 | ET - Mentoria | DOCX paragraphs 116
+clause_of(et_ocs011_2023_047,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_047,'ET - Mentoria','O BNDES, após avaliação da proposta enviada pela CONTRATADA, definirá a data para a execução da mentoria em até 15 (quinze) dias corridos. Caso seja necessária alguma adequação no material ou do profissional destacado para realizar a mentoria, a CONTRATADA terá 15 (quinze) dias corridos, após ser comunicada, para realizar os ajustes e apresentar uma proposta final.').
+et_provenance(et_ocs011_2023_047,et_ocs_011_2023,paragraphs([116])).
+et_clause_scope(et_ocs011_2023_047,general).
+action_type(adjust_mentoring_material_or_professional_and_submit_final_proposal).
+action_label(adjust_mentoring_material_or_professional_and_submit_final_proposal,'Adjust mentoring material or professional and submit final proposal').
+et_legal_relation(et_ocs011_2023_047,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,adjust_mentoring_material_or_professional_and_submit_final_proposal,within_days_of_adjustment_notification(15),general).
+et_action_target(et_ocs011_2023_047,adjust_mentoring_material_or_professional_and_submit_final_proposal,mentoring_service).
+
+% 048 | ET - Mentoria | DOCX paragraphs 117
+clause_of(et_ocs011_2023_048,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_048,'ET - Mentoria','Após a conclusão do serviço de mentoria, será emitido o “Termo de Recebimento do Serviço de Mentoria”, em até 10 (dez) dias corridos para que seja faturado pela CONTRATADA.').
+et_provenance(et_ocs011_2023_048,et_ocs_011_2023,paragraphs([117])).
+et_clause_scope(et_ocs011_2023_048,general).
+action_type(issue_mentoring_acceptance_record).
+action_label(issue_mentoring_acceptance_record,'Issue mentoring acceptance record').
+et_legal_relation(et_ocs011_2023_048,duty_to_act,banco_nacional_de_desenvolvimento_economico_e_social_bndes,issue_mentoring_acceptance_record,within_days_of_mentoring_completion(10),general).
+et_action_target(et_ocs011_2023_048,issue_mentoring_acceptance_record,mentoring_service).
+
+% 049 | ET - Mentoria | DOCX paragraphs 119
+clause_of(et_ocs011_2023_049,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_049,'ET - Mentoria','O material didático deverá ser fornecido em formato eletrônico, pela CONTRATADA, nos idiomas português (Brasil) ou inglês (Estados Unidos). Todo o material de mentoria entregue, disponibilizado e utilizado pela CONTRATADA terão concedidos direito de uso e de reprodução ao BNDES, de forma irrestrita, para sua aplicação e uso em mentorias internas para funcionários do BNDES.').
+et_provenance(et_ocs011_2023_049,et_ocs_011_2023,paragraphs([119])).
+et_clause_scope(et_ocs011_2023_049,general).
+action_type(provide_electronic_mentoring_material).
+action_label(provide_electronic_mentoring_material,'Provide electronic mentoring material').
+et_legal_relation(et_ocs011_2023_049,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,provide_electronic_mentoring_material,upon_customer_mentoring_request,general).
+et_action_target(et_ocs011_2023_049,provide_electronic_mentoring_material,mentoring_material).
+
+% 050 | ET - Mentoria | DOCX paragraphs 119
+clause_of(et_ocs011_2023_050,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_050,'ET - Mentoria','O material didático deverá ser fornecido em formato eletrônico, pela CONTRATADA, nos idiomas português (Brasil) ou inglês (Estados Unidos). Todo o material de mentoria entregue, disponibilizado e utilizado pela CONTRATADA terão concedidos direito de uso e de reprodução ao BNDES, de forma irrestrita, para sua aplicação e uso em mentorias internas para funcionários do BNDES.').
+et_provenance(et_ocs011_2023_050,et_ocs_011_2023,paragraphs([119])).
+et_clause_scope(et_ocs011_2023_050,general).
+action_type(use_and_reproduce_mentoring_material_for_internal_training).
+action_label(use_and_reproduce_mentoring_material_for_internal_training,'Use and reproduce mentoring material for internal training').
+et_legal_relation(et_ocs011_2023_050,right_to_action,banco_nacional_de_desenvolvimento_economico_e_social_bndes,use_and_reproduce_mentoring_material_for_internal_training,if_material_delivered,general).
+et_action_target(et_ocs011_2023_050,use_and_reproduce_mentoring_material_for_internal_training,mentoring_material).
+
+% 051 | ET - Níveis de serviço | DOCX paragraphs 129,136
+clause_of(et_ocs011_2023_051,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_051,'ET - Níveis de serviço','Os critérios que serão utilizados pelo BNDES para a classificação dos chamados, no instante de sua abertura, são apresentados na tabela a seguir:\nNa abertura do chamado, o BNDES irá classificá-lo segundo os critérios previstos do subitem 9.6, sendo que a CONTRATADA não poderá questionar a classificação inicial realizada, devendo observar o tempo de atendimento do chamado correspondente à faixa de prioridade determinada.').
+et_provenance(et_ocs011_2023_051,et_ocs_011_2023,paragraphs([129,136])).
+et_clause_scope(et_ocs011_2023_051,general).
+action_type(classify_support_ticket_at_opening).
+action_label(classify_support_ticket_at_opening,'Classify support ticket at opening').
+et_legal_relation(et_ocs011_2023_051,duty_to_act,banco_nacional_de_desenvolvimento_economico_e_social_bndes,classify_support_ticket_at_opening,at_ticket_opening,general).
+et_action_target(et_ocs011_2023_051,classify_support_ticket_at_opening,support_tickets).
+
+% 052 | ET - Níveis de serviço | DOCX paragraphs 136
+clause_of(et_ocs011_2023_052,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_052,'ET - Níveis de serviço','Na abertura do chamado, o BNDES irá classificá-lo segundo os critérios previstos do subitem 9.6, sendo que a CONTRATADA não poderá questionar a classificação inicial realizada, devendo observar o tempo de atendimento do chamado correspondente à faixa de prioridade determinada.').
+et_provenance(et_ocs011_2023_052,et_ocs_011_2023,paragraphs([136])).
+et_clause_scope(et_ocs011_2023_052,general).
+action_type(contest_initial_support_ticket_priority).
+action_label(contest_initial_support_ticket_priority,'Contest initial support ticket priority').
+et_legal_relation(et_ocs011_2023_052,duty_to_omit,multitecnologia_servicos_de_informatica_ltda_me,contest_initial_support_ticket_priority,at_ticket_opening,general).
+et_action_target(et_ocs011_2023_052,contest_initial_support_ticket_priority,support_tickets).
+
+% 053 | ET - Níveis de serviço | DOCX paragraphs 128,132,135,136
+clause_of(et_ocs011_2023_053,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_053,'ET - Níveis de serviço','Os Níveis de Serviço para o serviço de suporte técnico apresentam faixas com referência à prioridade e ao tempo de atendimento do chamado.\nA cada uma das faixas de prioridade elencadas no item 9.6 corresponde um tempo de atendimento do chamado realizado pelo BNDES, apresentado na tabela a seguir:\nA coluna “Tempo de Atendimento do Chamado” contém o tempo máximo tolerado para resolução definitiva do evento que originou o chamado sem que ocorra penalidade.\nNa abertura do chamado, o BNDES irá classificá-lo segundo os critérios previstos do subitem 9.6, sendo que a CONTRATADA não poderá questionar a classificação inicial realizada, devendo observar o tempo de atendimento do chamado correspondente à faixa de prioridade determinada.').
+et_provenance(et_ocs011_2023_053,et_ocs_011_2023,paragraphs([128,132,135,136])).
+et_clause_scope(et_ocs011_2023_053,general).
+action_type(meet_resolution_time_for_assigned_ticket_priority).
+action_label(meet_resolution_time_for_assigned_ticket_priority,'Meet resolution time for assigned ticket priority').
+et_legal_relation(et_ocs011_2023_053,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,meet_resolution_time_for_assigned_ticket_priority,at_ticket_opening,general).
+et_action_target(et_ocs011_2023_053,meet_resolution_time_for_assigned_ticket_priority,support_tickets).
+
+% 054 | ET - Níveis de serviço | DOCX paragraphs 137
+clause_of(et_ocs011_2023_054,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_054,'ET - Níveis de serviço','A contagem do tempo de atendimento do chamado poderá ser interrompida com a anuência do BNDES, desde que solicitada de forma justificada pela CONTRATADA e aprovada pelo BNDES.').
+et_provenance(et_ocs011_2023_054,et_ocs_011_2023,paragraphs([137])).
+et_clause_scope(et_ocs011_2023_054,general).
+action_type(suspend_ticket_timer_after_justified_request).
+action_label(suspend_ticket_timer_after_justified_request,'Suspend ticket timer after justified request').
+et_legal_relation(et_ocs011_2023_054,right_to_action,banco_nacional_de_desenvolvimento_economico_e_social_bndes,suspend_ticket_timer_after_justified_request,if_provider_requests_and_customer_approves,general).
+et_action_target(et_ocs011_2023_054,suspend_ticket_timer_after_justified_request,support_tickets).
+
+% 055 | ET - Níveis de serviço | DOCX paragraphs 138
+clause_of(et_ocs011_2023_055,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_055,'ET - Níveis de serviço','A extensão do tempo de atendimento do chamado poderá ser autorizada, a critério do BNDES, também após justificativas formais da CONTRATADA.').
+et_provenance(et_ocs011_2023_055,et_ocs_011_2023,paragraphs([138])).
+et_clause_scope(et_ocs011_2023_055,general).
+action_type(extend_ticket_resolution_time).
+action_label(extend_ticket_resolution_time,'Extend ticket resolution time').
+et_legal_relation(et_ocs011_2023_055,right_to_action,banco_nacional_de_desenvolvimento_economico_e_social_bndes,extend_ticket_resolution_time,if_provider_formally_justifies,general).
+et_action_target(et_ocs011_2023_055,extend_ticket_resolution_time,support_tickets).
+
+% 056 | ET - Níveis de serviço | DOCX paragraphs 139
+clause_of(et_ocs011_2023_056,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_056,'ET - Níveis de serviço','O BNDES também poderá alterar o nível de prioridade do chamado ou suspender a contagem dos prazos, nos casos em que entender que o serviço não se encontra degradado ou prejudicando as atividades do BNDES.').
+et_provenance(et_ocs011_2023_056,et_ocs_011_2023,paragraphs([139])).
+et_clause_scope(et_ocs011_2023_056,general).
+action_type(change_ticket_priority_or_suspend_timer).
+action_label(change_ticket_priority_or_suspend_timer,'Change ticket priority or suspend timer').
+et_legal_relation(et_ocs011_2023_056,right_to_action,banco_nacional_de_desenvolvimento_economico_e_social_bndes,change_ticket_priority_or_suspend_timer,if_customer_determines_no_service_degradation_or_harm,general).
+et_action_target(et_ocs011_2023_056,change_ticket_priority_or_suspend_timer,support_tickets).
+
+% 057 | ET - Níveis de serviço | DOCX paragraphs 140
+clause_of(et_ocs011_2023_057,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_057,'ET - Níveis de serviço','Caso o chamado seja escalado, pela CONTRATADA, para o Fabricante do produto, ainda dentro do nível de serviço estabelecido pelo BNDES conforme a prioridade, a contagem do tempo de atendimento poderá ser suspensa até que o Fabricante do produto apresente a solução, desde que esta, comprovadamente, seja um bug ou outra solução que dependa exclusivamente do Fabricante do produto. O tempo de atendimento voltará a correr assim que o Fabricante disponibilizar a solução, cabendo à CONTRATADA implantá-la, ou nos períodos durante o decorrer do chamado quando o Fabricante solicitar mais informações para a CONTRATADA.').
+et_provenance(et_ocs011_2023_057,et_ocs_011_2023,paragraphs([140])).
+et_clause_scope(et_ocs011_2023_057,general).
+action_type(suspend_ticket_timer_for_manufacturer_only_solution).
+action_label(suspend_ticket_timer_for_manufacturer_only_solution,'Suspend ticket timer for manufacturer only solution').
+et_legal_relation(et_ocs011_2023_057,permission_to_act,multitecnologia_servicos_de_informatica_ltda_me,suspend_ticket_timer_for_manufacturer_only_solution,if_escalated_within_sla_and_solution_exclusively_depends_on_manufacturer,general).
+et_action_target(et_ocs011_2023_057,suspend_ticket_timer_for_manufacturer_only_solution,support_tickets).
+
+% 058 | ET - Níveis de serviço | DOCX paragraphs 140
+clause_of(et_ocs011_2023_058,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_058,'ET - Níveis de serviço','Caso o chamado seja escalado, pela CONTRATADA, para o Fabricante do produto, ainda dentro do nível de serviço estabelecido pelo BNDES conforme a prioridade, a contagem do tempo de atendimento poderá ser suspensa até que o Fabricante do produto apresente a solução, desde que esta, comprovadamente, seja um bug ou outra solução que dependa exclusivamente do Fabricante do produto. O tempo de atendimento voltará a correr assim que o Fabricante disponibilizar a solução, cabendo à CONTRATADA implantá-la, ou nos períodos durante o decorrer do chamado quando o Fabricante solicitar mais informações para a CONTRATADA.').
+et_provenance(et_ocs011_2023_058,et_ocs_011_2023,paragraphs([140])).
+et_clause_scope(et_ocs011_2023_058,general).
+action_type(deploy_manufacturer_solution).
+action_label(deploy_manufacturer_solution,'Deploy manufacturer solution').
+et_legal_relation(et_ocs011_2023_058,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,deploy_manufacturer_solution,if_manufacturer_makes_solution_available,general).
+et_action_target(et_ocs011_2023_058,deploy_manufacturer_solution,customer_big_ip_virtual_appliances).
+
+% 059 | ET - Pagamentos | DOCX paragraphs 153
+clause_of(et_ocs011_2023_059,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_059,'ET - Pagamentos','O Serviço de Suporte poderá ser faturado mensalmente iniciado após cumprido o disposto no item 11. Após cumprido os requisitos do referido item, nos meses subsequentes, antes do faturamento, deverá ser enviado o relatório indicado no item 7.15 que, se aprovado pelo Gestor em até 10 (dez) dias corridos, autorizará a CONTRATADA a emitir o faturamento mensal do serviço de suporte;').
+et_provenance(et_ocs011_2023_059,et_ocs_011_2023,paragraphs([153])).
+et_clause_scope(et_ocs011_2023_059,general).
+action_type(submit_monthly_support_report_before_billing).
+action_label(submit_monthly_support_report_before_billing,'Submit monthly support report before billing').
+et_legal_relation(et_ocs011_2023_059,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,submit_monthly_support_report_before_billing,after_initial_billing_requirements_met,general).
+et_action_target(et_ocs011_2023_059,submit_monthly_support_report_before_billing,support_ticket_report).
+
+% 060 | ET - Pagamentos | DOCX paragraphs 154
+clause_of(et_ocs011_2023_060,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_060,'ET - Pagamentos','O valor correspondente ao serviço de suporte técnico, considerando os possíveis descontos previstos nos itens 9.3 e 9.10 será pago mensalmente, no mês subsequente ao que foi prestado, em até 10 (dez) dias úteis, após ateste do Gestor do CONTRATO na Nota Fiscal / Fatura do serviço, sendo o valor do primeiro e do último mês de prestação do serviço cobrado proporcionalmente ao tempo utilizado;').
+et_provenance(et_ocs011_2023_060,et_ocs_011_2023,paragraphs([154])).
+et_clause_scope(et_ocs011_2023_060,general).
+action_type(pay_monthly_technical_support).
+action_label(pay_monthly_technical_support,'Pay monthly technical support').
+et_legal_relation(et_ocs011_2023_060,duty_to_act,banco_nacional_de_desenvolvimento_economico_e_social_bndes,pay_monthly_technical_support,within_working_days_after_invoice_acceptance(10),general).
+et_action_target(et_ocs011_2023_060,pay_monthly_technical_support,support_service_payment).
+
+% 061 | ET - Pagamentos | DOCX paragraphs 156
+clause_of(et_ocs011_2023_061,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_061,'ET - Pagamentos','O Serviço de mentoria poderá ser faturado após a emissão do “Termo de Recebimento do Serviço de Mentoria”, item 8.10;').
+et_provenance(et_ocs011_2023_061,et_ocs_011_2023,paragraphs([156])).
+et_clause_scope(et_ocs011_2023_061,general).
+action_type(invoice_mentoring_service).
+action_label(invoice_mentoring_service,'Invoice mentoring service').
+et_legal_relation(et_ocs011_2023_061,permission_to_act,multitecnologia_servicos_de_informatica_ltda_me,invoice_mentoring_service,after_mentoring_acceptance,general).
+et_action_target(et_ocs011_2023_061,invoice_mentoring_service,mentoring_payment).
+
+% 062 | ET - Entrega e recebimento | DOCX paragraphs 162,163
+clause_of(et_ocs011_2023_062,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_062,'ET - Entrega e recebimento','Como condição de início do pagamento do serviço de suporte técnico, em, no máximo, 20 dias corridos após a assinatura do Contrato, a CONTRATADA deverá:\nEnviar os dados e procedimentos para abertura de chamados de suporte, o escalation list para acionamento do serviço de suporte técnico até, no mínimo, o nível de direção da CONTRATADA, e o nome completo, CPF, telefone e e-mail do preposto da CONTRATADA perante o BNDES;').
+et_provenance(et_ocs011_2023_062,et_ocs_011_2023,paragraphs([162,163])).
+et_clause_scope(et_ocs011_2023_062,general).
+action_type(send_support_opening_procedures_escalation_list_and_contact).
+action_label(send_support_opening_procedures_escalation_list_and_contact,'Send support opening procedures escalation list and contact').
+et_legal_relation(et_ocs011_2023_062,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,send_support_opening_procedures_escalation_list_and_contact,within_days_after_contract_signature(20),general).
+et_action_target(et_ocs011_2023_062,send_support_opening_procedures_escalation_list_and_contact,support_documentation).
+
+% 063 | ET - Entrega e recebimento | DOCX paragraphs 162,164
+clause_of(et_ocs011_2023_063,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_063,'ET - Entrega e recebimento','Como condição de início do pagamento do serviço de suporte técnico, em, no máximo, 20 dias corridos após a assinatura do Contrato, a CONTRATADA deverá:\nComprovar que continua autorizada a prestar o serviço de suporte técnico e atualização junto ao fabricante dos virtual appliances listados no item 3.5;').
+et_provenance(et_ocs011_2023_063,et_ocs_011_2023,paragraphs([162,164])).
+et_clause_scope(et_ocs011_2023_063,general).
+action_type(prove_manufacturer_authorization_for_support_and_updates).
+action_label(prove_manufacturer_authorization_for_support_and_updates,'Prove manufacturer authorization for support and updates').
+et_legal_relation(et_ocs011_2023_063,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,prove_manufacturer_authorization_for_support_and_updates,within_days_after_contract_signature(20),general).
+et_action_target(et_ocs011_2023_063,prove_manufacturer_authorization_for_support_and_updates,manufacturer_support).
+
+% 064 | ET - Entrega e recebimento | DOCX paragraphs 162,165
+clause_of(et_ocs011_2023_064,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_064,'ET - Entrega e recebimento','Como condição de início do pagamento do serviço de suporte técnico, em, no máximo, 20 dias corridos após a assinatura do Contrato, a CONTRATADA deverá:\nComprovar que contratou o serviço de suporte técnico junto ao fabricante, conforme os partnumbers listados no item 3.6, que poderão ser ajustados no caso de atualização por parte do fabricante, com validade estendida até pelo menos 31/07/2025.').
+et_provenance(et_ocs011_2023_064,et_ocs_011_2023,paragraphs([162,165])).
+et_clause_scope(et_ocs011_2023_064,general).
+action_type(prove_manufacturer_support_contract).
+action_label(prove_manufacturer_support_contract,'Prove manufacturer support contract').
+et_legal_relation(et_ocs011_2023_064,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,prove_manufacturer_support_contract,within_days_after_contract_signature(20),general).
+et_action_target(et_ocs011_2023_064,prove_manufacturer_support_contract,manufacturer_support).
+
+% 065 | ET - Entrega e recebimento | DOCX paragraphs 168,169
+clause_of(et_ocs011_2023_065,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_065,'ET - Entrega e recebimento','Entregues os itens listados acima, o Gestor do Contrato do BNDES verificará a sua conformidade com as especificações previstas no Contrato e em seus Anexos, podendo solicitar, sem custos adicionais, esclarecimentos e ajustes que se fizerem necessários.\nVerificado e validado, pelo Gestor, em até 10 (dez) dias corridos, o atendimento às condições supracitadas, poderão ser iniciados os pagamentos mensais do serviço de suporte, conforme disposto no item 10.1.1.').
+et_provenance(et_ocs011_2023_065,et_ocs_011_2023,paragraphs([168,169])).
+et_clause_scope(et_ocs011_2023_065,general).
+action_type(verify_initial_support_documentation).
+action_label(verify_initial_support_documentation,'Verify initial support documentation').
+et_legal_relation(et_ocs011_2023_065,duty_to_act,banco_nacional_de_desenvolvimento_economico_e_social_bndes,verify_initial_support_documentation,after_documentation_received,general).
+et_action_target(et_ocs011_2023_065,verify_initial_support_documentation,support_documentation).
+
+% 066 | ET - Entrega e recebimento | DOCX paragraphs 168
+clause_of(et_ocs011_2023_066,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_066,'ET - Entrega e recebimento','Entregues os itens listados acima, o Gestor do Contrato do BNDES verificará a sua conformidade com as especificações previstas no Contrato e em seus Anexos, podendo solicitar, sem custos adicionais, esclarecimentos e ajustes que se fizerem necessários.').
+et_provenance(et_ocs011_2023_066,et_ocs_011_2023,paragraphs([168])).
+et_clause_scope(et_ocs011_2023_066,general).
+action_type(request_documentation_adjustments_without_additional_cost).
+action_label(request_documentation_adjustments_without_additional_cost,'Request documentation adjustments without additional cost').
+et_legal_relation(et_ocs011_2023_066,right_to_action,banco_nacional_de_desenvolvimento_economico_e_social_bndes,request_documentation_adjustments_without_additional_cost,if_adjustments_required,general).
+et_action_target(et_ocs011_2023_066,request_documentation_adjustments_without_additional_cost,support_documentation).
+
+% 067 | ET - Obrigações especiais e documentação | DOCX paragraphs 194,195,196
+clause_of(et_ocs011_2023_067,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_067,'ET - Obrigações especiais e documentação','A CONTRATADA, por ocasião da formalização do Contrato, deverá apresentar o Termo de Confidencialidade e a Declaração de Informações para Fornecimento – DIF, sob pena de aplicação de penalidades nos termos do Contrato, conforme as instruções abaixo:\nTermo de Confidencialidade – Modelo A (Representante Legal), assinado pelo representante(s) legal(is) da Licitante vencedora, no prazo máximo de até 10 (dez) dias úteis, prorrogável por igual período, a critério do BNDES, contado a partir da convocação do BNDES.\nDeclaração de Informações para Fornecimento – DIF, no prazo máximo de até 10 (dez) dias úteis, prorrogável por igual período, a critério do BNDES, contado a partir da convocação do BNDES. Só após a validação do Banco, o documento final deve ser assinado pelo representante da empresa. Atenção: Em caso de contratos que envolvam mais de um fornecedor, deverá ser preenchida uma DIF para cada um.').
+et_provenance(et_ocs011_2023_067,et_ocs_011_2023,paragraphs([194,195,196])).
+et_clause_scope(et_ocs011_2023_067,general).
+action_type(present_confidentiality_term_and_supply_information_declaration).
+action_label(present_confidentiality_term_and_supply_information_declaration,'Present confidentiality term and supply information declaration').
+et_legal_relation(et_ocs011_2023_067,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,present_confidentiality_term_and_supply_information_declaration,within_working_days_of_customer_convocation(10),general).
+et_action_target(et_ocs011_2023_067,present_confidentiality_term_and_supply_information_declaration,contract_documentation).
+
+% 068 | ET - Obrigações especiais e documentação | DOCX paragraphs 202
+clause_of(et_ocs011_2023_068,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_068,'ET - Obrigações especiais e documentação','Fornecer todas as informações necessárias para a utilização do serviço contratado pelo BNDES (chamado com Prioridade Baixa, conforme a tabela do subitem 9.6);').
+et_provenance(et_ocs011_2023_068,et_ocs_011_2023,paragraphs([202])).
+et_clause_scope(et_ocs011_2023_068,general).
+action_type(provide_information_required_to_use_contracted_service).
+action_label(provide_information_required_to_use_contracted_service,'Provide information required to use contracted service').
+et_legal_relation(et_ocs011_2023_068,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,provide_information_required_to_use_contracted_service,none,general).
+et_action_target(et_ocs011_2023_068,provide_information_required_to_use_contracted_service,contracted_scope).
+legal_relation_instance(et_ocs011_2023_068,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,provide_information_required_to_use_contracted_service).
+
+% 069 | ET - Obrigações especiais e documentação | DOCX paragraphs 203
+clause_of(et_ocs011_2023_069,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_069,'ET - Obrigações especiais e documentação','Manter, durante toda a vigência do Contrato, o escalation list, para o serviço de suporte, atualizado até o nível de direção da empresa (chamado com Prioridade Baixa, conforme a tabela do subitem 9.6);').
+et_provenance(et_ocs011_2023_069,et_ocs_011_2023,paragraphs([203])).
+et_clause_scope(et_ocs011_2023_069,general).
+action_type(maintain_support_escalation_list).
+action_label(maintain_support_escalation_list,'Maintain support escalation list').
+et_legal_relation(et_ocs011_2023_069,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,maintain_support_escalation_list,none,general).
+et_action_target(et_ocs011_2023_069,maintain_support_escalation_list,contracted_scope).
+legal_relation_instance(et_ocs011_2023_069,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,maintain_support_escalation_list).
+
+% 070 | ET - Obrigações especiais e documentação | DOCX paragraphs 204
+clause_of(et_ocs011_2023_070,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_070,'ET - Obrigações especiais e documentação','Informar e manter atualizados o CPF e nome completo do preposto da CONTRATADA perante o BNDES (chamado com Prioridade Baixa, conforme a tabela do subitem 9.6). O preposto deverá comparecer ao BNDES para reuniões presenciais sempre que requerido pelo Gestor do Contrato (chamado com Prioridade Baixa, conforme a tabela do subitem 9.6);').
+et_provenance(et_ocs011_2023_070,et_ocs_011_2023,paragraphs([204])).
+et_clause_scope(et_ocs011_2023_070,general).
+action_type(maintain_contract_representative_identification).
+action_label(maintain_contract_representative_identification,'Maintain contract representative identification').
+et_legal_relation(et_ocs011_2023_070,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,maintain_contract_representative_identification,none,general).
+et_action_target(et_ocs011_2023_070,maintain_contract_representative_identification,contracted_scope).
+legal_relation_instance(et_ocs011_2023_070,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,maintain_contract_representative_identification).
+
+% 071 | ET - Obrigações especiais e documentação | DOCX paragraphs 204
+clause_of(et_ocs011_2023_071,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_071,'ET - Obrigações especiais e documentação','Informar e manter atualizados o CPF e nome completo do preposto da CONTRATADA perante o BNDES (chamado com Prioridade Baixa, conforme a tabela do subitem 9.6). O preposto deverá comparecer ao BNDES para reuniões presenciais sempre que requerido pelo Gestor do Contrato (chamado com Prioridade Baixa, conforme a tabela do subitem 9.6);').
+et_provenance(et_ocs011_2023_071,et_ocs_011_2023,paragraphs([204])).
+et_clause_scope(et_ocs011_2023_071,general).
+action_type(attend_in_person_meetings_at_customer).
+action_label(attend_in_person_meetings_at_customer,'Attend in person meetings at customer').
+et_legal_relation(et_ocs011_2023_071,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,attend_in_person_meetings_at_customer,if_contract_manager_requests,general).
+et_action_target(et_ocs011_2023_071,attend_in_person_meetings_at_customer,bndes_facilities).
+
+% 072 | ET - Obrigações especiais e documentação | DOCX paragraphs 205
+clause_of(et_ocs011_2023_072,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_072,'ET - Obrigações especiais e documentação','Assumir inteira responsabilidade técnica e administrativa em relação ao objeto contratado, não podendo, sob qualquer hipótese, transferir a outras empresas a responsabilidade por problemas na prestação dos serviços;').
+et_provenance(et_ocs011_2023_072,et_ocs_011_2023,paragraphs([205])).
+et_clause_scope(et_ocs011_2023_072,general).
+action_type(assume_technical_and_administrative_responsibility).
+action_label(assume_technical_and_administrative_responsibility,'Assume technical and administrative responsibility').
+et_legal_relation(et_ocs011_2023_072,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,assume_technical_and_administrative_responsibility,none,general).
+et_action_target(et_ocs011_2023_072,assume_technical_and_administrative_responsibility,contracted_scope).
+legal_relation_instance(et_ocs011_2023_072,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,assume_technical_and_administrative_responsibility).
+
+% 073 | ET - Obrigações especiais e documentação | DOCX paragraphs 205
+clause_of(et_ocs011_2023_073,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_073,'ET - Obrigações especiais e documentação','Assumir inteira responsabilidade técnica e administrativa em relação ao objeto contratado, não podendo, sob qualquer hipótese, transferir a outras empresas a responsabilidade por problemas na prestação dos serviços;').
+et_provenance(et_ocs011_2023_073,et_ocs_011_2023,paragraphs([205])).
+et_clause_scope(et_ocs011_2023_073,general).
+action_type(transfer_responsibility_for_service_problems_to_other_companies).
+action_label(transfer_responsibility_for_service_problems_to_other_companies,'Transfer responsibility for service problems to other companies').
+et_legal_relation(et_ocs011_2023_073,duty_to_omit,multitecnologia_servicos_de_informatica_ltda_me,transfer_responsibility_for_service_problems_to_other_companies,none,general).
+et_action_target(et_ocs011_2023_073,transfer_responsibility_for_service_problems_to_other_companies,contracted_scope).
+legal_relation_instance(et_ocs011_2023_073,duty_to_omit,multitecnologia_servicos_de_informatica_ltda_me,transfer_responsibility_for_service_problems_to_other_companies).
+
+% 074 | ET - Obrigações especiais e documentação | DOCX paragraphs 206
+clause_of(et_ocs011_2023_074,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_074,'ET - Obrigações especiais e documentação','Manter sigilo relativamente ao objeto contratado, bem como sobre dados, documentos, especificações técnicas ou comerciais, não tornadas públicas pelo BNDES, de que venha a ter conhecimento em virtude da contratação, bem como a respeito da execução e resultados obtidos na prestação de serviços, inclusive após o término do prazo de vigência do CONTRATO, sendo vedada a divulgação dos referidos resultados a terceiros em geral, e em especial a quaisquer meios de comunicação públicos e/ou privados;').
+et_provenance(et_ocs011_2023_074,et_ocs_011_2023,paragraphs([206])).
+et_clause_scope(et_ocs011_2023_074,general).
+action_type(maintain_confidentiality_of_nonpublic_information_obtained).
+action_label(maintain_confidentiality_of_nonpublic_information_obtained,'Maintain confidentiality of nonpublic information obtained').
+et_legal_relation(et_ocs011_2023_074,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,maintain_confidentiality_of_nonpublic_information_obtained,if_information_obtained_in_contract_execution,general).
+et_action_target(et_ocs011_2023_074,maintain_confidentiality_of_nonpublic_information_obtained,nonpublic_information_obtained).
+
+% 075 | ET - Obrigações especiais e documentação | DOCX paragraphs 207
+clause_of(et_ocs011_2023_075,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_075,'ET - Obrigações especiais e documentação','Adotar medidas de segurança adequadas, no âmbito das atividades sob seu controle, para a manutenção do sigilo referido no subitem anterior;').
+et_provenance(et_ocs011_2023_075,et_ocs_011_2023,paragraphs([207])).
+et_clause_scope(et_ocs011_2023_075,general).
+action_type(adopt_security_measures_for_confidentiality).
+action_label(adopt_security_measures_for_confidentiality,'Adopt security measures for confidentiality').
+et_legal_relation(et_ocs011_2023_075,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,adopt_security_measures_for_confidentiality,none,general).
+et_action_target(et_ocs011_2023_075,adopt_security_measures_for_confidentiality,activities_under_provider_control).
+legal_relation_instance(et_ocs011_2023_075,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,adopt_security_measures_for_confidentiality).
+
+% 076 | ET - Obrigações especiais e documentação | DOCX paragraphs 208
+clause_of(et_ocs011_2023_076,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_076,'ET - Obrigações especiais e documentação','Não efetuar a compilação reversa, montagem reversa ou engenharia reversa de qualquer programa aplicativo do BNDES ou de terceiros a que venha ter acesso por força do serviço;').
+et_provenance(et_ocs011_2023_076,et_ocs_011_2023,paragraphs([208])).
+et_clause_scope(et_ocs011_2023_076,general).
+action_type(reverse_engineer_customer_or_third_party_programs).
+action_label(reverse_engineer_customer_or_third_party_programs,'Reverse engineer customer or third party programs').
+et_legal_relation(et_ocs011_2023_076,duty_to_omit,multitecnologia_servicos_de_informatica_ltda_me,reverse_engineer_customer_or_third_party_programs,if_program_accessed_in_contract_execution,general).
+et_action_target(et_ocs011_2023_076,reverse_engineer_customer_or_third_party_programs,software_accessed_in_service).
+
+% 077 | ET - Obrigações especiais e documentação | DOCX paragraphs 209
+clause_of(et_ocs011_2023_077,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_077,'ET - Obrigações especiais e documentação','Devolver, impreterivelmente, ao término do CONTRATO, ou a qualquer tempo a pedido do BNDES, todos os documentos que o BNDES tenha lhe fornecido;').
+et_provenance(et_ocs011_2023_077,et_ocs_011_2023,paragraphs([209])).
+et_clause_scope(et_ocs011_2023_077,general).
+action_type(return_documents_supplied_by_customer).
+action_label(return_documents_supplied_by_customer,'Return documents supplied by customer').
+et_legal_relation(et_ocs011_2023_077,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,return_documents_supplied_by_customer,at_contract_end_or_customer_request,general).
+et_action_target(et_ocs011_2023_077,return_documents_supplied_by_customer,customer_supplied_documents).
+
+% 078 | ET - Obrigações especiais e documentação | DOCX paragraphs 210
+clause_of(et_ocs011_2023_078,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_078,'ET - Obrigações especiais e documentação','Indicar seus dados de endereço, telefone e endereço de correio eletrônico, mantendo-os atualizados perante o BNDES durante toda a vigência do CONTRATO (chamado com Prioridade Baixa, conforme a tabela do subitem 9.6);').
+et_provenance(et_ocs011_2023_078,et_ocs_011_2023,paragraphs([210])).
+et_clause_scope(et_ocs011_2023_078,general).
+action_type(maintain_provider_contact_information).
+action_label(maintain_provider_contact_information,'Maintain provider contact information').
+et_legal_relation(et_ocs011_2023_078,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,maintain_provider_contact_information,none,general).
+et_action_target(et_ocs011_2023_078,maintain_provider_contact_information,contracted_scope).
+legal_relation_instance(et_ocs011_2023_078,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,maintain_provider_contact_information).
+
+% 079 | ET - Obrigações especiais e documentação | DOCX paragraphs 211
+clause_of(et_ocs011_2023_079,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_079,'ET - Obrigações especiais e documentação','Notificar ao BNDES, por escrito, quaisquer fatos que possam pôr em risco a execução do presente objeto;').
+et_provenance(et_ocs011_2023_079,et_ocs_011_2023,paragraphs([211])).
+et_clause_scope(et_ocs011_2023_079,general).
+action_type(notify_facts_that_may_endanger_execution).
+action_label(notify_facts_that_may_endanger_execution,'Notify facts that may endanger execution').
+et_legal_relation(et_ocs011_2023_079,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,notify_facts_that_may_endanger_execution,if_facts_endangering_execution_identified,general).
+et_action_target(et_ocs011_2023_079,notify_facts_that_may_endanger_execution,contracted_scope).
+
+% 080 | ET - Obrigações especiais e documentação | DOCX paragraphs 212
+clause_of(et_ocs011_2023_080,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_080,'ET - Obrigações especiais e documentação','Além das obrigações usualmente aplicadas à CONTRATADA, permitir ao Banco Central do Brasil acesso a termos firmados, documentos e informações atinentes aos serviços prestados, bem como às suas dependências, nos termos do § 1º do artigo 33 da Resolução CMN nº 4.557/2017;').
+et_provenance(et_ocs011_2023_080,et_ocs_011_2023,paragraphs([212])).
+et_clause_scope(et_ocs011_2023_080,general).
+action_type(permit_central_bank_access_to_service_documents_information_and_facilities).
+action_label(permit_central_bank_access_to_service_documents_information_and_facilities,'Permit central bank access to service documents information and facilities').
+et_legal_relation(et_ocs011_2023_080,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,permit_central_bank_access_to_service_documents_information_and_facilities,none,general).
+et_action_target(et_ocs011_2023_080,permit_central_bank_access_to_service_documents_information_and_facilities,provider_documents_information_and_facilities).
+legal_relation_instance(et_ocs011_2023_080,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,permit_central_bank_access_to_service_documents_information_and_facilities).
+
+% 081 | ET - Obrigações especiais e documentação | DOCX paragraphs 213
+clause_of(et_ocs011_2023_081,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_081,'ET - Obrigações especiais e documentação','Prestar todos os esclarecimentos que lhe forem solicitados pelo BNDES;').
+et_provenance(et_ocs011_2023_081,et_ocs_011_2023,paragraphs([213])).
+et_clause_scope(et_ocs011_2023_081,general).
+action_type(provide_requested_clarifications).
+action_label(provide_requested_clarifications,'Provide requested clarifications').
+et_legal_relation(et_ocs011_2023_081,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,provide_requested_clarifications,upon_customer_request,general).
+et_action_target(et_ocs011_2023_081,provide_requested_clarifications,contracted_scope).
+
+% 082 | ET - Obrigações especiais e documentação | DOCX paragraphs 214
+clause_of(et_ocs011_2023_082,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_082,'ET - Obrigações especiais e documentação','Aceitar, por parte do BNDES, em todos os aspectos, a fiscalização no cumprimento do objeto contratado;').
+et_provenance(et_ocs011_2023_082,et_ocs_011_2023,paragraphs([214])).
+et_clause_scope(et_ocs011_2023_082,general).
+action_type(accept_bndes_inspection_of_contract_execution).
+action_label(accept_bndes_inspection_of_contract_execution,'Accept bndes inspection of contract execution').
+et_legal_relation(et_ocs011_2023_082,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,accept_bndes_inspection_of_contract_execution,none,general).
+et_action_target(et_ocs011_2023_082,accept_bndes_inspection_of_contract_execution,contracted_scope).
+legal_relation_instance(et_ocs011_2023_082,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,accept_bndes_inspection_of_contract_execution).
+
+% 083 | ET - Obrigações especiais e documentação | DOCX paragraphs 215
+clause_of(et_ocs011_2023_083,contrato_ocs_011_2023).
+contract_clause(contrato_ocs_011_2023,et_ocs011_2023_083,'ET - Obrigações especiais e documentação','Responder pelos danos comprovadamente causados ao BNDES ou a terceiros, decorrentes de sua culpa ou dolo, quando da execução do objeto contratado. A fiscalização ou o acompanhamento do BNDES não excluirá ou reduzirá essa responsabilidade da CONTRATADA;').
+et_provenance(et_ocs011_2023_083,et_ocs_011_2023,paragraphs([215])).
+et_clause_scope(et_ocs011_2023_083,general).
+action_type(answer_for_proven_damage).
+action_label(answer_for_proven_damage,'Answer for proven damage').
+et_legal_relation(et_ocs011_2023_083,duty_to_act,multitecnologia_servicos_de_informatica_ltda_me,answer_for_proven_damage,if_proven_damage_due_to_fault_or_intent,general).
+et_action_target(et_ocs011_2023_083,answer_for_proven_damage,bndes_or_third_parties).
+et_specification(et_ocs011_2023_spec_001,technical_support,contract_duration,quantity(30,months,contract_duration),general).
+et_provenance(et_ocs011_2023_spec_001,et_ocs_011_2023,paragraphs([4,64])).
+et_specification(et_ocs011_2023_spec_002,mentoring_service,activation,upon_customer_request,general).
+et_provenance(et_ocs011_2023_spec_002,et_ocs_011_2023,paragraphs([4,108])).
+et_specification(et_ocs011_2023_spec_003,customer_big_ip_virtual_appliances,hosting_location,customer_datacenters,general).
+et_provenance(et_ocs011_2023_spec_003,et_ocs_011_2023,paragraphs([8,11,26])).
+et_specification(et_ocs011_2023_spec_004,customer_big_ip_virtual_appliances,manufacturer,f5,general).
+et_provenance(et_ocs011_2023_spec_004,et_ocs_011_2023,paragraphs([4,19])).
+et_specification(et_ocs011_2023_spec_005,customer_big_ip_virtual_appliances,licensed_quantity,quantity(3,virtual_appliances,inventory),general).
+et_provenance(et_ocs011_2023_spec_005,et_ocs_011_2023,paragraphs([19])).
+et_specification(et_ocs011_2023_spec_006,production_environment,cluster_topology,active_passive,general).
+et_provenance(et_ocs011_2023_spec_006,et_ocs_011_2023,paragraphs([25])).
+et_specification(et_ocs011_2023_spec_007,production_environment,version_at_et_preparation,'BIG-IP v15.1.7 (Build 0.38.6)',general).
+et_provenance(et_ocs011_2023_spec_007,et_ocs_011_2023,paragraphs([25])).
+et_specification(et_ocs011_2023_spec_008,production_environment,traffic_route_domains,[vpn,external,dmz],general).
+et_provenance(et_ocs011_2023_spec_008,et_ocs_011_2023,paragraphs([25])).
+et_specification(et_ocs011_2023_spec_009,customer_big_ip_virtual_appliances,virtualization_platform,'VMware VSphere ESXi 6.5 and VMware vCenter Server 6.5 or later',general).
+et_provenance(et_ocs011_2023_spec_009,et_ocs_011_2023,paragraphs([26])).
+et_specification(et_ocs011_2023_spec_010,manufacturer_support,minimum_extension_date,date(2025,7,31),general).
+et_provenance(et_ocs011_2023_spec_010,et_ocs_011_2023,paragraphs([24,165])).
+et_specification(et_ocs011_2023_spec_011,technical_support,service_location,customer_facilities,general).
+et_provenance(et_ocs011_2023_spec_011,et_ocs_011_2023,paragraphs([65])).
+et_specification(et_ocs011_2023_spec_012,technical_support,remote_exception,if_bndes_exceptionally_authorizes_remote_support,general).
+et_provenance(et_ocs011_2023_spec_012,et_ocs_011_2023,paragraphs([66])).
+et_specification(et_ocs011_2023_spec_013,technical_support,availability,availability(24,7),general).
+et_provenance(et_ocs011_2023_spec_013,et_ocs_011_2023,paragraphs([67,69])).
+et_specification(et_ocs011_2023_spec_014,technical_support,service_objective,continuous_solution_operation,general).
+et_provenance(et_ocs011_2023_spec_014,et_ocs_011_2023,paragraphs([71])).
+et_specification(et_ocs011_2023_spec_015,support_ticket,closure,formal_customer_approval,general).
+et_provenance(et_ocs011_2023_spec_015,et_ocs_011_2023,paragraphs([68,90])).
+et_specification(et_ocs011_2023_spec_016,mentoring_service,customer_staff_objective,training_in_installation_update_configuration_operation_and_troubleshooting,general).
+et_provenance(et_ocs011_2023_spec_016,et_ocs_011_2023,paragraphs([104])).
+et_specification(et_ocs011_2023_spec_017,mentoring_service,maximum_packages,quantity(3,packages,upper_bound),general).
+et_provenance(et_ocs011_2023_spec_017,et_ocs_011_2023,paragraphs([108])).
+et_specification(et_ocs011_2023_spec_018,mentoring_service,hours_per_package,quantity(21,hours,per_package),general).
+et_provenance(et_ocs011_2023_spec_018,et_ocs_011_2023,paragraphs([108])).
+et_specification(et_ocs011_2023_spec_019,mentoring_service,daily_hours_limit,quantity(7,hours,upper_bound),general).
+et_provenance(et_ocs011_2023_spec_019,et_ocs_011_2023,paragraphs([108])).
+et_specification(et_ocs011_2023_spec_020,mentoring_service,execution_modes,alternative(on_site,remote_if_authorized),general).
+et_provenance(et_ocs011_2023_spec_020,et_ocs_011_2023,paragraphs([109])).
+et_specification(et_ocs011_2023_spec_021,mentoring_service,proposal_deadline,quantity(15,days,maximum_after_request),general).
+et_provenance(et_ocs011_2023_spec_021,et_ocs_011_2023,paragraphs([110])).
+et_specification(et_ocs011_2023_spec_022,mentoring_service,lab_requirement,one_virtual_lab_per_student,general).
+et_provenance(et_ocs011_2023_spec_022,et_ocs_011_2023,paragraphs([114])).
+et_specification(et_ocs011_2023_spec_023,mentoring_material,languages,[portuguese_brazil,english_us],general).
+et_provenance(et_ocs011_2023_spec_023,et_ocs_011_2023,paragraphs([119])).
+et_specification(et_ocs011_2023_spec_024,support_report,frequency,monthly,general).
+et_provenance(et_ocs011_2023_spec_024,et_ocs_011_2023,paragraphs([92])).
+et_specification(et_ocs011_2023_spec_025,support_sla,priority_authority,customer_at_ticket_opening,general).
+et_provenance(et_ocs011_2023_spec_025,et_ocs_011_2023,paragraphs([136])).
+et_specification(et_ocs011_2023_spec_026,support_sla,manufacturer_escalation,suspension_if_exclusive_manufacturer_dependency,general).
+et_provenance(et_ocs011_2023_spec_026,et_ocs_011_2023,paragraphs([140])).
+et_specification(et_ocs011_2023_spec_027,contract,confidentiality_duration,extends_beyond_contract_end,general).
+et_provenance(et_ocs011_2023_spec_027,et_ocs_011_2023,paragraphs([206])).
+et_specification(et_ocs011_2023_spec_028,contract,document_return,at_contract_end_or_customer_request,general).
+et_provenance(et_ocs011_2023_spec_028,et_ocs_011_2023,paragraphs([209])).
+et_specification(et_ocs011_2023_spec_029,contract,risk_allocation,contractual_risk_matrix,general).
+et_provenance(et_ocs011_2023_spec_029,et_ocs_011_2023,paragraphs([198])).
+et_specification(et_ocs011_2023_spec_030,test,licensed_appliance_inventory,inventory(1,quantity(10,mbps,licensed_capacity)),general).
+et_provenance(et_ocs011_2023_spec_030,et_ocs_011_2023,table_rows([table_row(2,2)])).
+et_specification(et_ocs011_2023_spec_031,production,licensed_appliance_inventory,inventory(2,quantity(10,gbps,licensed_capacity)),general).
+et_provenance(et_ocs011_2023_spec_031,et_ocs_011_2023,table_rows([table_row(2,3)])).
+et_ticket_sla(et_ocs011_2023_sla_alta,contrato_ocs_011_2023,alta,quantity(4,hours,maximum_resolution_time),'Chamados referentes a falhas nos virtual appliances que resultem em indisponibilidade ou degradação de desempenho e resiliência dos serviços no ambiente de produção.').
+et_provenance(et_ocs011_2023_sla_alta,et_ocs_011_2023,table_rows([table_row(5,2),table_row(6,2)])).
+et_ticket_sla(et_ocs011_2023_sla_media,contrato_ocs_011_2023,media,quantity(48,hours,maximum_resolution_time),'Chamados referentes a falhas nos virtual appliances que NÃO resultem em indisponibilidade ou degradação de desempenho e resiliência dos serviços no ambiente de produção, por exemplo, degradação do tempo de resposta da interface de gerenciamento (web, snmp, etc), etc.').
+et_provenance(et_ocs011_2023_sla_media,et_ocs_011_2023,table_rows([table_row(5,3),table_row(6,3)])).
+et_ticket_sla(et_ocs011_2023_sla_baixa,contrato_ocs_011_2023,baixa,quantity(240,hours,maximum_resolution_time),'Chamados referentes a pedidos de informações, implantação de virtual appliances, ajustes e configurações dos virtual appliances não relacionados à indisponibilidade de um dos virtual appliances ou degradação do desempenho do ambiente de produção, chamados referentes aos ambientes de testes, bem como a ações administrativas ou demais solicitações sem prazo ou penalidade especificada.').
+et_provenance(et_ocs011_2023_sla_baixa,et_ocs_011_2023,table_rows([table_row(5,4),table_row(6,4)])).
+et_contractual_risk_allocation(et_ocs011_2023_risk_001,contrato_ocs_011_2023,'Risco Atinente Ao Tempo da Execução','Atraso na execução do objeto contratual por culpa da Contratada.','Período sem cobertura dos serviços de suporte e aplicação de penalidades.','Diligência da Contratada na execução contratual.','Contratada').
+et_provenance(et_ocs011_2023_risk_001,et_ocs_011_2023,table_rows([table_row(9,2)])).
+et_contractual_risk_allocation(et_ocs011_2023_risk_002,contrato_ocs_011_2023,'Risco Atinente Ao Tempo da Execução','Fatos retardadores ou impeditivos da execução do Contrato próprios do risco ordinário da atividade empresarial ou da execução.','Período sem cobertura dos serviços de suporte.','Planejamento empresarial.','Contratada').
+et_provenance(et_ocs011_2023_risk_002,et_ocs_011_2023,table_rows([table_row(9,3)])).
+et_contractual_risk_allocation(et_ocs011_2023_risk_003,contrato_ocs_011_2023,'Risco Atinente Ao Tempo da Execução','Atraso na execução do objeto contratual por culpa do BNDES','Período sem cobertura dos serviços de suporte.','Cumprimento pelo BNDES das atividades necessárias a regular execução contratual.','BNDES').
+et_provenance(et_ocs011_2023_risk_003,et_ocs_011_2023,table_rows([table_row(9,4)])).
+et_contractual_risk_allocation(et_ocs011_2023_risk_004,contrato_ocs_011_2023,'Risco Atinente Ao Tempo da Execução','Fatos retardadores ou impeditivos da execução do Contrato que não estejam na sua álea ordinária, tais como fatos do príncipe, caso fortuito ou de força maior, bem como o retardamento determinado pelo BNDES, que comprovadamente repercuta no preço contratado, observada a disciplina contratual.','Aumento do custo do produto e/ou do serviço.','Revisão de preço.','BNDES').
+et_provenance(et_ocs011_2023_risk_004,et_ocs_011_2023,table_rows([table_row(9,5)])).
+et_contractual_risk_allocation(et_ocs011_2023_risk_005,contrato_ocs_011_2023,'Risco da Atividade Empresarial','Alteração de enquadramento tributário, em razão do resultado ou de mudança da atividade empresarial, bem como por erro da Contratada na avaliação da hipótese de incidência tributária.','Aumento ou diminuição do lucro da Contratada.','Planejamento tributário.','Contratada').
+et_provenance(et_ocs011_2023_risk_005,et_ocs_011_2023,table_rows([table_row(9,6)])).
+et_contractual_risk_allocation(et_ocs011_2023_risk_006,contrato_ocs_011_2023,'Risco da Atividade Empresarial','Variação da taxa de câmbio','Aumento do custo do produto e/ou do serviço.','Instrumentos financeiros de proteção cambial (hedge).','Contratada').
+et_provenance(et_ocs011_2023_risk_006,et_ocs_011_2023,table_rows([table_row(9,7)])).
+et_contractual_risk_allocation(et_ocs011_2023_risk_007,contrato_ocs_011_2023,'Risco da Atividade Empresarial','Elevação dos custos operacionais para o desenvolvimento da atividade empresarial em geral e para a execução do objeto em particular, tais como aumento de preço de insumos, prestadores de serviço e mão de obra.','Aumento do custo do produto e/ou do serviço.','Reajuste anual de preço.','BNDES').
+et_provenance(et_ocs011_2023_risk_007,et_ocs_011_2023,table_rows([table_row(9,8)])).
+et_contractual_risk_allocation(et_ocs011_2023_risk_008,contrato_ocs_011_2023,'Risco da Atividade Empresarial','Elevação dos custos operacionais definidos na linha anterior, quando superior ao índice de reajuste previsto na Cláusula de Equilíbrio Econômico- Financeiro do Contrato.','Aumento do custo do produto e/ou do serviço.','Planejamento empresarial.','Contratado').
+et_provenance(et_ocs011_2023_risk_008,et_ocs_011_2023,table_rows([table_row(9,9)])).
+et_contractual_risk_allocation(et_ocs011_2023_risk_009,contrato_ocs_011_2023,'Riscos Trabalhista e Previdenciário','Responsabilização do BNDES por verbas trabalhistas e previdenciárias dos profissionais da Contratada alocados na execução do objeto contratual.','Geração de custos trabalhistas e/ou previdenciários para o BNDES, além de eventuais honorários advocatícios, multas e verbas sucumbenciais.','Ressarcimento, pela Contratada, ou retenção de pagamento e compensação com valores a esta devidos, da quantia despendida pelo BNDES.','Contratada').
+et_provenance(et_ocs011_2023_risk_009,et_ocs_011_2023,table_rows([table_row(9,10)])).
+et_contractual_risk_allocation(et_ocs011_2023_risk_010,contrato_ocs_011_2023,'Risco Tributário e Fiscal (não tributário).','Responsabilização do BNDES por recolhimento indevido em valor menor ou maior que o necessário, ou ainda de ausência de recolhimento, quando devido, sem que haja culpa do BNDES.','Débito ou crédito tributário ou fiscal (não tributário).','Ressarcimento, pela Contratada, ou retenção de pagamento e compensação com valores a esta devidos, da quantia despendida pelo BNDES.','Contratada').
+et_provenance(et_ocs011_2023_risk_010,et_ocs_011_2023,table_rows([table_row(9,11)])).
+et_source_paragraph(et_ocs_011_2023,1,'ANEXO II – ESPECIFICAÇÕES TÉCNICAS').
+et_source_paragraph(et_ocs_011_2023,3,'OBJETO').
+et_source_paragraph(et_ocs_011_2023,4,'Contratação dos serviços de suporte técnico para o software Big-IP, do fabricante F5, modelo virtual appliance, em conjunto com a prestação do serviço de mentoria para atualização tecnológica da equipe do BNDES, sob demanda, pelo período de 30 (trinta) meses, de acordo com as especificações constantes deste documento.').
+et_source_paragraph(et_ocs_011_2023,5,'O ambiente tecnológico que compõem a solução do BNDES está descrito nas condições gerais, item 3 deste documento.').
+et_source_paragraph(et_ocs_011_2023,7,'UNIDADES FUNCIONAIS DO BNDES').
+et_source_paragraph(et_ocs_011_2023,8,'O BNDES possui seu datacenter principal e alternativo no Rio de Janeiro, onde deverão ser prestados os serviços objeto desta especificação técnica, conforme tabela abaixo.').
+et_source_paragraph(et_ocs_011_2023,11,'Os virtual appliances que compõem a solução F5 Big-IP poderão ser utilizados em quaisquer servidores de uso do BNDES, localizados em qualquer um dos seus datacenters (Principal e Alternativo). Durante a vigência do CONTRATO o BNDES poderá mover os virtual appliances entre as suas unidades sem prejuízo aos serviços prestados pela CONTRATADA.').
+et_source_paragraph(et_ocs_011_2023,12,'Em relação ao datacenter alternativo (B), poderá haver alteração de endereço dentro do município do Rio de Janeiro na vigência do CONTRATO, devendo ser mantidas as obrigações da CONTRATADA listadas nestas especificações técnicas, sem custos adicionais para o BNDES.').
+et_source_paragraph(et_ocs_011_2023,14,'CONDIÇÕES GERAIS').
+et_source_paragraph(et_ocs_011_2023,15,'O BNDES manterá o direito de uso perpétuo de todos os softwares integrantes da solução existente no BNDES, com todas as funcionalidades e versões disponíveis,  quando do término do CONTRATO, mesmo aquelas às quais tenha direito de instalação, mas que ainda não estejam efetivamente instaladas na infraestrutura do BNDES quando do encerramento do CONTRATO.').
+et_source_paragraph(et_ocs_011_2023,16,'As características técnicas descritas para todos os serviços solicitados neste documento são as características mínimas que devem ser atendidas pelas LICITANTES. Assim sendo, podem ser oferecidos quaisquer outros de desempenho equivalentes ou superiores, desde que compatíveis com os requisitos destas especificações e com o correto funcionamento da solução ora em uso.').
+et_source_paragraph(et_ocs_011_2023,17,'Deverão ser fornecidos todos os ajustes em licenças, softwares e opcionais necessários para a manutenção das funcionalidades disponíveis e do correto funcionamento dos virtual appliances, bem como para suas atualizações de versões, conforme permitido dentro do licenciamento vigente.').
+et_source_paragraph(et_ocs_011_2023,18,'A equipe técnica que dará suporte ao Pregoeiro na licitação poderá, sempre que julgar necessário, realizar consultas ao website do fabricante dos virtual appliances ou outros websites na Internet, com o objetivo de esclarecer dúvidas quanto ao atendimento dos requisitos técnicos mínimos exigidos.').
+et_source_paragraph(et_ocs_011_2023,19,'O BNDES possui 3 (três) virtual appliances F5 BIG-IP licenciados conforme a tabela abaixo:').
+et_source_paragraph(et_ocs_011_2023,22,'Inventário dos partnumbers de serviços a serem fornecidos pela CONTRATADA.').
+et_source_paragraph(et_ocs_011_2023,24,'A CONTRATADA deve garantir a contratação, junto ao fabricante, da extensão dos serviços de suporte técnico à solução do BNDES até a data limite de 31/07/2025, data que corresponde ao EoTS (End of Technical Support) da última versão do software a que o BNDES possui direito de atualização (V16.x).').
+et_source_paragraph(et_ocs_011_2023,25,'O ambiente de produção está configurado como um cluster ativo-passivo, na versão BIG-IP v15.1.7 (Build 0.38.6) no momento da elaboração desta Especificação Técnica, utilizando 3 (três) route domains para separação do tráfego VPN, Externo e DMZ.').
+et_source_paragraph(et_ocs_011_2023,26,'Os virtual appliances são executados no sistema de virtualização VMware VSphere ESXi 6.5 e VMware vCenter Server 6.5 ou superiores, a critério do BNDES, e utilizando servidores de uso geral, de plataforma Intel® Xeon®.').
+et_source_paragraph(et_ocs_011_2023,28,'PROPOSTA DE PREÇOS').
+et_source_paragraph(et_ocs_011_2023,29,'Cada LICITANTE deverá cotar, em valores unitários e globais, os serviços do objeto da licitação, de acordo com as exigências do edital e seus anexos.').
+et_source_paragraph(et_ocs_011_2023,30,'A Proposta de Preços deverá conter obrigatoriamente os seguintes itens abaixo relacionados:').
+et_source_paragraph(et_ocs_011_2023,31,'Descrição do OBJETO.').
+et_source_paragraph(et_ocs_011_2023,32,'Identificação da LICITANTE: nome, endereço completo, CEP e CNPJ.').
+et_source_paragraph(et_ocs_011_2023,33,'Identificação do responsável, com seu CPF e e-mail.').
+et_source_paragraph(et_ocs_011_2023,34,'Data e assinatura do responsável.').
+et_source_paragraph(et_ocs_011_2023,35,'Prazo de validade da proposta.').
+et_source_paragraph(et_ocs_011_2023,36,'Tabela contendo a quantidade, part numbers e descrição de cada item de serviço que serão fornecidos.').
+et_source_paragraph(et_ocs_011_2023,37,'Planilhas com as cotações, conforme modelo no item 23 e arquivo digital em formato Excel disponibilizado junto ao edital.').
+et_source_paragraph(et_ocs_011_2023,38,'Os preços deverão ser preenchidos obrigatoriamente conforme o respectivo modelo de planilha disponibilizado, cabendo à equipe do BNDES, responsável pela análise técnica das propostas, a validação dos resultados dos cálculos apresentados pela LICITANTE.').
+et_source_paragraph(et_ocs_011_2023,39,'As descrições constantes no modelo de planilha de preços, estão apresentadas sob forma resumida, sendo obrigatória, portanto, a consulta às respectivas especificações neste documento, para a correta definição do material, equipamentos e serviços a serem fornecidos.').
+et_source_paragraph(et_ocs_011_2023,40,'Nos preços cotados deverão estar incluídas todas as despesas com salários, encargos sociais, fiscais e comerciais, impostos, taxas e quaisquer outros tributos, quando aplicáveis.').
+et_source_paragraph(et_ocs_011_2023,41,'A Proposta de Preço deverá ser redigida em língua portuguesa, salvo quanto às expressões técnicas de uso corrente, com clareza, sem emendas, rasuras ou entrelinhas, devidamente datada, sendo firme e precisa, sem alternativas de preços ou qualquer outra condição que induza o julgamento a ter mais de um resultado, com todos os preços expressos em Reais (R$).').
+et_source_paragraph(et_ocs_011_2023,42,'A Proposta deverá ter prazo de validade não inferior a 60 dias corridos, a partir da data de abertura da proposta.').
+et_source_paragraph(et_ocs_011_2023,43,'O valor global da proposta comercial corresponderá ao somatório dos preços globais dos serviços de suporte técnico e de mentoria, conforme a Planilha de Formação de Preços disponibilizada em arquivo digital no formato Excel.').
+et_source_paragraph(et_ocs_011_2023,44,'As LICITANTES não poderão alterar a estrutura das planilhas de formação de preços sem anuência do BNDES.').
+et_source_paragraph(et_ocs_011_2023,46,'REQUISITOS PARA HABILITAÇÃO').
+et_source_paragraph(et_ocs_011_2023,47,'Serão exigidos os requisitos usualmente fixados nos Editais do BNDES, com destaque para o seguinte documento:').
+et_source_paragraph(et_ocs_011_2023,48,'Atestado de Capacidade Técnica, conforme modelo constante no item 20 ou com informações equivalentes, emitido por cliente, que comprove que o LICITANTE executou ou executa serviços de suporte técnico para o produto BIG-IP utilizando, no mínimo, os módulos de APM/VPN SSL, LTM e GTM, pelo período mínimo de 1 (um) ano.').
+et_source_paragraph(et_ocs_011_2023,49,'Não será aceito somatório de atestados.').
+et_source_paragraph(et_ocs_011_2023,50,'Considerando a relevância dos serviços para o BNDES, serão exigidos os índices econômico-financeiros usualmente adotados no âmbito das contratações públicas, quais sejam: Liquidez Geral (LG), Liquidez Corrente (LC) e Solvência Geral (SG), observando-se que, caso os índices apresentem resultado inferior a 1, o Licitante deverá comprovar que possui patrimônio líquido ou capital social de, no mínimo, 10% (dez por cento) do valor da contratação.').
+et_source_paragraph(et_ocs_011_2023,52,'REQUISITOS PARA ACEITAÇÃO DA PROPOSTA').
+et_source_paragraph(et_ocs_011_2023,53,'Os Licitantes deverão apresentar Planilha de Preços, observando o modelo disponibilizado junto com o edital, contendo valores unitários mensais e totais.').
+et_source_paragraph(et_ocs_011_2023,54,'Nos preços cotados devem estar incluídas todas as despesas com encargos sociais, fiscais e comerciais, impostos, taxas e quaisquer outros tributos, quando aplicáveis, necessários ao integral cumprimento do objeto contratado.').
+et_source_paragraph(et_ocs_011_2023,55,'Serão exigidos, para aceitação de cada proposta, os seguintes requisitos:').
+et_source_paragraph(et_ocs_011_2023,56,'Planilha de preços, conforme modelo de planilha disponibilizada em arquivo digital no formato Excel e no item 23;').
+et_source_paragraph(et_ocs_011_2023,57,'Declaração de que a proposta comercial atende a todos os prazos, requisitos e especificações técnicas, conforme modelo definido no item 21 deste Anexo.').
+et_source_paragraph(et_ocs_011_2023,58,'Declaração de que os serviços de suporte técnico serão contratados pela Licitante junto ao fabricante da solução para toda a vigência do serviço de suporte técnico especificado, conforme modelo definido no item 22 destas Especificações Técnicas.').
+et_source_paragraph(et_ocs_011_2023,59,'Declaração, conforme disposto no Anexo I da Instrução Normativa SGD/ME nº 01/2019, baseada no Acórdão nº 2.569/2018 do Plenário do TCU, da não ocorrência de registro de oportunidade, em atenção à garantia dos princípios da isonomia e da seleção da proposta mais vantajosa;').
+et_source_paragraph(et_ocs_011_2023,60,'É facultada ao BNDES a instauração de diligência destinada a esclarecer, detalhar e ou confirmar a veracidade das informações prestadas pela LICITANTE constantes de sua Proposta e de eventuais documentos a ela anexados.').
+et_source_paragraph(et_ocs_011_2023,63,'SERVIÇO DE SUPORTE TÉCNICO E ATUALIZAÇÃO').
+et_source_paragraph(et_ocs_011_2023,64,'O serviço de suporte técnico deverá iniciar-se a partir de 20/01/2023, ou da data de assinatura do Contrato, o que ocorrer por último, devendo ser prestado por um período de 30 (trinta) meses.').
+et_source_paragraph(et_ocs_011_2023,65,'O serviço de suporte técnico abrangerá todos os softwares e componentes acessórios e deverá ser prestado nas instalações do BNDES, especificadas no item 2, com prazos e tempo de resolução de acordo com as tabelas do item 9.').
+et_source_paragraph(et_ocs_011_2023,66,'Excepcionalmente, a critério do BNDES, poderá ser permitido o atendimento remoto.').
+et_source_paragraph(et_ocs_011_2023,67,'A CONTRATADA deverá disponibilizar, número telefônico e endereço de correio eletrônico (e-mail) para acionamento do serviço de suporte técnico, que deverá estar disponível 24 (vinte e quatro) horas por dia, 7 (sete) dias por semana, inclusive feriados.').
+et_source_paragraph(et_ocs_011_2023,68,'Considerar-se-á como tempo de atendimento do chamado o período compreendido entre a abertura do chamado através de telefone ou e-mail junto à CONTRATADA e a resolução final do mesmo, que deverá ser aprovada pelo BNDES.').
+et_source_paragraph(et_ocs_011_2023,69,'O serviço de suporte técnico deverá estar disponível 24 (vinte e quatro) horas por dia, todos os dias da semana, inclusive feriados, e englobará todos os recursos e procedimentos necessários para que qualquer virtual appliance afetado retorne ao seu estado normal de operação.').
+et_source_paragraph(et_ocs_011_2023,70,'A CONTRATADA arcará com todas as despesas com seus técnicos.').
+et_source_paragraph(et_ocs_011_2023,71,'O serviço de suporte técnico envolverá a execução das seguintes atividades, necessárias para garantir a operação contínua da solução:').
+et_source_paragraph(et_ocs_011_2023,72,'Comunicar ao BNDES a descoberta de problemas, bugs, ou limitações em qualquer componente da solução;').
+et_source_paragraph(et_ocs_011_2023,73,'Resolver quaisquer problemas que limitem ou impeçam o funcionamento;').
+et_source_paragraph(et_ocs_011_2023,74,'Orientar e acompanhar a execução de procedimentos de instalação, reinstalação e atualização de software do item ofertado;').
+et_source_paragraph(et_ocs_011_2023,75,'Realizar as rotinas de manutenção preventiva e corretiva dos virtual appliances da solução;').
+et_source_paragraph(et_ocs_011_2023,76,'Atualização de todas as novas versões ou releases dos virtual appliances, incluindo a obtenção das novas versões junto ao fabricante e sua instalação no ambiente do BNDES. Deve ser possível a atualização para as versões autorizadas pelo licenciamento atual do BNDES, bem como a aplicação de correções (patches) e Hot Fixes dos softwares e firmwares dos virtual appliances, nas instalações do BNDES.').
+et_source_paragraph(et_ocs_011_2023,77,'Resolução de dúvidas e fornecimento de esclarecimentos relativos à utilização e configuração das funcionalidades dos virtual appliances;').
+et_source_paragraph(et_ocs_011_2023,78,'Resolução de problemas relativos ao desempenho dos virtual appliances;').
+et_source_paragraph(et_ocs_011_2023,79,'Sempre que solicitado pelo BNDES, a CONTRATADA deverá emitir laudo técnico, assinado por responsável técnico legalmente reconhecido, apontando as causas do problema e as ações necessárias para a sua solução.').
+et_source_paragraph(et_ocs_011_2023,80,'A CONTRATADA deverá encaminhar ao BNDES, quando solicitado, as novas versões dos virtual appliances, incluindo seus softwares e firmwares, com a descrição de todas as modificações implementadas pelo fabricante. Deverá ser encaminhado também todo o material necessário à atualização dos virtual appliances e à geração de novas licenças, caso seja necessário gerá-las para a nova versão.').
+et_source_paragraph(et_ocs_011_2023,81,'A CONTRATADA deverá disponibilizar acesso direto ao sítio web do fabricante da solução para a abertura de chamados, para o acompanhamento de chamados encaminhados para o fabricante e para o download de novas versões, releases e correções dos virtual appliances, durante o prazo de vigência do serviço de suporte técnico.').
+et_source_paragraph(et_ocs_011_2023,82,'Ao final de cada atendimento resultante de abertura de chamado por parte do BNDES, a CONTRATADA deverá emitir laudo técnico, se solicitado pelo BNDES, contendo, no mínimo:').
+et_source_paragraph(et_ocs_011_2023,83,'Número do chamado;').
+et_source_paragraph(et_ocs_011_2023,84,'Data e hora do chamado;').
+et_source_paragraph(et_ocs_011_2023,85,'Data e hora do início e do término do atendimento;').
+et_source_paragraph(et_ocs_011_2023,86,'Identificação do defeito;').
+et_source_paragraph(et_ocs_011_2023,87,'Identificação unívoca do virtual appliance (componente que apresentou problema);').
+et_source_paragraph(et_ocs_011_2023,88,'Relação detalhada das providências adotadas, de forma a ser possível reproduzir o procedimento.').
+et_source_paragraph(et_ocs_011_2023,89,'A CONTRATADA deverá designar um profissional responsável pelo acompanhamento dos chamados abertos pelo BNDES. Caberá a este profissional supervisionar os técnicos da CONTRATADA responsáveis pelo atendimento dos chamados abertos pelo BNDES. Este profissional será o contato oficial do BNDES com a CONTRATADA para assuntos relativos aos serviços de suporte técnico.').
+et_source_paragraph(et_ocs_011_2023,90,'A finalização de cada atendimento só poderá ser efetuada com anuência formal do responsável técnico do BNDES.').
+et_source_paragraph(et_ocs_011_2023,91,'O serviço de suporte técnico está sujeito aos níveis de serviço especificados no item 9.').
+et_source_paragraph(et_ocs_011_2023,92,'Todos os chamados abertos como parte desse serviço deverão ser registrados pela CONTRATADA e enviados mensalmente ao BNDES como um relatório em formato de uma planilha eletrônica onde conste no mínimo:').
+et_source_paragraph(et_ocs_011_2023,93,'data e hora em que ocorreu o problema;').
+et_source_paragraph(et_ocs_011_2023,94,'data e hora da abertura do chamado;').
+et_source_paragraph(et_ocs_011_2023,95,'classificação da gravidade do problema;').
+et_source_paragraph(et_ocs_011_2023,96,'descrição do problema;').
+et_source_paragraph(et_ocs_011_2023,97,'componentes afetados (quantidade e descrição);').
+et_source_paragraph(et_ocs_011_2023,98,'data e hora da resolução do problema (fechamento do chamado).').
+et_source_paragraph(et_ocs_011_2023,99,'Essa planilha será validada pelo BNDES. Caso haja divergências, o BNDES irá notificar a CONTRATADA para retificar a planilha.').
+et_source_paragraph(et_ocs_011_2023,100,'Essa planilha será utilizada para o acompanhamento dos níveis mínimos de serviço.').
+et_source_paragraph(et_ocs_011_2023,102,'SERVIÇO DE MENTORIA').
+et_source_paragraph(et_ocs_011_2023,103,'Com objetivo de garantir o correto e eficiente uso dos novos recursos e funcionalidades da solução acrescentados a cada atualização de versão, como, por exemplo, na implantação da funcionalidade WAF, constitui parte integrante do objeto destas especificações o serviço de mentoria.').
+et_source_paragraph(et_ocs_011_2023,104,'O objetivo do serviço de mentoria é manter atualizados os profissionais e colaboradores do BNDES, que atuam no suporte à solução, quanto aos procedimentos de instalação, atualização, configuração e operação das funcionalidades da solução F5 utilizada no BNDES, assim como quanto aos procedimentos de resolução de problemas.').
+et_source_paragraph(et_ocs_011_2023,105,'Os treinamentos oficiais do fabricante deverão ser utilizados como referência para a preparação e execução do serviço de mentoria no BNDES.').
+et_source_paragraph(et_ocs_011_2023,106,'A mentoria deverá considerar a configuração de uso aplicada no BNDES e contemplar a aplicabilidade dos novos recursos, melhoria nas configurações e gaps de conhecimento apontados pela equipe do BNDES.').
+et_source_paragraph(et_ocs_011_2023,107,'Deverá ser realizada por profissionais devidamente capacitados, sendo que tal capacitação poderá ser comprovada por meio de declarações ou certificações emitidas pelos fabricantes ou por meio de experiência profissional, mediante apresentação de atestados ou referências de mentoria ministradas em outros clientes, que possam ser diligenciadas pelo BNDES. Tais comprovações deverão ser apresentadas quando demandado o serviço.').
+et_source_paragraph(et_ocs_011_2023,108,'O BNDES poderá demandar até 3 (três) pacotes de execução do serviço de mentoria ao longo da vigência do contrato. Cada demanda do serviço de mentoria, pacote, terá carga horária de 21 (vinte e uma) horas, sendo até 7 (sete) horas por dia, podendo ser utilizadas em dias alternados ou apenas, de forma parcial, em um período do dia (manhã ou tarde), a critério do BNDES.').
+et_source_paragraph(et_ocs_011_2023,109,'O serviço de mentoria poderá ser realizado no formato a distância caso o BNDES venha autorizar. Nesse caso, a CONTRATADA deverá fornecer o ambiente de aprendizado virtual e entregar ao final da mentoria as gravações das sessões.').
+et_source_paragraph(et_ocs_011_2023,110,'A CONTRATADA, a partir do chamado para execução do serviço de mentoria para o BNDES, que deverá conter os tópicos a serem cobertos pelo respectivo serviço, deverá submeter à análise do BNDES, em até 15 (quinze) dias corridos:').
+et_source_paragraph(et_ocs_011_2023,111,'Uma proposta de material didático e ementa para a atividade de mentoria considerando o disposto no item 8.2 e subitens.').
+et_source_paragraph(et_ocs_011_2023,112,'Uma amostra do material didático em formato eletrônico, compatível com a ementa proposta, que será utilizada na mentoria.').
+et_source_paragraph(et_ocs_011_2023,113,'Proposta de carga horária para conteúdo teórico e hands on (atividade prática de configuração, por exemplo).').
+et_source_paragraph(et_ocs_011_2023,114,'Uma proposta de laboratório virtual para as atividades de hands on (deverá ser um laboratório para cada aluno).').
+et_source_paragraph(et_ocs_011_2023,115,'A relação dos profissionais que irão participar da mentoria, doravante denominados consultores, bem como a documentação comprobatória de sua experiência e capacitação junto ao fabricante, se houver, para ministrar treinamentos/mentoria.').
+et_source_paragraph(et_ocs_011_2023,116,'O BNDES, após avaliação da proposta enviada pela CONTRATADA, definirá a data para a execução da mentoria em até 15 (quinze) dias corridos. Caso seja necessária alguma adequação no material ou do profissional destacado para realizar a mentoria, a CONTRATADA terá 15 (quinze) dias corridos, após ser comunicada, para realizar os ajustes e apresentar uma proposta final.').
+et_source_paragraph(et_ocs_011_2023,117,'Após a conclusão do serviço de mentoria, será emitido o “Termo de Recebimento do Serviço de Mentoria”, em até 10 (dez) dias corridos para que seja faturado pela CONTRATADA.').
+et_source_paragraph(et_ocs_011_2023,118,'A CONTRATADA estará sujeita aos ajustes de pagamento previstos no subitem 9.3, no caso de atraso em relação às datas estabelecidas para entrega das informações do item 8.8, item 8.9 e início do serviço de mentoria.').
+et_source_paragraph(et_ocs_011_2023,119,'O material didático deverá ser fornecido em formato eletrônico, pela CONTRATADA, nos idiomas português (Brasil) ou inglês (Estados Unidos). Todo o material de mentoria entregue, disponibilizado e utilizado pela CONTRATADA terão concedidos direito de uso e de reprodução ao BNDES, de forma irrestrita, para sua aplicação e uso em mentorias internas para funcionários do BNDES.').
+et_source_paragraph(et_ocs_011_2023,121,'NÍVEIS DE SERVIÇO E AJUSTES DE PAGAMENTO').
+et_source_paragraph(et_ocs_011_2023,122,'Os Níveis de Serviço consistem em bases compreensíveis, tangíveis, objetivamente observáveis e comprováveis de níveis esperados de qualidade da prestação do serviço, parâmetros para os respectivos ajustes e adequações de pagamento.').
+et_source_paragraph(et_ocs_011_2023,123,'Os Níveis de Serviço ora estabelecidos serão exigidos para o cumprimento dos prazos de início do serviço de mentoria e de chamados de suporte técnico.').
+et_source_paragraph(et_ocs_011_2023,124,'Na hipótese do não atendimento dos prazos estabelecidos nestas Especificações Técnicas, referentes ao serviço de mentoria, item 8, serão aplicados os seguintes percentuais de ajuste nos pagamentos relativos aos respectivos serviços de mentoria:').
+et_source_paragraph(et_ocs_011_2023,127,'Os ajustes de pagamento estabelecidos no subitem 9.3 serão comunicados pelo BNDES à CONTRATADA juntamente com o(s) respectivo(s) Termo(s) de Recebimento dos Serviços.').
+et_source_paragraph(et_ocs_011_2023,128,'Os Níveis de Serviço para o serviço de suporte técnico apresentam faixas com referência à prioridade e ao tempo de atendimento do chamado.').
+et_source_paragraph(et_ocs_011_2023,129,'Os critérios que serão utilizados pelo BNDES para a classificação dos chamados, no instante de sua abertura, são apresentados na tabela a seguir:').
+et_source_paragraph(et_ocs_011_2023,132,'A cada uma das faixas de prioridade elencadas no item 9.6 corresponde um tempo de atendimento do chamado realizado pelo BNDES, apresentado na tabela a seguir:').
+et_source_paragraph(et_ocs_011_2023,135,'A coluna “Tempo de Atendimento do Chamado” contém o tempo máximo tolerado para resolução definitiva do evento que originou o chamado sem que ocorra penalidade.').
+et_source_paragraph(et_ocs_011_2023,136,'Na abertura do chamado, o BNDES irá classificá-lo segundo os critérios previstos do subitem 9.6, sendo que a CONTRATADA não poderá questionar a classificação inicial realizada, devendo observar o tempo de atendimento do chamado correspondente à faixa de prioridade determinada.').
+et_source_paragraph(et_ocs_011_2023,137,'A contagem do tempo de atendimento do chamado poderá ser interrompida com a anuência do BNDES, desde que solicitada de forma justificada pela CONTRATADA e aprovada pelo BNDES.').
+et_source_paragraph(et_ocs_011_2023,138,'A extensão do tempo de atendimento do chamado poderá ser autorizada, a critério do BNDES, também após justificativas formais da CONTRATADA.').
+et_source_paragraph(et_ocs_011_2023,139,'O BNDES também poderá alterar o nível de prioridade do chamado ou suspender a contagem dos prazos, nos casos em que entender que o serviço não se encontra degradado ou prejudicando as atividades do BNDES.').
+et_source_paragraph(et_ocs_011_2023,140,'Caso o chamado seja escalado, pela CONTRATADA, para o Fabricante do produto, ainda dentro do nível de serviço estabelecido pelo BNDES conforme a prioridade, a contagem do tempo de atendimento poderá ser suspensa até que o Fabricante do produto apresente a solução, desde que esta, comprovadamente, seja um bug ou outra solução que dependa exclusivamente do Fabricante do produto. O tempo de atendimento voltará a correr assim que o Fabricante disponibilizar a solução, cabendo à CONTRATADA implantá-la, ou nos períodos durante o decorrer do chamado quando o Fabricante solicitar mais informações para a CONTRATADA.').
+et_source_paragraph(et_ocs_011_2023,142,'Na hipótese do não atendimento dos prazos estabelecidos no subitem 9.7 destas Especificações Técnicas, referente ao Serviço de Suporte Técnico, serão aplicados os seguintes percentuais de ajuste nos pagamentos relativos ao valor mensal do Serviço de Suporte Técnico:').
+et_source_paragraph(et_ocs_011_2023,145,'Chamados de suporte técnico que tenham seu prazo descumprido para além do mês de abertura terão seu descumprimento calculado e descontado para cada mês até seu fechamento.').
+et_source_paragraph(et_ocs_011_2023,146,'Caso o somatório dos percentuais de desconto relacionados ao serviço de suporte técnico ultrapasse 30% do valor mensal da fatura/nota fiscal referente ao mês que tenham ocorrido os descumprimentos dos níveis de serviço, a CONTRATADA estará sujeita, além dos ajustes de pagamentos, à multa prevista no item 13.1.2, que será aplicada de acordo com a gravidade da infração, considerando os seguintes fatores, individualmente ou em grupo:').
+et_source_paragraph(et_ocs_011_2023,147,'Os prejuízos concretos que os descumprimentos tenham causado ao BNDES;').
+et_source_paragraph(et_ocs_011_2023,148,'A CONTRATADA tenha, durante 3 (três) meses consecutivos ou não, dentro de um período de avaliação de 6 (seis) meses, superado o desconto máximo de 30% (trinta por cento) estabelecido no caput, sem apresentar um plano de ação, aprovado pelo Gestor do CONTRATO, para ajustes do serviço prestado.').
+et_source_paragraph(et_ocs_011_2023,149,'Os descontos poderão ser efetuados na fatura mensal que corresponde à competência imediatamente posterior àquela da ocorrência de violação dos níveis de serviço ou em faturas posteriores, a critério do BNDES, à exceção da cobrança referente à violação ocorrida no último mês de vigência do CONTRATO de prestação do serviço, quando o desconto deverá ser aplicado à fatura do mês de ocorrência da violação.').
+et_source_paragraph(et_ocs_011_2023,151,'PAGAMENTOS').
+et_source_paragraph(et_ocs_011_2023,152,'Serão observados os seguintes procedimentos e prazos relativos ao pagamento do serviço de suporte técnico contratado:').
+et_source_paragraph(et_ocs_011_2023,153,'O Serviço de Suporte poderá ser faturado mensalmente iniciado após cumprido o disposto no item 11. Após cumprido os requisitos do referido item, nos meses subsequentes, antes do faturamento, deverá ser enviado o relatório indicado no item 7.15 que, se aprovado pelo Gestor em até 10 (dez) dias corridos, autorizará a CONTRATADA a emitir o faturamento mensal do serviço de suporte;').
+et_source_paragraph(et_ocs_011_2023,154,'O valor correspondente ao serviço de suporte técnico, considerando os possíveis descontos previstos nos itens 9.3 e 9.10 será pago mensalmente, no mês subsequente ao que foi prestado, em até 10 (dez) dias úteis, após ateste do Gestor do CONTRATO na Nota Fiscal / Fatura do serviço, sendo o valor do primeiro e do último mês de prestação do serviço cobrado proporcionalmente ao tempo utilizado;').
+et_source_paragraph(et_ocs_011_2023,155,'A data base para o pagamento das faturas mensais será definida pelo BNDES, sendo os valores do primeiro e do último mês de prestação do serviço cobrados proporcionalmente ao tempo de prestação do serviço.').
+et_source_paragraph(et_ocs_011_2023,156,'O Serviço de mentoria poderá ser faturado após a emissão do “Termo de Recebimento do Serviço de Mentoria”, item 8.10;').
+et_source_paragraph(et_ocs_011_2023,157,'No caso de faturas que cheguem ao BNDES vencidas ou com prazo de pagamento inferior a 10 (dez) dias úteis, ou, ainda, no caso de faturas contestadas pelo BNDES em que seja comprovada a correção dos valores, será facultado à CONTRATADA emitir novo documento de cobrança com nova data para pagamento, respeitando o prazo mínimo de 10 (dez) dias úteis entre a data do recebimento pelo BNDES e a nova data de pagamento ou, alternativamente, emitir documento que prorrogue a data de pagamento da fatura enviada.').
+et_source_paragraph(et_ocs_011_2023,158,'A verificação dos valores da cobrança enviada pela CONTRATADA será realizada pelo Gestor do CONTRATO.').
+et_source_paragraph(et_ocs_011_2023,159,'O BNDES não efetuará pagamentos de documentos fiscais que estejam em desacordo com as informações apresentadas pela empresa na Declaração de Informações para Fornecimento – DIF com relação ao tipo de objeto de fornecimento (produto ou serviço), seu(s) valor(es) correspondente(s) e seu(s) respectivo(s) enquadramento(s) na Lei Complementar nº 116/03, se aplicável, incidências tributárias e enquadramentos e retenções tributárias. A \tDIF deverá ser apresentada no prazo máximo de até 10 (dez) dias úteis, prorrogável por igual período, a critério do BNDES, contado a partir da convocação do BNDES.').
+et_source_paragraph(et_ocs_011_2023,161,'PRAZOS E CONDIÇÕES DE ENTREGA E RECEBIMENTO').
+et_source_paragraph(et_ocs_011_2023,162,'Como condição de início do pagamento do serviço de suporte técnico, em, no máximo, 20 dias corridos após a assinatura do Contrato, a CONTRATADA deverá:').
+et_source_paragraph(et_ocs_011_2023,163,'Enviar os dados e procedimentos para abertura de chamados de suporte, o escalation list para acionamento do serviço de suporte técnico até, no mínimo, o nível de direção da CONTRATADA, e o nome completo, CPF, telefone e e-mail do preposto da CONTRATADA perante o BNDES;').
+et_source_paragraph(et_ocs_011_2023,164,'Comprovar que continua autorizada a prestar o serviço de suporte técnico e atualização junto ao fabricante dos virtual appliances listados no item 3.5;').
+et_source_paragraph(et_ocs_011_2023,165,'Comprovar que contratou o serviço de suporte técnico junto ao fabricante, conforme os partnumbers listados no item 3.6, que poderão ser ajustados no caso de atualização por parte do fabricante, com validade estendida até pelo menos 31/07/2025.').
+et_source_paragraph(et_ocs_011_2023,168,'Entregues os itens listados acima, o Gestor do Contrato do BNDES verificará a sua conformidade com as especificações previstas no Contrato e em seus Anexos, podendo solicitar, sem custos adicionais, esclarecimentos e ajustes que se fizerem necessários.').
+et_source_paragraph(et_ocs_011_2023,169,'Verificado e validado, pelo Gestor, em até 10 (dez) dias corridos, o atendimento às condições supracitadas, poderão ser iniciados os pagamentos mensais do serviço de suporte, conforme disposto no item 10.1.1.').
+et_source_paragraph(et_ocs_011_2023,171,'CRONOGRAMA').
+et_source_paragraph(et_ocs_011_2023,173,'O Gestor do Contrato poderá alterar o prazo das etapas previstas desde que o prazo total para início da prestação do serviço não prejudique as atividades do BNDES ou altere o prazo final estabelecido para a CONTRATADA iniciar o serviço. Tal necessidade de ajuste pode decorrer, por exemplo, de ajustes menores em documentos durante a fase de avaliação ou devido a consultas ao fabricante para validação de documentos.').
+et_source_paragraph(et_ocs_011_2023,175,'PENALIDADES').
+et_source_paragraph(et_ocs_011_2023,176,'Em caso de descumprimento das exigências expressamente formuladas pelo BNDES ou inobservância de quaisquer das demais obrigações contratuais e / ou legais, sem motivo justificado, a CONTRATADA ficará sujeita às seguintes penalidades:').
+et_source_paragraph(et_ocs_011_2023,177,'Advertência;').
+et_source_paragraph(et_ocs_011_2023,178,'Multa de até 20% (vinte por cento) sobre a parcela contratual descumprida, a critério da autoridade competente do BNDES, caso o descumprimento dos prazos de nível de serviço estabelecidos enseje ajustes de pagamento superiores aos limites previstos para descontos;').
+et_source_paragraph(et_ocs_011_2023,179,'Multa de até 10% (dez por cento) sobre o valor global do Contrato, a critério da autoridade competente do BNDES, em razão de qualquer descumprimento das demais obrigações contratuais, não previstas nos itens acima; e').
+et_source_paragraph(et_ocs_011_2023,180,'Suspensão temporária de participação em licitação e impedimento de contratar com o BNDES, pelo prazo previsto na legislação, apurado em razão da natureza e gravidade da infração cometida.').
+et_source_paragraph(et_ocs_011_2023,181,'O valor da multa poderá ser descontado da nota fiscal ou de crédito existente no BNDES em relação à respectiva CONTRATADA. Caso o valor da multa seja superior ao crédito existente, a diferença será cobrada na forma da lei.').
+et_source_paragraph(et_ocs_011_2023,182,'Em qualquer hipótese de aplicação de penalidades, serão assegurados à CONTRATADA em questão o contraditório e a ampla defesa.').
+et_source_paragraph(et_ocs_011_2023,183,'O somatório de todas as penalidades aplicadas em razão do item 13.1 acima estará limitado a 30% (trinta por cento) do valor global do Contrato durante toda a vigência contratual.').
+et_source_paragraph(et_ocs_011_2023,184,'A aplicação das sanções previstas não impede a rescisão unilateral do CONTRATO pelo BNDES, nas hipóteses legalmente previstas e conforme estabelecido no mesmo.').
+et_source_paragraph(et_ocs_011_2023,186,'PRAZO DE VIGÊNCIA DO CONTRATO').
+et_source_paragraph(et_ocs_011_2023,187,'Conforme autorizado no art. 71 da Lei nº 13.303/2016, a vigência do CONTRATO se iniciará em 20/01/2023, ou na data de assinatura do contrato, o que ocorrer por último, e terá duração de 30 (trinta) meses.').
+et_source_paragraph(et_ocs_011_2023,189,'EQUILÍBRIO ECONÔMICO-FINANCEIRO').
+et_source_paragraph(et_ocs_011_2023,190,'O equilíbrio econômico-financeiro do contrato será mantido, conforme o caso, pela revisão ou pelo reajuste, observados os limites e condições constantes da minuta de Contrato aprovada pelo BNDES. O reajuste estará limitado ao Índice de Custo de Tecnologia da Informação - ICTI, divulgado pelo Instituto de Pesquisa Econômica Aplicada – IPEA, ou outro índice que vier a substituí-lo. Ressalte-se que este índice vem sendo utilizado nos contratos cujo objeto compreenda bens e serviços de TI').
+et_source_paragraph(et_ocs_011_2023,191,'O Contrato poderá ser reajustado anualmente como forma de compensação dos efeitos das variações dos custos, decorridos 12 (doze) meses a contar da data da apresentação da proposta, de acordo com o art. 3º da Lei nº 10.192, de 14 de fevereiro de 2001, ou a contar do fato gerador anterior.').
+et_source_paragraph(et_ocs_011_2023,193,'DECLARAÇÃO DE INFORMAÇÕES PARA FORNECIMENTO (DIF) E TERMO DE CONFIDENCIALIDADE').
+et_source_paragraph(et_ocs_011_2023,194,'A CONTRATADA, por ocasião da formalização do Contrato, deverá apresentar o Termo de Confidencialidade e a Declaração de Informações para Fornecimento – DIF, sob pena de aplicação de penalidades nos termos do Contrato, conforme as instruções abaixo:').
+et_source_paragraph(et_ocs_011_2023,195,'Termo de Confidencialidade – Modelo A (Representante Legal), assinado pelo representante(s) legal(is) da Licitante vencedora, no prazo máximo de até 10 (dez) dias úteis, prorrogável por igual período, a critério do BNDES, contado a partir da convocação do BNDES.').
+et_source_paragraph(et_ocs_011_2023,196,'Declaração de Informações para Fornecimento – DIF, no prazo máximo de até 10 (dez) dias úteis, prorrogável por igual período, a critério do BNDES, contado a partir da convocação do BNDES. Só após a validação do Banco, o documento final deve ser assinado pelo representante da empresa. Atenção: Em caso de contratos que envolvam mais de um fornecedor, deverá ser preenchida uma DIF para cada um.').
+et_source_paragraph(et_ocs_011_2023,198,'MATRIZ DE RISCO').
+et_source_paragraph(et_ocs_011_2023,200,'OBRIGAÇÕES ESPECIAIS DA CONTRATADA').
+et_source_paragraph(et_ocs_011_2023,201,'Além das demais obrigações estipuladas no Contrato ou estabelecidas em lei, constituem, ainda, obrigações da CONTRATADA:').
+et_source_paragraph(et_ocs_011_2023,202,'Fornecer todas as informações necessárias para a utilização do serviço contratado pelo BNDES (chamado com Prioridade Baixa, conforme a tabela do subitem 9.6);').
+et_source_paragraph(et_ocs_011_2023,203,'Manter, durante toda a vigência do Contrato, o escalation list, para o serviço de suporte, atualizado até o nível de direção da empresa (chamado com Prioridade Baixa, conforme a tabela do subitem 9.6);').
+et_source_paragraph(et_ocs_011_2023,204,'Informar e manter atualizados o CPF e nome completo do preposto da CONTRATADA perante o BNDES (chamado com Prioridade Baixa, conforme a tabela do subitem 9.6). O preposto deverá comparecer ao BNDES para reuniões presenciais sempre que requerido pelo Gestor do Contrato (chamado com Prioridade Baixa, conforme a tabela do subitem 9.6);').
+et_source_paragraph(et_ocs_011_2023,205,'Assumir inteira responsabilidade técnica e administrativa em relação ao objeto contratado, não podendo, sob qualquer hipótese, transferir a outras empresas a responsabilidade por problemas na prestação dos serviços;').
+et_source_paragraph(et_ocs_011_2023,206,'Manter sigilo relativamente ao objeto contratado, bem como sobre dados, documentos, especificações técnicas ou comerciais, não tornadas públicas pelo BNDES, de que venha a ter conhecimento em virtude da contratação, bem como a respeito da execução e resultados obtidos na prestação de serviços, inclusive após o término do prazo de vigência do CONTRATO, sendo vedada a divulgação dos referidos resultados a terceiros em geral, e em especial a quaisquer meios de comunicação públicos e/ou privados;').
+et_source_paragraph(et_ocs_011_2023,207,'Adotar medidas de segurança adequadas, no âmbito das atividades sob seu controle, para a manutenção do sigilo referido no subitem anterior;').
+et_source_paragraph(et_ocs_011_2023,208,'Não efetuar a compilação reversa, montagem reversa ou engenharia reversa de qualquer programa aplicativo do BNDES ou de terceiros a que venha ter acesso por força do serviço;').
+et_source_paragraph(et_ocs_011_2023,209,'Devolver, impreterivelmente, ao término do CONTRATO, ou a qualquer tempo a pedido do BNDES, todos os documentos que o BNDES tenha lhe fornecido;').
+et_source_paragraph(et_ocs_011_2023,210,'Indicar seus dados de endereço, telefone e endereço de correio eletrônico, mantendo-os atualizados perante o BNDES durante toda a vigência do CONTRATO (chamado com Prioridade Baixa, conforme a tabela do subitem 9.6);').
+et_source_paragraph(et_ocs_011_2023,211,'Notificar ao BNDES, por escrito, quaisquer fatos que possam pôr em risco a execução do presente objeto;').
+et_source_paragraph(et_ocs_011_2023,212,'Além das obrigações usualmente aplicadas à CONTRATADA, permitir ao Banco Central do Brasil acesso a termos firmados, documentos e informações atinentes aos serviços prestados, bem como às suas dependências, nos termos do § 1º do artigo 33 da Resolução CMN nº 4.557/2017;').
+et_source_paragraph(et_ocs_011_2023,213,'Prestar todos os esclarecimentos que lhe forem solicitados pelo BNDES;').
+et_source_paragraph(et_ocs_011_2023,214,'Aceitar, por parte do BNDES, em todos os aspectos, a fiscalização no cumprimento do objeto contratado;').
+et_source_paragraph(et_ocs_011_2023,215,'Responder pelos danos comprovadamente causados ao BNDES ou a terceiros, decorrentes de sua culpa ou dolo, quando da execução do objeto contratado. A fiscalização ou o acompanhamento do BNDES não excluirá ou reduzirá essa responsabilidade da CONTRATADA;').
+et_source_paragraph(et_ocs_011_2023,217,'VALOR ESTIMADO DA CONTRATAÇÃO').
+et_source_paragraph(et_ocs_011_2023,218,'O valor estimado da licitação foi obtido com base em pesquisa de contratos e cotações, sendo veiculado aqui para permitir que os licitantes tenham referência mais precisa para a adequada formulação de suas propostas e observem os seguintes preços unitários máximos:').
+et_source_paragraph(et_ocs_011_2023,220,'** Apenas preencher as células em verde e não alterar as fórmulas').
+et_source_paragraph(et_ocs_011_2023,222,'MODELO DE ATESTADO DE CAPACIDADE TÉCNICA').
+et_source_paragraph(et_ocs_011_2023,223,'ATESTADO DE CAPACIDADE TÉCNICA').
+et_source_paragraph(et_ocs_011_2023,225,'_____, sociedade inscrita no CNPJ sob o nº ___, e situada à _____, por seu representante, ATESTA, para fins de comprovação junto ao Banco Econômico de Desenvolvimento Econômico e Social – BNDES, que a sociedade _____, inscrita no CNPJ sob o nº ___, [executou / executa / forneceu] _____ para esta atestante, de forma satisfatória, não havendo em nossos registros nenhum fato que desabone a conduta da sociedade e sua responsabilidade em relação aos compromissos assumidos.').
+et_source_paragraph(et_ocs_011_2023,227,'Dados do Contrato:').
+et_source_paragraph(et_ocs_011_2023,228,'Contrato nº _______________ Local de execução do objeto contratado: _________________').
+et_source_paragraph(et_ocs_011_2023,229,'Data de início de execução do objeto: ___/___/___').
+et_source_paragraph(et_ocs_011_2023,230,'Data de término da execução do objeto: ___/___/___ (real ou prevista)').
+et_source_paragraph(et_ocs_011_2023,232,'Descrição do Objeto Contratado:').
+et_source_paragraph(et_ocs_011_2023,233,'...').
+et_source_paragraph(et_ocs_011_2023,235,'Dados de contato do Representante do Atestante:').
+et_source_paragraph(et_ocs_011_2023,236,'Nome: _______________________________Cargo/Função: _________________________').
+et_source_paragraph(et_ocs_011_2023,237,'Telefone: _______________________ E-mail: __________________________________').
+et_source_paragraph(et_ocs_011_2023,239,'Local e data:').
+et_source_paragraph(et_ocs_011_2023,240,'______________________________').
+et_source_paragraph(et_ocs_011_2023,241,'Assinatura do representante do Atestante').
+et_source_paragraph(et_ocs_011_2023,243,'Obs.: A descrição do objeto deverá conter dados suficientes à aferição, pelo BNDES, de sua similaridade com o objeto ora licitado, nos termos do Edital.').
+et_source_paragraph(et_ocs_011_2023,244,'Obs.: Este atestado deve ser emitido em papel timbrado da sociedade atestante.').
+et_source_paragraph(et_ocs_011_2023,246,'MODELO DE DECLARAÇÃO DE ATENDIMENTO AOS REQUISITOS').
+et_source_paragraph(et_ocs_011_2023,247,'DECLARAÇÃO DE ATENDIMENTO AOS REQUISITOS').
+et_source_paragraph(et_ocs_011_2023,249,'Referência: (número da Licitação)').
+et_source_paragraph(et_ocs_011_2023,250,'Data: __ /__ /20__').
+et_source_paragraph(et_ocs_011_2023,252,'Empresa: (nome da Licitante)').
+et_source_paragraph(et_ocs_011_2023,254,'Declaro, na qualidade de representante legal da empresa _________________________, que a proposta comercial referente ao pregão ____/______ atende a todos os prazos, requisitos e especificações do Termo de Referência (ANEXO I) do edital.').
+et_source_paragraph(et_ocs_011_2023,258,'____________ (nome e assinatura) ______________').
+et_source_paragraph(et_ocs_011_2023,259,'Nome completo, telefone, e-mail').
+et_source_paragraph(et_ocs_011_2023,261,'MODELO DE DECLARAÇÃO DE ATENDIMENTO AO SUPORTE TÉCNICO E REVENDA AUTORIZADA PELO FABRICANTE').
+et_source_paragraph(et_ocs_011_2023,263,'DECLARAÇÃO DE ATENDIMENTO AO SUPORTE TÉCNICO E REVENDA AUTORIZADA').
+et_source_paragraph(et_ocs_011_2023,265,'Referência: (número da Licitação)').
+et_source_paragraph(et_ocs_011_2023,266,'Data: __ /__ /20__').
+et_source_paragraph(et_ocs_011_2023,268,'Empresa: (nome da Licitante)').
+et_source_paragraph(et_ocs_011_2023,271,'Declaro, na qualidade de representante legal da empresa _________________________, que esta contratará, junto ao fabricante F5 Networks, o serviço de suporte técnico para todos os virtual appliances listado no item 3.5 das Especificações Técnicas anexas ao Edital, durante toda a vigência deste serviço, nas condições definidas no item 7 das Especificações Técnicas anexas ao Edital, e que esta faz parte da rede de revendas autorizadas pelo fabricante da solução para comercialização dos serviços ofertados.').
+et_source_paragraph(et_ocs_011_2023,277,'____________ (nome e assinatura) ______________').
+et_source_paragraph(et_ocs_011_2023,278,'Nome completo, telefone e e-mail').
+et_source_paragraph(et_ocs_011_2023,281,'PLANILHA FORMAÇÃO DE PREÇO').
+et_source_paragraph(et_ocs_011_2023,284,'** Apenas preencher as células em verde e não alterar as fórmulas').
+et_table_row(et_ocs_011_2023,1,1,['Unidades Funcionais']).
+et_table_row(et_ocs_011_2023,1,2,['A. Rio de Janeiro (datacenter principal e prédio administrativo)\nDC1 – Datacenter principal do BNDES\nEndereço: EDSERJ - Edifício de Serviços do BNDES\nAvenida República do Chile 100\nCentro - CEP: 20031-917 - Rio de Janeiro – RJ']).
+et_table_row(et_ocs_011_2023,1,3,['B. Rio de Janeiro (datacenter alternativo e sala de operações)\nDC2 – Datacenter alternativo do BNDES\nEndereço: TIVIT RIO - Estrada dos bandeirantes, 10916, Vargem Pequena – Jacarepaguá - CEP: 22783-111 – Rio de Janeiro - RJ']).
+et_table_row(et_ocs_011_2023,2,1,['Ambientes','Qtd de máquinas virtuais (VM)','Capacidade de Tráfego','Part Number e Funcionalidades']).
+et_table_row(et_ocs_011_2023,2,2,['TST\n(Teste)','1','10 Mbps','F5-BIG-VE-LAB-V16: Big-IP Virtual Edition: Lab License (LTM, DNS, AFM, ASM, APM Lite, CGN, SSL Fwd Proxy, Routing, SDN, Crypto Offload, Ext-HSM, Adv, Protocols, 10 Mbps, v11.6x – v16.x)\n- Todas as funcionalidades disponíveis para versão lab.']).
+et_table_row(et_ocs_011_2023,2,3,['PRD\n(Produção)','2','10 Gbps','F5-ADD-BIGVE-USR2500: Big-IP Virtual Edition: Add-on License for Access Policy Manager (2500 CCU, 10000 Access Sessions)\n- 2500 CCU, 10000 Access Sessions\n- APM, Base, VE GBB (500 CCU) com: Anti-Virus Checks, Base Endpoint, Security Checks, Firewall Checks, Network Access, Secure Virtual Keyboard, APM, Web Application, Machine Certificate Checks, Protected Workspace, Remote Desktop, App Tunnel\nF5-BIG-VE-BT-10G-V16: Big-IP Virtual Edition: Best Bundle 10 Gbps (v11.6.x – v16.x)\n- Best Bundle, VE-10G com: Rate Shaping, ASM, VE, DNS-GTM, Base, 10Gbps, SSL, VE, Max Compression, VE, AFM, VE, DNSSEC, GTM Licensed Objects, Unlimited, DNS Licensed Objects, Unlimited, DNS Rate Fallback, 250K, GTM Rate Fallback, 250K, GTM Rate, 250K, DNS Rate Limit, 250K QPS, Routing Bundle, VE, VE, Carrier Grade NAT (AFM ONLY), PSM, VE']).
+et_table_row(et_ocs_011_2023,3,1,['QTD','PARTNUMBER','DESCRIÇÃO','Appliance SN','Service Start','Service\nEnd']).
+et_table_row(et_ocs_011_2023,3,2,['2','F5-SVC-BIG-VE+PREL13-B','BIG-IP SERVICE: PREMIUM VIRTUAL EDITION LEVEL 1-3','F5-BIG-VE-BT-10G-V16\n(ZEORTQUS)\n(ZKHYXTQH)','05/10/2023','31/07/2025']).
+et_table_row(et_ocs_011_2023,3,3,['2','F5-SVC-BIG-VE+PREL13','BIG-IP SERVICE: PREMIUM VIRTUAL EDITION LEVEL 1-3','F5-ADD-BIGVE-USR2500\n(ZRRRQDNO)\n(ZNQBHBQU)','05/10/2023','31/07/2025']).
+et_table_row(et_ocs_011_2023,3,4,['1','F5-SVC-BIG-VE+PREL13-A','BIG-IP SERVICE: PREMIUM VIRTUAL EDITION LEVEL 1-3','F5-BIG-VE-LAB-V16\n(ZTQSMGJF)','05/10/2023','31/07/2025']).
+et_table_row(et_ocs_011_2023,4,1,['Período de descumprimento','Ajuste no pagamento do serviço de mentoria']).
+et_table_row(et_ocs_011_2023,4,2,['De 1 (um) até 15 (quinze) dias corridos de atraso','Redução de 1% (um por cento) do pagamento referente ao valor do serviço por dia corrido de atraso.']).
+et_table_row(et_ocs_011_2023,4,3,['Superior a 15 (quinze) dias corridos de atraso','Redução de 15% (quinze por cento) do pagamento referente ao valor do serviço referente aos 15 primeiros dias corridos de atraso e sujeição de aplicação das penalidades previstas no subitem 13.1.2.']).
+et_table_row(et_ocs_011_2023,5,1,['Prioridade','Descrição']).
+et_table_row(et_ocs_011_2023,5,2,['ALTA','Chamados referentes a falhas nos virtual appliances que resultem em indisponibilidade ou degradação de desempenho e resiliência dos serviços no ambiente de produção.']).
+et_table_row(et_ocs_011_2023,5,3,['MÉDIA','Chamados referentes a falhas nos virtual appliances que NÃO resultem em indisponibilidade ou degradação de desempenho e resiliência dos serviços no ambiente de produção, por exemplo, degradação do tempo de resposta da interface de gerenciamento (web, snmp, etc), etc.']).
+et_table_row(et_ocs_011_2023,5,4,['BAIXA','Chamados referentes a pedidos de informações, implantação de virtual appliances, ajustes e configurações dos virtual appliances não relacionados à indisponibilidade de um dos virtual appliances ou degradação do desempenho do ambiente de produção, chamados referentes aos ambientes de testes, bem como a ações administrativas ou demais solicitações sem prazo ou penalidade especificada.']).
+et_table_row(et_ocs_011_2023,6,1,['Prioridade','Tempo de Atendimento/Resolução do Chamado']).
+et_table_row(et_ocs_011_2023,6,2,['ALTA','Até 4 (quatro) horas corridas da abertura do chamado']).
+et_table_row(et_ocs_011_2023,6,3,['MÉDIA','Até 2 (dois) dias corridos da abertura do chamado']).
+et_table_row(et_ocs_011_2023,6,4,['BAIXA','Até 10 (dez) dias corridos da abertura do chamado']).
+et_table_row(et_ocs_011_2023,7,1,['Prioridade','Período de descumprimento por chamado','Ajuste no pagamento do serviço de suporte técnico por chamado com nível de serviço não atendido']).
+et_table_row(et_ocs_011_2023,7,2,['ALTA','Até 4 (quatro) horas corridas de atraso','Redução de 7,5% (sete e meio por cento) do pagamento referente ao valor mensal do serviço por hora corrida de atraso ou fração proporcional.']).
+et_table_row(et_ocs_011_2023,7,3,['ALTA','Superior a 4 (quatro) horas corridas de atraso','Redução de 30% (trinta por cento) do pagamento referente ao valor mensal do serviço, devido às 4 primeiras horas corridas de atraso, e sujeição de aplicação das penalidades previstas no subitem 13.1.2.']).
+et_table_row(et_ocs_011_2023,7,4,['MÉDIA','Até 2 (dois) dias corridos de atraso','Redução de 15% (quinze por cento) do pagamento referente ao valor mensal do serviço por dia corrido de atraso ou fração proporcional.']).
+et_table_row(et_ocs_011_2023,7,5,['MÉDIA','Superior a 2 (dois) dias corridos de atraso','Redução de 30% (trinta por cento) do pagamento referente ao valor mensal do serviço, devido aos 2 primeiros dias corridos de atraso, e sujeição de aplicação das penalidades previstas no subitem 13.1.2.']).
+et_table_row(et_ocs_011_2023,7,6,['BAIXA','Até 10 (dez) dias corridos de atraso','Redução de 3% (três por cento) do pagamento referente ao valor mensal do serviço por dia corrido de atraso ou fração proporcional.']).
+et_table_row(et_ocs_011_2023,7,7,['BAIXA','Superior a 10 (dez) dias corridos de atraso','Redução de 30% (trinta por cento) do pagamento referente ao valor mensal do serviço, devido aos 10 primeiros dias corridos de atraso, e sujeição de aplicação das penalidades previstas no subitem 13.1.2.']).
+et_table_row(et_ocs_011_2023,8,1,['Descrição das Atividades','Prazo em dias']).
+et_table_row(et_ocs_011_2023,8,2,['Descrição das Atividades','Prazo em dias']).
+et_table_row(et_ocs_011_2023,8,3,['Convocação para assinatura do contrato','Convocação para assinatura do contrato']).
+et_table_row(et_ocs_011_2023,8,4,['Entrega da Termo de Confidencialidade','10 úteis']).
+et_table_row(et_ocs_011_2023,8,5,['Entrega da DIF','10 úteis']).
+et_table_row(et_ocs_011_2023,8,6,['Avaliação Termo/DIF','10 corridos']).
+et_table_row(et_ocs_011_2023,8,7,['Assinatura do Contrato','Assinatura do Contrato']).
+et_table_row(et_ocs_011_2023,8,8,['Documentação prevista no item 11 para faturamento inicial','20 corridos']).
+et_table_row(et_ocs_011_2023,8,9,['Suporte Iniciado','Suporte Iniciado']).
+et_table_row(et_ocs_011_2023,8,10,['Relatório mensal previsto no item 7.15','10 corridos antes do faturamento mensal']).
+et_table_row(et_ocs_011_2023,9,1,['Categoria do Risco','Descrição','Consequência','Medidas\nMitigadoras','Alocação\ndo Risco']).
+et_table_row(et_ocs_011_2023,9,2,['Risco Atinente Ao Tempo da Execução','Atraso na execução do objeto contratual por culpa da Contratada.','Período sem cobertura dos serviços de suporte e aplicação de penalidades.','Diligência da Contratada na execução contratual.','Contratada']).
+et_table_row(et_ocs_011_2023,9,3,['Risco Atinente Ao Tempo da Execução','Fatos retardadores ou impeditivos da execução do Contrato próprios do risco ordinário da atividade empresarial ou da execução.','Período sem cobertura dos serviços de suporte.','Planejamento empresarial.','Contratada']).
+et_table_row(et_ocs_011_2023,9,4,['Risco Atinente Ao Tempo da Execução','Atraso na execução do objeto contratual por culpa do BNDES','Período sem cobertura dos serviços de suporte.','Cumprimento pelo BNDES das atividades necessárias a regular execução contratual.','BNDES']).
+et_table_row(et_ocs_011_2023,9,5,['Risco Atinente Ao Tempo da Execução','Fatos retardadores ou impeditivos da execução do Contrato que não estejam na sua álea ordinária, tais como fatos do príncipe, caso fortuito ou de força maior, bem como o retardamento determinado pelo BNDES, que comprovadamente repercuta no preço contratado, observada a disciplina contratual.','Aumento do custo do produto e/ou do serviço.','Revisão de preço.','BNDES']).
+et_table_row(et_ocs_011_2023,9,6,['Risco da Atividade Empresarial','Alteração de enquadramento tributário, em razão do resultado ou de mudança da atividade empresarial, bem como por erro da Contratada na avaliação da hipótese de incidência tributária.','Aumento ou diminuição do lucro da Contratada.','Planejamento tributário.','Contratada']).
+et_table_row(et_ocs_011_2023,9,7,['Risco da Atividade Empresarial','Variação da taxa de câmbio','Aumento do custo do produto e/ou do serviço.','Instrumentos financeiros de proteção cambial (hedge).','Contratada']).
+et_table_row(et_ocs_011_2023,9,8,['Risco da Atividade Empresarial','Elevação dos custos operacionais para o desenvolvimento da atividade empresarial em geral e para a execução do objeto em particular, tais como aumento de preço de insumos, prestadores de serviço e mão de obra.','Aumento do custo do produto e/ou do serviço.','Reajuste anual de preço.','BNDES']).
+et_table_row(et_ocs_011_2023,9,9,['Risco da Atividade Empresarial','Elevação dos custos operacionais definidos na linha anterior, quando superior ao índice de reajuste previsto na Cláusula de Equilíbrio Econômico- Financeiro do Contrato.','Aumento do custo do produto e/ou do serviço.','Planejamento empresarial.','Contratado']).
+et_table_row(et_ocs_011_2023,9,10,['Riscos Trabalhista e Previdenciário','Responsabilização do BNDES por verbas trabalhistas e previdenciárias dos profissionais da Contratada alocados na execução do objeto contratual.','Geração de custos trabalhistas e/ou previdenciários para o BNDES, além de eventuais honorários advocatícios, multas e verbas sucumbenciais.','Ressarcimento, pela Contratada, ou retenção de pagamento e compensação com valores a esta devidos, da quantia despendida pelo BNDES.','Contratada']).
+et_table_row(et_ocs_011_2023,9,11,['Risco Tributário e Fiscal (não tributário).','Responsabilização do BNDES por recolhimento indevido em valor menor ou maior que o necessário, ou ainda de ausência de recolhimento, quando devido, sem que haja culpa do BNDES.','Débito ou crédito tributário ou fiscal (não tributário).','Ressarcimento, pela Contratada, ou retenção de pagamento e compensação com valores a esta devidos, da quantia despendida pelo BNDES.','Contratada']).
+et_table_row(et_ocs_011_2023,10,1,['Planilha de Formação de Preços','Planilha de Formação de Preços','Planilha de Formação de Preços','Planilha de Formação de Preços','Planilha de Formação de Preços','Planilha de Formação de Preços']).
+et_table_row(et_ocs_011_2023,10,2,['Planilha de Formação de Preços','Planilha de Formação de Preços','Planilha de Formação de Preços','Planilha de Formação de Preços','Planilha de Formação de Preços','Planilha de Formação de Preços']).
+et_table_row(et_ocs_011_2023,10,3,['Planilha de Formação de Preços','Planilha de Formação de Preços','Planilha de Formação de Preços','Planilha de Formação de Preços','Planilha de Formação de Preços','Planilha de Formação de Preços']).
+et_table_row(et_ocs_011_2023,10,4,['Contratação de Suporte Técnico','Contratação de Suporte Técnico','Contratação de Suporte Técnico','Contratação de Suporte Técnico','Contratação de Suporte Técnico','Contratação de Suporte Técnico']).
+et_table_row(et_ocs_011_2023,10,5,['Código\n(PartNumber)','Descrição','Qtd','Prazo máximo (meses)','Valor**','Valor**']).
+et_table_row(et_ocs_011_2023,10,6,['Código\n(PartNumber)','Descrição','Qtd','Prazo máximo (meses)','Unitário\nMensal','Total']).
+et_table_row(et_ocs_011_2023,10,7,['F5-SVC-BIG-VE+PREL13-A','Suporte técnico Premium Virtual Edition Level 1-3 para licença F5-BIG-VE-LAB-V16','1','30','R$ 38,00','R$ 1.140,00']).
+et_table_row(et_ocs_011_2023,10,8,['F5-SVC-BIG-VE+PREL13-B','Suporte técnico Premium Virtual Edition Level 1-3 para licença F5-BIG-VE-BT-10G-V16','2','30','R$ 15.000,00','R$ 900.000,00']).
+et_table_row(et_ocs_011_2023,10,9,['F5-SVC-BIG-VE+PREL13','Suporte técnico Premium Virtual Edition Level 1-3 para licença F5-ADD-BIGVEVPN2500','2','30','R$ 5.350,00','R$ 321.000,00']).
+et_table_row(et_ocs_011_2023,10,10,['Total Parcial (Valor Mensal e total do Suporte técnico)','Total Parcial (Valor Mensal e total do Suporte técnico)','Total Parcial (Valor Mensal e total do Suporte técnico)','Total Parcial (Valor Mensal e total do Suporte técnico)','R$                    40.738,00','R$             1.222.140,00']).
+et_table_row(et_ocs_011_2023,10,11,['Contratação de Serviço de Mentoria sob demanda','Contratação de Serviço de Mentoria sob demanda','Contratação de Serviço de Mentoria sob demanda','Contratação de Serviço de Mentoria sob demanda','Contratação de Serviço de Mentoria sob demanda','Contratação de Serviço de Mentoria sob demanda']).
+et_table_row(et_ocs_011_2023,10,12,['Descrição','Descrição','Qtd','Unidade','Valor**','Valor**']).
+et_table_row(et_ocs_011_2023,10,13,['Descrição','Descrição','Qtd','Unidade','Unitário','Total']).
+et_table_row(et_ocs_011_2023,10,14,['Serviço de Mentoria, sob demanda, conforme item 8','Serviço de Mentoria, sob demanda, conforme item 8','3','Turma','R$ 25.000,00','R$ 75.000,00']).
+et_table_row(et_ocs_011_2023,10,15,['Total Final  (Valor Global Máximo da Proposta = Total Suporte técnico + Total Mentoria)','Total Final  (Valor Global Máximo da Proposta = Total Suporte técnico + Total Mentoria)','Total Final  (Valor Global Máximo da Proposta = Total Suporte técnico + Total Mentoria)','Total Final  (Valor Global Máximo da Proposta = Total Suporte técnico + Total Mentoria)','Total Final  (Valor Global Máximo da Proposta = Total Suporte técnico + Total Mentoria)','R$             1.297.140,00']).
+et_table_row(et_ocs_011_2023,10,16,['Valor Global Máximo da Proposta, por extenso:','Valor Global Máximo da Proposta, por extenso:','quinhentos e setenta e nove mil, quinhentos  e setenta e oito reais e cinquenta e oito centavos','quinhentos e setenta e nove mil, quinhentos  e setenta e oito reais e cinquenta e oito centavos','quinhentos e setenta e nove mil, quinhentos  e setenta e oito reais e cinquenta e oito centavos','quinhentos e setenta e nove mil, quinhentos  e setenta e oito reais e cinquenta e oito centavos']).
+et_table_row(et_ocs_011_2023,11,1,['Planilha de Formação de Preços','Planilha de Formação de Preços','Planilha de Formação de Preços','Planilha de Formação de Preços','Planilha de Formação de Preços','Planilha de Formação de Preços']).
+et_table_row(et_ocs_011_2023,11,2,['Planilha de Formação de Preços','Planilha de Formação de Preços','Planilha de Formação de Preços','Planilha de Formação de Preços','Planilha de Formação de Preços','Planilha de Formação de Preços']).
+et_table_row(et_ocs_011_2023,11,3,['Planilha de Formação de Preços','Planilha de Formação de Preços','Planilha de Formação de Preços','Planilha de Formação de Preços','Planilha de Formação de Preços','Planilha de Formação de Preços']).
+et_table_row(et_ocs_011_2023,11,4,['Contratação de Serviço de Suporte Técnico','Contratação de Serviço de Suporte Técnico','Contratação de Serviço de Suporte Técnico','Contratação de Serviço de Suporte Técnico','Contratação de Serviço de Suporte Técnico','Contratação de Serviço de Suporte Técnico']).
+et_table_row(et_ocs_011_2023,11,5,['Código\n(PartNumber)','Descrição','Qtd','Prazo máximo (meses)','Valor**','Valor**']).
+et_table_row(et_ocs_011_2023,11,6,['Código\n(PartNumber)','Descrição','Qtd','Prazo máximo (meses)','Unitário\nMensal','Total']).
+et_table_row(et_ocs_011_2023,11,7,['F5-SVC-BIG-VE+PREL13-A','Suporte técnico Premium Virtual Edition Level 1-3 para licença F5-BIG-VE-LAB-V16','1','30','R$      -','R$      -']).
+et_table_row(et_ocs_011_2023,11,8,['F5-SVC-BIG-VE+PREL13-B','Suporte técnico Premium Virtual Edition Level 1-3 para licença F5-BIG-VE-BT-10G-V16','2','30','R$      -','R$      -']).
+et_table_row(et_ocs_011_2023,11,9,['F5-SVC-BIG-VE+PREL13','Suporte técnico Premium Virtual Edition Level 1-3 para licença F5-ADD-BIGVEVPN2500','2','30','R$      -','R$      -']).
+et_table_row(et_ocs_011_2023,11,10,['Total Parcial (Valor Mensal e total do Suporte técnico)','Total Parcial (Valor Mensal e total do Suporte técnico)','Total Parcial (Valor Mensal e total do Suporte técnico)','Total Parcial (Valor Mensal e total do Suporte técnico)','R$      -','R$      -']).
+et_table_row(et_ocs_011_2023,11,11,['Contratação de Serviço de Mentoria sob demanda','Contratação de Serviço de Mentoria sob demanda','Contratação de Serviço de Mentoria sob demanda','Contratação de Serviço de Mentoria sob demanda','Contratação de Serviço de Mentoria sob demanda','Contratação de Serviço de Mentoria sob demanda']).
+et_table_row(et_ocs_011_2023,11,12,['Descrição','Descrição','Qtd','Unidade','Valor**','Valor**']).
+et_table_row(et_ocs_011_2023,11,13,['Descrição','Descrição','Qtd','Unidade','Unitário','Total']).
+et_table_row(et_ocs_011_2023,11,14,['Serviço de Mentoria, sob demanda, conforme item 8','Serviço de Mentoria, sob demanda, conforme item 8','3','Turma','R$      -','R$      -']).
+et_table_row(et_ocs_011_2023,11,15,['Total Final  (Valor Global Máximo da Proposta = Total Suporte técnico + Total Mentoria)','Total Final  (Valor Global Máximo da Proposta = Total Suporte técnico + Total Mentoria)','Total Final  (Valor Global Máximo da Proposta = Total Suporte técnico + Total Mentoria)','Total Final  (Valor Global Máximo da Proposta = Total Suporte técnico + Total Mentoria)','Total Final  (Valor Global Máximo da Proposta = Total Suporte técnico + Total Mentoria)','R$                                     -']).
+et_table_row(et_ocs_011_2023,11,16,['Valor Global Máximo da Proposta, por extenso:','Valor Global Máximo da Proposta, por extenso:','','','','']).
+% ===== END ET ENRICHMENT =====

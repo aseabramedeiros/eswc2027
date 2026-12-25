@@ -1,0 +1,4195 @@
+% KOA | FKM OCS 028/2022 | 2026-12-14
+% Semantic Onboarding + Ontological Unpacking: TBox da Ontologia de Contratos de Servico (UFO_Service_Contract_Ontology.pl).
+% ABox: fatos provenientes exclusivamente deste contrato e de seus anexos.
+% Revisao de padronizacao ontologica e sintatica; sem novas afirmacoes contratuais.
+:- encoding(utf8).
+:- style_check(-discontiguous).
+
+% TBox concreta da ontologia fornecida; sem esquemas livres ou exemplos de instancias.
+class(agent).
+class(relator).
+class(moment).
+class(social_relator).
+class(legal_relator).
+subclass_of(social_relator, relator).
+subclass_of(legal_relator, social_relator).
+class(legal_moment).
+class(legal_entitlement).
+class(legal_burden_or_lack).
+subclass_of(legal_entitlement, legal_moment).
+subclass_of(legal_burden_or_lack, legal_moment).
+class(simple_legal_relator).
+class(complex_legal_relator).
+subclass_of(simple_legal_relator, legal_relator).
+subclass_of(complex_legal_relator, legal_relator).
+class(right).
+class(right_to_action).
+class(right_to_omission).
+class(duty).
+class(duty_to_act).
+class(duty_to_omit).
+subclass_of(right, legal_entitlement).
+subclass_of(right_to_action, right).
+subclass_of(right_to_omission, right).
+subclass_of(duty, legal_burden_or_lack).
+subclass_of(duty_to_act, duty).
+subclass_of(duty_to_omit, duty).
+class(no_right).
+class(no_right_to_action).
+class(no_right_to_omission).
+class(permission).
+class(permission_to_act).
+class(permission_to_omit).
+subclass_of(no_right, legal_burden_or_lack).
+subclass_of(no_right_to_action, no_right).
+subclass_of(no_right_to_omission, no_right).
+subclass_of(permission, legal_entitlement).
+subclass_of(permission_to_act, permission).
+subclass_of(permission_to_omit, permission).
+class(power).
+class(subjection).
+subclass_of(power, legal_entitlement).
+subclass_of(subjection, legal_burden_or_lack).
+class(disability).
+class(immunity).
+subclass_of(disability, legal_burden_or_lack).
+subclass_of(immunity, legal_entitlement).
+class(liberty_relator).
+subclass_of(liberty_relator, complex_legal_relator).
+class(right_duty_relator).
+class(noright_permission_relator).
+class(power_subjection_relator).
+class(disability_immunity_relator).
+subclass_of(right_duty_relator, simple_legal_relator).
+subclass_of(noright_permission_relator, simple_legal_relator).
+subclass_of(power_subjection_relator, simple_legal_relator).
+subclass_of(disability_immunity_relator, simple_legal_relator).
+correlates(right_to_action, duty_to_act).
+correlates(duty_to_act, right_to_action).
+correlates(right_to_omission, duty_to_omit).
+correlates(duty_to_omit, right_to_omission).
+correlates(permission_to_act, no_right_to_action).
+correlates(no_right_to_action, permission_to_act).
+correlates(permission_to_omit, no_right_to_omission).
+correlates(no_right_to_omission, permission_to_omit).
+correlates(power, subjection).
+correlates(subjection, power).
+correlates(disability, immunity).
+correlates(immunity, disability).
+class(service_relation).
+class(service_agreement).
+class(legal_service_agreement).
+subclass_of(service_agreement, service_relation).
+subclass_of(legal_service_agreement, service_agreement).
+class(service_provider_role).
+class(target_customer_role).
+class(hired_service_provider_role).
+class(service_customer_role).
+subclass_of(hired_service_provider_role, service_provider_role).
+subclass_of(service_customer_role, target_customer_role).
+class(hsp_entitlement).
+class(hsp_burden_or_lack).
+class(sc_entitlement).
+class(sc_burden_or_lack).
+subclass_of(hsp_entitlement, legal_entitlement).
+subclass_of(sc_entitlement, legal_entitlement).
+subclass_of(hsp_burden_or_lack, legal_burden_or_lack).
+subclass_of(sc_burden_or_lack, legal_burden_or_lack).
+relator_component(legal_service_agreement, hsp_entitlement).
+relator_component(legal_service_agreement, hsp_burden_or_lack).
+relator_component(legal_service_agreement, sc_entitlement).
+relator_component(legal_service_agreement, sc_burden_or_lack).
+
+% Regras auxiliares da ontologia fornecida.
+subclass_of_trans(C, P) :-
+    subclass_of(C, P).
+subclass_of_trans(C, P) :-
+    subclass_of(C, X),
+    subclass_of_trans(X, P).
+
+is_a(Inst, Classe) :-
+    instance_of(Inst, C0),
+    (   C0 = Classe
+    ;   subclass_of_trans(C0, Classe)
+    ).
+
+is_entitlement(Inst) :-
+    instance_of(Inst, C),
+    subclass_of_trans(C, legal_entitlement).
+
+is_burden_or_lack(Inst) :-
+    instance_of(Inst, C),
+    subclass_of_trans(C, legal_burden_or_lack).
+
+correlative_class(LMClass, CorrelateClass) :-
+    correlates(LMClass, CorrelateClass).
+
+% ===== 2) ABox: instancias e relacoes juridicas do contrato =====
+% Registro documental historico deste mesmo contrato: KOA_Contrato_OCS_028_2022_-_Telsinc.pl
+% contract_id: contrato_ocs_028_2022
+
+instance_of(contrato_ocs_028_2022, legal_service_agreement).
+
+instance_of(banco_nacional_de_desenvolvimento_economico_e_social_bndes, agent).
+instance_of(telsinc_comercio_de_equipamentos_de_informatica_ltda, agent).
+
+plays_role(banco_nacional_de_desenvolvimento_economico_e_social_bndes, service_customer_role, contrato_ocs_028_2022).
+plays_role(telsinc_comercio_de_equipamentos_de_informatica_ltda, hired_service_provider_role, contrato_ocs_028_2022).
+
+clause_of(clausula_primeira_objeto, contrato_ocs_028_2022).
+clause_of(clausula_segunda_vigencia, contrato_ocs_028_2022).
+clause_of(clausula_terceira_local_prazo_condicoes_execucao_objeto, contrato_ocs_028_2022).
+clause_of(clausula_quarta_niveis_servico, contrato_ocs_028_2022).
+clause_of(clausula_quinta_recebimento_objeto, contrato_ocs_028_2022).
+clause_of(clausula_sexta_preco, contrato_ocs_028_2022).
+clause_of(clausula_setima_pagamento, contrato_ocs_028_2022).
+clause_of(clausula_oitava_equilibrio_economico_financeiro_contrato, contrato_ocs_028_2022).
+clause_of(clausula_nona_matriz_riscos, contrato_ocs_028_2022).
+clause_of(clausula_decima_garantia_contratual, contrato_ocs_028_2022).
+clause_of(clausula_decima_primeira_obrigações_contratado, contrato_ocs_028_2022).
+clause_of(clausula_decima_segunda_conduta_etica_do_contratado_e_do_bndes, contrato_ocs_028_2022).
+clause_of(clausula_decima_terceira_sigilo_das_informacoes, contrato_ocs_028_2022).
+clause_of(clausula_decima_setima_cessao_contrato_subcontratacao, contrato_ocs_028_2022).
+clause_of(clausula_decima_oitava_penalidades, contrato_ocs_028_2022).
+clause_of(clausula_decima_nona_alteracoes_contratuais, contrato_ocs_028_2022).
+clause_of(clausula_vigésima_extincao_contrato, contrato_ocs_028_2022).
+clause_of(clausula_vigésima_primeira_disposicoes_finais, contrato_ocs_028_2022).
+clause_of(clausula_vigésima_segunda_foro, contrato_ocs_028_2022).
+
+legal_relation_instance(clausula_primeira_objeto, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, provide_microsoft_365_licenses).
+legal_relation_instance(clausula_primeira_objeto, right_to_action, banco_nacional_de_desenvolvimento_economico_e_social_bndes, receive_microsoft_365_licenses).
+legal_relation_instance(clausula_primeira_objeto, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, provide_implementation_training_services).
+legal_relation_instance(clausula_primeira_objeto, right_to_action, banco_nacional_de_desenvolvimento_economico_e_social_bndes, receive_implementation_training_services).
+legal_relation_instance(clausula_segunda_vigencia, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, present_manifestation_about_extension).
+legal_relation_instance(clausula_segunda_vigencia, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, communicate_interest_in_extension_90_days).
+legal_relation_instance(clausula_segunda_vigencia, subjection, telsinc_comercio_de_equipamentos_de_informatica_ltda, be_subject_to_penalties_for_refusal_to_extend).
+legal_relation_instance(clausula_segunda_vigencia, right_to_action, telsinc_comercio_de_equipamentos_de_informatica_ltda, communicate_interest_in_extension).
+legal_relation_instance(clausula_terceira_local_prazo_condicoes_execucao_objeto, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, execute_object_according_specifications).
+legal_relation_instance(clausula_terceira_local_prazo_condicoes_execucao_objeto, right_to_action, banco_nacional_de_desenvolvimento_economico_e_social_bndes, demand_execution_according_specs).
+legal_relation_instance(clausula_quarta_niveis_servico, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, execute_services_according_to_standards).
+legal_relation_instance(clausula_quarta_niveis_servico, power, banco_nacional_de_desenvolvimento_economico_e_social_bndes, apply_price_reduction).
+legal_relation_instance(clausula_quarta_niveis_servico, subjection, telsinc_comercio_de_equipamentos_de_informatica_ltda, be_subject_to_price_reduction).
+legal_relation_instance(clausula_quarta_niveis_servico, right_to_action, banco_nacional_de_desenvolvimento_economico_e_social_bndes, demand_service_standards).
+legal_relation_instance(clausula_quinta_recebimento_objeto, duty_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, efetuar_recebimento_objeto).
+legal_relation_instance(clausula_quinta_recebimento_objeto, right_to_action, banco_nacional_de_desenvolvimento_economico_e_social_bndes, efetuar_recebimento_objeto).
+legal_relation_instance(clausula_sexta_preco, no_right_to_action, telsinc_comercio_de_equipamentos_de_informatica_ltda, demand_indemnization).
+legal_relation_instance(clausula_sexta_preco, duty_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, pay_contracted_value).
+legal_relation_instance(clausula_sexta_preco, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, bear_burdens_from_errors).
+legal_relation_instance(clausula_sexta_preco, right_to_action, telsinc_comercio_de_equipamentos_de_informatica_ltda, receive_payment).
+legal_relation_instance(clausula_sexta_preco, power, banco_nacional_de_desenvolvimento_economico_e_social_bndes, reduce_values_proportionally).
+legal_relation_instance(clausula_sexta_preco, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, execute_contract_subject).
+legal_relation_instance(clausula_setima_pagamento, duty_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, effectuate_payment).
+legal_relation_instance(clausula_setima_pagamento, right_to_action, telsinc_comercio_de_equipamentos_de_informatica_ltda, receive_payment).
+legal_relation_instance(clausula_setima_pagamento, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, present_fiscal_document).
+legal_relation_instance(clausula_setima_pagamento, subjection, telsinc_comercio_de_equipamentos_de_informatica_ltda, tax_retention).
+legal_relation_instance(clausula_setima_pagamento, right_to_action, banco_nacional_de_desenvolvimento_economico_e_social_bndes, reject_late_fiscal_document).
+legal_relation_instance(clausula_setima_pagamento, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, provide_tax_information).
+legal_relation_instance(clausula_oitava_equilibrio_economico_financeiro_contrato, right_to_action, banco_nacional_de_desenvolvimento_economico_e_social_bndes, request_price_revision).
+legal_relation_instance(clausula_oitava_equilibrio_economico_financeiro_contrato, right_to_action, telsinc_comercio_de_equipamentos_de_informatica_ltda, request_price_revision).
+legal_relation_instance(clausula_oitava_equilibrio_economico_financeiro_contrato, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, request_price_revision_before_contract_end).
+legal_relation_instance(clausula_oitava_equilibrio_economico_financeiro_contrato, no_right_to_action, telsinc_comercio_de_equipamentos_de_informatica_ltda, request_price_revision_after_deadline).
+legal_relation_instance(clausula_oitava_equilibrio_economico_financeiro_contrato, duty_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, analyze_price_revision_request).
+legal_relation_instance(clausula_nona_matriz_riscos, duty_to_omit, telsinc_comercio_de_equipamentos_de_informatica_ltda, celebrate_additives).
+legal_relation_instance(clausula_nona_matriz_riscos, no_right_to_action, telsinc_comercio_de_equipamentos_de_informatica_ltda, celebrate_additives).
+legal_relation_instance(clausula_nona_matriz_riscos, duty_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, manage_allocated_risks).
+legal_relation_instance(clausula_nona_matriz_riscos, right_to_action, banco_nacional_de_desenvolvimento_economico_e_social_bndes, manage_allocated_risks).
+legal_relation_instance(clausula_decima_garantia_contratual, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, provide_contractual_guarantee).
+legal_relation_instance(clausula_decima_garantia_contratual, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, obtain_guarantor_approval).
+legal_relation_instance(clausula_decima_garantia_contratual, power, banco_nacional_de_desenvolvimento_economico_e_social_bndes, extend_guarantee_presentation_deadline).
+legal_relation_instance(clausula_decima_primeira_obrigações_contratado, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, maintain_conditions_of_qualification).
+legal_relation_instance(clausula_decima_primeira_obrigações_contratado, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, communicate_imposition_of_penalty).
+legal_relation_instance(clausula_decima_primeira_obrigações_contratado, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, repair_correct_remove_reconstruct_or_substitute).
+legal_relation_instance(clausula_decima_primeira_obrigações_contratado, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, repair_damages_to_bndes_or_third_parties).
+legal_relation_instance(clausula_decima_primeira_obrigações_contratado, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, prove_regularity_when_required).
+legal_relation_instance(clausula_decima_primeira_obrigações_contratado, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, assume_responsibility_for_charges).
+legal_relation_instance(clausula_decima_primeira_obrigações_contratado, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, provide_exclusion_from_simples_nacional).
+legal_relation_instance(clausula_decima_primeira_obrigações_contratado, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, obey_instructions_and_procedures).
+legal_relation_instance(clausula_decima_primeira_obrigações_contratado, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, designate_representative).
+legal_relation_instance(clausula_decima_primeira_obrigações_contratado, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, submit_information_declaration).
+legal_relation_instance(clausula_decima_segunda_conduta_etica_do_contratado_e_do_bndes, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, maintain_integrity_in_public_private_relations).
+legal_relation_instance(clausula_decima_segunda_conduta_etica_do_contratado_e_do_bndes, duty_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, maintain_integrity_in_public_private_relations_bndes).
+legal_relation_instance(clausula_decima_segunda_conduta_etica_do_contratado_e_do_bndes, duty_to_omit, telsinc_comercio_de_equipamentos_de_informatica_ltda, not_offer_undue_advantage).
+legal_relation_instance(clausula_decima_segunda_conduta_etica_do_contratado_e_do_bndes, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, take_measures_to_prevent_corruption).
+legal_relation_instance(clausula_decima_segunda_conduta_etica_do_contratado_e_do_bndes, duty_to_omit, telsinc_comercio_de_equipamentos_de_informatica_ltda, prevent_favoritism_employee_bndes).
+legal_relation_instance(clausula_decima_segunda_conduta_etica_do_contratado_e_do_bndes, duty_to_omit, telsinc_comercio_de_equipamentos_de_informatica_ltda, prevent_allocation_of_family_bndes_employees).
+legal_relation_instance(clausula_decima_segunda_conduta_etica_do_contratado_e_do_bndes, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, observe_bndes_ethics_policies).
+legal_relation_instance(clausula_decima_segunda_conduta_etica_do_contratado_e_do_bndes, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, adopt_sustainable_practices).
+legal_relation_instance(clausula_decima_segunda_conduta_etica_do_contratado_e_do_bndes, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, remove_agents_causing_impediments).
+legal_relation_instance(clausula_decima_segunda_conduta_etica_do_contratado_e_do_bndes, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, communicate_incidents_to_bndes).
+legal_relation_instance(clausula_decima_terceira_sigilo_das_informacoes, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, comply_with_information_security_policy).
+legal_relation_instance(clausula_decima_terceira_sigilo_das_informacoes, duty_to_omit, telsinc_comercio_de_equipamentos_de_informatica_ltda, not_access_confidential_information).
+legal_relation_instance(clausula_decima_terceira_sigilo_das_informacoes, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, maintain_confidentiality_of_information).
+legal_relation_instance(clausula_decima_terceira_sigilo_das_informacoes, duty_to_omit, telsinc_comercio_de_equipamentos_de_informatica_ltda, copy_reproduce_retain_information).
+legal_relation_instance(clausula_decima_terceira_sigilo_das_informacoes, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, limit_access_to_information).
+legal_relation_instance(clausula_decima_terceira_sigilo_das_informacoes, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, deliver_material_at_end_of_contract).
+legal_relation_instance(clausula_decima_terceira_sigilo_das_informacoes, duty_to_omit, telsinc_comercio_de_equipamentos_de_informatica_ltda, use_confidential_info_after_contract).
+legal_relation_instance(clausula_decima_terceira_sigilo_das_informacoes, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, present_confidentiality_terms).
+legal_relation_instance(clausula_decima_terceira_sigilo_das_informacoes, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, observe_confidentiality_term).
+legal_relation_instance(clausula_decima_terceira_sigilo_das_informacoes, no_right_to_action, telsinc_comercio_de_equipamentos_de_informatica_ltda, access_confidential_information).
+legal_relation_instance(clausula_decima_setima_cessao_contrato_subcontratacao, no_right_to_action, telsinc_comercio_de_equipamentos_de_informatica_ltda, assign_contract_or_credit).
+legal_relation_instance(clausula_decima_setima_cessao_contrato_subcontratacao, no_right_to_action, telsinc_comercio_de_equipamentos_de_informatica_ltda, issue_credit_title).
+legal_relation_instance(clausula_decima_setima_cessao_contrato_subcontratacao, subjection, telsinc_comercio_de_equipamentos_de_informatica_ltda, obtain_bndes_approval_for_restructuring).
+legal_relation_instance(clausula_decima_setima_cessao_contrato_subcontratacao, subjection, telsinc_comercio_de_equipamentos_de_informatica_ltda, maintain_contract_conditions_after_restructuring).
+legal_relation_instance(clausula_decima_setima_cessao_contrato_subcontratacao, subjection, telsinc_comercio_de_equipamentos_de_informatica_ltda, obtain_bndes_approval_for_subcontracting).
+legal_relation_instance(clausula_decima_setima_cessao_contrato_subcontratacao, subjection, telsinc_comercio_de_equipamentos_de_informatica_ltda, provide_documents_for_subcontracting).
+legal_relation_instance(clausula_decima_setima_cessao_contrato_subcontratacao, subjection, telsinc_comercio_de_equipamentos_de_informatica_ltda, remain_responsible_for_subcontractor).
+legal_relation_instance(clausula_decima_setima_cessao_contrato_subcontratacao, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, present_confidentiality_terms).
+legal_relation_instance(clausula_decima_setima_cessao_contrato_subcontratacao, permission_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, undergo_corporate_restructuring).
+legal_relation_instance(clausula_decima_setima_cessao_contrato_subcontratacao, permission_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, subcontract_implementation_training).
+legal_relation_instance(clausula_decima_oitava_penalidades, duty_to_act, telsinc_comercio_de_equipamentos_de_informatica_ltda, perform_contract).
+legal_relation_instance(clausula_decima_oitava_penalidades, subjection, telsinc_comercio_de_equipamentos_de_informatica_ltda, be_subject_to_penalties).
+legal_relation_instance(clausula_decima_oitava_penalidades, power, banco_nacional_de_desenvolvimento_economico_e_social_bndes, deduct_credits).
+legal_relation_instance(clausula_decima_oitava_penalidades, power, banco_nacional_de_desenvolvimento_economico_e_social_bndes, apply_penalties).
+legal_relation_instance(clausula_decima_oitava_penalidades, right_to_action, telsinc_comercio_de_equipamentos_de_informatica_ltda, request_reconsideration).
+legal_relation_instance(clausula_decima_oitava_penalidades, power, banco_nacional_de_desenvolvimento_economico_e_social_bndes, terminate_contract).
+legal_relation_instance(clausula_decima_nona_alteracoes_contratuais, permission_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, alter_contract_by_agreement).
+legal_relation_instance(clausula_decima_nona_alteracoes_contratuais, duty_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, compensate_damages_due_to_refusal_to_alter).
+legal_relation_instance(clausula_decima_nona_alteracoes_contratuais, duty_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, formalize_contract_alteration).
+legal_relation_instance(clausula_decima_nona_alteracoes_contratuais, subjection, banco_nacional_de_desenvolvimento_economico_e_social_bndes, be_liable_for_damages_refusal_to_alter).
+legal_relation_instance(clausula_decima_nona_alteracoes_contratuais, right_to_omission, banco_nacional_de_desenvolvimento_economico_e_social_bndes, omit_contract_alteration_with_just_cause).
+legal_relation_instance(clausula_vigésima_extincao_contrato, duty_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, provide_written_notification).
+legal_relation_instance(clausula_vigésima_extincao_contrato, duty_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, provide_opportunity_of_defense).
+legal_relation_instance(clausula_vigésima_extincao_contrato, permission_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, terminate_contract_consensually).
+legal_relation_instance(clausula_vigésima_extincao_contrato, permission_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, terminate_contract_if_contracted_party_bankrupt).
+legal_relation_instance(clausula_vigésima_extincao_contrato, permission_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, terminate_contract_if_contracted_party_loses_habilitation).
+legal_relation_instance(clausula_vigésima_extincao_contrato, permission_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, terminate_contract_due_to_illegal_act).
+legal_relation_instance(clausula_vigésima_extincao_contrato, permission_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, terminate_contract_due_to_dissolution).
+legal_relation_instance(clausula_vigésima_extincao_contrato, permission_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, terminate_contract_due_to_force_majeure).
+legal_relation_instance(clausula_vigésima_extincao_contrato, duty_to_act, banco_nacional_de_desenvolvimento_economico_e_social_bndes, notify_in_case_of_breach).
+legal_relation_instance(clausula_vigésima_extincao_contrato, right_to_action, banco_nacional_de_desenvolvimento_economico_e_social_bndes, terminate_contract_due_to_breach).
+legal_relation_instance(clausula_vigésima_primeira_disposicoes_finais, right_to_action, banco_nacional_de_desenvolvimento_economico_e_social_bndes, exercise_contractual_rights).
+legal_relation_instance(clausula_vigésima_primeira_disposicoes_finais, no_right_to_action, banco_nacional_de_desenvolvimento_economico_e_social_bndes, claim_waiver_due_to_tolerance).
+legal_relation_instance(clausula_vigésima_segunda_foro, power, banco_nacional_de_desenvolvimento_economico_e_social_bndes, establish_forum_rio_de_janeiro).
+legal_relation_instance(clausula_vigésima_segunda_foro, no_right_to_action, banco_nacional_de_desenvolvimento_economico_e_social_bndes, sue_outside_rio_de_janeiro).
+
+% --- Action catalog (local to this contract grounding) ---
+action_type(access_confidential_information).
+action_label(access_confidential_information, 'No right to access').
+action_type(adopt_sustainable_practices).
+action_label(adopt_sustainable_practices, 'Adopt sustainable practices').
+action_type(alter_contract_by_agreement).
+action_label(alter_contract_by_agreement, 'Alter contract by agreement').
+action_type(analyze_price_revision_request).
+action_label(analyze_price_revision_request, 'Analyze price revision request').
+action_type(answer_questions_and_clarifications).
+action_label(answer_questions_and_clarifications, 'Answer questions and clarifications').
+action_type(apply_penalties).
+action_label(apply_penalties, 'Apply penalties').
+action_type(apply_price_reduction).
+action_label(apply_price_reduction, 'Apply price reduction').
+action_type(assign_contract_or_credit).
+action_label(assign_contract_or_credit, 'No right to assign contract').
+action_type(assume_responsibility_for_charges).
+action_label(assume_responsibility_for_charges, 'Assume responsibility for charges').
+action_type(attend_transition_requests).
+action_label(attend_transition_requests, 'Attend transition requests').
+action_type(be_liable_for_damages_refusal_to_alter).
+action_label(be_liable_for_damages_refusal_to_alter, 'Be liable for damages refusal to alter').
+action_type(be_responsible_for_security_standards).
+action_label(be_responsible_for_security_standards, 'Be responsible for security standards').
+action_type(be_subject_to_penalties).
+action_label(be_subject_to_penalties, 'Be subject to penalties').
+action_type(be_subject_to_penalties_for_refusal_to_extend).
+action_label(be_subject_to_penalties_for_refusal_to_extend, 'Subject to penalties for refusal to extend').
+action_type(be_subject_to_price_reduction).
+action_label(be_subject_to_price_reduction, 'Subject to price reduction').
+action_type(bear_burdens_from_errors).
+action_label(bear_burdens_from_errors, 'Bear burdens from errors').
+action_type(celebrate_additives).
+action_label(celebrate_additives, 'Do not celebrate additives').
+action_type(claim_waiver_due_to_tolerance).
+action_label(claim_waiver_due_to_tolerance, 'Claim waiver').
+action_type(communicate_imposition_of_penalty).
+action_label(communicate_imposition_of_penalty, 'Communicate penalty imposition').
+action_type(communicate_incidents_to_bndes).
+action_label(communicate_incidents_to_bndes, 'Communicate incidents to BNDES').
+action_type(communicate_interest_in_extension).
+action_label(communicate_interest_in_extension, 'Communicate interest in contract extension').
+action_type(communicate_interest_in_extension_90_days).
+action_label(communicate_interest_in_extension_90_days, 'Communicate interest in extension 90 days before end').
+action_type(compensate_damages_due_to_refusal_to_alter).
+action_label(compensate_damages_due_to_refusal_to_alter, 'Compensate damages due to refusal to alter').
+action_type(comply_with_information_security_policy).
+action_label(comply_with_information_security_policy, 'Comply with security policy').
+action_type(configure_update_replace_functionalities).
+action_label(configure_update_replace_functionalities, 'Configure update replace functionalities').
+action_type(copy_reproduce_retain_information).
+action_label(copy_reproduce_retain_information, 'Do not copy/reproduce/retain info').
+action_type(deduct_credits).
+action_label(deduct_credits, 'Deduct credits').
+action_type(deliver_material_at_end_of_contract).
+action_label(deliver_material_at_end_of_contract, 'Deliver materials at contract end').
+action_type(demand_execution_according_specs).
+action_label(demand_execution_according_specs, 'Demand execution according to specs').
+action_type(demand_indemnization).
+action_label(demand_indemnization, 'Demand indemnization').
+action_type(demand_service_standards).
+action_label(demand_service_standards, 'Demand service standards').
+action_type(designate_representative).
+action_label(designate_representative, 'Designate representative').
+action_type(efetuar_recebimento_objeto).
+action_label(efetuar_recebimento_objeto, 'Receive the object').
+action_type(effectuate_payment).
+action_label(effectuate_payment, 'Effectuate payment').
+action_type(establish_forum_rio_de_janeiro).
+action_label(establish_forum_rio_de_janeiro, 'Establish forum in Rio de Janeiro').
+action_type(execute_contract_subject).
+action_label(execute_contract_subject, 'Execute the contract object').
+action_type(execute_object_according_specifications).
+action_label(execute_object_according_specifications, 'Execute object according to specs').
+action_type(execute_services_according_to_standards).
+action_label(execute_services_according_to_standards, 'Execute services as per standards').
+action_type(exercise_contractual_rights).
+action_label(exercise_contractual_rights, 'Exercise contractual rights').
+action_type(extend_guarantee_presentation_deadline).
+action_label(extend_guarantee_presentation_deadline, 'Extend deadline for guarantee').
+action_type(formalize_contract_alteration).
+action_label(formalize_contract_alteration, 'Formalize contract alteration').
+action_type(guarantee_contract_does_not_infringe_rights).
+action_label(guarantee_contract_does_not_infringe_rights, 'Guarantee no rights infringement').
+action_type(issue_credit_title).
+action_label(issue_credit_title, 'No right to issue credit title').
+action_type(limit_access_to_information).
+action_label(limit_access_to_information, 'Limit access to information').
+action_type(maintain_conditions_of_qualification).
+action_label(maintain_conditions_of_qualification, 'Maintain qualification conditions').
+action_type(maintain_confidentiality_of_information).
+action_label(maintain_confidentiality_of_information, 'Maintain confidentiality').
+action_type(maintain_contract_conditions_after_restructuring).
+action_label(maintain_contract_conditions_after_restructuring, 'Subject to maintaining contract conditions').
+action_type(maintain_integrity_in_public_private_relations).
+action_label(maintain_integrity_in_public_private_relations, 'Maintain integrity in relations').
+action_type(maintain_integrity_in_public_private_relations_bndes).
+action_label(maintain_integrity_in_public_private_relations_bndes, 'Maintain integrity in relations').
+action_type(manage_allocated_risks).
+action_label(manage_allocated_risks, 'Manage allocated risks').
+action_type(not_access_confidential_information).
+action_label(not_access_confidential_information, 'Do not access confidential info').
+action_type(not_offer_undue_advantage).
+action_label(not_offer_undue_advantage, 'Not offer undue advantage').
+action_type(notify_in_case_of_breach).
+action_label(notify_in_case_of_breach, 'Notify breach').
+action_type(obey_instructions_and_procedures).
+action_label(obey_instructions_and_procedures, 'Obey instructions and procedures').
+action_type(observe_bndes_ethics_policies).
+action_label(observe_bndes_ethics_policies, 'Observe BNDES ethics policies').
+action_type(observe_confidentiality_term).
+action_label(observe_confidentiality_term, 'Observe confidentiality term').
+action_type(obtain_bndes_approval_for_restructuring).
+action_label(obtain_bndes_approval_for_restructuring, 'Subject to BNDES approval for restructuring').
+action_type(obtain_bndes_approval_for_subcontracting).
+action_label(obtain_bndes_approval_for_subcontracting, 'Subject to BNDES approval for subcontracting').
+action_type(obtain_guarantor_approval).
+action_label(obtain_guarantor_approval, 'Obtain guarantor\'s approval').
+action_type(omit_contract_alteration_with_just_cause).
+action_label(omit_contract_alteration_with_just_cause, 'Omit contract alteration with just cause').
+action_type(pay_contracted_value).
+action_label(pay_contracted_value, 'Pay the contracted value').
+action_type(perform_contract).
+action_label(perform_contract, 'Perform contract').
+action_type(permit_inspections_and_monitoring).
+action_label(permit_inspections_and_monitoring, 'Permit inspections').
+action_type(present_confidentiality_terms).
+action_label(present_confidentiality_terms, 'Present confidentiality terms').
+action_type(present_fiscal_document).
+action_label(present_fiscal_document, 'Present fiscal document').
+action_type(present_manifestation_about_extension).
+action_label(present_manifestation_about_extension, 'Present manifestation about contract extension').
+action_type(prevent_allocation_of_family_bndes_employees).
+action_label(prevent_allocation_of_family_bndes_employees, 'Prevent allocation of BNDES employees family').
+action_type(prevent_favoritism_employee_bndes).
+action_label(prevent_favoritism_employee_bndes, 'Prevent BNDES employee favoritism').
+action_type(prove_regularity_when_required).
+action_label(prove_regularity_when_required, 'Prove regularity when required').
+action_type(provide_contractual_guarantee).
+action_label(provide_contractual_guarantee, 'Provide contractual guarantee').
+action_type(provide_documents_for_subcontracting).
+action_label(provide_documents_for_subcontracting, 'Subject to providing subcontracting documents').
+action_type(provide_exclusion_from_simples_nacional).
+action_label(provide_exclusion_from_simples_nacional, 'Provide exclusion from Simples Nacional').
+action_type(provide_implementation_training_services).
+action_label(provide_implementation_training_services, 'Provide implementation and training services').
+action_type(provide_microsoft_365_licenses).
+action_label(provide_microsoft_365_licenses, 'Provide Microsoft 365 licenses').
+action_type(provide_opportunity_of_defense).
+action_label(provide_opportunity_of_defense, 'Provide opportunity of defense').
+action_type(provide_tax_information).
+action_label(provide_tax_information, 'Provide tax information').
+action_type(provide_written_notification).
+action_label(provide_written_notification, 'Provide written notification').
+action_type(receive_implementation_training_services).
+action_label(receive_implementation_training_services, 'Receive implementation and training services').
+action_type(receive_microsoft_365_licenses).
+action_label(receive_microsoft_365_licenses, 'Receive Microsoft 365 licenses').
+action_type(receive_payment).
+action_label(receive_payment, 'Receive payment').
+action_type(reduce_values_proportionally).
+action_label(reduce_values_proportionally, 'Reduce values proportionally').
+action_type(reject_late_fiscal_document).
+action_label(reject_late_fiscal_document, 'Reject late fiscal document').
+action_type(remain_responsible_for_subcontractor).
+action_label(remain_responsible_for_subcontractor, 'Subject to responsibility for subcontractor').
+action_type(remove_agents_causing_impediments).
+action_label(remove_agents_causing_impediments, 'Remove agents causing impediments').
+action_type(repair_correct_remove_reconstruct_or_substitute).
+action_label(repair_correct_remove_reconstruct_or_substitute, 'Repair or replace defective objects').
+action_type(repair_damages_to_bndes_or_third_parties).
+action_label(repair_damages_to_bndes_or_third_parties, 'Repair damages to BNDES or third parties').
+action_type(report_bugs_and_security_flaws).
+action_label(report_bugs_and_security_flaws, 'Report bugs and security flaws').
+action_type(request_price_revision).
+action_label(request_price_revision, 'Request price revision').
+action_type(request_price_revision_after_deadline).
+action_label(request_price_revision_after_deadline, 'Cannot request revision after deadline').
+action_type(request_price_revision_before_contract_end).
+action_label(request_price_revision_before_contract_end, 'Request price revision before contract end').
+action_type(request_reconsideration).
+action_label(request_reconsideration, 'Request reconsideration').
+action_type(resolve_problems_in_contracted_solution).
+action_label(resolve_problems_in_contracted_solution, 'Resolve problems in contracted solution').
+action_type(return_resources_and_revoke_access).
+action_label(return_resources_and_revoke_access, 'Return resources and revoke access').
+action_type(subcontract_implementation_training).
+action_label(subcontract_implementation_training, 'Permission to subcontract').
+action_type(submit_information_declaration).
+action_label(submit_information_declaration, 'Submit Information Declaration').
+action_type(sue_outside_rio_de_janeiro).
+action_label(sue_outside_rio_de_janeiro, 'No right to sue outside Rio').
+action_type(take_measures_to_prevent_corruption).
+action_label(take_measures_to_prevent_corruption, 'Prevent corruption by agents').
+action_type(tax_retention).
+action_label(tax_retention, 'Subject to tax retention').
+action_type(terminate_contract).
+action_label(terminate_contract, 'Terminate contract').
+action_type(terminate_contract_after_suspension).
+action_label(terminate_contract_after_suspension, 'Terminate after suspension').
+action_type(terminate_contract_consensually).
+action_label(terminate_contract_consensually, 'Terminate contract consensually').
+action_type(terminate_contract_due_to_breach).
+action_label(terminate_contract_due_to_breach, 'Terminate contract on breach').
+action_type(terminate_contract_due_to_dissolution).
+action_label(terminate_contract_due_to_dissolution, 'Terminate due to dissolution').
+action_type(terminate_contract_due_to_force_majeure).
+action_label(terminate_contract_due_to_force_majeure, 'Terminate due to force majeure').
+action_type(terminate_contract_due_to_illegal_act).
+action_label(terminate_contract_due_to_illegal_act, 'Terminate due to illegal act').
+action_type(terminate_contract_if_bndes_fails_to_release_area).
+action_label(terminate_contract_if_bndes_fails_to_release_area, 'Terminate if BNDES fails to release').
+action_type(terminate_contract_if_contracted_party_bankrupt).
+action_label(terminate_contract_if_contracted_party_bankrupt, 'Terminate if party bankrupt').
+action_type(terminate_contract_if_contracted_party_loses_habilitation).
+action_label(terminate_contract_if_contracted_party_loses_habilitation, 'Terminate if party loses habil').
+action_type(undergo_corporate_restructuring).
+action_label(undergo_corporate_restructuring, 'Permission for corporate restructuring').
+action_type(undergo_inspections_and_monitoring).
+action_label(undergo_inspections_and_monitoring, 'Undergo inspections').
+action_type(use_confidential_info_after_contract).
+action_label(use_confidential_info_after_contract, 'Do not use confidential info after contract').
+
+% ===== 3) ABox: metadados e clausulas do contrato =====
+contract(contrato_ocs_028_2022).
+contract_metadata(contrato_ocs_028_2022, numero_ocs, '028/2022').
+contract_metadata(contrato_ocs_028_2022, numero_sap, '4400004921').
+contract_metadata(contrato_ocs_028_2022, tipo_contrato, 'CONTRATO DE PRESTAÇÃO DE SERVIÇOS').
+contract_metadata(contrato_ocs_028_2022, partes, ['BANCO NACIONAL DE DESENVOLVIMENTO ECONÔMICO E SOCIAL – BNDES', 'TELSINC COMERCIO DE EQUIPAMENTOS DE INFORMATICA LTDA']).
+contract_metadata(contrato_ocs_028_2022, contratante, 'BANCO NACIONAL DE DESENVOLVIMENTO ECONÔMICO E SOCIAL – BNDES').
+contract_metadata(contrato_ocs_028_2022, contratado, 'TELSINC COMERCIO DE EQUIPAMENTOS DE INFORMATICA LTDA').
+contract_metadata(contrato_ocs_028_2022, cnpj_contratante, '33.657.248/0001-89').
+contract_metadata(contrato_ocs_028_2022, cnpj_contratado, '01.096.059/0001-98').
+contract_metadata(contrato_ocs_028_2022, procedimento_licitatorio, 'Pregão Eletrônico nº 001/2022 - BNDES').
+contract_metadata(contrato_ocs_028_2022, data_autorizacao, '30/12/2021').
+contract_metadata_raw(contrato_ocs_028_2022, 'ip_ati_deset', '025/2021', 'trecho_literal').
+contract_metadata(contrato_ocs_028_2022, data_ip_ati_degat, '29/12/2021').
+contract_metadata(contrato_ocs_028_2022, rubrica_orcamentaria, '3101700020').
+contract_metadata(contrato_ocs_028_2022, rubrica_orcamentaria, '3101700040').
+contract_metadata(contrato_ocs_028_2022, centro_custo, 'BN00004000').
+contract_metadata(contrato_ocs_028_2022, lei_aplicavel, 'Lei nº 13.303/2016').
+contract_metadata(contrato_ocs_028_2022, regulamento, 'Regulamento Licitações e Contratos do Sistema BNDES').
+contract_clause(contrato_ocs_028_2022, clausula_primeira_objeto, 'CLÁUSULA PRIMEIRA – OBJETO', 'O presente Contrato tem por objeto a contratação de licenças de uso por subscrição da solução Microsoft 365 (E5 e telefones de uso compartilhado), e de serviços de implantação e treinamento, conforme especificações constantes do Termo de Referência (Anexo I do Edital do Pregão Eletrônico nº 001/2022 - BNDES) e da proposta apresentada pelo CONTRATADO, respectivamente, Anexos I e II deste Contrato.').
+contract_clause(contrato_ocs_028_2022, clausula_segunda_vigencia, 'CLÁUSULA SEGUNDA – VIGÊNCIA', 'O presente Contrato terá duração de 36 (trinta e seis) meses, a contar da data de sua assinatura, podendo ser prorrogado, mediante aditivo, por períodos sucessivos, até o limite total de 60 (sessenta) meses.  Parágrafo Primeiro O CONTRATADO deverá, no prazo de até 5 (cinco) dias úteis, contados da notificação do Gestor do Contrato, apresentar, por intermédio do seu Representante Legal, sua manifestação sobre a prorrogação do Contrato.  Parágrafo Segundo Independente da notificação do parágrafo anterior, o CONTRATADO deverá comunicar ao Gestor seu interesse quanto à prorrogação do contrato até 90 (noventa) dias antes do término de cada período de vigência contratual.  Parágrafo Terceiro A formalização da prorrogação será efetuada por meio de aditivo epistolar, dispensando-se a assinatura do CONTRATADO  Parágrafo Quarto Caso o CONTRATADO se recuse a celebrar aditivo contratual de prorrogação, tendo antes manifestado sua intenção de prorrogar o Contrato ou deixado de manifestar seu propósito de não prorrogar, nos termos do Parágrafo Primeiro desta Cláusula, ficará sujeito às penalidades previstas na Cláusula de Penalidades deste Contrato.').
+contract_clause(contrato_ocs_028_2022, clausula_terceira_local_prazo_condicoes_execucao_objeto, 'CLÁUSULA TERCEIRA – LOCAL, PRAZO E CONDIÇÕES DE EXECUÇÃO DO OBJETO', 'A execução do objeto contratado respeitará as especificações constantes do Termo de Referência (Anexo I deste Contrato) e da proposta apresentada pelo CONTRATADO, respectivamente, Anexos I e II deste Contrato.').
+contract_clause(contrato_ocs_028_2022, clausula_quarta_niveis_servico, 'CLÁUSULA QUARTA – NÍVEIS DE SERVIÇO', 'Os serviços contratados deverão ser executados de acordo com os padrões de qualidade, disponibilidade e desempenho estipulados pelo BNDES, observados os níveis de serviço descritos no Anexo I (Termo de Referência) deste Contrato.  Parágrafo Único O descumprimento dos níveis de serviço acarretará a aplicação dos índices de redução do preço previstos no Anexo I (Termo de Referência) deste Contrato, sem prejuízo da aplicação das penalidades previstas neste Contrato, quando cabíveis.').
+contract_clause(contrato_ocs_028_2022, clausula_quinta_recebimento_objeto, 'CLÁUSULA QUINTA – RECEBIMENTO DO OBJETO', 'O BNDES efetuará o recebimento do objeto, através da Comissão de Recebimento, mencionada na Cláusula de Obrigações do BNDES deste Contrato, observado o disposto no Anexo I (Termo de Referência) deste Contrato.').
+contract_clause(contrato_ocs_028_2022, clausula_sexta_preco, 'CLÁUSULA SEXTA – PREÇO', 'O BNDES pagará ao CONTRATADO, pela execução do objeto contratado, o valor de R$ 27.259.954,00 (vinte e sete milhões, duzentos e cinquenta e nove mil e novecentos e cinquenta e quatro reais), conforme proposta apresentada (Anexo II deste Contrato), observado o disposto na Cláusula de Pagamento deste Instrumento.  Parágrafo Primeiro No valor ajustado no caput desta Cláusula estão incluídos todos os insumos, encargos trabalhistas e tributos, inclusive contribuições fiscais e parafiscais, bem como quaisquer outras despesas necessárias à execução deste Contrato.  Parágrafo Segundo Na hipótese de o objeto ser, a critério do BNDES, parcialmente executado e recebido, os valores previstos nesta Cláusula serão proporcionalmente reduzidos, sem prejuízo da aplicação das penalidades cabíveis.  Parágrafo Terceiro Caso o BNDES não demande o total do objeto previsto neste Contrato, não será devida indenização ao CONTRATADO.   Parágrafo Quarto O CONTRATADO deverá arcar com os ônus decorrentes de eventual equívoco no dimensionamento dos quantitativos de sua proposta, devendo complementá-los, caso os quantitativos previstos inicialmente em sua proposta não sejam satisfatórios para o atendimento ao objeto deste Contrato.').
+contract_clause(contrato_ocs_028_2022, clausula_setima_pagamento, 'CLÁUSULA SÉTIMA – PAGAMENTO', 'O BNDES efetuará o pagamento referente ao objeto deste Contrato, mensalmente, por meio de crédito em conta bancária, em até 10 (dez) dias úteis, a contar da data de apresentação do documento fiscal ou equivalente legal (prioritariamente  nota fiscal, e nos casos de dispensa da nota fiscal: fatura, boleto bancário com código de barras, recibo de pagamento a autônomo), desde que tenha sido efetuado ateste pela Comissão de Recebimento do Contrato das obrigações contratuais assumidas pelo CONTRATADO, observado o disposto no Anexo I (Termo de Referência) deste Instrumento.  Parágrafo Primeiro O documento fiscal ou equivalente legal deverá ser apresentado ao BNDES no mês de sua emissão e até o dia 25 (vinte e cinco) do mesmo – ou data anterior que fiscais principais e acessórias decorrentes deste Contrato. Havendo impedimento legal para o cumprimento desse prazo, o documento fiscal ou equivalente legal deverá ser apresentado até o primeiro dia útil do mês seguinte da prestação do serviço/fornecimento do bem.  Parágrafo Segundo A apresentação do documento de cobrança fora do prazo previsto nesta cláusula poderá implicar em sua rejeição e no direito do BNDES se ressarcir, preferencialmente, mediante desconto do valor a ser pago ao CONTRATADO, por qualquer penalidade tributária incidente pelo atraso.  Parágrafo Terceiro Nas hipóteses em que o recebimento definitivo ocorrer após a entrega do documento fiscal ou equivalente legal, o BNDES terá até 10 (dez) dias úteis, a contar da data em que o objeto tiver sido recebido definitivamente, para efetuar o pagamento.  Parágrafo Quarto O primeiro documento fiscal ou equivalente legal terá como objeto de cobrança o período compreendido entre o dia de início da prestação dos serviços e o último dia desse mês, e os documentos fiscais ou equivalentes legais subsequentes terão como referência o período compreendido entre o primeiro e o último dia de cada mês. O último documento fiscal ou equivalente legal, por seu turno, referir-se-á ao período compreendido entre o primeiro dia do último mês da prestação dos serviços e o último dia de serviço prestado. Em todos os casos, o documento fiscal ou equivalente legal só poderá ser emitido e apresentado ao BNDES após a efetiva prestação do serviço, respeitado o disposto no Parágrafo anterior.  Parágrafo Quinto Para toda efetivação de pagamento, o Contratado deverá encaminhar o documento fiscal ou equivalente em meio digital para caixa postal eletrônica ou protocolar em sistema eletrônico próprio do BNDES, considerando as orientações do Contratante vigentes na ocasião do pagamento. No caso de emissão de documento fiscal exclusivamente em meio físico o mesmo deverá ser encaminhado ao protocolo do BNDES para devido registro de recebimento.  Parágrafo Sexto O BNDES não efetuará pagamento diretamente em favor do(s) Subcontratado(s).   Parágrafo Sétimo O documento fiscal ou equivalente legal deverá respeitar a legislação tributária e conter, minimamente, as seguintes informações: I. número da Ordem de Compra/Serviço – OCS; II. número SAP do Contrato; III. número do pedido SAP, a ser informado pelo Gestor do Contrato; IV. número da Folha de Registro de Serviços (FRS), a ser informado pelo Gestor do Contrato; VII. nome e número do CNPJ do CONTRATADO, cuja regularidade fiscal tenha sido avaliada na fase de habilitação, bem como o número de inscrição na Fazenda Municipal e/ou Estadual, conforme o caso; VIII. nome, telefone e e-mail do responsável pelo documento fiscal ou equivalente legal; IX. nome e número do banco e da agência, bem como o número da conta corrente do CONTRATADO, vinculada ao CNPJ constante do documento fiscal ou equivalente legal, com respectivos dígitos verificadores; X. tomador do serviço: Banco Nacional de Desenvolvimento Econômico e Social – BNDES; XI. CNPJ do tomador do serviço: 33.657.248/0001-89; XII. local de execução do objeto, emitindo-se um documento fiscal ou equivalente legal para cada Município em que o serviço seja prestado, se for o caso;  XIII. código do serviço, nos termos da lista anexa à Lei Complementar nº 116/2003, em concordância com as informações inseridas na Declaração de Informações para Fornecimento - DIF;  XIV. número de inscrição do contribuinte individual válido junto ao INSS (NIT ou PIS/PASEP); e XV. destaque das retenções tributárias aplicáveis, conforme estabelecido na DIF.  Parágrafo Oitavo Os pagamentos a serem efetuados em favor do CONTRATADO estarão sujeitos, no que couber, às retenções de tributos, nos termos da legislação tributária e com base nas informações prestadas pelo CONTRATADO. Em casos de dispensa ou benefício fiscal que implique em redução ou eliminação da retenção de tributos, o CONTRATADO fornecerá todos os documentos comprobatórios.  Parágrafo Nono Caso o CONTRATADO emita documento fiscal ou equivalente legal autorizado por Município diferente daquele onde se localiza o estabelecimento do BNDES tomador do serviço e destinatário da cobrança, deverá providenciar o cadastro junto à Secretaria Municipal de Fazenda ou órgão equivalente do Município do estabelecimento tomador, salvo quando se aplicar uma das exceções constantes dos incisos do artigo 3º da Lei Complementar Federal nº 116/03. A inexistência desse cadastro ou o cadastro em item diverso do faturado não constitui impeditivo ao processo de pagamento, mas um ônus a ser suportado pelo CONTRATADO, uma vez que o BNDES está obrigado a reter na fonte a quantia equivalente ao ISS dos serviços faturados, conforme legislação aplicável.  Parágrafo Décimo O documento fiscal ou equivalente legal emitido pelo CONTRATADO deverá estar em conformidade com a legislação do Município onde o CONTRATADO esteja estabelecida, cuja regularidade fiscal foi avaliada na etapa de habilitação, e com as normas regulamentares aprovadas pela Secretaria da Receita Federal do Brasil, especialmente no que tange à retenção de tributos, sob pena de devolução do documento e interrupção do prazo para pagamento.  Parágrafo Décimo Primeiro Ao documento fiscal ou equivalente legal deverão ser anexados: I. certidões de regularidade fiscal exigidas na fase de habilitação; II. comprovante de que o CONTRATADO é optante do Simples Nacional, se for o caso; III. em caso de isenção/imunidade tributária, documentos comprobatórios com a indicação do dispositivo legal que ampara a isenção/imunidade; e IV. demais documentos solicitados pelo Gestor do Contrato, necessários ao pagamento do objeto contratado;  Parágrafo Décimo Segundo Caso sejam verificadas divergências, o BNDES devolverá o documento fiscal ou equivalente legal ao CONTRATADO ou solicitará a emissão de carta de correção, quando cabível, interrompendo-se o prazo de pagamento até que este providencie as medidas saneadoras ou comprove a correção dos dados contestados pelo BNDES.   Parágrafo Décimo Terceiro Além de outras hipóteses previstas em lei ou no Contrato, o BNDES poderá descontar, do montante expresso no documento fiscal ou equivalente legal, os valores referentes a multas, indenizações apuradas em processo administrativo, bem como qualquer obrigação que decorra do descumprimento da legislação pelo CONTRATADO.  Parágrafo Décimo Quarto Caso o BNDES não efetue o pagamento na forma prevista nesta Cláusula, em decorrência de fato não atribuível ao CONTRATADO, aos valores devidos serão acrescidos juros de mora de 0,5% (meio por cento) ao mês, pro rata tempore, calculados desde o dia do vencimento até a data da efetiva liquidação.  Parágrafo Décimo Quinto Fica assegurado ao BNDES o direito de deduzir do pagamento devido ao CONTRATADO, por força deste Contrato ou de outro contrato mantido com o BNDES, o valor correspondente aos pagamentos efetuados a maior ou em duplicidade.').
+contract_clause(contrato_ocs_028_2022, clausula_oitava_equilibrio_economico_financeiro_contrato, 'CLÁUSULA OITAVA – EQUILÍBRIO ECONÔMICO-FINANCEIRO DO CONTRATO', 'O BNDES e o CONTRATADO têm direito ao equilíbrio econômico-financeiro do Contrato, em consonância com o inciso XXI do artigo 37 da Constituição Federal, a ser realizado mediante revisão de preços.  Parágrafo Primeiro Não haverá reajuste de preços, uma vez que, conforme a política comercial do fabricante da solução, licenças em contratos Enterprise Agreement Subscription (36 meses) possuem seus valores inalterados durante toda sua vigência, conforme informado no Termo de Referência, Anexo I ao Contrato. Parágrafo Segundo O BNDES e o CONTRATADO têm direito à revisão de preços, em consonância com o inciso XXI do artigo 37 da Constituição Federal, desde que ocorra fato imprevisível ou previsível, porém, de consequências incalculáveis, retardador ou impeditivo da execução do Contrato, ou ainda em caso de força maior, caso fortuito ou fato do príncipe, configurando álea econômica extraordinária e extracontratual, que onere ou desonere as obrigações pactuadas no presente Instrumento, sendo, porém, vedada nas hipóteses em que o risco seja alocado ao CONTRATADO nos termos da Cláusula de Matriz de Riscos, respeitando-se o seguinte:  I. a revisão de preços poderá ser realizada por iniciativa do BNDES ou mediante solicitação do CONTRATADO com a comprovação da ocorrência do fato gerador; II. a comprovação será realizada por meio de documentos, tais como, atos normativos que criem ou alterem tributos, lista de preço de fabricantes, notas fiscais de aquisição de matérias-primas, de transporte de mercadorias, alusivas à época da elaboração da proposta e do momento do pedido da revisão; e III. com o requerimento, o CONTRATADO deverá apresentar planilhas de custos unitários, comparativas entre a data da formulação da proposta e o momento do pedido de revisão, contemplando os custos unitários envolvidos e evidenciando o quanto o aumento de preços ocorrido repercute no valor pactuado.  Parágrafo Terceiro O CONTRATADO deverá solicitar a revisão de preços até o encerramento do Contrato, hipótese em que os efeitos financeiros serão concedidos de modo retroativo a partir do fato gerador, observando-se, ainda, que:  I. caso o fato gerador da revisão de preços ocorra com antecedência inferior a 60 (sessenta) dias do encerramento do Contrato, o CONTRATADO terá o prazo de 60 (sessenta) dias, a contar do fato gerador, para solicitar a revisão de preços; II. o BNDES deverá analisar o pedido de revisão de preços em até 60 (sessenta) dias, contados da solicitação e da entrega pelo CONTRATADO dos comprovantes de variação dos custos, ficando este prazo suspenso, a critério do BNDES, enquanto o CONTRATADO não apresentar a documentação solicitada para a comprovação da variação de custos; e III. caso o CONTRATADO não solicite a revisão de preços nos prazos fixados acima, não fará jus à mesma, operando-se a renúncia ao seu eventual direito.').
+contract_clause(contrato_ocs_028_2022, clausula_nona_matriz_riscos, 'CLÁUSULA NONA – MATRIZ DE RISCOS', 'O BNDES e o CONTRATADO, tendo como premissa a obtenção do melhor custo contratual mediante a alocação do risco à parte com maior capacidade para geri-lo e absorvê-lo, identificam os riscos decorrentes da relação contratual e, sem prejuízo de outras previsões contratuais, estabelecem os respectivos responsáveis na Matriz de Riscos constante do Anexo III deste Contrato.    Parágrafo Único É vedada a celebração de aditivos decorrentes de eventos supervenientes alocados, na Matriz de Riscos, como de responsabilidade do CONTRATADO.').
+contract_clause(contrato_ocs_028_2022, clausula_decima_garantia_contratual, 'CLÁUSULA DÉCIMA – GARANTIA CONTRATUAL', 'O CONTRATADO prestará, no prazo de até 10 (dez) dias úteis, contados da convocação, garantia contratual, sob pena de aplicação de penalidade nos termos deste Contrato, observadas as condições para sua aceitação estipuladas nos incisos abaixo, no valor de R$ 1.389.523,58 (hum milhão, trezentos e oitenta e nove mil, quinhentos e vinte e três reais e cinquenta e oito centavos), que lhe será devolvida após a verificação do cumprimento fiel, correto e integral dos termos contratuais. I. Caução em dinheiro: deverá ser depositada em favor do BNDES, de acordo com as orientações que serão fornecidas quando da referida convocação; II. Seguro Garantia: a Apólice de Seguro deverá ser emitida por Instituição autorizada pela SUSEP a operar no mercado securitário, que não se encontre sob regime de Direção Fiscal, Intervenção, Liquidação Extrajudicial ou Fiscalização Especial, e que não esteja cumprindo penalidade de suspensão imposta pela SUSEP; a) O Instrumento de Apólice de Seguro deve prever expressamente: a.1) responsabilidade da seguradora por todas e quaisquer multas de caráter sancionatório aplicadas ao CONTRATADO; a.2) vigência pelo prazo contratual; a.3) prazo de 90 (noventa) dias, contados a partir do término da vigência contratual, para apuração de eventual inadimplemento do CONTRATADO - ocorrido durante a vigência contratual -, e para a comunicação da expectativa de sinistro ou do efetivo aviso de sinistro, observados os prazos prescricionais pertinentes. III. Fiança Bancária: a Carta de Fiança deverá ser emitida por Instituição Financeira autorizada pelo Banco Central do Brasil - BACEN para funcionar no Brasil e que não se encontre em processo de liquidação extrajudicial ou de intervenção do BACEN. a) O Instrumento de Fiança deve prever expressamente: a.1) renúncia expressa, pelo fiador, ao benefício de ordem disposto no artigo 827 do Código Civil; a.2) vigência pelo prazo contratual; a.3) prazo de 90 (noventa) dias, contados a partir do término da vigência contratual, para apuração de eventual inadimplemento do CONTRATADO - ocorrido durante a vigência contratual -, e para a comunicação do inadimplemento à Instituição Financeira, observados os prazos prescricionais pertinentes.   Parágrafo Primeiro O prazo previsto para a apresentação da garantia poderá ser prorrogado, por igual período, quando solicitado pelo CONTRATADO durante o respectivo transcurso, e desde que ocorra motivo justificado e aceito pelo BNDES.    Parágrafo Segundo Havendo majoração do preço contratado, decorrente de revisão de preços causada por alterações na legislação tributária, fica dispensada a atualização da garantia, salvo se o valor da atualização for igual ou superior ao patamar referenciado no inciso II do artigo 91 do Regulamento de Licitações e Contratos do SISTEMA BNDES.   Parágrafo Terceiro Nos demais casos que demandem a complementação ou renovação da garantia, tais como alteração do objeto (aditivo quantitativo ou qualitativo), prorrogação contratual, dentre outros, o CONTRATADO deverá providenciá-la no prazo estipulado pelo BNDES.   Parágrafo Quarto Sempre que o contrato for garantido por fiança bancária ou seguro garantia, o CONTRATADO deve obter do garantidor anuência em relação à manutenção da garantia, no prazo de 10 (dez) dias úteis, a contar da assinatura do aditivo ou recebimento de carta de apostilamento ou aditivo epistolar, conforme o caso. Recusando-se o garantidor a manter a garantia, cabe ao CONTRATADO obter nova garantia no mesmo prazo, prorrogável por igual período a critério do BNDES.').
+contract_clause(contrato_ocs_028_2022, clausula_decima_primeira_obrigações_contratado, 'CLÁUSULA DÉCIMA PRIMEIRA – OBRIGAÇÕES DO CONTRATADO', 'Além de outras obrigações estabelecidas neste Instrumento, em seus anexos ou nas leis vigentes, particularmente na Lei nº 13.303/2016, ou que entrarem em vigor, constituem obrigações do CONTRATADO: I. manter durante a vigência deste Contrato todas as condições de habilitação e a ausência de impedimentos exigidas quando da contratação, comprovando-as sempre que solicitado pelo BNDES; II. comunicar a imposição, de penalidade que acarrete o impedimento de contratar com o BNDES, bem como a eventual perda dos pressupostos para a licitação; III. reparar, corrigir, remover, reconstruir ou substituir, às suas expensas, no total ou em parte, o objeto do Contrato em que se verificarem vícios, defeitos ou incorreções decorrentes da execução ou de materiais empregados; IV. reparar todos os danos e prejuízos causados ao BNDES ou a terceiros, não restando excluída ou reduzida esta responsabilidade pela presença de fiscalização ou pelo acompanhamento da execução por parte do Gestor do Contrato; momento, exigir do CONTRATADO a comprovação de sua regularidade; VI. assumir a responsabilidade integral por quaisquer ônus que venham a ser impostos ao BNDES em virtude de documento fiscal que seja emitido em desacordo com a legislação aplicável; VII. providenciar, perante a Receita Federal do Brasil - RFB, comprovando ao BNDES, sua exclusão obrigatória do Simples Nacional, no prazo estipulado pelo artigo 30 da Lei Complementar nº 123/2006, se o CONTRATADO, quando optante: a) extrapolar o limite de receita bruta anual previsto no artigo 3º da Lei Complementar nº 123/2006, ao longo da vigência deste Contrato; ou b) enquadrar-se em alguma das situações previstas no artigo 17 da Lei Complementar nº 123/2006; VIII. permitir vistorias e acompanhamento da execução do objeto pelo Gestor do Contrato; IX. obedecer às instruções e aos procedimentos, estabelecidos pelo BNDES, para a adequada execução do Contrato; X. designar 01 (um) preposto como responsável pelo Contrato firmado com o BNDES, para participar de eventuais reuniões e ser o interlocutor do CONTRATADO, zelando pelo fiel cumprimento das obrigações previstas neste Instrumento; XI. apresentar, em até 10 (dez) dias úteis após a convocação, a Declaração de Informações para Fornecimento - DIF, adequadamente preenchida, sob pena de instauração de procedimento punitivo para aplicação de penalidade, e de retenção tributária, pelo BNDES, nos casos previstos em lei, da alíquota que entender adequada; a) as informações inseridas na Declaração de Informações para Fornecimento – DIF não deverão divergir das constantes do documento fiscal ou equivalente legal; b) no caso de subcontratação, o CONTRATADO deverá apresentar, ainda, uma DIF para cada subcontratado, devidamente preenchida(s) com os respectivos dados e assinada(s) pelo(s) respectivo(s) representante(s) legal(is). XII. atender às solicitações do BNDES relativas à transição contratual entre o CONTRATADO e o seu sucessor na execução dos serviços, prestando todo o suporte, inclusive a capacitação dos profissionais de seu sucessor, a fim de que o objeto contratado não seja interrompido;  XIII. garantir que o objeto do Contrato não infringe quaisquer direitos autorais, patentes ou registros, inclusive marcas, know-how ou trade-secrets, sendo responsável pelos prejuízos, inclusive honorários de advogado, custas e despesas decorrentes de qualquer medida ou processo judicial ou administrativo iniciado em face do BNDES, por acusação da espécie, podendo o CONTRATADO ser instado a intervir no processo;  XIV. responsabilizar-se pelo cumprimento das normas de segurança das dependências do BNDES por parte dos profissionais alocados na execução dos XV. devolver recursos disponibilizados pelo BNDES, revogar perfis de acesso de seus profissionais, eliminar suas caixas postais e adotar demais providências aplicáveis ao término da vigência deste Contrato. XVI. Comunicar ao BNDES a descoberta de problemas, bugs, limitações e falhas de segurança, em qualquer componente da solução contratada e em tempos adequados à gravidade, segurança e disponibilidade dos serviços e das informações do BNDES; XVII. Responder a dúvidas e esclarecimentos relativos à utilização e configuração das funcionalidades e serviços do ambiente; XVIII. Resolver quaisquer problemas na solução contratada que limitem ou impeçam o seu funcionamento;  XIX. Configurar, atualizar e/ou substituir funcionalidades da solução contratada quando da constatação de falhas ou defeitos nestes itens;').
+contract_clause(contrato_ocs_028_2022, clausula_decima_segunda_conduta_etica_do_contratado_e_do_bndes, 'CLÁUSULA DÉCIMA SEGUNDA – CONDUTA ÉTICA DO CONTRATADO E DO BNDES', 'O CONTRATADO e o BNDES comprometem-se a manter a integridade nas relações público-privadas, agindo de boa-fé e de acordo com os princípios da moralidade administrativa e da impessoalidade, além de pautar sua conduta por preceitos éticos e, em especial, por sua responsabilidade socioambiental.  Parágrafo Primeiro Em atendimento ao disposto no caput desta Cláusula, o CONTRATADO obriga-se, inclusive, a: I. não oferecer, prometer, dar, autorizar, solicitar ou aceitar, direta ou indiretamente, qualquer vantagem indevida, seja pecuniária ou de outra natureza, consistente em fraude, ato de corrupção ou qualquer outra violação de dever legal, relacionada com este Contrato, bem como a tomar todas as medidas ao seu alcance para impedir administradores, empregados, agentes, representantes, fornecedores, contratados ou subcontratados, seus ou de suas controladas, de fazê-lo; II. impedir o favorecimento ou a participação de empregado ou dirigente do Sistema BNDES (BNDES e suas subsidiárias) na execução do objeto do presente Contrato; III. providenciar para que não sejam alocados, na execução dos serviços, familiares de dirigente ou empregado do Sistema BNDES, considerando-se familiar o cônjuge, o companheiro ou o parente em linha reta ou colateral, por consanguinidade ou afinidade, até o terceiro grau; IV. observar a Política para Transações com Partes Relacionadas e o Código de Ética do Sistema BNDES vigentes ao tempo da contratação, bem como a Política de Conduta e de Integridade das Licitações e Contratos Administrativos do Sistema BNDES e a Política Corporativa Anticorrupção do Sistema BNDES, assegurando-se de que seus representantes, administradores e todos os profissionais envolvidos na execução do objeto pautem seu comportamento e sua atuação pelos princípios neles constantes; e V. adotar, na execução dos serviços, boas práticas de sustentabilidade ambiental, de otimização de recursos, de redução de desperdícios e de redução da poluição.  Parágrafo Segundo O BNDES recomenda, ao CONTRATADO, considerar em suas práticas de gestão a implantação de programa de integridade estruturado, voltado à prevenção, detecção e remediação da ocorrência de fraudes e atos de corrupção.  Parágrafo Terceiro Verificada uma das situações mencionadas nos incisos II e III do Parágrafo Primeiro desta Cláusula, compete ao CONTRATADO afastar imediatamente da execução do Contrato os agentes que impliquem a ocorrência dos impedimentos e favorecimentos aludidos, além de comunicar tal fato ao BNDES, sem prejuízo de apuração de sua responsabilidade, caso tenha agido de má-fé.  Parágrafo Quarto O CONTRATADO declara ter conhecimento do Código de Ética do Sistema BNDES, bem como da Política de Conduta e de Integridade das Licitações e Contratos Administrativos do Sistema BNDES e da Política Corporativa Anticorrupção do Sistema BNDES, que poderão ser consultados por intermédio do sítio eletrônico www.bndes.gov.br ou requisitados ao Gestor do Contrato.  Parágrafo Quinto Eventuais irregularidades ou descumprimentos das normas internas do BNDES ou da legislação vigente podem ser denunciados à Ouvidoria por qualquer cidadão através dos seguintes canais: página na internet (www.bndes.gov.br/ouvidoria); correio (Caixa Postal 15054, CEP 20031-120, Rio de Janeiro – RJ); e telefone (0800 702 6307).').
+contract_clause(contrato_ocs_028_2022, clausula_decima_terceira_sigilo_das_informacoes, 'CLÁUSULA DÉCIMA TERCEIRA – SIGILO DAS INFORMAÇÕES', 'Cabe ao CONTRATADO cumprir as seguintes regras de sigilo e assegurar a aceitação e adesão às mesmas por profissionais que integrem ou venham a integrar a sua equipe na prestação do objeto deste Contrato, as quais perdurarão, inclusive, após a cessação do vínculo contratual e da prestação dos serviços: I. cumprir as diretrizes e normas da Política Corporativa de Segurança da Informação do BNDES, necessárias para assegurar a integridade e o sigilo das informações;  II. não acessar informações sigilosas do BNDES, salvo quando previamente autorizado por escrito; III. sempre que tiver acesso às informações mencionadas no inciso anterior: a) manter sigilo dessas informações, não podendo copiá-las, reproduzi-las, retê-las ou praticar qualquer outra forma de uso que não seja imprescindível para a adequada prestação do objeto deste Contrato; b) limitar o acesso às informações aos profissionais envolvidos na prestação dos serviços objeto deste Contrato, os quais deverão estar cientes da natureza sigilosa das informações e das obrigações e responsabilidades decorrentes do uso dessas informações; e da existência de dolo, bem como dos profissionais envolvidos, adotando todas as orientações do BNDES para remediar a violação; IV. entregar ao BNDES, ao término da vigência deste Contrato, todo e qualquer material de propriedade deste, inclusive notas pessoais envolvendo matéria sigilosa e registro de documentos de qualquer natureza que tenham sido criados, usados ou mantidos sob seu controle ou posse, assumindo o compromisso de não utilizar qualquer informação sigilosa a que teve acesso no âmbito deste Contrato;  V. apresentar, antes do início da prestação dos serviços, Termos de Confidencialidade, conforme minutas constantes dos Anexos V e VI (Minuta de Termo de Confidencialidade para Profissionais e Minuta de Termo de confidencialidade para Subcontratação) deste Contrato, assinados pelos profissionais que acessarão informações sigilosas, devendo referida obrigação ser também cumprida por ocasião de substituição desses profissionais; e VI. observar o disposto no Termo de Confidencialidade assinado por seu Representante Legal constante do Anexo IV (Termo de Confidencialidade para Representante Legal) deste Contrato.').
+contract_clause(contrato_ocs_028_2022, clausula_decima_quarta_acesso_protecao_dados_pessoais, 'CLÁUSULA DÉCIMA QUARTA – ACESSO E PROTEÇÃO DE DADOS PESSOAIS', 'As partes assumem o compromisso de proteger os direitos fundamentais de liberdade e de privacidade, relativos ao tratamento de dados pessoais, nos meios físicos e digitais, devendo, para tanto, adotar medidas corretas de segurança sob o aspecto técnico, jurídico e administrativo, e observar que:    I. Eventual tratamento de dados em razão do presente Contrato deverá ser realizado conforme os parâmetros previstos na legislação, especialmente na Lei n° 13.709/2018 – Lei Geral de Proteção de Dados - LGPD, dentro de propósitos legítimos, específicos, explícitos e informados ao titular;   II. O tratamento será limitado às atividades necessárias ao atingimento das finalidades contratuais e, caso seja necessário, ao cumprimento de suas obrigações legais ou regulatórias, sejam de ordem principal ou acessória, observando-se que, em caso de necessidade de coleta de dados pessoais, esta será realizada mediante prévia aprovação do BNDES, responsabilizando-se o CONTRATADO por obter o consentimento dos titulares, salvo nos casos em que a legislação dispense tal medida;  III. O CONTRATADO deverá seguir as instruções recebidas do BNDES em relação ao tratamento de dados pessoais;  IV. O CONTRATADO se responsabilizará como “Controlador de dados” no caso do tratamento de dados para o cumprimento de suas obrigações legais ou regulatórias, devendo obedecer aos parâmetros previstos na legislação;  representantes, empregados e prestadores de serviços diretamente alocados na execução contratual, sendo que, em hipótese alguma, poderão ser compartilhados ou utilizados para outros fins, sem a prévia autorização do BNDES, ou caso haja alguma ordem judicial, observando-se as medidas legalmente previstas para tanto;  VI. O CONTRATADO deve manter a confidencialidade dos dados pessoais obtidos em razão do presente contrato, devendo adotar as medidas técnicas e administrativas adequadas e necessárias, visando assegurar a proteção dos dados, nos termos do artigo 46 da LGPD, de modo a garantir um nível apropriado de segurança e a prevenção e mitigação de eventuais riscos;  VII. Os dados deverão ser armazenados de maneira segura pelo CONTRATADO, que utilizará recursos de segurança da informação e tecnologia adequados, inclusive quanto a mecanismos de detecção e prevenção de ataques cibernéticos e incidentes de segurança da informação;   VIII. O CONTRATADO dará conhecimento formal para seus empregados e/ou prestadores de serviço acerca das disposições previstas nesta Cláusula e na Cláusula de Sigilo das Informações, responsabilizando-se por eventual uso indevido dos dados pessoais, bem como por quaisquer falhas nos sistemas por ela empregados para o tratamento dos dados;  IX. O BNDES possui direito de regresso em face do CONTRATADO em razão de eventuais danos causados por este em decorrência do descumprimento das responsabilidades e obrigações previstas no âmbito deste contrato e da Lei Geral de Proteção de Dados Pessoais;  X. O CONTRATADO deverá disponibilizar ao titular do dado um canal ou sistema em que seja garantida consulta facilitada e gratuita sobre a forma, a duração do tratamento e a integralidade de seus dados pessoais;  XI. O CONTRATADO deverá informar imediatamente ao BNDES todas as solicitações recebidas em razão do exercício dos direitos pelo titular dos dados relacionados a este Contrato, seguindo as orientações fixadas pelo BNDES e pela legislação em vigor para o adequado endereçamento das demandas;  XII. O CONTRATADO deverá manter registro de todas as operações de tratamento de dados pessoais que realizar no âmbito do Contrato disponibilizando, sempre que solicitado pelo BNDES, as informações necessárias à produção do Relatório de Impacto de Dados Pessoais, disposto no artigo 5º, XVII, da Lei Geral de Proteção de Dados Pessoais;  XIII. Qualquer incidente que implique em violação ou risco de violação ou vazamento de dados pessoais deverá ser prontamente comunicado ao BNDES, informando-se também todas as providências adotadas e os dados pessoais eventualmente afetados, cabendo ao CONTRATADO disponibilizar as informações e documentos solicitados e colaborar com qualquer investigação ou auditoria que venha a ser realizada; de informações todo e qualquer dado pessoal que tenha tido acesso em razão da execução do objeto contratado, salvo quando tenha que manter a informação para o cumprimento de obrigação legal.  Parágrafo Primeiro  As Partes reconhecem que, se durante a execução do Contrato armazenarem, coletarem, tratarem ou de qualquer outra forma processarem dados pessoais, no sentido dado pela legislação vigente aplicável, o BNDES será considerado “Controlador de Dados”, e o CONTRATADO “Operador” ou “Processador de Dados”, salvo nas situações expressas em contrário nesse Contrato. Contudo, caso o CONTRATADO descumpra as obrigações prevista na legislação de proteção de dados ou as instruções do BNDES, será equiparado a “Controlador de Dados”, inclusive para fins de sua responsabilização por eventuais danos causados.  Parágrafo Segundo Caso o CONTRATADO disponibilize dados de terceiros, além das obrigações no caput desta Cláusula, deve se responsabilizar por eventuais danos que o BNDES venha a sofrer em decorrência de uso indevido de dados pessoais por parte do CONTRATADO, sempre que ficar comprovado que houve falha de segurança técnica e administrativa, descumprimento de regras previstas na legislação de proteção à privacidade e dados pessoais, e das orientações do BNDES, sem prejuízo das penalidades deste contrato.  Parágrafo Terceiro A transferência internacional de dados deve se dar em caráter excepcional e na estrita observância da legislação, especialmente, dos artigos 33 a 36 da Lei n° 13.709/2018 e nos normativos do Banco Central do Brasil relativos ao processamento e armazenamento de dados das instituições financeiras, e dependerá de autorização prévia do BNDES ao CONTRATADO.  Parágrafo Quarto A assinatura deste Contrato importa na manifestação de inequívoco consentimento do titular, seja ele pessoa física direta ou indiretamente relacionada ao CONTRATADO, inclusive sócios, representantes legais, empregados, contratados e/ou terceirizados, quando for o caso, dos dados pessoais que tenham se tornados públicos como condição para participação na licitação e para contratação, para tratamento pelo BNDES, na forma da Lei nº 13.709/2018. Poderão ser solicitados pelo BNDES dados pessoais adicionais a fim de viabilizar o cumprimento de obrigação legal.   Parágrafo Quinto Os representantes legais signatários do presente autorizam a divulgação dos dados pessoais expressamente contidos nos documentos decorrentes do procedimento de licitação, tais como nome, CPF, e-mail, telefone e cargo, para fins de publicidade das contratações administrativas no site institucional do BNDES e em cumprimento à Lei nº 12.527/2011 (Lei de Acesso à Informação).  Parágrafo Sexto As partes comprometem-se a coletar o consentimento, quando necessário, conforme previsto na Lei nº 13.709/2018 (Lei Geral de Proteção de Dados - LGPD), bem como informar os titulares dos dados pessoais mencionados no presente instrumento, para as finalidades descritas no parágrafo acima.').
+contract_clause(contrato_ocs_028_2022, clausula_decima_quinta_obrigações_bndes, 'CLÁUSULA DÉCIMA QUINTA – OBRIGAÇÕES DO BNDES', 'Além de outras obrigações estipuladas neste Instrumento, em seus anexos ou nas leis vigentes, particularmente na Lei nº 13.303/2016, ou que entrarem em vigor, constituem obrigações do BNDES: I. realizar os pagamentos devidos ao CONTRATADO, nas condições estabelecidas neste Contrato; II. designar, como Gestor do Contrato, Diogo Santos Cardoso da Silva, que atualmente exerce a função de Gerente da ATI/DESET/GEAT, a quem caberá o acompanhamento, a fiscalização e a avaliação da execução dos serviços, bem como a liquidação da despesa e o atestado de cumprimento das obrigações assumidas; III. designar, como substituto do Gestor do Contrato, para atuar em sua eventual ausência, quem estiver substituindo na função de Gerente; IV. alterar, quando conveniente, o Gestor do Contrato e/ou o seu substituto, por outro profissional, mediante comunicação escrita ao CONTRATADO; V. designar a Comissão de Recebimento, a quem caberá o recebimento do objeto, em conjunto com o Gestor do Contrato;  VI. fornecer ao CONTRATADO, quando solicitado ao Gestor do Contrato, cópia do Código de Ética do Sistema BNDES, da Política de Conduta e de Integridade das Licitações e Contratos Administrativos do Sistema BNDES, da Política Corporativa Anticorrupção do Sistema BNDES e da Política Corporativa de Segurança da Informação do BNDES; VII. colocar à disposição do CONTRATADO todas as informações necessárias à perfeita execução dos serviços objeto deste Contrato; e VIII. comunicar ao CONTRATADO, por escrito:  a) quaisquer instruções ou procedimentos sobre assuntos relacionados ao Contrato; b) a abertura de procedimento administrativo para a apuração de condutas irregulares do CONTRATADO, concedendo-lhe prazo para defesa; e c) a aplicação de eventual penalidade, nos termos deste Contrato.').
+contract_clause(contrato_ocs_028_2022, clausula_decima_sexta_equidade_genero_valorizacao_diversidade, 'CLÁUSULA DÉCIMA SEXTA – EQUIDADE DE GÊNERO E VALORIZAÇÃO DA DIVERSIDADE', 'O CONTRATADO deverá comprovar, sempre que solicitado pelo BNDES, a inexistência de decisão administrativa final sancionadora, exarada por autoridade ou raça ou gênero, trabalho infantil ou trabalho escravo, e de sentença condenatória transitada em julgado, proferida em decorrência dos referidos atos, e, se for o caso, de outros que caracterizem assédio moral ou sexual e importem em crime contra o meio ambiente.   Parágrafo Primeiro Na hipótese de ter havido decisão administrativa e/ou sentença condenatória, nos termos referidos no caput desta Cláusula, a execução do objeto contratual poderá ser suspensa pelo BNDES até a comprovação do cumprimento da reparação imposta ou da reabilitação do CONTRATADO ou de seus dirigentes, conforme o caso.  Parágrafo Segundo A comprovação a que se refere o caput desta Cláusula será realizada por meio de declaração, sem prejuízo da verificação do sistema informativo interno do BNDES – Sistema de Gerenciamento do Cadastro de Entidades (N02), acerca da inexistência de sanção em face do CONTRATADO e/ou de seus dirigentes, administradores ou sócios majoritários que impeça a contratação.').
+contract_clause(contrato_ocs_028_2022, clausula_decima_setima_cessao_contrato_subcontratacao, 'CLÁUSULA DÉCIMA SÉTIMA – CESSÃO DE CONTRATO OU DE CRÉDITO, SUCESSÃO CONTRATUAL E SUBCONTRATAÇÃO  É vedada a cessão deste Contrato, total ou parcialmente, ou de qualquer crédito dele decorrente, bem como a emissão, por parte do CONTRATADO, de qualquer título de crédito em razão do mesmo.  Parágrafo Primeiro É admitida a sucessão contratual nas hipóteses em que o CONTRATADO realizar as operações societárias de fusão, cisão ou incorporação, condicionada aos seguintes requisitos: I. aquiescência prévia do BNDES, que analisará eventuais riscos ou prejuízos decorrentes de tal alteração contratual; e II. manutenção de todas as condições contratuais e requisitos de habilitação originais.  Parágrafo Segundo Caso ocorra a sucessão contratual admitida no Parágrafo anterior, o sucessor assumirá integralmente a posição do sucedido, passando a ser responsável pela execução do presente Contrato, fazendo, por conseguinte, jus ao recebimento dos créditos dele decorrentes.  Parágrafo Terceiro É admitida a subcontratação da parcela do objeto deste Contrato referente ao serviço de implantação, bem como ao serviço de treinamento, condicionada aos seguintes requisitos: I. aquiescência prévia do BNDES, que analisará eventuais riscos ou prejuízos decorrentes de tal operação; e CONTRATADO apresentar, sempre que solicitado pelo BNDES, os respectivos documentos comprobatórios.  Parágrafo Quarto A subcontratação pode ser realizada com sociedades distintas e de forma simultânea, devendo, em todos os casos, ser relacionada à parcela do objeto autorizada pelo BNDES.  Parágrafo Quinto Caso o CONTRATADO opte por subcontratar o objeto deste Contrato, permanecerá como responsável perante o BNDES pela adequada execução do ajuste, sujeitando-se, inclusive, às penalidades previstas neste Contrato, na hipótese de não cumprir as obrigações ora pactuadas, ainda que por culpa da sociedade subcontratada.  Parágrafo Sexto Aceita, pelo BNDES, a subcontratação, o CONTRATADO deverá apresentar os Termos de Confidencialidade, conforme minuta constante do Anexo VI (Minuta de Termo de Confidencialidade para Subcontratação) deste Contrato, assinados pelo representante legal e pelos profissionais da sociedade subcontratada envolvidos na execução dos serviços subcontratados.', 'trecho_literal').
+contract_clause(contrato_ocs_028_2022, clausula_decima_oitava_penalidades, 'CLÁUSULA DÉCIMA OITAVA – PENALIDADES Em caso de inexecução total ou parcial do Contrato, inclusive de descumprimento de exigência expressamente formulada pelo BNDES ou de inobservância de qualquer obrigação legal, bem como em caso de mora, sem motivo justificado, o CONTRATADO ficará sujeito às seguintes penalidades: I. advertência; II. multa, de acordo com o Anexo I (Termo de Referência); e III. suspensão temporária de participação em licitação e impedimento de contratar com o BNDES, por prazo não superior a 2 (dois) anos, apurado de acordo com a gravidade da infração.   Parágrafo Primeiro As penalidades serão aplicadas observadas as normas do Regulamento de Licitações e Contratos do SISTEMA BNDES.   Parágrafo Segundo  Contra a decisão de aplicação de penalidade, o CONTRATADO poderá requerer a reconsideração para a decisão de advertência, ou interpor o recurso cabível para as demais penalidades, na forma e no prazo previstos no Regulamento de Licitações e Contratos do SISTEMA BNDES.   Parágrafo Terceiro  A imposição de penalidade prevista nesta Cláusula não impede a extinção do Contrato pelo BNDES, nos termos da legislação aplicável e da Cláusula de Extinção do Contrato.    Parágrafo Quarto  A multa poderá ser aplicada juntamente com as demais penalidades.  Parágrafo Quinto  A multa aplicada ao CONTRATADO e os prejuízos causados ao BNDES serão deduzidos de quaisquer créditos a ele devidos, assim como da garantia prestada, ressalvada a possibilidade de cobrança judicial da diferença eventualmente não coberta pelos mencionados créditos.  Parágrafo Sexto  No caso de atos lesivos à Administração Pública, nacional ou estrangeira, observar-se-ão os termos da Lei nº 12.846/2013.  Parágrafo Sétimo A celebração de Termo de Ajustamento de Conduta prevista no Regulamento de Licitações e Contratos do Sistema BNDES não importa em renúncia às penalidades previstas neste Contrato e no Anexo I (Termo de Referência).  Parágrafo Oitavo A sanção prevista no inciso III desta Cláusula também poderá ser aplicada às sociedades ou profissionais que: I. tenham sofrido condenação definitiva por praticarem, por meios dolosos, fraude fiscal no recolhimento de quaisquer tributos; II. tenham praticado atos ilícitos visando frustrar os objetivos da licitação; III. demonstrem não possuir idoneidade para contratar com o BNDES em virtude de atos ilícitos praticados.', 'trecho_literal').
+contract_clause(contrato_ocs_028_2022, clausula_decima_nona_alteracoes_contratuais, 'CLÁUSULA DÉCIMA NONA – ALTERAÇÕES CONTRATUAIS  O presente Contrato poderá ser alterado, por acordo entre as partes, nas hipóteses disciplinadas no art. 81 da Lei nº 13.303/2016, entre outras legal ou contratualmente previstas, observando-se que:  I. as alterações devem preservar o equilíbrio econômico-financeiro do Contrato; e II. é vedada a modificação contratual que desnature o objeto da contratação ou afete as condições essenciais previstas no Termo de Referência (Anexo I deste Contrato).  for imprescindível a alteração deste Contrato para viabilizar sua plena execução, conforme demonstrado em processo administrativo, não caberá a recusa das partes à respectiva formalização, salvo em caso de justo motivo, devidamente comprovado pela parte que o alegar.  Parágrafo Segundo       A parte que, injustificadamente, se recusar a promover a alteração contratual indicada no Parágrafo anterior, deverá responder pelos danos eventualmente causados, sem prejuízo das demais consequências previstas neste Instrumento e na legislação vigente.     Parágrafo Terceiro As alterações contratuais serão formalizadas mediante instrumento aditivo, ressalvadas as hipóteses legais que admitem a alteração por apostilamento, os ajustes necessários à eventual correção de erros materiais ou à alteração de dados acessórios do Contrato e alterações de preços decorrentes de revisão de preços causada por alterações na legislação tributária, que poderão ser celebrados por meio epistolar.', 'trecho_literal').
+contract_clause(contrato_ocs_028_2022, clausula_vigésima_extincao_contrato, 'CLÁUSULA VIGÉSIMA – EXTINÇÃO DO CONTRATO O presente Contrato poderá ser extinto de acordo com as hipóteses previstas na legislação, e ainda: I. Consensualmente, formalizada em autorização escrita e fundamentada do BNDES, mediante aviso prévio por escrito, com antecedência mínima de 90 (noventa) dias ou de prazo menor a ser negociado pelas partes à época da rescisão; II. em razão do inadimplemento total ou parcial de qualquer de suas obrigações, cabendo à parte inocente notificar a outra por escrito, assinalando-lhe prazo razoável para o cumprimento das obrigações, quando o mesmo não for previamente fixado neste instrumento ou em seus anexos; II. na ausência de liberação, por parte do BNDES, de área, local ou objeto necessário para a sua execução, nos prazos contratuais; III. em virtude da suspensão da execução do Contrato, por ordem escrita do BNDES, por prazo superior a 120 (cento e vinte) dias ou ainda por repetidas suspensões que totalizem o mesmo prazo;  IV. quando for decretada a falência do CONTRATADO; V. caso o CONTRATADO perca uma das condições de habilitação exigidas quando da contratação; VI. na hipótese de descumprimento do previsto na Cláusula de Cessão de Contrato ou de Crédito, Sucessão Contratual e Subcontratação; VII. caso o CONTRATADO seja declarada inidônea pela União, por Estado ou pelo Distrito Federal;  IX. na hipótese de caracterização de ato lesivo à Administração Pública, nos termos da Lei nº 12.846/2013, cometido pelo CONTRATADO no processo de contratação ou por ocasião da execução contratual; X. em razão da dissolução do CONTRATADO; e XI. quando da ocorrência de caso fortuito ou de força maior, regularmente comprovado, impeditivo da execução do Contrato.  Parágrafo Primeiro Caracteriza inadimplemento das obrigações de pagamento pecuniário do presente Contrato a mora superior a 90 (noventa) dias.  Parágrafo Segundo Os casos de extinção contratual convencionados no caput desta Cláusula deverão ser precedidos de notificação escrita à outra parte do Contrato, e de oportunidade de defesa, dispensada a necessidade de interpelação judicial.', 'trecho_literal').
+contract_clause(contrato_ocs_028_2022, clausula_vigésima_primeira_disposicoes_finais, 'CLÁUSULA VIGÉSIMA PRIMEIRA – DISPOSIÇÕES FINAIS Este Contrato representa todo o acordo entre as partes com relação ao objeto nele previsto.   Parágrafo Primeiro Integram o presente Contrato: Anexo I - Termo de Referência do Pregão Eletrônico nº 001/2022 - BNDES Anexo II - Proposta Anexo III - Matriz de Risco Anexo IV - Termo de Confidencialidade para Representante Legal Anexo V - Minuta de Termo de Confidencialidade para Profissionais Anexo VI - Minuta de Termo de Confidencialidade para Subcontratação  Parágrafo Segundo A omissão ou tolerância quanto à exigência do estrito cumprimento das obrigações contratuais ou ao exercício de prerrogativa decorrente deste Contrato não constituirá renúncia ou novação nem impedirá as partes de exercerem os seus direitos a qualquer tempo.', 'trecho_literal').
+contract_clause(contrato_ocs_028_2022, clausula_vigésima_segunda_foro, 'CLÁUSULA VIGÉSIMA SEGUNDA – FORO  É competente o foro da cidade do Rio de Janeiro para solucionar eventuais litígios decorrentes deste Contrato, afastado qualquer outro, por mais privilegiado que seja.  As folhas deste contrato foram conferidas por Ana Paula Soeiro de Britto, advogada do BNDES, por autorização do representante legal que o assina.', 'trecho_literal').
+
+% ===== END =====
+
+
+% ===== 3) TECHNICAL SPECIFICATION ENRICHMENT — OCS 028/2022 =====
+% ABox documental do mesmo contrato; enriquecimento pela ET.
+% Physical PDF pages 23–57, printed numbers agree. Paragraph IDs are extraction segments.
+% Two table font encoding failures: p23 transcribed visually; p53 timeline graphic summarized,
+% actual deadlines derived from numbered text. Other prose preserved, footers removed.
+% Data hosting is a contracted responsibility, including third-party infrastructure;
+% host_customer_data does not assert reseller owns or operates the infrastructure.
+% Product functionality, training topics, implementation and ongoing operation are distinct.
+% Passive remote support applies only in item 3.4, not to all activities.
+% Conditional/alternative obligations and permitted subcontracting do not assert execution.
+:- discontiguous clause_of/2, contract_clause/4, legal_relation_instance/4, action_type/1, action_label/2.
+:- discontiguous et_provenance/3, et_provenance_page/3, et_clause_scope/2, et_legal_relation/6, et_action_target/3.
+et_document(et_ocs_028_2022,'028_2022 Contrato.pdf','7b143e8c01a6b0943e2461b84bee7fe6de265e7c4ef54ce84488cb77f3dcd80f').
+et_document_title(et_ocs_028_2022,'ANEXO I – Termo de Referência').
+et_document_for_contract(et_ocs_028_2022,contrato_ocs_028_2022).
+et_document_origin(et_ocs_028_2022,user_supplied_contract_pdf_annex).
+et_document_pdf_pages(et_ocs_028_2022,[23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57]).
+et_source_contract_sha256(contrato_ocs_028_2022,'be62acb79e4ff65a57228f0f5c029b3eca8d8927d9a462f05c3ff149301a8743').
+et_document_link(et_ocs_028_2022,contrato_ocs_028_2022,clausula_primeira_objeto).
+et_document_link(et_ocs_028_2022,contrato_ocs_028_2022,clausula_terceira_local_prazo_condicoes_execucao_objeto).
+et_document_link(et_ocs_028_2022,contrato_ocs_028_2022,clausula_quarta_niveis_servico).
+et_applicability_basis(contrato_ocs_028_2022,general,'O objeto da cláusula primeira referencia expressamente o Termo de Referência como Anexo I e a solução Microsoft 365.').
+
+clause_of(et_ocs028_2022_001,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_001,'ET – item 1.1 (PDF p. 23), item 2.1 (PDF p. 23)','1.1.   Contratação de licenças de uso por subscrição para solução de colaboração,\nprodutividade e comunicação, serviços de implantação e treinamento, conforme as\ncondições constantes destas Especificações Técnicas.\n2.1.      O objeto é composto por:\n\n       [Tabela 2.1 — transcrição visual dos campos legíveis; não texto literal extraído]\n  1 | MS-A131 | Microsoft M365E5 Full USL Unified Shared ALNG Monthlysub PerUsr | solução integrada de colaboração, produtividade e comunicação | licença | até 3.500\n  2 | MS-A697 | Microsoft CommonAreaPhone ShrdSvr AllLng MonthlySubscriptions-VolumeLicense MVL 1License PerDvc | telefones de uso compartilhado | licença | até 600\n  3 | treinamento | turma | até 5 turmas de 12 alunos\n  4 | implantação | serviço | 1').
+et_provenance(et_ocs028_2022_001,et_ocs_028_2022,paragraphs([3,5])).
+et_provenance_page(et_ocs028_2022_001,et_ocs_028_2022,pages([23])).
+et_clause_scope(et_ocs028_2022_001,general).
+action_type(provide_subscription_licenses).
+action_label(provide_subscription_licenses,'Provide subscription licenses').
+et_legal_relation(et_ocs028_2022_001,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,provide_subscription_licenses,none,general).
+et_action_target(et_ocs028_2022_001,provide_subscription_licenses,customer_microsoft_365_solution).
+legal_relation_instance(et_ocs028_2022_001,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,provide_subscription_licenses).
+
+clause_of(et_ocs028_2022_002,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_002,'ET – item 2.2.2 (PDF p. 23), item 2.3.1 (PDF p. 25)','2.2.2. O CONTRATADO deverá manter todos os serviços, funcionalidades, limites de\n             armazenamento e qualquer outra característica dos produtos listados no item 2.1\n             e minimamente descritos no item 2.2.3, além de todos os requisitos de segurança\n             listados do item 2.3 durante toda a vigência do contrato. Qualquer mudança que\n             acarrete perda de serviço, funcionalidade ou qualquer característica do produto\n             originalmente contratado deverá ser reposto pelo CONTRATADO com produto\n             semelhante ou superior.\n2.3.1. Além dos requisitos funcionais, a SOLUÇÃO CONTRATADA deve cumprir\n            todos os requisitos de segurança da informação listados abaixo.\n\nGERAIS').
+et_provenance(et_ocs028_2022_002,et_ocs_028_2022,paragraphs([8,13])).
+et_provenance_page(et_ocs028_2022_002,et_ocs_028_2022,pages([23,25])).
+et_clause_scope(et_ocs028_2022_002,general).
+action_type(maintain_contracted_solution_features_and_security_requirements).
+action_label(maintain_contracted_solution_features_and_security_requirements,'Maintain contracted solution features and security requirements').
+et_legal_relation(et_ocs028_2022_002,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,maintain_contracted_solution_features_and_security_requirements,none,general).
+et_action_target(et_ocs028_2022_002,maintain_contracted_solution_features_and_security_requirements,customer_microsoft_365_solution).
+legal_relation_instance(et_ocs028_2022_002,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,maintain_contracted_solution_features_and_security_requirements).
+
+clause_of(et_ocs028_2022_003,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_003,'ET – item 2.2.2 (PDF p. 23)','2.2.2. O CONTRATADO deverá manter todos os serviços, funcionalidades, limites de\n             armazenamento e qualquer outra característica dos produtos listados no item 2.1\n             e minimamente descritos no item 2.2.3, além de todos os requisitos de segurança\n             listados do item 2.3 durante toda a vigência do contrato. Qualquer mudança que\n             acarrete perda de serviço, funcionalidade ou qualquer característica do produto\n             originalmente contratado deverá ser reposto pelo CONTRATADO com produto\n             semelhante ou superior.').
+et_provenance(et_ocs028_2022_003,et_ocs_028_2022,paragraphs([8])).
+et_provenance_page(et_ocs028_2022_003,et_ocs_028_2022,pages([23])).
+et_clause_scope(et_ocs028_2022_003,general).
+action_type(replace_lost_functionality_with_equivalent_or_superior_product).
+action_label(replace_lost_functionality_with_equivalent_or_superior_product,'Replace lost functionality with equivalent or superior product').
+et_legal_relation(et_ocs028_2022_003,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,replace_lost_functionality_with_equivalent_or_superior_product,if_product_change_causes_loss,general).
+et_action_target(et_ocs028_2022_003,replace_lost_functionality_with_equivalent_or_superior_product,customer_microsoft_365_solution).
+
+clause_of(et_ocs028_2022_004,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_004,'ET – item 2.3.2 (PDF p. 25)','2.3.2. O CONTRATADO é responsável por assegurar a preservação da\n            confidencialidade, da integridade e da disponibilidade das informações do\n            BNDES manejadas no âmbito da prestação dos serviços contratados.').
+et_provenance(et_ocs028_2022_004,et_ocs_028_2022,paragraphs([14])).
+et_provenance_page(et_ocs028_2022_004,et_ocs_028_2022,pages([25])).
+et_clause_scope(et_ocs028_2022_004,general).
+action_type(ensure_confidentiality_integrity_availability_of_customer_information).
+action_label(ensure_confidentiality_integrity_availability_of_customer_information,'Ensure confidentiality integrity availability of customer information').
+et_legal_relation(et_ocs028_2022_004,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,ensure_confidentiality_integrity_availability_of_customer_information,none,general).
+et_action_target(et_ocs028_2022_004,ensure_confidentiality_integrity_availability_of_customer_information,customer_data).
+legal_relation_instance(et_ocs028_2022_004,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,ensure_confidentiality_integrity_availability_of_customer_information).
+
+clause_of(et_ocs028_2022_005,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_005,'ET – item 2.3.2.1 (PDF p. 25)','2.3.2.1. O CONTRATADO é responsável por assegurar o isolamento das\n                      informações do BNDES e dos recursos utilizados na prestação dos\n                      serviços para o BNDES a fim de evitar o acesso indevido ou impacto à\n                      disponibilidade por ação de outros clientes do CONTRATADO.').
+et_provenance(et_ocs028_2022_005,et_ocs_028_2022,paragraphs([15])).
+et_provenance_page(et_ocs028_2022_005,et_ocs_028_2022,pages([25])).
+et_clause_scope(et_ocs028_2022_005,general).
+action_type(ensure_tenant_information_and_resource_isolation).
+action_label(ensure_tenant_information_and_resource_isolation,'Ensure tenant information and resource isolation').
+et_legal_relation(et_ocs028_2022_005,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,ensure_tenant_information_and_resource_isolation,none,general).
+et_action_target(et_ocs028_2022_005,ensure_tenant_information_and_resource_isolation,customer_data).
+legal_relation_instance(et_ocs028_2022_005,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,ensure_tenant_information_and_resource_isolation).
+
+clause_of(et_ocs028_2022_006,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_006,'ET – item 2.3.3 (PDF p. 25), item 2.3.4 (PDF p. 25), item 2.3.5 (PDF p. 25), item 2.3.15 (PDF p. 27)','2.3.3. O CONTRATADO deve utilizar apenas infraestrutura de Tecnologia da\n            Informação (TI) localizada em território nacional para armazenar e processar as\n            informações manejadas no âmbito da prestação dos serviços, incluindo eventuais\n            réplicas e cópias de segurança.\n2.3.4. O CONTRATADO deve, quando solicitado pelo BNDES e sem ônus para o\n            BNDES, realizar a remoção definitiva (de forma irrecuperável parcial ou\n            totalmente) das informações manejadas durante a prestação dos serviços que\n            estejam armazenadas na infraestrutura do CONTRATADO ou na infraestrutura\n            de terceiros utilizada pelo CONTRATADO.\n2.3.5. O CONTRATADO deve, quando solicitado pelo BNDES e sem ônus para o\n            BNDES, providenciar a exportação das informações manejadas durante a\n            prestação dos serviços que estejam armazenadas na infraestrutura do\n            CONTRATADO ou na infraestrutura de terceiros utilizada pelo CONTRATADO a\n            fim de permitir a migração para outros prestadores de serviço.\n2.3.15. A SOLUÇÃO CONTRATADA deve armazenar os dados corporativos do\n     BNDES (em repouso) com a utilização de criptografia, sem que isso inviabilize a\n     utilização dos serviços contratados, a fim de mitigar o risco de acesso indevido\n     por terceiros não-autorizados.').
+et_provenance(et_ocs028_2022_006,et_ocs_028_2022,paragraphs([16,17,18,34])).
+et_provenance_page(et_ocs028_2022_006,et_ocs_028_2022,pages([25,27])).
+et_clause_scope(et_ocs028_2022_006,general).
+action_type(host_customer_data).
+action_label(host_customer_data,'Host customer data').
+et_legal_relation(et_ocs028_2022_006,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,host_customer_data,none,general).
+et_action_target(et_ocs028_2022_006,host_customer_data,customer_data).
+legal_relation_instance(et_ocs028_2022_006,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,host_customer_data).
+
+clause_of(et_ocs028_2022_007,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_007,'ET – item 2.3.3 (PDF p. 25)','2.3.3. O CONTRATADO deve utilizar apenas infraestrutura de Tecnologia da\n            Informação (TI) localizada em território nacional para armazenar e processar as\n            informações manejadas no âmbito da prestação dos serviços, incluindo eventuais\n            réplicas e cópias de segurança.').
+et_provenance(et_ocs028_2022_007,et_ocs_028_2022,paragraphs([16])).
+et_provenance_page(et_ocs028_2022_007,et_ocs_028_2022,pages([25])).
+et_clause_scope(et_ocs028_2022_007,general).
+action_type(use_only_brazilian_it_infrastructure_for_storage_and_processing).
+action_label(use_only_brazilian_it_infrastructure_for_storage_and_processing,'Use only brazilian it infrastructure for storage and processing').
+et_legal_relation(et_ocs028_2022_007,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,use_only_brazilian_it_infrastructure_for_storage_and_processing,none,general).
+et_action_target(et_ocs028_2022_007,use_only_brazilian_it_infrastructure_for_storage_and_processing,customer_data).
+legal_relation_instance(et_ocs028_2022_007,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,use_only_brazilian_it_infrastructure_for_storage_and_processing).
+
+clause_of(et_ocs028_2022_008,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_008,'ET – item 2.3.3 (PDF p. 25)','2.3.3. O CONTRATADO deve utilizar apenas infraestrutura de Tecnologia da\n            Informação (TI) localizada em território nacional para armazenar e processar as\n            informações manejadas no âmbito da prestação dos serviços, incluindo eventuais\n            réplicas e cópias de segurança.').
+et_provenance(et_ocs028_2022_008,et_ocs_028_2022,paragraphs([16])).
+et_provenance_page(et_ocs028_2022_008,et_ocs_028_2022,pages([25])).
+et_clause_scope(et_ocs028_2022_008,general).
+action_type(process_customer_information).
+action_label(process_customer_information,'Process customer information').
+et_legal_relation(et_ocs028_2022_008,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,process_customer_information,none,general).
+et_action_target(et_ocs028_2022_008,process_customer_information,customer_data).
+legal_relation_instance(et_ocs028_2022_008,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,process_customer_information).
+
+clause_of(et_ocs028_2022_009,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_009,'ET – item 2.3.4 (PDF p. 25)','2.3.4. O CONTRATADO deve, quando solicitado pelo BNDES e sem ônus para o\n            BNDES, realizar a remoção definitiva (de forma irrecuperável parcial ou\n            totalmente) das informações manejadas durante a prestação dos serviços que\n            estejam armazenadas na infraestrutura do CONTRATADO ou na infraestrutura\n            de terceiros utilizada pelo CONTRATADO.').
+et_provenance(et_ocs028_2022_009,et_ocs_028_2022,paragraphs([17])).
+et_provenance_page(et_ocs028_2022_009,et_ocs_028_2022,pages([25])).
+et_clause_scope(et_ocs028_2022_009,general).
+action_type(ensure_secure_irrecoverable_removal_of_stored_information).
+action_label(ensure_secure_irrecoverable_removal_of_stored_information,'Ensure secure irrecoverable removal of stored information').
+et_legal_relation(et_ocs028_2022_009,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,ensure_secure_irrecoverable_removal_of_stored_information,upon_customer_request,general).
+et_action_target(et_ocs028_2022_009,ensure_secure_irrecoverable_removal_of_stored_information,customer_data).
+
+clause_of(et_ocs028_2022_010,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_010,'ET – item 2.3.5 (PDF p. 25)','2.3.5. O CONTRATADO deve, quando solicitado pelo BNDES e sem ônus para o\n            BNDES, providenciar a exportação das informações manejadas durante a\n            prestação dos serviços que estejam armazenadas na infraestrutura do\n            CONTRATADO ou na infraestrutura de terceiros utilizada pelo CONTRATADO a\n            fim de permitir a migração para outros prestadores de serviço.').
+et_provenance(et_ocs028_2022_010,et_ocs_028_2022,paragraphs([18])).
+et_provenance_page(et_ocs028_2022_010,et_ocs_028_2022,pages([25])).
+et_clause_scope(et_ocs028_2022_010,general).
+action_type(export_stored_information_for_provider_migration).
+action_label(export_stored_information_for_provider_migration,'Export stored information for provider migration').
+et_legal_relation(et_ocs028_2022_010,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,export_stored_information_for_provider_migration,upon_customer_request,general).
+et_action_target(et_ocs028_2022_010,export_stored_information_for_provider_migration,customer_data).
+
+clause_of(et_ocs028_2022_011,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_011,'ET – item 2.3.6 (PDF p. 25), item 2.3.6 (PDF p. 26)','2.3.6. O CONTRATADO deve disponibilizar os contatos (números de telefones e\n            endereços de correio eletrônico) que podem ser acionados pelo BNDES em caso\nde incidentes de Segurança da Informação, bem como indicar procedimentos que\n     eventualmente precisarão ser observados pelo BNDES ao realizar esse\n     acionamento.').
+et_provenance(et_ocs028_2022_011,et_ocs_028_2022,paragraphs([19,20])).
+et_provenance_page(et_ocs028_2022_011,et_ocs_028_2022,pages([25,26])).
+et_clause_scope(et_ocs028_2022_011,general).
+action_type(provide_information_security_incident_contact_and_procedures).
+action_label(provide_information_security_incident_contact_and_procedures,'Provide information security incident contact and procedures').
+et_legal_relation(et_ocs028_2022_011,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,provide_information_security_incident_contact_and_procedures,none,general).
+et_action_target(et_ocs028_2022_011,provide_information_security_incident_contact_and_procedures,incident_response).
+legal_relation_instance(et_ocs028_2022_011,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,provide_information_security_incident_contact_and_procedures).
+
+clause_of(et_ocs028_2022_012,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_012,'ET – item 2.3.18 (PDF p. 27)','2.3.18. A SOLUÇÃO CONTRATADA deve realizar, por meio de empresa\n     independente, auditorias periódicas dos seus controles de Segurança da\n     Informação e apresentar, sempre que solicitado pelo BNDES, os relatórios mais\n     recentes com os resultados dessas auditorias.').
+et_provenance(et_ocs028_2022_012,et_ocs_028_2022,paragraphs([39])).
+et_provenance_page(et_ocs028_2022_012,et_ocs_028_2022,pages([27])).
+et_clause_scope(et_ocs028_2022_012,general).
+action_type(ensure_independent_periodic_security_control_audits).
+action_label(ensure_independent_periodic_security_control_audits,'Ensure independent periodic security control audits').
+et_legal_relation(et_ocs028_2022_012,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,ensure_independent_periodic_security_control_audits,none,general).
+et_action_target(et_ocs028_2022_012,ensure_independent_periodic_security_control_audits,contracted_solution_security_controls).
+legal_relation_instance(et_ocs028_2022_012,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,ensure_independent_periodic_security_control_audits).
+
+clause_of(et_ocs028_2022_013,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_013,'ET – item 2.3.18 (PDF p. 27)','2.3.18. A SOLUÇÃO CONTRATADA deve realizar, por meio de empresa\n     independente, auditorias periódicas dos seus controles de Segurança da\n     Informação e apresentar, sempre que solicitado pelo BNDES, os relatórios mais\n     recentes com os resultados dessas auditorias.').
+et_provenance(et_ocs028_2022_013,et_ocs_028_2022,paragraphs([39])).
+et_provenance_page(et_ocs028_2022_013,et_ocs_028_2022,pages([27])).
+et_clause_scope(et_ocs028_2022_013,general).
+action_type(provide_latest_independent_audit_reports).
+action_label(provide_latest_independent_audit_reports,'Provide latest independent audit reports').
+et_legal_relation(et_ocs028_2022_013,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,provide_latest_independent_audit_reports,upon_customer_request,general).
+et_action_target(et_ocs028_2022_013,provide_latest_independent_audit_reports,security_audit_reports).
+
+clause_of(et_ocs028_2022_014,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_014,'ET – item 2.3.19 (PDF p. 27), item 2.3.19 (PDF p. 28)','2.3.19. A SOLUÇÃO CONTRATADA deve facultar ao Banco Central do Brasil o\n     acesso aos contratos e aos acordos firmados com o BNDES para a prestação de\n     serviços, à documentação e às informações referentes aos serviços prestados,\naos dados armazenados e às informações sobre o seu processamento, às cópias\n         de segurança dos dados e das informações, bem como aos códigos de acesso\n         aos dados e às informações.').
+et_provenance(et_ocs028_2022_014,et_ocs_028_2022,paragraphs([40,41])).
+et_provenance_page(et_ocs028_2022_014,et_ocs_028_2022,pages([27,28])).
+et_clause_scope(et_ocs028_2022_014,general).
+action_type(enable_central_bank_access_to_contracts_data_backups_and_access_codes).
+action_label(enable_central_bank_access_to_contracts_data_backups_and_access_codes,'Enable central bank access to contracts data backups and access codes').
+et_legal_relation(et_ocs028_2022_014,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,enable_central_bank_access_to_contracts_data_backups_and_access_codes,none,general).
+et_action_target(et_ocs028_2022_014,enable_central_bank_access_to_contracts_data_backups_and_access_codes,central_bank_supervisory_access).
+legal_relation_instance(et_ocs028_2022_014,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,enable_central_bank_access_to_contracts_data_backups_and_access_codes).
+
+clause_of(et_ocs028_2022_015,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_015,'ET – item 2.3.20 (PDF p. 28)','2.3.20. Em caso da decretação de regime de resolução do BNDES pelo Banco Central\n         do Brasil, a SOLUÇÃO CONTRATADA deve conceder acesso pleno e irrestrito\n         do responsável pelo regime de resolução aos contratos, aos acordos, à\n         documentação e às informações referentes aos serviços prestados, aos dados\n         armazenados e às informações sobre seus processamentos, às cópias de\n         segurança dos dados e das informações, bem como aos códigos de acesso que\n         estejam em poder da SOLUÇÃO CONTRATADA; além de observar os demais\n         requisitos aplicáveis e dispostos na regulamentação do Banco Central do Brasil\n         que trata da contratação de serviços de processamento e armazenamento de\n         dados e de computação em nuvem em vigor (atualmente a Resolução nº 4.658\n         publicada pelo Banco Central do Brasil em 26 de abril de 2018 com alteração\n         subsequente dada pela Resolução nº 4.752 de 26 de setembro de 2019).').
+et_provenance(et_ocs028_2022_015,et_ocs_028_2022,paragraphs([42])).
+et_provenance_page(et_ocs028_2022_015,et_ocs_028_2022,pages([28])).
+et_clause_scope(et_ocs028_2022_015,general).
+action_type(enable_unrestricted_resolution_authority_access).
+action_label(enable_unrestricted_resolution_authority_access,'Enable unrestricted resolution authority access').
+et_legal_relation(et_ocs028_2022_015,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,enable_unrestricted_resolution_authority_access,if_bndes_resolution_regime_declared,general).
+et_action_target(et_ocs028_2022_015,enable_unrestricted_resolution_authority_access,central_bank_resolution_access).
+
+clause_of(et_ocs028_2022_016,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_016,'ET – item 2.3.21 (PDF p. 28)','2.3.21. O CONTRATADO deve dispor de processo(s) de gestão de mudança,\n         sobretudo no tocante à implantação, atualização e manutenção dos recursos\n         utilizados na prestação dos serviços para o BNDES, a fim de evitar impacto à\n         disponibilidade dos serviços contratados.').
+et_provenance(et_ocs028_2022_016,et_ocs_028_2022,paragraphs([43])).
+et_provenance_page(et_ocs028_2022_016,et_ocs_028_2022,pages([28])).
+et_clause_scope(et_ocs028_2022_016,general).
+action_type(maintain_change_management_to_avoid_availability_impact).
+action_label(maintain_change_management_to_avoid_availability_impact,'Maintain change management to avoid availability impact').
+et_legal_relation(et_ocs028_2022_016,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,maintain_change_management_to_avoid_availability_impact,none,general).
+et_action_target(et_ocs028_2022_016,maintain_change_management_to_avoid_availability_impact,contracted_solution).
+legal_relation_instance(et_ocs028_2022_016,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,maintain_change_management_to_avoid_availability_impact).
+
+clause_of(et_ocs028_2022_017,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_017,'ET – item 2.3.22 (PDF p. 28)','2.3.22. O CONTRATADO deve oferecer ao BNDES capacitação suficiente para\n         permitir a compreensão e a utilização eficaz dos recursos (controles)\n         disponibilizados na solução que são necessários para atender requisitos de\n         Segurança da Informação do BNDES.\n\nCORREIO ELETRÔNICO').
+et_provenance(et_ocs028_2022_017,et_ocs_028_2022,paragraphs([44])).
+et_provenance_page(et_ocs028_2022_017,et_ocs_028_2022,pages([28])).
+et_clause_scope(et_ocs028_2022_017,general).
+action_type(provide_training_in_information_security_controls).
+action_label(provide_training_in_information_security_controls,'Provide training in information security controls').
+et_legal_relation(et_ocs028_2022_017,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,provide_training_in_information_security_controls,none,general).
+et_action_target(et_ocs028_2022_017,provide_training_in_information_security_controls,customer_technical_staff).
+legal_relation_instance(et_ocs028_2022_017,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,provide_training_in_information_security_controls).
+
+clause_of(et_ocs028_2022_018,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_018,'ET – item 2.4.1 (PDF p. 36), item 2.4.7 (PDF p. 36)','2.4.1. O CONTRATADO deverá prestar treinamento na solução contratada para até 5\n     (cinco) turmas, cada turma composta por até 12 (doze) participantes.\n2.4.7. A solicitação de treinamento para cada turma será enviada pelo Gestor do\n     contrato através de e-mail. O Gestor do contrato convocará as turmas conforme\n     necessidade e interesse do BNDES, não se obrigando a convocação de todas as\n     turmas.').
+et_provenance(et_ocs028_2022_018,et_ocs_028_2022,paragraphs([117,123])).
+et_provenance_page(et_ocs028_2022_018,et_ocs_028_2022,pages([36])).
+et_clause_scope(et_ocs028_2022_018,general).
+action_type(provide_microsoft_365_training).
+action_label(provide_microsoft_365_training,'Provide microsoft 365 training').
+et_legal_relation(et_ocs028_2022_018,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,provide_microsoft_365_training,upon_customer_training_request,general).
+et_action_target(et_ocs028_2022_018,provide_microsoft_365_training,training_service).
+
+clause_of(et_ocs028_2022_019,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_019,'ET – item 2.4.4 (PDF p. 36)','2.4.4. O treinamento será ministrado online. Toda a infraestrutura de acesso remoto,\n     laboratório e materiais didáticos necessários para o treinamento são de\n     responsabilidade do CONTRATADO, não cabendo ao BNDES nenhum custo\n     extra com esses ambientes de treinamento ou materiais didáticos.').
+et_provenance(et_ocs028_2022_019,et_ocs_028_2022,paragraphs([120])).
+et_provenance_page(et_ocs028_2022_019,et_ocs_028_2022,pages([36])).
+et_clause_scope(et_ocs028_2022_019,general).
+action_type(provide_online_training_infrastructure_lab_and_material).
+action_label(provide_online_training_infrastructure_lab_and_material,'Provide online training infrastructure lab and material').
+et_legal_relation(et_ocs028_2022_019,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,provide_online_training_infrastructure_lab_and_material,upon_customer_training_request,general).
+et_action_target(et_ocs028_2022_019,provide_online_training_infrastructure_lab_and_material,training_environment).
+
+clause_of(et_ocs028_2022_020,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_020,'ET – item 2.4.6 (PDF p. 36)','2.4.6. O treinamento deverá ser ministrado por instrutor(es) devidamente\n     preparados(s), com comprovação documental de que possui(em) treinamento\n     oficial da Microsoft da solução ofertada.').
+et_provenance(et_ocs028_2022_020,et_ocs_028_2022,paragraphs([122])).
+et_provenance_page(et_ocs028_2022_020,et_ocs_028_2022,pages([36])).
+et_clause_scope(et_ocs028_2022_020,general).
+action_type(provide_qualified_microsoft_trained_instructors).
+action_label(provide_qualified_microsoft_trained_instructors,'Provide qualified microsoft trained instructors').
+et_legal_relation(et_ocs028_2022_020,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,provide_qualified_microsoft_trained_instructors,upon_customer_training_request,general).
+et_action_target(et_ocs028_2022_020,provide_qualified_microsoft_trained_instructors,training_service).
+
+clause_of(et_ocs028_2022_021,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_021,'ET – item 2.4.8 (PDF p. 36)','2.4.8. O CONTRATADO deverá submeter ao BNDES em até 5 (cinco) dias úteis,\n     contados a partir da Solicitação do Treinamento, os seguintes itens:\n\n\n        •      Cronograma de execução do serviço de treinamento;\n        •      A ementa e o material didático do treinamento para análise e\n               aprovação do BNDES;\n        •      Relação dos profissionais que irão ministrar o treinamento, com a\n               comprovação documental aludida no item 2.4.6;\n        •      Descrição completa do ambiente de treinamento e formas de acesso.').
+et_provenance(et_ocs028_2022_021,et_ocs_028_2022,paragraphs([124])).
+et_provenance_page(et_ocs028_2022_021,et_ocs_028_2022,pages([36])).
+et_clause_scope(et_ocs028_2022_021,general).
+action_type(submit_schedule_syllabus_material_staff_and_environment_description).
+action_label(submit_schedule_syllabus_material_staff_and_environment_description,'Submit schedule syllabus material staff and environment description').
+et_legal_relation(et_ocs028_2022_021,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,submit_schedule_syllabus_material_staff_and_environment_description,within_working_days_after_training_request(5),general).
+et_action_target(et_ocs028_2022_021,submit_schedule_syllabus_material_staff_and_environment_description,training_documents).
+
+clause_of(et_ocs028_2022_022,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_022,'ET – item 2.4.9 (PDF p. 36)','2.4.9. O ambiente computacional do treinamento deverá ser distinto do ambiente\n     computacional em implantação. Caberá ao CONTRATADO instalar e configurar\n     este ambiente computacional exclusivamente para o treinamento.').
+et_provenance(et_ocs028_2022_022,et_ocs_028_2022,paragraphs([125])).
+et_provenance_page(et_ocs028_2022_022,et_ocs_028_2022,pages([36])).
+et_clause_scope(et_ocs028_2022_022,general).
+action_type(install_and_configure_separate_training_environment).
+action_label(install_and_configure_separate_training_environment,'Install and configure separate training environment').
+et_legal_relation(et_ocs028_2022_022,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,install_and_configure_separate_training_environment,upon_customer_training_request,general).
+et_action_target(et_ocs028_2022_022,install_and_configure_separate_training_environment,training_environment).
+
+clause_of(et_ocs028_2022_023,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_023,'ET – item 2.4.10 (PDF p. 37)','2.4.10. O CONTRATADO deverá fornecer material didático em português ou inglês e\n          somente em mídia digital.').
+et_provenance(et_ocs028_2022_023,et_ocs_028_2022,paragraphs([126])).
+et_provenance_page(et_ocs028_2022_023,et_ocs_028_2022,pages([37])).
+et_clause_scope(et_ocs028_2022_023,general).
+action_type(provide_digital_training_material_portuguese_or_english).
+action_label(provide_digital_training_material_portuguese_or_english,'Provide digital training material portuguese or english').
+et_legal_relation(et_ocs028_2022_023,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,provide_digital_training_material_portuguese_or_english,upon_customer_training_request,general).
+et_action_target(et_ocs028_2022_023,provide_digital_training_material_portuguese_or_english,training_material).
+
+clause_of(et_ocs028_2022_024,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_024,'ET – item 2.4.11 (PDF p. 37)','2.4.11. Caso o conteúdo programático, material didático ou instrutores do treinamento\n          não sejam aprovados, o CONTRATADO deverá providenciar os ajustes e\n          correções solicitadas pelo BNDES, sem que isto venha a justificar qualquer\n          dilação nos prazos, aumento dos custos previstos e alteração dos compromissos\n          assumidos junto ao BNDES.').
+et_provenance(et_ocs028_2022_024,et_ocs_028_2022,paragraphs([127])).
+et_provenance_page(et_ocs028_2022_024,et_ocs_028_2022,pages([37])).
+et_clause_scope(et_ocs028_2022_024,general).
+action_type(correct_training_plan_material_or_instructors_without_extra_cost).
+action_label(correct_training_plan_material_or_instructors_without_extra_cost,'Correct training plan material or instructors without extra cost').
+et_legal_relation(et_ocs028_2022_024,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,correct_training_plan_material_or_instructors_without_extra_cost,if_customer_rejects_training_elements,general).
+et_action_target(et_ocs028_2022_024,correct_training_plan_material_or_instructors_without_extra_cost,training_service).
+
+clause_of(et_ocs028_2022_025,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_025,'ET – item 2.4.13 (PDF p. 39)','2.4.13. É permitido ao CONTRATADO fornecer treinamento oficial Microsoft desde\n         que contemple todos os tópicos expostos no item acima.').
+et_provenance(et_ocs028_2022_025,et_ocs_028_2022,paragraphs([131])).
+et_provenance_page(et_ocs028_2022_025,et_ocs_028_2022,pages([39])).
+et_clause_scope(et_ocs028_2022_025,general).
+action_type(provide_official_microsoft_training).
+action_label(provide_official_microsoft_training,'Provide official microsoft training').
+et_legal_relation(et_ocs028_2022_025,permission_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,provide_official_microsoft_training,if_all_required_topics_covered,general).
+et_action_target(et_ocs028_2022_025,provide_official_microsoft_training,training_service).
+
+clause_of(et_ocs028_2022_026,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_026,'ET – item 2.4.14 (PDF p. 39)','2.4.14. É permitido ao CONTRATADO subcontratar o serviço de treinamento.').
+et_provenance(et_ocs028_2022_026,et_ocs_028_2022,paragraphs([132])).
+et_provenance_page(et_ocs028_2022_026,et_ocs_028_2022,pages([39])).
+et_clause_scope(et_ocs028_2022_026,general).
+action_type(subcontract_training).
+action_label(subcontract_training,'Subcontract training').
+et_legal_relation(et_ocs028_2022_026,permission_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,subcontract_training,none,general).
+et_action_target(et_ocs028_2022_026,subcontract_training,training_service).
+legal_relation_instance(et_ocs028_2022_026,permission_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,subcontract_training).
+
+clause_of(et_ocs028_2022_027,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_027,'ET – item 2.4.14.1 (PDF p. 39)','2.4.14.1. Não poderá ser subcontratada empresa que tenha participado do\n                   procedimento licitatório.').
+et_provenance(et_ocs028_2022_027,et_ocs_028_2022,paragraphs([133])).
+et_provenance_page(et_ocs028_2022_027,et_ocs_028_2022,pages([39])).
+et_clause_scope(et_ocs028_2022_027,general).
+action_type(subcontract_training_to_bid_participant).
+action_label(subcontract_training_to_bid_participant,'Subcontract training to bid participant').
+et_legal_relation(et_ocs028_2022_027,duty_to_omit,telsinc_comercio_de_equipamentos_de_informatica_ltda,subcontract_training_to_bid_participant,none,general).
+et_action_target(et_ocs028_2022_027,subcontract_training_to_bid_participant,training_service).
+legal_relation_instance(et_ocs028_2022_027,duty_to_omit,telsinc_comercio_de_equipamentos_de_informatica_ltda,subcontract_training_to_bid_participant).
+
+clause_of(et_ocs028_2022_028,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_028,'ET – item 2.4.15 (PDF p. 39)','2.4.15. Em caso de subcontratação do serviço de treinamento, o licitante deverá\n         apresentar declaração, no momento em que o serviço de treinamento for\n         demandado, firmada por seu Representante Legal, informando que haverá\n         subcontratação, contendo nome, CNPJ, endereço e telefone da(s) empresa(s)\n         subcontratada(s) e a parte do serviço que lhe cabe; detalhamento dos serviços a\n         serem subcontratados; e valor total da subcontratação, observado o valor\n         máximo deste serviço.').
+et_provenance(et_ocs028_2022_028,et_ocs_028_2022,paragraphs([134])).
+et_provenance_page(et_ocs028_2022_028,et_ocs_028_2022,pages([39])).
+et_clause_scope(et_ocs028_2022_028,general).
+action_type(declare_training_subcontract_scope_and_price).
+action_label(declare_training_subcontract_scope_and_price,'Declare training subcontract scope and price').
+et_legal_relation(et_ocs028_2022_028,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,declare_training_subcontract_scope_and_price,if_training_subcontracted,general).
+et_action_target(et_ocs028_2022_028,declare_training_subcontract_scope_and_price,training_service).
+
+clause_of(et_ocs028_2022_029,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_029,'ET – item 2.4.16 (PDF p. 40), item 2.4.16.1 (PDF p. 40), item 2.4.16.2 (PDF p. 40), item 2.4.16.3 (PDF p. 40), item 2.4.16.4 (PDF p. 40)','2.4.16. Deverão ser apresentados, também, os seguintes documentos da(s)\n            sociedade(s) subcontratada(s):\n2.4.16.1. Comprovação da regularidade fiscal, através do SICAF e/ou através\n                      das certidões que estarão previstas no Edital;\n2.4.16.2. Certidão negativa de pedido de falência, concordata ou recuperação\n                      judicial ou extrajudicial, expedida na sede da pessoa jurídica;\n2.4.16.3. Termo de Confidencialidade assinado pelo Representante Legal da\n                      Subcontratada, conforme modelo a ser anexado ao Edital;\n2.4.16.4. Atestado de capacidade técnica, conforme item 9.3.').
+et_provenance(et_ocs028_2022_029,et_ocs_028_2022,paragraphs([135,136,137,138,139])).
+et_provenance_page(et_ocs028_2022_029,et_ocs_028_2022,pages([40])).
+et_clause_scope(et_ocs028_2022_029,general).
+action_type(provide_training_subcontractor_qualification_and_confidentiality_documents).
+action_label(provide_training_subcontractor_qualification_and_confidentiality_documents,'Provide training subcontractor qualification and confidentiality documents').
+et_legal_relation(et_ocs028_2022_029,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,provide_training_subcontractor_qualification_and_confidentiality_documents,if_training_subcontracted,general).
+et_action_target(et_ocs028_2022_029,provide_training_subcontractor_qualification_and_confidentiality_documents,training_service).
+
+clause_of(et_ocs028_2022_030,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_030,'ET – item 2.5.1 (PDF p. 40)','2.5.1. O CONTRATADO deverá se reunir com a equipe técnica do BNDES e elaborar\n            um Plano de Implantação, contendo as etapas, modelos, arquiteturas,\n            funcionalidades e configurações que serão implantadas. Esse documento deverá\n            considerar os requisitos técnicos especificados neste documento, bem como\n            deverá conter no mínimo a descrição das configurações recomendadas para a\n            solução contratada.').
+et_provenance(et_ocs028_2022_030,et_ocs_028_2022,paragraphs([141])).
+et_provenance_page(et_ocs028_2022_030,et_ocs_028_2022,pages([40])).
+et_clause_scope(et_ocs028_2022_030,general).
+action_type(prepare_implementation_plan_with_customer_team).
+action_label(prepare_implementation_plan_with_customer_team,'Prepare implementation plan with customer team').
+et_legal_relation(et_ocs028_2022_030,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,prepare_implementation_plan_with_customer_team,none,general).
+et_action_target(et_ocs028_2022_030,prepare_implementation_plan_with_customer_team,customer_microsoft_365_solution).
+legal_relation_instance(et_ocs028_2022_030,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,prepare_implementation_plan_with_customer_team).
+
+clause_of(et_ocs028_2022_031,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_031,'ET – item 2.5.2 (PDF p. 40)','2.5.2. A Implantação será realizada por pessoal técnico especializado fornecido pelo\n            CONTRATADO que poderá, a critério do CONTRATADO, contar com a\n            consultoria de serviço especializado da Microsoft (Fast Track) e será realizada\n            em dias e horários previamente estipulados pelo BNDES, podendo inclusive\n            ocorrer fora do horário comercial e/ou em dias não úteis, de modo a minimizar o\n            impacto na disponibilidade do ambiente computacional do BNDES.').
+et_provenance(et_ocs028_2022_031,et_ocs_028_2022,paragraphs([142])).
+et_provenance_page(et_ocs028_2022_031,et_ocs_028_2022,pages([40])).
+et_clause_scope(et_ocs028_2022_031,general).
+action_type(provide_specialized_implementation_personnel).
+action_label(provide_specialized_implementation_personnel,'Provide specialized implementation personnel').
+et_legal_relation(et_ocs028_2022_031,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,provide_specialized_implementation_personnel,none,general).
+et_action_target(et_ocs028_2022_031,provide_specialized_implementation_personnel,implementation_service).
+legal_relation_instance(et_ocs028_2022_031,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,provide_specialized_implementation_personnel).
+
+clause_of(et_ocs028_2022_032,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_032,'ET – item 2.5.3 (PDF p. 40)','2.5.3. Todo o processo de Implantação deverá ser acompanhado por técnicos do\n            BNDES e o CONTRATADO deverá repassar conhecimentos dos componentes\n            da solução contratada durante a implantação.').
+et_provenance(et_ocs028_2022_032,et_ocs_028_2022,paragraphs([143])).
+et_provenance_page(et_ocs028_2022_032,et_ocs_028_2022,pages([40])).
+et_clause_scope(et_ocs028_2022_032,general).
+action_type(transfer_solution_knowledge_during_implementation).
+action_label(transfer_solution_knowledge_during_implementation,'Transfer solution knowledge during implementation').
+et_legal_relation(et_ocs028_2022_032,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,transfer_solution_knowledge_during_implementation,none,general).
+et_action_target(et_ocs028_2022_032,transfer_solution_knowledge_during_implementation,customer_technical_staff).
+legal_relation_instance(et_ocs028_2022_032,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,transfer_solution_knowledge_during_implementation).
+
+clause_of(et_ocs028_2022_033,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_033,'ET – item 2.5.3 (PDF p. 40)','2.5.3. Todo o processo de Implantação deverá ser acompanhado por técnicos do\n            BNDES e o CONTRATADO deverá repassar conhecimentos dos componentes\n            da solução contratada durante a implantação.').
+et_provenance(et_ocs028_2022_033,et_ocs_028_2022,paragraphs([143])).
+et_provenance_page(et_ocs028_2022_033,et_ocs_028_2022,pages([40])).
+et_clause_scope(et_ocs028_2022_033,general).
+action_type(accompany_implementation).
+action_label(accompany_implementation,'Accompany implementation').
+et_legal_relation(et_ocs028_2022_033,duty_to_act,banco_nacional_de_desenvolvimento_economico_e_social_bndes,accompany_implementation,none,general).
+et_action_target(et_ocs028_2022_033,accompany_implementation,implementation_service).
+legal_relation_instance(et_ocs028_2022_033,duty_to_act,banco_nacional_de_desenvolvimento_economico_e_social_bndes,accompany_implementation).
+
+clause_of(et_ocs028_2022_034,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_034,'ET – item 2.5.4 (PDF p. 40)','2.5.4. O CONTRATADO deverá realizar todas as configurações planejadas para a\n            solução contratada de forma a implantar a solução com todas as funcionalidades\n            especificadas neste documento e de acordo com a arquitetura planejada junto\n            com a equipe do BNDES no Plano de Implantação.').
+et_provenance(et_ocs028_2022_034,et_ocs_028_2022,paragraphs([144])).
+et_provenance_page(et_ocs028_2022_034,et_ocs_028_2022,pages([40])).
+et_clause_scope(et_ocs028_2022_034,general).
+action_type(perform_planned_solution_configurations).
+action_label(perform_planned_solution_configurations,'Perform planned solution configurations').
+et_legal_relation(et_ocs028_2022_034,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,perform_planned_solution_configurations,none,general).
+et_action_target(et_ocs028_2022_034,perform_planned_solution_configurations,customer_microsoft_365_solution).
+legal_relation_instance(et_ocs028_2022_034,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,perform_planned_solution_configurations).
+
+clause_of(et_ocs028_2022_035,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_035,'ET – item 2.5.5 (PDF p. 40)','2.5.5. Serão concedidos aos profissionais do CONTRATADO somente os privilégios\n            estritamente necessários para a prestação dos serviços na infraestrutura de TI do\n            BNDES.').
+et_provenance(et_ocs028_2022_035,et_ocs_028_2022,paragraphs([145])).
+et_provenance_page(et_ocs028_2022_035,et_ocs_028_2022,pages([40])).
+et_clause_scope(et_ocs028_2022_035,general).
+action_type(grant_only_strictly_necessary_privileges).
+action_label(grant_only_strictly_necessary_privileges,'Grant only strictly necessary privileges').
+et_legal_relation(et_ocs028_2022_035,duty_to_act,banco_nacional_de_desenvolvimento_economico_e_social_bndes,grant_only_strictly_necessary_privileges,none,general).
+et_action_target(et_ocs028_2022_035,grant_only_strictly_necessary_privileges,customer_it_resources).
+legal_relation_instance(et_ocs028_2022_035,duty_to_act,banco_nacional_de_desenvolvimento_economico_e_social_bndes,grant_only_strictly_necessary_privileges).
+
+clause_of(et_ocs028_2022_036,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_036,'ET – item 2.5.5.1 (PDF p. 41)','2.5.5.1. Nos casos em que não for possível manter a confidencialidade das\n                    informações, o BNDES pode optar por não conceder acesso, sendo as\n                    operações de implantação executadas por técnicos do BNDES, sob\n                    orientações do CONTRATADO.').
+et_provenance(et_ocs028_2022_036,et_ocs_028_2022,paragraphs([146])).
+et_provenance_page(et_ocs028_2022_036,et_ocs_028_2022,pages([41])).
+et_clause_scope(et_ocs028_2022_036,general).
+action_type(withhold_access_when_confidentiality_cannot_be_maintained).
+action_label(withhold_access_when_confidentiality_cannot_be_maintained,'Withhold access when confidentiality cannot be maintained').
+et_legal_relation(et_ocs028_2022_036,right_to_action,banco_nacional_de_desenvolvimento_economico_e_social_bndes,withhold_access_when_confidentiality_cannot_be_maintained,if_confidentiality_cannot_be_maintained,general).
+et_action_target(et_ocs028_2022_036,withhold_access_when_confidentiality_cannot_be_maintained,customer_it_resources).
+
+clause_of(et_ocs028_2022_037,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_037,'ET – item 2.5.5.1 (PDF p. 41)','2.5.5.1. Nos casos em que não for possível manter a confidencialidade das\n                    informações, o BNDES pode optar por não conceder acesso, sendo as\n                    operações de implantação executadas por técnicos do BNDES, sob\n                    orientações do CONTRATADO.').
+et_provenance(et_ocs028_2022_037,et_ocs_028_2022,paragraphs([146])).
+et_provenance_page(et_ocs028_2022_037,et_ocs_028_2022,pages([41])).
+et_clause_scope(et_ocs028_2022_037,general).
+action_type(guide_customer_technicians_in_implementation_without_provider_access).
+action_label(guide_customer_technicians_in_implementation_without_provider_access,'Guide customer technicians in implementation without provider access').
+et_legal_relation(et_ocs028_2022_037,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,guide_customer_technicians_in_implementation_without_provider_access,if_customer_withholds_access,general).
+et_action_target(et_ocs028_2022_037,guide_customer_technicians_in_implementation_without_provider_access,customer_it_resources).
+
+clause_of(et_ocs028_2022_038,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_038,'ET – item 2.5.6 (PDF p. 41)','2.5.6. A Implantação da solução contratada deverá seguir todos os procedimentos\n          internos do BNDES, incluindo os processos de registro de mudanças, liberações\n          e tratamento de incidentes.').
+et_provenance(et_ocs028_2022_038,et_ocs_028_2022,paragraphs([147])).
+et_provenance_page(et_ocs028_2022_038,et_ocs_028_2022,pages([41])).
+et_clause_scope(et_ocs028_2022_038,general).
+action_type(follow_customer_change_release_and_incident_procedures).
+action_label(follow_customer_change_release_and_incident_procedures,'Follow customer change release and incident procedures').
+et_legal_relation(et_ocs028_2022_038,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,follow_customer_change_release_and_incident_procedures,none,general).
+et_action_target(et_ocs028_2022_038,follow_customer_change_release_and_incident_procedures,implementation_service).
+legal_relation_instance(et_ocs028_2022_038,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,follow_customer_change_release_and_incident_procedures).
+
+clause_of(et_ocs028_2022_039,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_039,'ET – item 2.5.7 (PDF p. 41)','2.5.7. Os erros e problemas da solução contratada que ocorrerem durante sua\n          implantação deverão ser tratados e resolvidos pelo CONTRATADO.').
+et_provenance(et_ocs028_2022_039,et_ocs_028_2022,paragraphs([148])).
+et_provenance_page(et_ocs028_2022_039,et_ocs_028_2022,pages([41])).
+et_clause_scope(et_ocs028_2022_039,general).
+action_type(resolve_implementation_errors_and_problems).
+action_label(resolve_implementation_errors_and_problems,'Resolve implementation errors and problems').
+et_legal_relation(et_ocs028_2022_039,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,resolve_implementation_errors_and_problems,if_implementation_problem,general).
+et_action_target(et_ocs028_2022_039,resolve_implementation_errors_and_problems,customer_microsoft_365_solution).
+
+clause_of(et_ocs028_2022_040,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_040,'ET – item 2.5.8 (PDF p. 41), item 2.5.8.3 (PDF p. 41)','2.5.8. O CONTRATADO deverá fornecer Ferramenta para importação de arquivos\n          no padrão HCL Notes (arquivos de extensão NSF) para o serviço Exchange\n          Online. Deve ser capaz de importar arquivos NSF de servidores HCL Domino e\n          de um sistema de arquivo qualquer (armazenamento local ou de rede).\n2.5.8.3. O CONTRATADO poderá, como alternativa ao fornecimento da\n                    Ferramenta para importação de arquivos no padrão HCL Notes,\n                    executar a migração de todas as caixas de correio (aproximadamente\n                    5000 caixas de correio) para o serviço Exchange Online. Caberá nesse\n                    caso ao CONTRATADO prover todos os meios necessários ao\n                    processo, assim como executar todo o procedimento de migração das\n                    caixas de correio.').
+et_provenance(et_ocs028_2022_040,et_ocs_028_2022,paragraphs([149,152])).
+et_provenance_page(et_ocs028_2022_040,et_ocs_028_2022,pages([41])).
+et_clause_scope(et_ocs028_2022_040,general).
+action_type(provide_nsf_import_tool_for_exchange_online).
+action_label(provide_nsf_import_tool_for_exchange_online,'Provide nsf import tool for exchange online').
+et_legal_relation(et_ocs028_2022_040,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,provide_nsf_import_tool_for_exchange_online,unless_alternative_mailbox_migration_selected,general).
+et_action_target(et_ocs028_2022_040,provide_nsf_import_tool_for_exchange_online,customer_mailboxes).
+
+clause_of(et_ocs028_2022_041,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_041,'ET – item 2.5.8.1 (PDF p. 41)','2.5.8.1. O CONTRATADO deverá entregar comprovação do licenciamento da\n                    ferramenta pelo período de vigência do contrato e aderente ao\n                    quantitativo de usuários dos serviços deste contrato.').
+et_provenance(et_ocs028_2022_041,et_ocs_028_2022,paragraphs([150])).
+et_provenance_page(et_ocs028_2022_041,et_ocs_028_2022,pages([41])).
+et_clause_scope(et_ocs028_2022_041,general).
+action_type(prove_nsf_import_tool_license_for_contract_duration).
+action_label(prove_nsf_import_tool_license_for_contract_duration,'Prove nsf import tool license for contract duration').
+et_legal_relation(et_ocs028_2022_041,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,prove_nsf_import_tool_license_for_contract_duration,if_import_tool_option_selected,general).
+et_action_target(et_ocs028_2022_041,prove_nsf_import_tool_license_for_contract_duration,nsf_import_tool).
+
+clause_of(et_ocs028_2022_042,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_042,'ET – item 2.5.8.2 (PDF p. 41)','2.5.8.2. O CONTRATADO deverá fornecer guias de uso da ferramenta que\n                    possibilitem os usuários finais a utilizar a ferramenta a qualquer tempo\n                    para importar seus arquivos para o serviço Exchange Online, de forma\n                    que não seja necessário apoio técnico para sua execução, tampouco\n                    uso de permissões administrativas/avançadas ou distintas daquelas\n                    normalmente atribuídas a usuários finais.').
+et_provenance(et_ocs028_2022_042,et_ocs_028_2022,paragraphs([151])).
+et_provenance_page(et_ocs028_2022_042,et_ocs_028_2022,pages([41])).
+et_clause_scope(et_ocs028_2022_042,general).
+action_type(provide_end_user_import_guides_without_admin_permissions).
+action_label(provide_end_user_import_guides_without_admin_permissions,'Provide end user import guides without admin permissions').
+et_legal_relation(et_ocs028_2022_042,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,provide_end_user_import_guides_without_admin_permissions,if_import_tool_option_selected,general).
+et_action_target(et_ocs028_2022_042,provide_end_user_import_guides_without_admin_permissions,nsf_import_tool).
+
+clause_of(et_ocs028_2022_043,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_043,'ET – item 2.5.8.3 (PDF p. 41)','2.5.8.3. O CONTRATADO poderá, como alternativa ao fornecimento da\n                    Ferramenta para importação de arquivos no padrão HCL Notes,\n                    executar a migração de todas as caixas de correio (aproximadamente\n                    5000 caixas de correio) para o serviço Exchange Online. Caberá nesse\n                    caso ao CONTRATADO prover todos os meios necessários ao\n                    processo, assim como executar todo o procedimento de migração das\n                    caixas de correio.').
+et_provenance(et_ocs028_2022_043,et_ocs_028_2022,paragraphs([152])).
+et_provenance_page(et_ocs028_2022_043,et_ocs_028_2022,pages([41])).
+et_clause_scope(et_ocs028_2022_043,general).
+action_type(migrate_all_customer_mailboxes_to_exchange_online).
+action_label(migrate_all_customer_mailboxes_to_exchange_online,'Migrate all customer mailboxes to exchange online').
+et_legal_relation(et_ocs028_2022_043,permission_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,migrate_all_customer_mailboxes_to_exchange_online,alternative_to_import_tool,general).
+et_action_target(et_ocs028_2022_043,migrate_all_customer_mailboxes_to_exchange_online,customer_mailboxes).
+
+clause_of(et_ocs028_2022_044,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_044,'ET – item 2.5.8.3 (PDF p. 41)','2.5.8.3. O CONTRATADO poderá, como alternativa ao fornecimento da\n                    Ferramenta para importação de arquivos no padrão HCL Notes,\n                    executar a migração de todas as caixas de correio (aproximadamente\n                    5000 caixas de correio) para o serviço Exchange Online. Caberá nesse\n                    caso ao CONTRATADO prover todos os meios necessários ao\n                    processo, assim como executar todo o procedimento de migração das\n                    caixas de correio.').
+et_provenance(et_ocs028_2022_044,et_ocs_028_2022,paragraphs([152])).
+et_provenance_page(et_ocs028_2022_044,et_ocs_028_2022,pages([41])).
+et_clause_scope(et_ocs028_2022_044,general).
+action_type(provide_all_resources_and_execute_mailbox_migration).
+action_label(provide_all_resources_and_execute_mailbox_migration,'Provide all resources and execute mailbox migration').
+et_legal_relation(et_ocs028_2022_044,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,provide_all_resources_and_execute_mailbox_migration,if_alternative_mailbox_migration_selected,general).
+et_action_target(et_ocs028_2022_044,provide_all_resources_and_execute_mailbox_migration,customer_mailboxes).
+
+clause_of(et_ocs028_2022_045,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_045,'ET – item 2.5.4 (PDF p. 40), item 2.5.9 (PDF p. 41), item 2.5.9 (PDF p. 42)','2.5.4. O CONTRATADO deverá realizar todas as configurações planejadas para a\n            solução contratada de forma a implantar a solução com todas as funcionalidades\n            especificadas neste documento e de acordo com a arquitetura planejada junto\n            com a equipe do BNDES no Plano de Implantação.\n2.5.9. A seguir são descritos os principais pontos que devem ser cobertos pelo Plano\n          de Implantação:\n\n\n•      Implantação e sincronização do diretório Microsoft Azure Active Directory com o\nActive Directory do BNDES;\n•     Implantação do Office ProPlus (Nuvem e Local);\n•      Implantação do Microsoft Exchange Online;\n•      Implantação do Microsoft Teams;\n•      Implantação do Microsoft Sharepoint Online e One Drive;\n•      Implantação do Microsoft Analytics;\n•      Implantação do Microsoft Power Apps e Power Automate\n•      Implantação do Microsoft Sway\n•      Implantação do Microsoft Delve\n•      Implantação do Microsoft Endpoint Configuration Manager\n•      Implantação do Microsoft Cloud App Secutiry;\n•      Implantação do Enterprise Mobility + Security (Intune, Azure Information Protection,\nAzure ATP, Azure e Multi-factor Autentication) com migração das políticas de segurança\nlegado;\n•      Implantação do Microsoft Defender ATP (DLP e EDR);\n•      Implantação do Acesso Condicional (Zero trust);\n•      Implantação do Microsoft Customer Lockbox;\n•      Implantação do Phone System e Audioconferencing;\n•      Implantação do Power BI Pro.').
+et_provenance(et_ocs028_2022_045,et_ocs_028_2022,paragraphs([144,153,154])).
+et_provenance_page(et_ocs028_2022_045,et_ocs_028_2022,pages([40,41,42])).
+et_clause_scope(et_ocs028_2022_045,general).
+action_type(implement_and_synchronize_azure_ad_with_bndes_ad).
+action_label(implement_and_synchronize_azure_ad_with_bndes_ad,'Implement and synchronize azure ad with bndes ad').
+et_legal_relation(et_ocs028_2022_045,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,implement_and_synchronize_azure_ad_with_bndes_ad,none,general).
+et_action_target(et_ocs028_2022_045,implement_and_synchronize_azure_ad_with_bndes_ad,customer_identity_systems).
+legal_relation_instance(et_ocs028_2022_045,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,implement_and_synchronize_azure_ad_with_bndes_ad).
+
+clause_of(et_ocs028_2022_046,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_046,'ET – item 2.5.4 (PDF p. 40), item 2.5.9 (PDF p. 41), item 2.5.9 (PDF p. 42)','2.5.4. O CONTRATADO deverá realizar todas as configurações planejadas para a\n            solução contratada de forma a implantar a solução com todas as funcionalidades\n            especificadas neste documento e de acordo com a arquitetura planejada junto\n            com a equipe do BNDES no Plano de Implantação.\n2.5.9. A seguir são descritos os principais pontos que devem ser cobertos pelo Plano\n          de Implantação:\n\n\n•      Implantação e sincronização do diretório Microsoft Azure Active Directory com o\nActive Directory do BNDES;\n•     Implantação do Office ProPlus (Nuvem e Local);\n•      Implantação do Microsoft Exchange Online;\n•      Implantação do Microsoft Teams;\n•      Implantação do Microsoft Sharepoint Online e One Drive;\n•      Implantação do Microsoft Analytics;\n•      Implantação do Microsoft Power Apps e Power Automate\n•      Implantação do Microsoft Sway\n•      Implantação do Microsoft Delve\n•      Implantação do Microsoft Endpoint Configuration Manager\n•      Implantação do Microsoft Cloud App Secutiry;\n•      Implantação do Enterprise Mobility + Security (Intune, Azure Information Protection,\nAzure ATP, Azure e Multi-factor Autentication) com migração das políticas de segurança\nlegado;\n•      Implantação do Microsoft Defender ATP (DLP e EDR);\n•      Implantação do Acesso Condicional (Zero trust);\n•      Implantação do Microsoft Customer Lockbox;\n•      Implantação do Phone System e Audioconferencing;\n•      Implantação do Power BI Pro.').
+et_provenance(et_ocs028_2022_046,et_ocs_028_2022,paragraphs([144,153,154])).
+et_provenance_page(et_ocs028_2022_046,et_ocs_028_2022,pages([40,41,42])).
+et_clause_scope(et_ocs028_2022_046,general).
+action_type(implement_enterprise_mobility_security_and_migrate_legacy_policies).
+action_label(implement_enterprise_mobility_security_and_migrate_legacy_policies,'Implement enterprise mobility security and migrate legacy policies').
+et_legal_relation(et_ocs028_2022_046,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,implement_enterprise_mobility_security_and_migrate_legacy_policies,none,general).
+et_action_target(et_ocs028_2022_046,implement_enterprise_mobility_security_and_migrate_legacy_policies,customer_security_systems).
+legal_relation_instance(et_ocs028_2022_046,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,implement_enterprise_mobility_security_and_migrate_legacy_policies).
+
+clause_of(et_ocs028_2022_047,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_047,'ET – item 2.5.4 (PDF p. 40), item 2.5.9 (PDF p. 41), item 2.5.9 (PDF p. 42)','2.5.4. O CONTRATADO deverá realizar todas as configurações planejadas para a\n            solução contratada de forma a implantar a solução com todas as funcionalidades\n            especificadas neste documento e de acordo com a arquitetura planejada junto\n            com a equipe do BNDES no Plano de Implantação.\n2.5.9. A seguir são descritos os principais pontos que devem ser cobertos pelo Plano\n          de Implantação:\n\n\n•      Implantação e sincronização do diretório Microsoft Azure Active Directory com o\nActive Directory do BNDES;\n•     Implantação do Office ProPlus (Nuvem e Local);\n•      Implantação do Microsoft Exchange Online;\n•      Implantação do Microsoft Teams;\n•      Implantação do Microsoft Sharepoint Online e One Drive;\n•      Implantação do Microsoft Analytics;\n•      Implantação do Microsoft Power Apps e Power Automate\n•      Implantação do Microsoft Sway\n•      Implantação do Microsoft Delve\n•      Implantação do Microsoft Endpoint Configuration Manager\n•      Implantação do Microsoft Cloud App Secutiry;\n•      Implantação do Enterprise Mobility + Security (Intune, Azure Information Protection,\nAzure ATP, Azure e Multi-factor Autentication) com migração das políticas de segurança\nlegado;\n•      Implantação do Microsoft Defender ATP (DLP e EDR);\n•      Implantação do Acesso Condicional (Zero trust);\n•      Implantação do Microsoft Customer Lockbox;\n•      Implantação do Phone System e Audioconferencing;\n•      Implantação do Power BI Pro.').
+et_provenance(et_ocs028_2022_047,et_ocs_028_2022,paragraphs([144,153,154])).
+et_provenance_page(et_ocs028_2022_047,et_ocs_028_2022,pages([40,41,42])).
+et_clause_scope(et_ocs028_2022_047,general).
+action_type(implement_defender_dlp_edr_conditional_access_and_lockbox).
+action_label(implement_defender_dlp_edr_conditional_access_and_lockbox,'Implement defender dlp edr conditional access and lockbox').
+et_legal_relation(et_ocs028_2022_047,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,implement_defender_dlp_edr_conditional_access_and_lockbox,none,general).
+et_action_target(et_ocs028_2022_047,implement_defender_dlp_edr_conditional_access_and_lockbox,customer_security_controls).
+legal_relation_instance(et_ocs028_2022_047,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,implement_defender_dlp_edr_conditional_access_and_lockbox).
+
+clause_of(et_ocs028_2022_048,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_048,'ET – item 2.5.4 (PDF p. 40), item 2.5.9 (PDF p. 41), item 2.5.9 (PDF p. 42)','2.5.4. O CONTRATADO deverá realizar todas as configurações planejadas para a\n            solução contratada de forma a implantar a solução com todas as funcionalidades\n            especificadas neste documento e de acordo com a arquitetura planejada junto\n            com a equipe do BNDES no Plano de Implantação.\n2.5.9. A seguir são descritos os principais pontos que devem ser cobertos pelo Plano\n          de Implantação:\n\n\n•      Implantação e sincronização do diretório Microsoft Azure Active Directory com o\nActive Directory do BNDES;\n•     Implantação do Office ProPlus (Nuvem e Local);\n•      Implantação do Microsoft Exchange Online;\n•      Implantação do Microsoft Teams;\n•      Implantação do Microsoft Sharepoint Online e One Drive;\n•      Implantação do Microsoft Analytics;\n•      Implantação do Microsoft Power Apps e Power Automate\n•      Implantação do Microsoft Sway\n•      Implantação do Microsoft Delve\n•      Implantação do Microsoft Endpoint Configuration Manager\n•      Implantação do Microsoft Cloud App Secutiry;\n•      Implantação do Enterprise Mobility + Security (Intune, Azure Information Protection,\nAzure ATP, Azure e Multi-factor Autentication) com migração das políticas de segurança\nlegado;\n•      Implantação do Microsoft Defender ATP (DLP e EDR);\n•      Implantação do Acesso Condicional (Zero trust);\n•      Implantação do Microsoft Customer Lockbox;\n•      Implantação do Phone System e Audioconferencing;\n•      Implantação do Power BI Pro.').
+et_provenance(et_ocs028_2022_048,et_ocs_028_2022,paragraphs([144,153,154])).
+et_provenance_page(et_ocs028_2022_048,et_ocs_028_2022,pages([40,41,42])).
+et_clause_scope(et_ocs028_2022_048,general).
+action_type(implement_online_collaboration_messaging_and_telephony_services).
+action_label(implement_online_collaboration_messaging_and_telephony_services,'Implement online collaboration messaging and telephony services').
+et_legal_relation(et_ocs028_2022_048,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,implement_online_collaboration_messaging_and_telephony_services,none,general).
+et_action_target(et_ocs028_2022_048,implement_online_collaboration_messaging_and_telephony_services,customer_microsoft_365_solution).
+legal_relation_instance(et_ocs028_2022_048,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,implement_online_collaboration_messaging_and_telephony_services).
+
+clause_of(et_ocs028_2022_049,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_049,'ET – item 2.5.4 (PDF p. 40), item 2.5.10 (PDF p. 42), item 2.5.10 (PDF p. 43)','2.5.4. O CONTRATADO deverá realizar todas as configurações planejadas para a\n            solução contratada de forma a implantar a solução com todas as funcionalidades\n            especificadas neste documento e de acordo com a arquitetura planejada junto\n            com a equipe do BNDES no Plano de Implantação.\n2.5.10. Além destes pontos principais, devem fazer parte do Plano de Implantação:\n\n\n•     Instalação de aplicativos através da loja interna para computadores e dispositivos\nmóveis e migração da loja atual.\n•      VPN por aplicativo para computadores e dispositivos móveis.\n•     Configuração e preparação de imagem para deploy de novos equipamentos\n(computadores com Windows 10), bem como migração/adequação das imagens atuais.\n•       Política para registro de dispositivos BYOD (Windows 10 e dispositivos móveis) e\nrestrições de acesso (DLP e EDR).\n•      Página de autoatendimento para usuários finais, com tarefas simples como reset de\nsenha, adicionar, excluir e configurar dispositivos móveis e criação de caixa de e-mail\ncorporativa para projetos.\n•      Migração/implantação de todos os ramais, assim como os grupos de ramais e URAs\nno Microsoft Phone System.\n•      Migração/implantação das regras de segurança atuais para a nova solução (DLP,\nEDR, filtragem de e-mails, políticas de estações e dispositivos móveis, políticas do AD, etc).\n•      Criação das regras de automação atuais na nova solução, tais como,\ncriação/desativação automática de usuários/serviços e atualização de dados cadastrais com\nbase em fonte de dados pré-definida, no mínimo diariamente.\n•       Criação, exclusão e atualização automática de grupos de segurança e distribuição\ncom base em atributos como lotação (departamento), cargo, função, etc, para uso em\natribuição de permissões de acesso à arquivos, conteúdos, caixas de correio, serviços,\naplicativos na Loja, políticas, etc.\n•      Criação e configuração de papéis (roles) para administração da solução contratada\npara, no mínimo, Administradores do BNDES, Gerência de Segurança da Informação,\nService Desk nível 2 e Service Desk nível 1, com adoção do conceito de privilégio mínimo\nnecessário para a correta execução de suas atividades e seguindo as boas práticas\nrecomendadas pelo fabricante da solução e BNDES.\n•    Políticas e procedimentos para importação de arquivamento local e online de\nmensagens de e-mail HCL Domino/Notes para o Exchange Online.\n•      Políticas e procedimentos para transferência de arquivos da nossa rede para os\nserviços OneDrive e SharePoint Online.\n•      Políticas e procedimentos para validação dos usuários com acesso administrativo na\nsolução.\n•      Políticas e procedimentos para detecção de intrusão, acesso irregular e/ou suspeito,\ncom notificação customizada para destinatários pré-definidos / automático por critérios\ndefinidos e opção de acionar bloqueio preventivo automático.\n•      Políticas que garantam registro de auditoria de todas as ações executadas no\nambiente, seja como administrador, seja como usuário. Deve ser possível rastrear\nalterações no ambiente, especialmente concessão de novos acessos administrativos e\nalterações que impliquem em redução de segurança.\n•      Políticas, procedimentos e guias para uso do Microsoft Teams como ferramenta de\ninteração dos usuários com as equipes de suporte, como o Service Desk, ferramentas de\nautoatendimento e Assistente Virtual.\n•      Procedimentos e guias para utilização do Windows Autopilot em conjunto com o\nIntune para distribuição de imagens Windows 10 para desktops e notebooks.\n•    Procedimentos e guias para abertura e acompanhamento de chamados com o\nCONTRATADO e FABRICANTE, por usuários finais, Service Desk e equipe técnica do\nBNDES.').
+et_provenance(et_ocs028_2022_049,et_ocs_028_2022,paragraphs([144,156,157])).
+et_provenance_page(et_ocs028_2022_049,et_ocs_028_2022,pages([40,42,43])).
+et_clause_scope(et_ocs028_2022_049,general).
+action_type(configure_device_registration_vpn_and_deployment_images).
+action_label(configure_device_registration_vpn_and_deployment_images,'Configure device registration vpn and deployment images').
+et_legal_relation(et_ocs028_2022_049,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,configure_device_registration_vpn_and_deployment_images,none,general).
+et_action_target(et_ocs028_2022_049,configure_device_registration_vpn_and_deployment_images,customer_endpoint_management).
+legal_relation_instance(et_ocs028_2022_049,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,configure_device_registration_vpn_and_deployment_images).
+
+clause_of(et_ocs028_2022_050,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_050,'ET – item 2.5.4 (PDF p. 40), item 2.5.10 (PDF p. 42), item 2.5.10 (PDF p. 43)','2.5.4. O CONTRATADO deverá realizar todas as configurações planejadas para a\n            solução contratada de forma a implantar a solução com todas as funcionalidades\n            especificadas neste documento e de acordo com a arquitetura planejada junto\n            com a equipe do BNDES no Plano de Implantação.\n2.5.10. Além destes pontos principais, devem fazer parte do Plano de Implantação:\n\n\n•     Instalação de aplicativos através da loja interna para computadores e dispositivos\nmóveis e migração da loja atual.\n•      VPN por aplicativo para computadores e dispositivos móveis.\n•     Configuração e preparação de imagem para deploy de novos equipamentos\n(computadores com Windows 10), bem como migração/adequação das imagens atuais.\n•       Política para registro de dispositivos BYOD (Windows 10 e dispositivos móveis) e\nrestrições de acesso (DLP e EDR).\n•      Página de autoatendimento para usuários finais, com tarefas simples como reset de\nsenha, adicionar, excluir e configurar dispositivos móveis e criação de caixa de e-mail\ncorporativa para projetos.\n•      Migração/implantação de todos os ramais, assim como os grupos de ramais e URAs\nno Microsoft Phone System.\n•      Migração/implantação das regras de segurança atuais para a nova solução (DLP,\nEDR, filtragem de e-mails, políticas de estações e dispositivos móveis, políticas do AD, etc).\n•      Criação das regras de automação atuais na nova solução, tais como,\ncriação/desativação automática de usuários/serviços e atualização de dados cadastrais com\nbase em fonte de dados pré-definida, no mínimo diariamente.\n•       Criação, exclusão e atualização automática de grupos de segurança e distribuição\ncom base em atributos como lotação (departamento), cargo, função, etc, para uso em\natribuição de permissões de acesso à arquivos, conteúdos, caixas de correio, serviços,\naplicativos na Loja, políticas, etc.\n•      Criação e configuração de papéis (roles) para administração da solução contratada\npara, no mínimo, Administradores do BNDES, Gerência de Segurança da Informação,\nService Desk nível 2 e Service Desk nível 1, com adoção do conceito de privilégio mínimo\nnecessário para a correta execução de suas atividades e seguindo as boas práticas\nrecomendadas pelo fabricante da solução e BNDES.\n•    Políticas e procedimentos para importação de arquivamento local e online de\nmensagens de e-mail HCL Domino/Notes para o Exchange Online.\n•      Políticas e procedimentos para transferência de arquivos da nossa rede para os\nserviços OneDrive e SharePoint Online.\n•      Políticas e procedimentos para validação dos usuários com acesso administrativo na\nsolução.\n•      Políticas e procedimentos para detecção de intrusão, acesso irregular e/ou suspeito,\ncom notificação customizada para destinatários pré-definidos / automático por critérios\ndefinidos e opção de acionar bloqueio preventivo automático.\n•      Políticas que garantam registro de auditoria de todas as ações executadas no\nambiente, seja como administrador, seja como usuário. Deve ser possível rastrear\nalterações no ambiente, especialmente concessão de novos acessos administrativos e\nalterações que impliquem em redução de segurança.\n•      Políticas, procedimentos e guias para uso do Microsoft Teams como ferramenta de\ninteração dos usuários com as equipes de suporte, como o Service Desk, ferramentas de\nautoatendimento e Assistente Virtual.\n•      Procedimentos e guias para utilização do Windows Autopilot em conjunto com o\nIntune para distribuição de imagens Windows 10 para desktops e notebooks.\n•    Procedimentos e guias para abertura e acompanhamento de chamados com o\nCONTRATADO e FABRICANTE, por usuários finais, Service Desk e equipe técnica do\nBNDES.').
+et_provenance(et_ocs028_2022_050,et_ocs_028_2022,paragraphs([144,156,157])).
+et_provenance_page(et_ocs028_2022_050,et_ocs_028_2022,pages([40,42,43])).
+et_clause_scope(et_ocs028_2022_050,general).
+action_type(migrate_and_implement_current_security_policies).
+action_label(migrate_and_implement_current_security_policies,'Migrate and implement current security policies').
+et_legal_relation(et_ocs028_2022_050,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,migrate_and_implement_current_security_policies,none,general).
+et_action_target(et_ocs028_2022_050,migrate_and_implement_current_security_policies,customer_security_controls).
+legal_relation_instance(et_ocs028_2022_050,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,migrate_and_implement_current_security_policies).
+
+clause_of(et_ocs028_2022_051,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_051,'ET – item 2.5.4 (PDF p. 40), item 2.5.10 (PDF p. 42), item 2.5.10 (PDF p. 43)','2.5.4. O CONTRATADO deverá realizar todas as configurações planejadas para a\n            solução contratada de forma a implantar a solução com todas as funcionalidades\n            especificadas neste documento e de acordo com a arquitetura planejada junto\n            com a equipe do BNDES no Plano de Implantação.\n2.5.10. Além destes pontos principais, devem fazer parte do Plano de Implantação:\n\n\n•     Instalação de aplicativos através da loja interna para computadores e dispositivos\nmóveis e migração da loja atual.\n•      VPN por aplicativo para computadores e dispositivos móveis.\n•     Configuração e preparação de imagem para deploy de novos equipamentos\n(computadores com Windows 10), bem como migração/adequação das imagens atuais.\n•       Política para registro de dispositivos BYOD (Windows 10 e dispositivos móveis) e\nrestrições de acesso (DLP e EDR).\n•      Página de autoatendimento para usuários finais, com tarefas simples como reset de\nsenha, adicionar, excluir e configurar dispositivos móveis e criação de caixa de e-mail\ncorporativa para projetos.\n•      Migração/implantação de todos os ramais, assim como os grupos de ramais e URAs\nno Microsoft Phone System.\n•      Migração/implantação das regras de segurança atuais para a nova solução (DLP,\nEDR, filtragem de e-mails, políticas de estações e dispositivos móveis, políticas do AD, etc).\n•      Criação das regras de automação atuais na nova solução, tais como,\ncriação/desativação automática de usuários/serviços e atualização de dados cadastrais com\nbase em fonte de dados pré-definida, no mínimo diariamente.\n•       Criação, exclusão e atualização automática de grupos de segurança e distribuição\ncom base em atributos como lotação (departamento), cargo, função, etc, para uso em\natribuição de permissões de acesso à arquivos, conteúdos, caixas de correio, serviços,\naplicativos na Loja, políticas, etc.\n•      Criação e configuração de papéis (roles) para administração da solução contratada\npara, no mínimo, Administradores do BNDES, Gerência de Segurança da Informação,\nService Desk nível 2 e Service Desk nível 1, com adoção do conceito de privilégio mínimo\nnecessário para a correta execução de suas atividades e seguindo as boas práticas\nrecomendadas pelo fabricante da solução e BNDES.\n•    Políticas e procedimentos para importação de arquivamento local e online de\nmensagens de e-mail HCL Domino/Notes para o Exchange Online.\n•      Políticas e procedimentos para transferência de arquivos da nossa rede para os\nserviços OneDrive e SharePoint Online.\n•      Políticas e procedimentos para validação dos usuários com acesso administrativo na\nsolução.\n•      Políticas e procedimentos para detecção de intrusão, acesso irregular e/ou suspeito,\ncom notificação customizada para destinatários pré-definidos / automático por critérios\ndefinidos e opção de acionar bloqueio preventivo automático.\n•      Políticas que garantam registro de auditoria de todas as ações executadas no\nambiente, seja como administrador, seja como usuário. Deve ser possível rastrear\nalterações no ambiente, especialmente concessão de novos acessos administrativos e\nalterações que impliquem em redução de segurança.\n•      Políticas, procedimentos e guias para uso do Microsoft Teams como ferramenta de\ninteração dos usuários com as equipes de suporte, como o Service Desk, ferramentas de\nautoatendimento e Assistente Virtual.\n•      Procedimentos e guias para utilização do Windows Autopilot em conjunto com o\nIntune para distribuição de imagens Windows 10 para desktops e notebooks.\n•    Procedimentos e guias para abertura e acompanhamento de chamados com o\nCONTRATADO e FABRICANTE, por usuários finais, Service Desk e equipe técnica do\nBNDES.').
+et_provenance(et_ocs028_2022_051,et_ocs_028_2022,paragraphs([144,156,157])).
+et_provenance_page(et_ocs028_2022_051,et_ocs_028_2022,pages([40,42,43])).
+et_clause_scope(et_ocs028_2022_051,general).
+action_type(migrate_and_implement_voip_extensions_and_groups).
+action_label(migrate_and_implement_voip_extensions_and_groups,'Migrate and implement voip extensions and groups').
+et_legal_relation(et_ocs028_2022_051,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,migrate_and_implement_voip_extensions_and_groups,none,general).
+et_action_target(et_ocs028_2022_051,migrate_and_implement_voip_extensions_and_groups,customer_phone_system).
+legal_relation_instance(et_ocs028_2022_051,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,migrate_and_implement_voip_extensions_and_groups).
+
+clause_of(et_ocs028_2022_052,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_052,'ET – item 2.5.4 (PDF p. 40), item 2.5.10 (PDF p. 42), item 2.5.10 (PDF p. 43)','2.5.4. O CONTRATADO deverá realizar todas as configurações planejadas para a\n            solução contratada de forma a implantar a solução com todas as funcionalidades\n            especificadas neste documento e de acordo com a arquitetura planejada junto\n            com a equipe do BNDES no Plano de Implantação.\n2.5.10. Além destes pontos principais, devem fazer parte do Plano de Implantação:\n\n\n•     Instalação de aplicativos através da loja interna para computadores e dispositivos\nmóveis e migração da loja atual.\n•      VPN por aplicativo para computadores e dispositivos móveis.\n•     Configuração e preparação de imagem para deploy de novos equipamentos\n(computadores com Windows 10), bem como migração/adequação das imagens atuais.\n•       Política para registro de dispositivos BYOD (Windows 10 e dispositivos móveis) e\nrestrições de acesso (DLP e EDR).\n•      Página de autoatendimento para usuários finais, com tarefas simples como reset de\nsenha, adicionar, excluir e configurar dispositivos móveis e criação de caixa de e-mail\ncorporativa para projetos.\n•      Migração/implantação de todos os ramais, assim como os grupos de ramais e URAs\nno Microsoft Phone System.\n•      Migração/implantação das regras de segurança atuais para a nova solução (DLP,\nEDR, filtragem de e-mails, políticas de estações e dispositivos móveis, políticas do AD, etc).\n•      Criação das regras de automação atuais na nova solução, tais como,\ncriação/desativação automática de usuários/serviços e atualização de dados cadastrais com\nbase em fonte de dados pré-definida, no mínimo diariamente.\n•       Criação, exclusão e atualização automática de grupos de segurança e distribuição\ncom base em atributos como lotação (departamento), cargo, função, etc, para uso em\natribuição de permissões de acesso à arquivos, conteúdos, caixas de correio, serviços,\naplicativos na Loja, políticas, etc.\n•      Criação e configuração de papéis (roles) para administração da solução contratada\npara, no mínimo, Administradores do BNDES, Gerência de Segurança da Informação,\nService Desk nível 2 e Service Desk nível 1, com adoção do conceito de privilégio mínimo\nnecessário para a correta execução de suas atividades e seguindo as boas práticas\nrecomendadas pelo fabricante da solução e BNDES.\n•    Políticas e procedimentos para importação de arquivamento local e online de\nmensagens de e-mail HCL Domino/Notes para o Exchange Online.\n•      Políticas e procedimentos para transferência de arquivos da nossa rede para os\nserviços OneDrive e SharePoint Online.\n•      Políticas e procedimentos para validação dos usuários com acesso administrativo na\nsolução.\n•      Políticas e procedimentos para detecção de intrusão, acesso irregular e/ou suspeito,\ncom notificação customizada para destinatários pré-definidos / automático por critérios\ndefinidos e opção de acionar bloqueio preventivo automático.\n•      Políticas que garantam registro de auditoria de todas as ações executadas no\nambiente, seja como administrador, seja como usuário. Deve ser possível rastrear\nalterações no ambiente, especialmente concessão de novos acessos administrativos e\nalterações que impliquem em redução de segurança.\n•      Políticas, procedimentos e guias para uso do Microsoft Teams como ferramenta de\ninteração dos usuários com as equipes de suporte, como o Service Desk, ferramentas de\nautoatendimento e Assistente Virtual.\n•      Procedimentos e guias para utilização do Windows Autopilot em conjunto com o\nIntune para distribuição de imagens Windows 10 para desktops e notebooks.\n•    Procedimentos e guias para abertura e acompanhamento de chamados com o\nCONTRATADO e FABRICANTE, por usuários finais, Service Desk e equipe técnica do\nBNDES.').
+et_provenance(et_ocs028_2022_052,et_ocs_028_2022,paragraphs([144,156,157])).
+et_provenance_page(et_ocs028_2022_052,et_ocs_028_2022,pages([40,42,43])).
+et_clause_scope(et_ocs028_2022_052,general).
+action_type(create_user_lifecycle_and_group_automation_rules).
+action_label(create_user_lifecycle_and_group_automation_rules,'Create user lifecycle and group automation rules').
+et_legal_relation(et_ocs028_2022_052,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,create_user_lifecycle_and_group_automation_rules,none,general).
+et_action_target(et_ocs028_2022_052,create_user_lifecycle_and_group_automation_rules,customer_identity_systems).
+legal_relation_instance(et_ocs028_2022_052,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,create_user_lifecycle_and_group_automation_rules).
+
+clause_of(et_ocs028_2022_053,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_053,'ET – item 2.5.4 (PDF p. 40), item 2.5.10 (PDF p. 42), item 2.5.10 (PDF p. 43)','2.5.4. O CONTRATADO deverá realizar todas as configurações planejadas para a\n            solução contratada de forma a implantar a solução com todas as funcionalidades\n            especificadas neste documento e de acordo com a arquitetura planejada junto\n            com a equipe do BNDES no Plano de Implantação.\n2.5.10. Além destes pontos principais, devem fazer parte do Plano de Implantação:\n\n\n•     Instalação de aplicativos através da loja interna para computadores e dispositivos\nmóveis e migração da loja atual.\n•      VPN por aplicativo para computadores e dispositivos móveis.\n•     Configuração e preparação de imagem para deploy de novos equipamentos\n(computadores com Windows 10), bem como migração/adequação das imagens atuais.\n•       Política para registro de dispositivos BYOD (Windows 10 e dispositivos móveis) e\nrestrições de acesso (DLP e EDR).\n•      Página de autoatendimento para usuários finais, com tarefas simples como reset de\nsenha, adicionar, excluir e configurar dispositivos móveis e criação de caixa de e-mail\ncorporativa para projetos.\n•      Migração/implantação de todos os ramais, assim como os grupos de ramais e URAs\nno Microsoft Phone System.\n•      Migração/implantação das regras de segurança atuais para a nova solução (DLP,\nEDR, filtragem de e-mails, políticas de estações e dispositivos móveis, políticas do AD, etc).\n•      Criação das regras de automação atuais na nova solução, tais como,\ncriação/desativação automática de usuários/serviços e atualização de dados cadastrais com\nbase em fonte de dados pré-definida, no mínimo diariamente.\n•       Criação, exclusão e atualização automática de grupos de segurança e distribuição\ncom base em atributos como lotação (departamento), cargo, função, etc, para uso em\natribuição de permissões de acesso à arquivos, conteúdos, caixas de correio, serviços,\naplicativos na Loja, políticas, etc.\n•      Criação e configuração de papéis (roles) para administração da solução contratada\npara, no mínimo, Administradores do BNDES, Gerência de Segurança da Informação,\nService Desk nível 2 e Service Desk nível 1, com adoção do conceito de privilégio mínimo\nnecessário para a correta execução de suas atividades e seguindo as boas práticas\nrecomendadas pelo fabricante da solução e BNDES.\n•    Políticas e procedimentos para importação de arquivamento local e online de\nmensagens de e-mail HCL Domino/Notes para o Exchange Online.\n•      Políticas e procedimentos para transferência de arquivos da nossa rede para os\nserviços OneDrive e SharePoint Online.\n•      Políticas e procedimentos para validação dos usuários com acesso administrativo na\nsolução.\n•      Políticas e procedimentos para detecção de intrusão, acesso irregular e/ou suspeito,\ncom notificação customizada para destinatários pré-definidos / automático por critérios\ndefinidos e opção de acionar bloqueio preventivo automático.\n•      Políticas que garantam registro de auditoria de todas as ações executadas no\nambiente, seja como administrador, seja como usuário. Deve ser possível rastrear\nalterações no ambiente, especialmente concessão de novos acessos administrativos e\nalterações que impliquem em redução de segurança.\n•      Políticas, procedimentos e guias para uso do Microsoft Teams como ferramenta de\ninteração dos usuários com as equipes de suporte, como o Service Desk, ferramentas de\nautoatendimento e Assistente Virtual.\n•      Procedimentos e guias para utilização do Windows Autopilot em conjunto com o\nIntune para distribuição de imagens Windows 10 para desktops e notebooks.\n•    Procedimentos e guias para abertura e acompanhamento de chamados com o\nCONTRATADO e FABRICANTE, por usuários finais, Service Desk e equipe técnica do\nBNDES.').
+et_provenance(et_ocs028_2022_053,et_ocs_028_2022,paragraphs([144,156,157])).
+et_provenance_page(et_ocs028_2022_053,et_ocs_028_2022,pages([40,42,43])).
+et_clause_scope(et_ocs028_2022_053,general).
+action_type(create_and_configure_least_privilege_administration_roles).
+action_label(create_and_configure_least_privilege_administration_roles,'Create and configure least privilege administration roles').
+et_legal_relation(et_ocs028_2022_053,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,create_and_configure_least_privilege_administration_roles,none,general).
+et_action_target(et_ocs028_2022_053,create_and_configure_least_privilege_administration_roles,customer_identity_systems).
+legal_relation_instance(et_ocs028_2022_053,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,create_and_configure_least_privilege_administration_roles).
+
+clause_of(et_ocs028_2022_054,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_054,'ET – item 2.5.4 (PDF p. 40), item 2.5.10 (PDF p. 42), item 2.5.10 (PDF p. 43)','2.5.4. O CONTRATADO deverá realizar todas as configurações planejadas para a\n            solução contratada de forma a implantar a solução com todas as funcionalidades\n            especificadas neste documento e de acordo com a arquitetura planejada junto\n            com a equipe do BNDES no Plano de Implantação.\n2.5.10. Além destes pontos principais, devem fazer parte do Plano de Implantação:\n\n\n•     Instalação de aplicativos através da loja interna para computadores e dispositivos\nmóveis e migração da loja atual.\n•      VPN por aplicativo para computadores e dispositivos móveis.\n•     Configuração e preparação de imagem para deploy de novos equipamentos\n(computadores com Windows 10), bem como migração/adequação das imagens atuais.\n•       Política para registro de dispositivos BYOD (Windows 10 e dispositivos móveis) e\nrestrições de acesso (DLP e EDR).\n•      Página de autoatendimento para usuários finais, com tarefas simples como reset de\nsenha, adicionar, excluir e configurar dispositivos móveis e criação de caixa de e-mail\ncorporativa para projetos.\n•      Migração/implantação de todos os ramais, assim como os grupos de ramais e URAs\nno Microsoft Phone System.\n•      Migração/implantação das regras de segurança atuais para a nova solução (DLP,\nEDR, filtragem de e-mails, políticas de estações e dispositivos móveis, políticas do AD, etc).\n•      Criação das regras de automação atuais na nova solução, tais como,\ncriação/desativação automática de usuários/serviços e atualização de dados cadastrais com\nbase em fonte de dados pré-definida, no mínimo diariamente.\n•       Criação, exclusão e atualização automática de grupos de segurança e distribuição\ncom base em atributos como lotação (departamento), cargo, função, etc, para uso em\natribuição de permissões de acesso à arquivos, conteúdos, caixas de correio, serviços,\naplicativos na Loja, políticas, etc.\n•      Criação e configuração de papéis (roles) para administração da solução contratada\npara, no mínimo, Administradores do BNDES, Gerência de Segurança da Informação,\nService Desk nível 2 e Service Desk nível 1, com adoção do conceito de privilégio mínimo\nnecessário para a correta execução de suas atividades e seguindo as boas práticas\nrecomendadas pelo fabricante da solução e BNDES.\n•    Políticas e procedimentos para importação de arquivamento local e online de\nmensagens de e-mail HCL Domino/Notes para o Exchange Online.\n•      Políticas e procedimentos para transferência de arquivos da nossa rede para os\nserviços OneDrive e SharePoint Online.\n•      Políticas e procedimentos para validação dos usuários com acesso administrativo na\nsolução.\n•      Políticas e procedimentos para detecção de intrusão, acesso irregular e/ou suspeito,\ncom notificação customizada para destinatários pré-definidos / automático por critérios\ndefinidos e opção de acionar bloqueio preventivo automático.\n•      Políticas que garantam registro de auditoria de todas as ações executadas no\nambiente, seja como administrador, seja como usuário. Deve ser possível rastrear\nalterações no ambiente, especialmente concessão de novos acessos administrativos e\nalterações que impliquem em redução de segurança.\n•      Políticas, procedimentos e guias para uso do Microsoft Teams como ferramenta de\ninteração dos usuários com as equipes de suporte, como o Service Desk, ferramentas de\nautoatendimento e Assistente Virtual.\n•      Procedimentos e guias para utilização do Windows Autopilot em conjunto com o\nIntune para distribuição de imagens Windows 10 para desktops e notebooks.\n•    Procedimentos e guias para abertura e acompanhamento de chamados com o\nCONTRATADO e FABRICANTE, por usuários finais, Service Desk e equipe técnica do\nBNDES.').
+et_provenance(et_ocs028_2022_054,et_ocs_028_2022,paragraphs([144,156,157])).
+et_provenance_page(et_ocs028_2022_054,et_ocs_028_2022,pages([40,42,43])).
+et_clause_scope(et_ocs028_2022_054,general).
+action_type(prepare_administrative_access_validation_and_intrusion_detection_policies).
+action_label(prepare_administrative_access_validation_and_intrusion_detection_policies,'Prepare administrative access validation and intrusion detection policies').
+et_legal_relation(et_ocs028_2022_054,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,prepare_administrative_access_validation_and_intrusion_detection_policies,none,general).
+et_action_target(et_ocs028_2022_054,prepare_administrative_access_validation_and_intrusion_detection_policies,customer_security_controls).
+legal_relation_instance(et_ocs028_2022_054,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,prepare_administrative_access_validation_and_intrusion_detection_policies).
+
+clause_of(et_ocs028_2022_055,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_055,'ET – item 2.5.4 (PDF p. 40), item 2.5.10 (PDF p. 42), item 2.5.10 (PDF p. 43)','2.5.4. O CONTRATADO deverá realizar todas as configurações planejadas para a\n            solução contratada de forma a implantar a solução com todas as funcionalidades\n            especificadas neste documento e de acordo com a arquitetura planejada junto\n            com a equipe do BNDES no Plano de Implantação.\n2.5.10. Além destes pontos principais, devem fazer parte do Plano de Implantação:\n\n\n•     Instalação de aplicativos através da loja interna para computadores e dispositivos\nmóveis e migração da loja atual.\n•      VPN por aplicativo para computadores e dispositivos móveis.\n•     Configuração e preparação de imagem para deploy de novos equipamentos\n(computadores com Windows 10), bem como migração/adequação das imagens atuais.\n•       Política para registro de dispositivos BYOD (Windows 10 e dispositivos móveis) e\nrestrições de acesso (DLP e EDR).\n•      Página de autoatendimento para usuários finais, com tarefas simples como reset de\nsenha, adicionar, excluir e configurar dispositivos móveis e criação de caixa de e-mail\ncorporativa para projetos.\n•      Migração/implantação de todos os ramais, assim como os grupos de ramais e URAs\nno Microsoft Phone System.\n•      Migração/implantação das regras de segurança atuais para a nova solução (DLP,\nEDR, filtragem de e-mails, políticas de estações e dispositivos móveis, políticas do AD, etc).\n•      Criação das regras de automação atuais na nova solução, tais como,\ncriação/desativação automática de usuários/serviços e atualização de dados cadastrais com\nbase em fonte de dados pré-definida, no mínimo diariamente.\n•       Criação, exclusão e atualização automática de grupos de segurança e distribuição\ncom base em atributos como lotação (departamento), cargo, função, etc, para uso em\natribuição de permissões de acesso à arquivos, conteúdos, caixas de correio, serviços,\naplicativos na Loja, políticas, etc.\n•      Criação e configuração de papéis (roles) para administração da solução contratada\npara, no mínimo, Administradores do BNDES, Gerência de Segurança da Informação,\nService Desk nível 2 e Service Desk nível 1, com adoção do conceito de privilégio mínimo\nnecessário para a correta execução de suas atividades e seguindo as boas práticas\nrecomendadas pelo fabricante da solução e BNDES.\n•    Políticas e procedimentos para importação de arquivamento local e online de\nmensagens de e-mail HCL Domino/Notes para o Exchange Online.\n•      Políticas e procedimentos para transferência de arquivos da nossa rede para os\nserviços OneDrive e SharePoint Online.\n•      Políticas e procedimentos para validação dos usuários com acesso administrativo na\nsolução.\n•      Políticas e procedimentos para detecção de intrusão, acesso irregular e/ou suspeito,\ncom notificação customizada para destinatários pré-definidos / automático por critérios\ndefinidos e opção de acionar bloqueio preventivo automático.\n•      Políticas que garantam registro de auditoria de todas as ações executadas no\nambiente, seja como administrador, seja como usuário. Deve ser possível rastrear\nalterações no ambiente, especialmente concessão de novos acessos administrativos e\nalterações que impliquem em redução de segurança.\n•      Políticas, procedimentos e guias para uso do Microsoft Teams como ferramenta de\ninteração dos usuários com as equipes de suporte, como o Service Desk, ferramentas de\nautoatendimento e Assistente Virtual.\n•      Procedimentos e guias para utilização do Windows Autopilot em conjunto com o\nIntune para distribuição de imagens Windows 10 para desktops e notebooks.\n•    Procedimentos e guias para abertura e acompanhamento de chamados com o\nCONTRATADO e FABRICANTE, por usuários finais, Service Desk e equipe técnica do\nBNDES.').
+et_provenance(et_ocs028_2022_055,et_ocs_028_2022,paragraphs([144,156,157])).
+et_provenance_page(et_ocs028_2022_055,et_ocs_028_2022,pages([40,42,43])).
+et_clause_scope(et_ocs028_2022_055,general).
+action_type(prepare_audit_logging_policies_for_user_and_admin_actions).
+action_label(prepare_audit_logging_policies_for_user_and_admin_actions,'Prepare audit logging policies for user and admin actions').
+et_legal_relation(et_ocs028_2022_055,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,prepare_audit_logging_policies_for_user_and_admin_actions,none,general).
+et_action_target(et_ocs028_2022_055,prepare_audit_logging_policies_for_user_and_admin_actions,customer_audit_logs).
+legal_relation_instance(et_ocs028_2022_055,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,prepare_audit_logging_policies_for_user_and_admin_actions).
+
+clause_of(et_ocs028_2022_056,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_056,'ET – item 2.5.10 (PDF p. 42), item 2.5.10 (PDF p. 43)','2.5.10. Além destes pontos principais, devem fazer parte do Plano de Implantação:\n\n\n•     Instalação de aplicativos através da loja interna para computadores e dispositivos\nmóveis e migração da loja atual.\n•      VPN por aplicativo para computadores e dispositivos móveis.\n•     Configuração e preparação de imagem para deploy de novos equipamentos\n(computadores com Windows 10), bem como migração/adequação das imagens atuais.\n•       Política para registro de dispositivos BYOD (Windows 10 e dispositivos móveis) e\nrestrições de acesso (DLP e EDR).\n•      Página de autoatendimento para usuários finais, com tarefas simples como reset de\nsenha, adicionar, excluir e configurar dispositivos móveis e criação de caixa de e-mail\ncorporativa para projetos.\n•      Migração/implantação de todos os ramais, assim como os grupos de ramais e URAs\nno Microsoft Phone System.\n•      Migração/implantação das regras de segurança atuais para a nova solução (DLP,\nEDR, filtragem de e-mails, políticas de estações e dispositivos móveis, políticas do AD, etc).\n•      Criação das regras de automação atuais na nova solução, tais como,\ncriação/desativação automática de usuários/serviços e atualização de dados cadastrais com\nbase em fonte de dados pré-definida, no mínimo diariamente.\n•       Criação, exclusão e atualização automática de grupos de segurança e distribuição\ncom base em atributos como lotação (departamento), cargo, função, etc, para uso em\natribuição de permissões de acesso à arquivos, conteúdos, caixas de correio, serviços,\naplicativos na Loja, políticas, etc.\n•      Criação e configuração de papéis (roles) para administração da solução contratada\npara, no mínimo, Administradores do BNDES, Gerência de Segurança da Informação,\nService Desk nível 2 e Service Desk nível 1, com adoção do conceito de privilégio mínimo\nnecessário para a correta execução de suas atividades e seguindo as boas práticas\nrecomendadas pelo fabricante da solução e BNDES.\n•    Políticas e procedimentos para importação de arquivamento local e online de\nmensagens de e-mail HCL Domino/Notes para o Exchange Online.\n•      Políticas e procedimentos para transferência de arquivos da nossa rede para os\nserviços OneDrive e SharePoint Online.\n•      Políticas e procedimentos para validação dos usuários com acesso administrativo na\nsolução.\n•      Políticas e procedimentos para detecção de intrusão, acesso irregular e/ou suspeito,\ncom notificação customizada para destinatários pré-definidos / automático por critérios\ndefinidos e opção de acionar bloqueio preventivo automático.\n•      Políticas que garantam registro de auditoria de todas as ações executadas no\nambiente, seja como administrador, seja como usuário. Deve ser possível rastrear\nalterações no ambiente, especialmente concessão de novos acessos administrativos e\nalterações que impliquem em redução de segurança.\n•      Políticas, procedimentos e guias para uso do Microsoft Teams como ferramenta de\ninteração dos usuários com as equipes de suporte, como o Service Desk, ferramentas de\nautoatendimento e Assistente Virtual.\n•      Procedimentos e guias para utilização do Windows Autopilot em conjunto com o\nIntune para distribuição de imagens Windows 10 para desktops e notebooks.\n•    Procedimentos e guias para abertura e acompanhamento de chamados com o\nCONTRATADO e FABRICANTE, por usuários finais, Service Desk e equipe técnica do\nBNDES.').
+et_provenance(et_ocs028_2022_056,et_ocs_028_2022,paragraphs([156,157])).
+et_provenance_page(et_ocs028_2022_056,et_ocs_028_2022,pages([42,43])).
+et_clause_scope(et_ocs028_2022_056,general).
+action_type(prepare_mail_import_file_transfer_and_support_procedures).
+action_label(prepare_mail_import_file_transfer_and_support_procedures,'Prepare mail import file transfer and support procedures').
+et_legal_relation(et_ocs028_2022_056,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,prepare_mail_import_file_transfer_and_support_procedures,none,general).
+et_action_target(et_ocs028_2022_056,prepare_mail_import_file_transfer_and_support_procedures,implementation_documentation).
+legal_relation_instance(et_ocs028_2022_056,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,prepare_mail_import_file_transfer_and_support_procedures).
+
+clause_of(et_ocs028_2022_057,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_057,'ET – item 2.5.12 (PDF p. 43), item 2.5.12 (PDF p. 44), item 2.5.12.1 (PDF p. 44)','2.5.12. Ao final da implantação e antes da emissão do Termo de Recebimento\n          Provisório do Serviço de Implantação, o ambiente deverá ser inspecionado e\n          auditado por time de Engenharia de Suporte Premier Microsoft para certificar\nque as melhores práticas foram executadas e não há riscos de acesso indevido\n          ao ambiente. A resolução e tratamento de todas as recomendações e não-\n          conformidades apontadas nessa inspeção são condições para a conclusão e\n          emissão do Termo de Recebimento Provisório do Serviço de Implantação.\n          De acordo com a extensão dos apontamentos, e a critério do BNDES, poderá ser\n          solicitada nova auditoria do ambiente, até que não restem apontamentos e não-\n          conformidades.\n2.5.12.1. Como alternativa ao fornecimento de auditoria por engenheiro de\n                    Suporte Premier Microsoft, o CONTRATADO deverá comprovar que o\n                    ambiente implantado no BNDES atingiu nota mínima de 70% do\n                    Microsoft Secure Score, que é a ferramenta integrada para medição de\n                    postura de segurança do ambiente.').
+et_provenance(et_ocs028_2022_057,et_ocs_028_2022,paragraphs([159,160,161])).
+et_provenance_page(et_ocs028_2022_057,et_ocs_028_2022,pages([43,44])).
+et_clause_scope(et_ocs028_2022_057,general).
+action_type(arrange_microsoft_premier_support_audit).
+action_label(arrange_microsoft_premier_support_audit,'Arrange microsoft premier support audit').
+et_legal_relation(et_ocs028_2022_057,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,arrange_microsoft_premier_support_audit,unless_secure_score_alternative_selected,general).
+et_action_target(et_ocs028_2022_057,arrange_microsoft_premier_support_audit,implemented_environment).
+
+clause_of(et_ocs028_2022_058,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_058,'ET – item 2.5.12 (PDF p. 43), item 2.5.12 (PDF p. 44)','2.5.12. Ao final da implantação e antes da emissão do Termo de Recebimento\n          Provisório do Serviço de Implantação, o ambiente deverá ser inspecionado e\n          auditado por time de Engenharia de Suporte Premier Microsoft para certificar\nque as melhores práticas foram executadas e não há riscos de acesso indevido\n          ao ambiente. A resolução e tratamento de todas as recomendações e não-\n          conformidades apontadas nessa inspeção são condições para a conclusão e\n          emissão do Termo de Recebimento Provisório do Serviço de Implantação.\n          De acordo com a extensão dos apontamentos, e a critério do BNDES, poderá ser\n          solicitada nova auditoria do ambiente, até que não restem apontamentos e não-\n          conformidades.').
+et_provenance(et_ocs028_2022_058,et_ocs_028_2022,paragraphs([159,160])).
+et_provenance_page(et_ocs028_2022_058,et_ocs_028_2022,pages([43,44])).
+et_clause_scope(et_ocs028_2022_058,general).
+action_type(resolve_audit_recommendations_and_nonconformities).
+action_label(resolve_audit_recommendations_and_nonconformities,'Resolve audit recommendations and nonconformities').
+et_legal_relation(et_ocs028_2022_058,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,resolve_audit_recommendations_and_nonconformities,if_audit_identifies_nonconformities,general).
+et_action_target(et_ocs028_2022_058,resolve_audit_recommendations_and_nonconformities,implemented_environment).
+
+clause_of(et_ocs028_2022_059,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_059,'ET – item 2.5.12.1 (PDF p. 44)','2.5.12.1. Como alternativa ao fornecimento de auditoria por engenheiro de\n                    Suporte Premier Microsoft, o CONTRATADO deverá comprovar que o\n                    ambiente implantado no BNDES atingiu nota mínima de 70% do\n                    Microsoft Secure Score, que é a ferramenta integrada para medição de\n                    postura de segurança do ambiente.').
+et_provenance(et_ocs028_2022_059,et_ocs_028_2022,paragraphs([161])).
+et_provenance_page(et_ocs028_2022_059,et_ocs_028_2022,pages([44])).
+et_clause_scope(et_ocs028_2022_059,general).
+action_type(demonstrate_minimum_microsoft_secure_score).
+action_label(demonstrate_minimum_microsoft_secure_score,'Demonstrate minimum microsoft secure score').
+et_legal_relation(et_ocs028_2022_059,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,demonstrate_minimum_microsoft_secure_score,if_secure_score_alternative_selected,general).
+et_action_target(et_ocs028_2022_059,demonstrate_minimum_microsoft_secure_score,implemented_environment).
+
+clause_of(et_ocs028_2022_060,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_060,'ET – item 2.5.13 (PDF p. 44), item 2.5.13.1 (PDF p. 44)','2.5.13. Deverão ser disponibilizados pelo CONTRATADO ao final do Serviço de\n          Implantação:\n\n•      Arquitetura (desenho), roteiros de implantação e configurações de cada serviço e\nfuncionalidade que compõe a solução;\n•      Roteiro de importação de arquivos locais do tipo HCL Notes (Extensão .NSF) para\nExchange Online para utilização dos usuários finais;\n•      Guias, vídeo-aulas e boas práticas para tarefas do dia-a-dia que podem ser\nexecutadas pelo Service Desk do BNDES;\n•      Guias, vídeo-aulas e boas práticas para utilização dos principais serviços pelos\nusuários finais da solução, como Exchange Online, Office ProPlus, One Drive Online,\nSharePoint Online, Teams e Phone System.\n2.5.13.1. A entrega de toda a documentação acima é obrigatória para a\n                    emissão do Termo de Recebimento Provisório do Serviço de\n                    Implantação da solução contratada.').
+et_provenance(et_ocs028_2022_060,et_ocs_028_2022,paragraphs([162,163])).
+et_provenance_page(et_ocs028_2022_060,et_ocs_028_2022,pages([44])).
+et_clause_scope(et_ocs028_2022_060,general).
+action_type(deliver_architecture_configuration_import_and_user_support_guides).
+action_label(deliver_architecture_configuration_import_and_user_support_guides,'Deliver architecture configuration import and user support guides').
+et_legal_relation(et_ocs028_2022_060,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,deliver_architecture_configuration_import_and_user_support_guides,none,general).
+et_action_target(et_ocs028_2022_060,deliver_architecture_configuration_import_and_user_support_guides,implementation_documentation).
+legal_relation_instance(et_ocs028_2022_060,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,deliver_architecture_configuration_import_and_user_support_guides).
+
+clause_of(et_ocs028_2022_061,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_061,'ET – item 2.5.14 (PDF p. 44), item 2.5.14.1 (PDF p. 44), item 2.5.14.2 (PDF p. 44)','2.5.14. Após a conclusão de cada etapa do Serviço de Implantação, o CONTRATADO\n          deverá prestar Operação Assistida auxiliando os técnicos do BNDES e\n          principalmente o Service Desk do BNDES a solucionar solicitações, dúvidas,\n          incidentes e problemas relacionados à solução contratada.\n2.5.14.1. Ao final da primeira etapa da implantação, onde serão configurados\n                    os serviços de telefonia VOIP, serão prestados 30 dias de Operação\n                    Assistida.\n2.5.14.2. Ao final da segunda etapa da implantação, onde serão configurados\n                    os demais serviços da solução contratada, serão prestados 60 dias de\n                    Operação Assistida.').
+et_provenance(et_ocs028_2022_061,et_ocs_028_2022,paragraphs([164,165,166])).
+et_provenance_page(et_ocs028_2022_061,et_ocs_028_2022,pages([44])).
+et_clause_scope(et_ocs028_2022_061,general).
+action_type(provide_assisted_operation_support).
+action_label(provide_assisted_operation_support,'Provide assisted operation support').
+et_legal_relation(et_ocs028_2022_061,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,provide_assisted_operation_support,after_each_implementation_stage,general).
+et_action_target(et_ocs028_2022_061,provide_assisted_operation_support,customer_microsoft_365_solution).
+
+clause_of(et_ocs028_2022_062,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_062,'ET – item 2.5.14.4 (PDF p. 45)','2.5.14.4. A Operação Assistida será mantida através de ligações telefônicas,\n               e-mails, chats e acesso remoto quando necessário. O CONTRATADO\n               deverá responder tempestivamente as solicitações do BNDES ou de\n               terceiros por ele indicados durante esse período. O prazo para\n               atendimento de solicitações durante o período de operação assistida é\n               de 1 (um) dia útil.').
+et_provenance(et_ocs028_2022_062,et_ocs_028_2022,paragraphs([168])).
+et_provenance_page(et_ocs028_2022_062,et_ocs_028_2022,pages([45])).
+et_clause_scope(et_ocs028_2022_062,general).
+action_type(provide_assisted_operation_support_channels_and_remote_access_if_needed).
+action_label(provide_assisted_operation_support_channels_and_remote_access_if_needed,'Provide assisted operation support channels and remote access if needed').
+et_legal_relation(et_ocs028_2022_062,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,provide_assisted_operation_support_channels_and_remote_access_if_needed,during_assisted_operation,general).
+et_action_target(et_ocs028_2022_062,provide_assisted_operation_support_channels_and_remote_access_if_needed,assisted_operation).
+
+clause_of(et_ocs028_2022_063,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_063,'ET – item 2.5.14.5 (PDF p. 45)','2.5.14.5. Durante os 30 primeiros dias de Operação Assistida, em cada\n               etapa de implantação, o CONTRATADO deverá, a critério do BNDES,\n               estar disponível presencialmente nas dependências do BNDES e no\n               site de atendimento remoto do Service Desk do BNDES.').
+et_provenance(et_ocs028_2022_063,et_ocs_028_2022,paragraphs([169])).
+et_provenance_page(et_ocs028_2022_063,et_ocs_028_2022,pages([45])).
+et_clause_scope(et_ocs028_2022_063,general).
+action_type(make_technician_available_for_on_site_support).
+action_label(make_technician_available_for_on_site_support,'Make technician available for on site support').
+et_legal_relation(et_ocs028_2022_063,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,make_technician_available_for_on_site_support,if_bndes_requests_during_first_30_days_of_each_assisted_operation_stage,general).
+et_action_target(et_ocs028_2022_063,make_technician_available_for_on_site_support,bndes_facilities).
+
+clause_of(et_ocs028_2022_064,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_064,'ET – item 2.5.14.6 (PDF p. 45)','2.5.14.6. O Service Desk do BNDES poderá acionar o CONTRATADO\n               sempre que os guias não forem suficientes para sanar dúvidas,\n               requisições e/ou incidentes. Caberá ao CONTRATADO a atualização\n               dos guias, procedimentos e documentações após cada uma destas\n               ocorrências.').
+et_provenance(et_ocs028_2022_064,et_ocs_028_2022,paragraphs([170])).
+et_provenance_page(et_ocs028_2022_064,et_ocs_028_2022,pages([45])).
+et_clause_scope(et_ocs028_2022_064,general).
+action_type(update_guides_after_service_desk_escalations).
+action_label(update_guides_after_service_desk_escalations,'Update guides after service desk escalations').
+et_legal_relation(et_ocs028_2022_064,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,update_guides_after_service_desk_escalations,if_service_desk_escalates,general).
+et_action_target(et_ocs028_2022_064,update_guides_after_service_desk_escalations,implementation_documentation).
+
+clause_of(et_ocs028_2022_065,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_065,'ET – item 2.5.15 (PDF p. 45)','2.5.15. É permitido ao CONTRATADO subcontratar o serviço de implantação.').
+et_provenance(et_ocs028_2022_065,et_ocs_028_2022,paragraphs([171])).
+et_provenance_page(et_ocs028_2022_065,et_ocs_028_2022,pages([45])).
+et_clause_scope(et_ocs028_2022_065,general).
+action_type(subcontract_implementation).
+action_label(subcontract_implementation,'Subcontract implementation').
+et_legal_relation(et_ocs028_2022_065,permission_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,subcontract_implementation,none,general).
+et_action_target(et_ocs028_2022_065,subcontract_implementation,implementation_service).
+legal_relation_instance(et_ocs028_2022_065,permission_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,subcontract_implementation).
+
+clause_of(et_ocs028_2022_066,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_066,'ET – item 2.5.15.1 (PDF p. 45)','2.5.15.1. Não poderá ser subcontratada empresa que tenha participado do\n               procedimento licitatório.').
+et_provenance(et_ocs028_2022_066,et_ocs_028_2022,paragraphs([172])).
+et_provenance_page(et_ocs028_2022_066,et_ocs_028_2022,pages([45])).
+et_clause_scope(et_ocs028_2022_066,general).
+action_type(subcontract_implementation_to_bid_participant).
+action_label(subcontract_implementation_to_bid_participant,'Subcontract implementation to bid participant').
+et_legal_relation(et_ocs028_2022_066,duty_to_omit,telsinc_comercio_de_equipamentos_de_informatica_ltda,subcontract_implementation_to_bid_participant,none,general).
+et_action_target(et_ocs028_2022_066,subcontract_implementation_to_bid_participant,implementation_service).
+legal_relation_instance(et_ocs028_2022_066,duty_to_omit,telsinc_comercio_de_equipamentos_de_informatica_ltda,subcontract_implementation_to_bid_participant).
+
+clause_of(et_ocs028_2022_067,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_067,'ET – item 2.5.16 (PDF p. 45)','2.5.16. Em caso de subcontratação do serviço de implantação, o licitante deverá\n     apresentar declaração, no momento em que o serviço de implantação for\n     demandado, firmada por seu Representante Legal, informando que haverá\n     subcontratação, contendo nome, CNPJ, endereço e telefone da(s) empresa(s)\n     subcontratada(s) e a parte do serviço que lhe cabe; detalhamento dos serviços a\n     serem subcontratados; e valor total da subcontratação, observado o valor\n     máximo deste serviço.').
+et_provenance(et_ocs028_2022_067,et_ocs_028_2022,paragraphs([173])).
+et_provenance_page(et_ocs028_2022_067,et_ocs_028_2022,pages([45])).
+et_clause_scope(et_ocs028_2022_067,general).
+action_type(declare_implementation_subcontract_scope_and_price).
+action_label(declare_implementation_subcontract_scope_and_price,'Declare implementation subcontract scope and price').
+et_legal_relation(et_ocs028_2022_067,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,declare_implementation_subcontract_scope_and_price,if_implementation_subcontracted,general).
+et_action_target(et_ocs028_2022_067,declare_implementation_subcontract_scope_and_price,implementation_service).
+
+clause_of(et_ocs028_2022_068,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_068,'ET – item 2.5.17 (PDF p. 45), item 2.5.17.1 (PDF p. 45), item 2.5.17.2 (PDF p. 45), item 2.5.17.3 (PDF p. 46), item 2.5.17.4 (PDF p. 46)','2.5.17. Deverão ser apresentados, também, os seguintes documentos da(s)\n     sociedade(s) subcontratada(s):\n2.5.17.1. Comprovação da regularidade fiscal, através do SICAF e/ou através\n               das certidões que estarão previstas no Edital;\n2.5.17.2. Certidão negativa de pedido de falência, concordata ou recuperação\n               judicial ou extrajudicial, expedida na sede da pessoa jurídica;\n2.5.17.3. Termo de Confidencialidade assinado pelo Representante Legal da\n                      Subcontratada, conforme modelo a ser anexado ao Edital.\n2.5.17.4. Atestado de capacidade técnica, conforme item 9.3.').
+et_provenance(et_ocs028_2022_068,et_ocs_028_2022,paragraphs([174,175,176,177,178])).
+et_provenance_page(et_ocs028_2022_068,et_ocs_028_2022,pages([45,46])).
+et_clause_scope(et_ocs028_2022_068,general).
+action_type(provide_implementation_subcontractor_qualification_and_confidentiality_documents).
+action_label(provide_implementation_subcontractor_qualification_and_confidentiality_documents,'Provide implementation subcontractor qualification and confidentiality documents').
+et_legal_relation(et_ocs028_2022_068,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,provide_implementation_subcontractor_qualification_and_confidentiality_documents,if_implementation_subcontracted,general).
+et_action_target(et_ocs028_2022_068,provide_implementation_subcontractor_qualification_and_confidentiality_documents,implementation_service).
+
+clause_of(et_ocs028_2022_069,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_069,'ET – item 2.6.1 (PDF p. 46)','2.6.1. O Serviço de Suporte Técnico da Fabricante deverá fazer parte da solução\n            contratada na modalidade de subscrição de serviço e não caberá cobrança\n            adicional por qualquer serviço dessa natureza.').
+et_provenance(et_ocs028_2022_069,et_ocs_028_2022,paragraphs([180])).
+et_provenance_page(et_ocs028_2022_069,et_ocs_028_2022,pages([46])).
+et_clause_scope(et_ocs028_2022_069,general).
+action_type(include_manufacturer_technical_support_without_additional_charge).
+action_label(include_manufacturer_technical_support_without_additional_charge,'Include manufacturer technical support without additional charge').
+et_legal_relation(et_ocs028_2022_069,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,include_manufacturer_technical_support_without_additional_charge,none,general).
+et_action_target(et_ocs028_2022_069,include_manufacturer_technical_support_without_additional_charge,manufacturer_support).
+legal_relation_instance(et_ocs028_2022_069,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,include_manufacturer_technical_support_without_additional_charge).
+
+clause_of(et_ocs028_2022_070,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_070,'ET – item 2.6.2 (PDF p. 46)','2.6.2. A prestação do Serviço de Suporte Técnico abrangerá a manutenção e\n            atualização de todos os componentes fornecidos como parte da solução\n            contratada.').
+et_provenance(et_ocs028_2022_070,et_ocs_028_2022,paragraphs([181])).
+et_provenance_page(et_ocs028_2022_070,et_ocs_028_2022,pages([46])).
+et_clause_scope(et_ocs028_2022_070,general).
+action_type(maintain_and_update_all_contracted_solution_components).
+action_label(maintain_and_update_all_contracted_solution_components,'Maintain and update all contracted solution components').
+et_legal_relation(et_ocs028_2022_070,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,maintain_and_update_all_contracted_solution_components,none,general).
+et_action_target(et_ocs028_2022_070,maintain_and_update_all_contracted_solution_components,customer_microsoft_365_solution).
+legal_relation_instance(et_ocs028_2022_070,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,maintain_and_update_all_contracted_solution_components).
+
+clause_of(et_ocs028_2022_071,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_071,'ET – item 2.6.4.1 (PDF p. 46)','2.6.4.1. Comunicar ao BNDES a descoberta de problemas, bugs, limitações e\n                      falhas de segurança, em qualquer componente da solução contratada\n                      e em tempos adequados à gravidade, segurança e disponibilidade dos\n                      serviços e das informações do BNDES;').
+et_provenance(et_ocs028_2022_071,et_ocs_028_2022,paragraphs([184])).
+et_provenance_page(et_ocs028_2022_071,et_ocs_028_2022,pages([46])).
+et_clause_scope(et_ocs028_2022_071,general).
+action_type(notify_customer_of_bugs_limitations_and_security_failures).
+action_label(notify_customer_of_bugs_limitations_and_security_failures,'Notify customer of bugs limitations and security failures').
+et_legal_relation(et_ocs028_2022_071,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,notify_customer_of_bugs_limitations_and_security_failures,if_problem_discovered,general).
+et_action_target(et_ocs028_2022_071,notify_customer_of_bugs_limitations_and_security_failures,customer_microsoft_365_solution).
+
+clause_of(et_ocs028_2022_072,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_072,'ET – item 2.6.4.2 (PDF p. 46)','2.6.4.2. Responder a dúvidas e esclarecimentos relativos à utilização e\n                      configuração das funcionalidades e serviços do ambiente;').
+et_provenance(et_ocs028_2022_072,et_ocs_028_2022,paragraphs([185])).
+et_provenance_page(et_ocs028_2022_072,et_ocs_028_2022,pages([46])).
+et_clause_scope(et_ocs028_2022_072,general).
+action_type(clarify_usage_and_configuration).
+action_label(clarify_usage_and_configuration,'Clarify usage and configuration').
+et_legal_relation(et_ocs028_2022_072,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,clarify_usage_and_configuration,none,general).
+et_action_target(et_ocs028_2022_072,clarify_usage_and_configuration,customer_microsoft_365_solution).
+legal_relation_instance(et_ocs028_2022_072,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,clarify_usage_and_configuration).
+
+clause_of(et_ocs028_2022_073,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_073,'ET – item 2.6.4.3 (PDF p. 46)','2.6.4.3. Resolver quaisquer problemas na solução contratada que limitem ou\n                      impeçam o seu funcionamento;').
+et_provenance(et_ocs028_2022_073,et_ocs_028_2022,paragraphs([186])).
+et_provenance_page(et_ocs028_2022_073,et_ocs_028_2022,pages([46])).
+et_clause_scope(et_ocs028_2022_073,general).
+action_type(resolve_problems_limiting_or_preventing_solution_operation).
+action_label(resolve_problems_limiting_or_preventing_solution_operation,'Resolve problems limiting or preventing solution operation').
+et_legal_relation(et_ocs028_2022_073,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,resolve_problems_limiting_or_preventing_solution_operation,if_operational_problem,general).
+et_action_target(et_ocs028_2022_073,resolve_problems_limiting_or_preventing_solution_operation,customer_microsoft_365_solution).
+
+clause_of(et_ocs028_2022_074,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_074,'ET – item 2.6.4.4 (PDF p. 46)','2.6.4.4. Configurar, atualizar e/ou substituir funcionalidades da solução\n                      contratada quando da constatação de falhas ou defeitos nestes itens;').
+et_provenance(et_ocs028_2022_074,et_ocs_028_2022,paragraphs([187])).
+et_provenance_page(et_ocs028_2022_074,et_ocs_028_2022,pages([46])).
+et_clause_scope(et_ocs028_2022_074,general).
+action_type(configure_update_or_replace_defective_solution_functionality).
+action_label(configure_update_or_replace_defective_solution_functionality,'Configure update or replace defective solution functionality').
+et_legal_relation(et_ocs028_2022_074,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,configure_update_or_replace_defective_solution_functionality,if_defect_detected,general).
+et_action_target(et_ocs028_2022_074,configure_update_or_replace_defective_solution_functionality,customer_microsoft_365_solution).
+
+clause_of(et_ocs028_2022_075,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_075,'ET – item 2.6.5 (PDF p. 46)','2.6.5. O BNDES deverá ser comunicado de todas as vulnerabilidades de segurança\n            que venham a serem descobertas na solução contratada. O CONTRATADO terá\n            até 2 (dois) dias úteis, a partir da data de anúncio da vulnerabilidade pela\n            Fabricante da solução, para realizar a comunicação. A comunicação se dará\n            através de e-mail (ou ligação telefônica nos casos mais graves) para o Gestor do\n            contrato e deverá conter o planejamento e ações para mitigar ou eliminar a\n            vulnerabilidade. A comunicação deverá ocorrer no mesmo dia nos casos de falha\n            de segurança grave e exploração em andamento.').
+et_provenance(et_ocs028_2022_075,et_ocs_028_2022,paragraphs([188])).
+et_provenance_page(et_ocs028_2022_075,et_ocs_028_2022,pages([46])).
+et_clause_scope(et_ocs028_2022_075,general).
+action_type(notify_security_vulnerabilities_and_mitigation_plan).
+action_label(notify_security_vulnerabilities_and_mitigation_plan,'Notify security vulnerabilities and mitigation plan').
+et_legal_relation(et_ocs028_2022_075,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,notify_security_vulnerabilities_and_mitigation_plan,within_working_days_of_manufacturer_announcement(2),general).
+et_action_target(et_ocs028_2022_075,notify_security_vulnerabilities_and_mitigation_plan,customer_microsoft_365_solution).
+
+clause_of(et_ocs028_2022_076,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_076,'ET – item 2.6.5 (PDF p. 46)','2.6.5. O BNDES deverá ser comunicado de todas as vulnerabilidades de segurança\n            que venham a serem descobertas na solução contratada. O CONTRATADO terá\n            até 2 (dois) dias úteis, a partir da data de anúncio da vulnerabilidade pela\n            Fabricante da solução, para realizar a comunicação. A comunicação se dará\n            através de e-mail (ou ligação telefônica nos casos mais graves) para o Gestor do\n            contrato e deverá conter o planejamento e ações para mitigar ou eliminar a\n            vulnerabilidade. A comunicação deverá ocorrer no mesmo dia nos casos de falha\n            de segurança grave e exploração em andamento.').
+et_provenance(et_ocs028_2022_076,et_ocs_028_2022,paragraphs([188])).
+et_provenance_page(et_ocs028_2022_076,et_ocs_028_2022,pages([46])).
+et_clause_scope(et_ocs028_2022_076,general).
+action_type(notify_active_exploitation_and_serious_security_failure_same_day).
+action_label(notify_active_exploitation_and_serious_security_failure_same_day,'Notify active exploitation and serious security failure same day').
+et_legal_relation(et_ocs028_2022_076,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,notify_active_exploitation_and_serious_security_failure_same_day,if_serious_security_failure_and_active_exploitation,general).
+et_action_target(et_ocs028_2022_076,notify_active_exploitation_and_serious_security_failure_same_day,customer_microsoft_365_solution).
+
+clause_of(et_ocs028_2022_077,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_077,'ET – item 2.6.6 (PDF p. 46), item 2.6.6 (PDF p. 47)','2.6.6. O CONTRATADO deverá atualizar os manuais e demais documentações\n            sempre que forem lançadas novas versões, sem ônus adicional ao BNDES. Tais\nversões devem estar disponíveis para consulta do BNDES pela internet ou serem\n          enviadas em formato digital.').
+et_provenance(et_ocs028_2022_077,et_ocs_028_2022,paragraphs([189,190])).
+et_provenance_page(et_ocs028_2022_077,et_ocs_028_2022,pages([46,47])).
+et_clause_scope(et_ocs028_2022_077,general).
+action_type(update_manuals_and_documentation_without_extra_cost).
+action_label(update_manuals_and_documentation_without_extra_cost,'Update manuals and documentation without extra cost').
+et_legal_relation(et_ocs028_2022_077,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,update_manuals_and_documentation_without_extra_cost,if_new_version_released,general).
+et_action_target(et_ocs028_2022_077,update_manuals_and_documentation_without_extra_cost,support_documentation).
+
+clause_of(et_ocs028_2022_078,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_078,'ET – item 2.6.7 (PDF p. 47)','2.6.7. O Serviço de Suporte Técnico deverá funcionar em regime de 24 (vinte e\n          quatro) horas por dia, 7 (sete) dias por semana (24 x 7) para chamadas de\n          assistência, inclusive em feriados e fins de semana.').
+et_provenance(et_ocs028_2022_078,et_ocs_028_2022,paragraphs([191])).
+et_provenance_page(et_ocs028_2022_078,et_ocs_028_2022,pages([47])).
+et_clause_scope(et_ocs028_2022_078,general).
+action_type(provide_technical_support_24x7).
+action_label(provide_technical_support_24x7,'Provide technical support 24x7').
+et_legal_relation(et_ocs028_2022_078,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,provide_technical_support_24x7,none,general).
+et_action_target(et_ocs028_2022_078,provide_technical_support_24x7,customer_microsoft_365_solution).
+legal_relation_instance(et_ocs028_2022_078,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,provide_technical_support_24x7).
+
+clause_of(et_ocs028_2022_079,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_079,'ET – item 2.6.8 (PDF p. 47)','2.6.8. O primeiro atendimento deverá ser feito em língua portuguesa.').
+et_provenance(et_ocs028_2022_079,et_ocs_028_2022,paragraphs([192])).
+et_provenance_page(et_ocs028_2022_079,et_ocs_028_2022,pages([47])).
+et_clause_scope(et_ocs028_2022_079,general).
+action_type(provide_first_support_in_portuguese).
+action_label(provide_first_support_in_portuguese,'Provide first support in portuguese').
+et_legal_relation(et_ocs028_2022_079,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,provide_first_support_in_portuguese,none,general).
+et_action_target(et_ocs028_2022_079,provide_first_support_in_portuguese,technical_support).
+legal_relation_instance(et_ocs028_2022_079,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,provide_first_support_in_portuguese).
+
+clause_of(et_ocs028_2022_080,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_080,'ET – item 2.6.9 (PDF p. 47)','2.6.9. O CONTRATADO deverá fornecer roteiro com todos os dados necessários para\n          abertura de chamados de Suporte Técnico da Fabricante.').
+et_provenance(et_ocs028_2022_080,et_ocs_028_2022,paragraphs([193])).
+et_provenance_page(et_ocs028_2022_080,et_ocs_028_2022,pages([47])).
+et_clause_scope(et_ocs028_2022_080,general).
+action_type(provide_manufacturer_ticket_opening_guide).
+action_label(provide_manufacturer_ticket_opening_guide,'Provide manufacturer ticket opening guide').
+et_legal_relation(et_ocs028_2022_080,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,provide_manufacturer_ticket_opening_guide,none,general).
+et_action_target(et_ocs028_2022_080,provide_manufacturer_ticket_opening_guide,manufacturer_support).
+legal_relation_instance(et_ocs028_2022_080,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,provide_manufacturer_ticket_opening_guide).
+
+clause_of(et_ocs028_2022_081,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_081,'ET – item 3.1 (PDF p. 47)','3.1.   Ao abrir um chamado de suporte técnico, o BNDES poderá classificá-lo em três\nníveis de severidade possíveis. A tabela abaixo define o prazo máximo de início de\natendimento para cada tipo de incidente ou problema que possa ocorrer na solução\ncontratada.\n\n       Severidade                        Descrição                      Tempo de atendimento\n                      Falha crítica (ou risco iminente) da solução\n                      contratada que prejudique a própria solução\n                      ou de algum serviço de produção:\n                       • Indisponibilidade (total ou parcial) ou\n                           Desempenho excepcionalmente baixo de\n                           algum serviço de produção e que não\n                                                                      Disponibilidade: 24x7\n                           haja solução de contorno disponível.\n                       • Os dados críticos estão com um risco\n        Crítica (1)                                                   Início de atendimento: em até\n                           significativo de serem perdidos ou foram\n                                                                      1 hora.\n                           perdidos, sendo necessária a recuperação\n                           por meio de cópia de segurança\n                           (backup).\n                       • Interrupção severa das operações de\n                           negócio do BNDES.\n                       • Falha de segurança/vulnerabilidade com\n                           exploração ativa.\n                      Falha      grave     que    comprometa      o   Disponibilidade: 24x7\n                      funcionamento ou desempenho da solução\n         Alta (2)\n                      contratada ou de algum serviço em               Início de atendimento: em até\n                      produção, mas as operações não são              1 dia.\n                      interrompidas completamente.\n\n                                                                      Disponibilidade: 24x7\n                      Problemas com solução de contorno\n                      disponível e que não impactam o uso ou o        Início de atendimento: Sem\n        Média (3)\n                      desempenho da solução contratada ou dos         compromisso.\n                      serviços em produção.').
+et_provenance(et_ocs028_2022_081,et_ocs_028_2022,paragraphs([195])).
+et_provenance_page(et_ocs028_2022_081,et_ocs_028_2022,pages([47])).
+et_clause_scope(et_ocs028_2022_081,general).
+action_type(classify_incident_severity).
+action_label(classify_incident_severity,'Classify incident severity').
+et_legal_relation(et_ocs028_2022_081,right_to_action,banco_nacional_de_desenvolvimento_economico_e_social_bndes,classify_incident_severity,at_ticket_opening,general).
+et_action_target(et_ocs028_2022_081,classify_incident_severity,support_tickets).
+
+clause_of(et_ocs028_2022_082,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_082,'ET – item 3.1 (PDF p. 47), item 3.2 (PDF p. 48), item 3.4 (PDF p. 48)','3.1.   Ao abrir um chamado de suporte técnico, o BNDES poderá classificá-lo em três\nníveis de severidade possíveis. A tabela abaixo define o prazo máximo de início de\natendimento para cada tipo de incidente ou problema que possa ocorrer na solução\ncontratada.\n\n       Severidade                        Descrição                      Tempo de atendimento\n                      Falha crítica (ou risco iminente) da solução\n                      contratada que prejudique a própria solução\n                      ou de algum serviço de produção:\n                       • Indisponibilidade (total ou parcial) ou\n                           Desempenho excepcionalmente baixo de\n                           algum serviço de produção e que não\n                                                                      Disponibilidade: 24x7\n                           haja solução de contorno disponível.\n                       • Os dados críticos estão com um risco\n        Crítica (1)                                                   Início de atendimento: em até\n                           significativo de serem perdidos ou foram\n                                                                      1 hora.\n                           perdidos, sendo necessária a recuperação\n                           por meio de cópia de segurança\n                           (backup).\n                       • Interrupção severa das operações de\n                           negócio do BNDES.\n                       • Falha de segurança/vulnerabilidade com\n                           exploração ativa.\n                      Falha      grave     que    comprometa      o   Disponibilidade: 24x7\n                      funcionamento ou desempenho da solução\n         Alta (2)\n                      contratada ou de algum serviço em               Início de atendimento: em até\n                      produção, mas as operações não são              1 dia.\n                      interrompidas completamente.\n\n                                                                      Disponibilidade: 24x7\n                      Problemas com solução de contorno\n                      disponível e que não impactam o uso ou o        Início de atendimento: Sem\n        Média (3)\n                      desempenho da solução contratada ou dos         compromisso.\n                      serviços em produção.\n3.2.   A tabela acima prevê os prazos limites para o início do atendimento. Nos casos de\nseveridade Crítica (1) ou Alta (2), o atendimento deve ser através de acesso remoto, item\n3.4. No caso de severidade Média (3), o atendimento pode ser feito via telefone ou e-mail.\n3.4.   Será permitido acesso remoto a partir de redes externas ao BNDES para a prestação\nde suporte técnico. Porém, o acesso deve ser feito através de ferramenta de acesso remoto\npara uma estação de trabalho do BNDES, acompanhado por um técnico do BNDES e em\nmodo passivo (apenas visualizando a tela da estação de trabalho). O técnico do BNDES\natuará conforme instruções do técnico de suporte para coleta de informações e aplicação de\nsoluções.').
+et_provenance(et_ocs028_2022_082,et_ocs_028_2022,paragraphs([195,196,198])).
+et_provenance_page(et_ocs028_2022_082,et_ocs_028_2022,pages([47,48])).
+et_clause_scope(et_ocs028_2022_082,general).
+action_type(provide_remote_support_for_critical_or_high_incident).
+action_label(provide_remote_support_for_critical_or_high_incident,'Provide remote support for critical or high incident').
+et_legal_relation(et_ocs028_2022_082,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,provide_remote_support_for_critical_or_high_incident,if_critical_or_high_support_incident,general).
+et_action_target(et_ocs028_2022_082,provide_remote_support_for_critical_or_high_incident,customer_workstation).
+
+clause_of(et_ocs028_2022_083,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_083,'ET – item 3.4 (PDF p. 48)','3.4.   Será permitido acesso remoto a partir de redes externas ao BNDES para a prestação\nde suporte técnico. Porém, o acesso deve ser feito através de ferramenta de acesso remoto\npara uma estação de trabalho do BNDES, acompanhado por um técnico do BNDES e em\nmodo passivo (apenas visualizando a tela da estação de trabalho). O técnico do BNDES\natuará conforme instruções do técnico de suporte para coleta de informações e aplicação de\nsoluções.').
+et_provenance(et_ocs028_2022_083,et_ocs_028_2022,paragraphs([198])).
+et_provenance_page(et_ocs028_2022_083,et_ocs_028_2022,pages([48])).
+et_clause_scope(et_ocs028_2022_083,general).
+action_type(access_customer_workstation_remotely_in_passive_mode).
+action_label(access_customer_workstation_remotely_in_passive_mode,'Access customer workstation remotely in passive mode').
+et_legal_relation(et_ocs028_2022_083,permission_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,access_customer_workstation_remotely_in_passive_mode,if_accompanied_by_customer_technician,general).
+et_action_target(et_ocs028_2022_083,access_customer_workstation_remotely_in_passive_mode,customer_workstation).
+
+clause_of(et_ocs028_2022_084,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_084,'ET – item 3.4 (PDF p. 48)','3.4.   Será permitido acesso remoto a partir de redes externas ao BNDES para a prestação\nde suporte técnico. Porém, o acesso deve ser feito através de ferramenta de acesso remoto\npara uma estação de trabalho do BNDES, acompanhado por um técnico do BNDES e em\nmodo passivo (apenas visualizando a tela da estação de trabalho). O técnico do BNDES\natuará conforme instruções do técnico de suporte para coleta de informações e aplicação de\nsoluções.').
+et_provenance(et_ocs028_2022_084,et_ocs_028_2022,paragraphs([198])).
+et_provenance_page(et_ocs028_2022_084,et_ocs_028_2022,pages([48])).
+et_clause_scope(et_ocs028_2022_084,general).
+action_type(restrict_remote_support_to_screen_viewing).
+action_label(restrict_remote_support_to_screen_viewing,'Restrict remote support to screen viewing').
+et_legal_relation(et_ocs028_2022_084,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,restrict_remote_support_to_screen_viewing,during_remote_technical_support,general).
+et_action_target(et_ocs028_2022_084,restrict_remote_support_to_screen_viewing,customer_workstation).
+
+clause_of(et_ocs028_2022_085,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_085,'ET – item 3.4 (PDF p. 48)','3.4.   Será permitido acesso remoto a partir de redes externas ao BNDES para a prestação\nde suporte técnico. Porém, o acesso deve ser feito através de ferramenta de acesso remoto\npara uma estação de trabalho do BNDES, acompanhado por um técnico do BNDES e em\nmodo passivo (apenas visualizando a tela da estação de trabalho). O técnico do BNDES\natuará conforme instruções do técnico de suporte para coleta de informações e aplicação de\nsoluções.').
+et_provenance(et_ocs028_2022_085,et_ocs_028_2022,paragraphs([198])).
+et_provenance_page(et_ocs028_2022_085,et_ocs_028_2022,pages([48])).
+et_clause_scope(et_ocs028_2022_085,general).
+action_type(execute_support_instructions_to_collect_information_and_apply_solutions).
+action_label(execute_support_instructions_to_collect_information_and_apply_solutions,'Execute support instructions to collect information and apply solutions').
+et_legal_relation(et_ocs028_2022_085,duty_to_act,banco_nacional_de_desenvolvimento_economico_e_social_bndes,execute_support_instructions_to_collect_information_and_apply_solutions,during_remote_technical_support,general).
+et_action_target(et_ocs028_2022_085,execute_support_instructions_to_collect_information_and_apply_solutions,customer_workstation).
+
+clause_of(et_ocs028_2022_086,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_086,'ET – item 3.3 (PDF p. 48)','3.3.   Os prazos máximos estipulados no item 3.1 poderão ser estendidos pelo Gestor do\nContrato, desde que motivadamente e sendo devidamente registrado nos documentos de\nacompanhamento do contrato.').
+et_provenance(et_ocs028_2022_086,et_ocs_028_2022,paragraphs([197])).
+et_provenance_page(et_ocs028_2022_086,et_ocs_028_2022,pages([48])).
+et_clause_scope(et_ocs028_2022_086,general).
+action_type(extend_sla_deadlines_with_documented_reason).
+action_label(extend_sla_deadlines_with_documented_reason,'Extend sla deadlines with documented reason').
+et_legal_relation(et_ocs028_2022_086,right_to_action,banco_nacional_de_desenvolvimento_economico_e_social_bndes,extend_sla_deadlines_with_documented_reason,if_justified_and_documented,general).
+et_action_target(et_ocs028_2022_086,extend_sla_deadlines_with_documented_reason,support_tickets).
+
+clause_of(et_ocs028_2022_087,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_087,'ET – item 3.5 (PDF p. 48)','3.5.   O CONTRATADO deverá avisar o BNDES sobre qualquer evento de\nindisponibilidade (total ou parcial) programada com, no mínimo, 5 (cinco) dias de\nantecedência à janela de indisponibilidade programada.').
+et_provenance(et_ocs028_2022_087,et_ocs_028_2022,paragraphs([199])).
+et_provenance_page(et_ocs028_2022_087,et_ocs_028_2022,pages([48])).
+et_clause_scope(et_ocs028_2022_087,general).
+action_type(notify_scheduled_service_unavailability).
+action_label(notify_scheduled_service_unavailability,'Notify scheduled service unavailability').
+et_legal_relation(et_ocs028_2022_087,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,notify_scheduled_service_unavailability,at_least_days_before_scheduled_unavailability(5),general).
+et_action_target(et_ocs028_2022_087,notify_scheduled_service_unavailability,customer_microsoft_365_solution).
+
+clause_of(et_ocs028_2022_088,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_088,'ET – item 3.6 (PDF p. 48)','3.6.    O CONTRATADO deverá avisar o BNDES sobre qualquer descontinuidade (total ou\nparcial) do serviço com, no mínimo, 1 (um) ano de antecedência.').
+et_provenance(et_ocs028_2022_088,et_ocs_028_2022,paragraphs([200])).
+et_provenance_page(et_ocs028_2022_088,et_ocs_028_2022,pages([48])).
+et_clause_scope(et_ocs028_2022_088,general).
+action_type(notify_service_discontinuation).
+action_label(notify_service_discontinuation,'Notify service discontinuation').
+et_legal_relation(et_ocs028_2022_088,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,notify_service_discontinuation,at_least_years_before_discontinuation(1),general).
+et_action_target(et_ocs028_2022_088,notify_service_discontinuation,customer_microsoft_365_solution).
+
+clause_of(et_ocs028_2022_089,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_089,'ET – item 3.6.1 (PDF p. 48)','3.6.1. Em caso de descontinuidade de um serviço que compõe a solução e introdução\n          de um novo serviço, o CONTRATADO deverá realizar antes de sua efetivação:\n          planos de migração, adaptação, implantação e operação assistida, mediante\n          orientação e aprovação do BNDES.').
+et_provenance(et_ocs028_2022_089,et_ocs_028_2022,paragraphs([201])).
+et_provenance_page(et_ocs028_2022_089,et_ocs_028_2022,pages([48])).
+et_clause_scope(et_ocs028_2022_089,general).
+action_type(prepare_migration_adaptation_implementation_and_assisted_operation_plans).
+action_label(prepare_migration_adaptation_implementation_and_assisted_operation_plans,'Prepare migration adaptation implementation and assisted operation plans').
+et_legal_relation(et_ocs028_2022_089,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,prepare_migration_adaptation_implementation_and_assisted_operation_plans,if_service_discontinued_and_replaced,general).
+et_action_target(et_ocs028_2022_089,prepare_migration_adaptation_implementation_and_assisted_operation_plans,customer_microsoft_365_solution).
+
+clause_of(et_ocs028_2022_090,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_090,'ET – item 4.2 (PDF p. 48), item 4.2.1 (PDF p. 48)','4.2.  O CONTRATADO deverá executar, em até 5 (cinco) dias a partir da data de\nAssinatura do contrato, todas as seguintes atividades:\n4.2.1. Realizar a Reunião de Abertura do Projeto com a equipe do BNDES, onde\n          serão apresentadas as equipes envolvidas e discutidos e esclarecidos todos os\n          questionamentos técnicos para execução do projeto;').
+et_provenance(et_ocs028_2022_090,et_ocs_028_2022,paragraphs([204,205])).
+et_provenance_page(et_ocs028_2022_090,et_ocs_028_2022,pages([48])).
+et_clause_scope(et_ocs028_2022_090,general).
+action_type(hold_project_kickoff_meeting).
+action_label(hold_project_kickoff_meeting,'Hold project kickoff meeting').
+et_legal_relation(et_ocs028_2022_090,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,hold_project_kickoff_meeting,within_days_after_signature(5),general).
+et_action_target(et_ocs028_2022_090,hold_project_kickoff_meeting,implementation_service).
+
+clause_of(et_ocs028_2022_091,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_091,'ET – item 4.2 (PDF p. 48), item 4.2.2 (PDF p. 48), item 4.2.2 (PDF p. 49)','4.2.  O CONTRATADO deverá executar, em até 5 (cinco) dias a partir da data de\nAssinatura do contrato, todas as seguintes atividades:\n4.2.2. Entregar documentação que comprove que o CONTRATADO é revenda\n          autorizada GP - Government Partners da Microsoft, demonstrando estar\n          habilitada pela Microsoft para atuar junto a instituições governamentais e cópia\nde declaração emitida pela Microsoft de que é uma revenda autorizada Microsoft\n           (LSP - Licensing Solution Provider), demonstrando desta forma estar habilitada a\n           operacionalizar contratos de licenciamento por volume Microsoft Enterprise\n           Agreement;').
+et_provenance(et_ocs028_2022_091,et_ocs_028_2022,paragraphs([204,206,207])).
+et_provenance_page(et_ocs028_2022_091,et_ocs_028_2022,pages([48,49])).
+et_clause_scope(et_ocs028_2022_091,general).
+action_type(prove_microsoft_authorized_reseller_status).
+action_label(prove_microsoft_authorized_reseller_status,'Prove microsoft authorized reseller status').
+et_legal_relation(et_ocs028_2022_091,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,prove_microsoft_authorized_reseller_status,within_days_after_signature(5),general).
+et_action_target(et_ocs028_2022_091,prove_microsoft_authorized_reseller_status,manufacturer_authorization).
+
+clause_of(et_ocs028_2022_092,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_092,'ET – item 4.2 (PDF p. 48), item 4.2.3 (PDF p. 49)','4.2.  O CONTRATADO deverá executar, em até 5 (cinco) dias a partir da data de\nAssinatura do contrato, todas as seguintes atividades:\n4.2.3. Entregar comprovação de vínculo dos profissionais, com o CONTRATADO ou\n            SUBCONTRATADO, que atuarão no projeto como (i) Gerente de Projeto:\n            responsável pelo gerenciamento e planejamento das atividades de entrega,\n            treinamento e Implantação da solução contratada por parte do CONTRATADO e\n            (ii) Gerente Técnico: responsável pela coordenação técnica da execução dos\n            serviços de treinamento, instalação e suporte durante o período de testes, com\n            comprovação documental de que possui certificação ou treinamento Microsoft\n            para a solução descrita no item 2.1;').
+et_provenance(et_ocs028_2022_092,et_ocs_028_2022,paragraphs([204,208])).
+et_provenance_page(et_ocs028_2022_092,et_ocs_028_2022,pages([48,49])).
+et_clause_scope(et_ocs028_2022_092,general).
+action_type(prove_project_manager_and_technical_manager_qualification_and_affiliation).
+action_label(prove_project_manager_and_technical_manager_qualification_and_affiliation,'Prove project manager and technical manager qualification and affiliation').
+et_legal_relation(et_ocs028_2022_092,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,prove_project_manager_and_technical_manager_qualification_and_affiliation,within_days_after_signature(5),general).
+et_action_target(et_ocs028_2022_092,prove_project_manager_and_technical_manager_qualification_and_affiliation,technical_staff).
+
+clause_of(et_ocs028_2022_093,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_093,'ET – item 4.2 (PDF p. 48), item 4.2.4 (PDF p. 49)','4.2.  O CONTRATADO deverá executar, em até 5 (cinco) dias a partir da data de\nAssinatura do contrato, todas as seguintes atividades:\n4.2.4. Apresentar os Termos de Confidencialidade assinados pelos representantes\n            legais do CONTRATADO e pelos profissionais a serem alocados no BNDES,\n            conforme modelos constantes no Edital.').
+et_provenance(et_ocs028_2022_093,et_ocs_028_2022,paragraphs([204,209])).
+et_provenance_page(et_ocs028_2022_093,et_ocs_028_2022,pages([48,49])).
+et_clause_scope(et_ocs028_2022_093,general).
+action_type(submit_signed_confidentiality_terms).
+action_label(submit_signed_confidentiality_terms,'Submit signed confidentiality terms').
+et_legal_relation(et_ocs028_2022_093,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,submit_signed_confidentiality_terms,within_days_after_signature(5),general).
+et_action_target(et_ocs028_2022_093,submit_signed_confidentiality_terms,technical_staff).
+
+clause_of(et_ocs028_2022_094,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_094,'ET – item 4.3 (PDF p. 49)','4.3.    O CONTRATADO terá 20 (vinte) dias para apresentar o Plano de Implantação a\npartir da data de Assinatura do contrato.').
+et_provenance(et_ocs028_2022_094,et_ocs_028_2022,paragraphs([210])).
+et_provenance_page(et_ocs028_2022_094,et_ocs_028_2022,pages([49])).
+et_clause_scope(et_ocs028_2022_094,general).
+action_type(submit_implementation_plan).
+action_label(submit_implementation_plan,'Submit implementation plan').
+et_legal_relation(et_ocs028_2022_094,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,submit_implementation_plan,within_days_after_signature(20),general).
+et_action_target(et_ocs028_2022_094,submit_implementation_plan,implementation_documentation).
+
+clause_of(et_ocs028_2022_095,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_095,'ET – item 4.4.1 (PDF p. 49)','4.4.1. A primeira etapa deverá implantar os serviços de telefonia VOIP em até 180\n            (cento e oitenta) dias, contados a partir da data de Assinatura do contrato;').
+et_provenance(et_ocs028_2022_095,et_ocs_028_2022,paragraphs([212])).
+et_provenance_page(et_ocs028_2022_095,et_ocs_028_2022,pages([49])).
+et_clause_scope(et_ocs028_2022_095,general).
+action_type(implement_voip_services_stage_one).
+action_label(implement_voip_services_stage_one,'Implement voip services stage one').
+et_legal_relation(et_ocs028_2022_095,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,implement_voip_services_stage_one,within_days_after_signature(180),general).
+et_action_target(et_ocs028_2022_095,implement_voip_services_stage_one,customer_phone_system).
+
+clause_of(et_ocs028_2022_096,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_096,'ET – item 4.4.2 (PDF p. 49)','4.4.2. A segunda etapa deverá implantar os demais serviços da SOLUÇÃO\n            CONTRATADA em até 180 (cento e oitenta) dias, a partir da data de Assinatura\n            do contrato;').
+et_provenance(et_ocs028_2022_096,et_ocs_028_2022,paragraphs([213])).
+et_provenance_page(et_ocs028_2022_096,et_ocs_028_2022,pages([49])).
+et_clause_scope(et_ocs028_2022_096,general).
+action_type(implement_remaining_solution_services_stage_two).
+action_label(implement_remaining_solution_services_stage_two,'Implement remaining solution services stage two').
+et_legal_relation(et_ocs028_2022_096,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,implement_remaining_solution_services_stage_two,within_days_after_signature(180),general).
+et_action_target(et_ocs028_2022_096,implement_remaining_solution_services_stage_two,customer_microsoft_365_solution).
+
+clause_of(et_ocs028_2022_097,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_097,'ET – item 4.5 (PDF p. 49), item 4.5 (PDF p. 50)','4.5.    Entregar em até 10 (dez) dias, contados a partir da data de aprovação do Plano de\nimplantação que será comunicada pelo Gestor do contrato, documentação, em meio\neletrônico, que comprove a contratação de licenças de uso por subscrição da solução\nMicrosoft 365 E5 (conforme descrito nos itens 2.1 e 2.2.2) para 500 (quinhentos) usuários,\njunto à Microsoft, por 36 (trinta e seis) meses;').
+et_provenance(et_ocs028_2022_097,et_ocs_028_2022,paragraphs([217,218])).
+et_provenance_page(et_ocs028_2022_097,et_ocs_028_2022,pages([49,50])).
+et_clause_scope(et_ocs028_2022_097,general).
+action_type(submit_initial_license_subscription_evidence).
+action_label(submit_initial_license_subscription_evidence,'Submit initial license subscription evidence').
+et_legal_relation(et_ocs028_2022_097,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,submit_initial_license_subscription_evidence,within_days_after_implementation_plan_approval(10),general).
+et_action_target(et_ocs028_2022_097,submit_initial_license_subscription_evidence,m365_licenses).
+
+clause_of(et_ocs028_2022_098,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_098,'ET – item 4.6 (PDF p. 50), item 4.7 (PDF p. 50)','4.6.    A equipe técnica do BNDES, sempre que julgar necessário, realizará consultas ao\nsítio da Microsoft na Internet, com o objetivo de esclarecer dúvidas quanto ao atendimento\ndos requisitos técnicos mínimos exigidos.\n4.7.   A equipe técnica do BNDES realizará teste de acesso aos serviços da solução\ncontratada para comprovar o efetivo direito de uso do serviço em nuvem.').
+et_provenance(et_ocs028_2022_098,et_ocs_028_2022,paragraphs([219,220])).
+et_provenance_page(et_ocs028_2022_098,et_ocs_028_2022,pages([50])).
+et_clause_scope(et_ocs028_2022_098,general).
+action_type(verify_license_subscription_and_cloud_service_access).
+action_label(verify_license_subscription_and_cloud_service_access,'Verify license subscription and cloud service access').
+et_legal_relation(et_ocs028_2022_098,duty_to_act,banco_nacional_de_desenvolvimento_economico_e_social_bndes,verify_license_subscription_and_cloud_service_access,none,general).
+et_action_target(et_ocs028_2022_098,verify_license_subscription_and_cloud_service_access,m365_licenses).
+legal_relation_instance(et_ocs028_2022_098,duty_to_act,banco_nacional_de_desenvolvimento_economico_e_social_bndes,verify_license_subscription_and_cloud_service_access).
+
+clause_of(et_ocs028_2022_099,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_099,'ET – item 4.9.1 (PDF p. 50)','4.9.1. O CONTRATADO terá 10 (dez) dias a partir da solicitação de licenças CAP para\n          entregar documentação, em meio eletrônico, que comprove a contratação das\n          Licenças de uso por subscrição para o quantitativo solicitado pelo Gestor do\n          Contrato, junto à Microsoft, com início da vigência a partir da data de solicitação e\n          término coincidente com as licenças M365 do Lote 1;').
+et_provenance(et_ocs028_2022_099,et_ocs_028_2022,paragraphs([224])).
+et_provenance_page(et_ocs028_2022_099,et_ocs_028_2022,pages([50])).
+et_clause_scope(et_ocs028_2022_099,general).
+action_type(submit_cap_subscription_evidence).
+action_label(submit_cap_subscription_evidence,'Submit cap subscription evidence').
+et_legal_relation(et_ocs028_2022_099,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,submit_cap_subscription_evidence,within_days_after_cap_request(10),general).
+et_action_target(et_ocs028_2022_099,submit_cap_subscription_evidence,cap_licenses).
+
+clause_of(et_ocs028_2022_100,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_100,'ET – item 4.13 (PDF p. 51)','4.13. Os Testes de funcionalidades serão conduzidos pela equipe técnica do BNDES\ncom acompanhamento técnico do CONTRATADO.').
+et_provenance(et_ocs028_2022_100,et_ocs_028_2022,paragraphs([230])).
+et_provenance_page(et_ocs028_2022_100,et_ocs_028_2022,pages([51])).
+et_clause_scope(et_ocs028_2022_100,general).
+action_type(accompany_customer_functionality_tests).
+action_label(accompany_customer_functionality_tests,'Accompany customer functionality tests').
+et_legal_relation(et_ocs028_2022_100,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,accompany_customer_functionality_tests,during_functionality_tests,general).
+et_action_target(et_ocs028_2022_100,accompany_customer_functionality_tests,customer_microsoft_365_solution).
+
+clause_of(et_ocs028_2022_101,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_101,'ET – item 4.10 (PDF p. 50), item 4.11 (PDF p. 50), item 4.12 (PDF p. 51), item 4.13 (PDF p. 51)','4.10. Após a implantação e configuração de cada etapa da implantação, serão realizados\nTestes de funcionalidade.\n4.11. Os testes serão guiados pela tabela de Testes de funcionalidade, Anexo I desta\nEspecificação Técnica. A tabela contém os principais serviços e funcionalidades da solução\ncontratada e uma breve explicação do que será testado.\n4.12. Os Testes de Funcionalidade deverão ser realizados em até 15 (quinze) dias, a\npartir da data de conclusão da etapa de implantação, que será comunicada formalmente ao\nBNDES pelo CONTRATADO, através de e-mail para o Gestor do contrato.\n4.13. Os Testes de funcionalidades serão conduzidos pela equipe técnica do BNDES\ncom acompanhamento técnico do CONTRATADO.').
+et_provenance(et_ocs028_2022_101,et_ocs_028_2022,paragraphs([227,228,229,230])).
+et_provenance_page(et_ocs028_2022_101,et_ocs_028_2022,pages([50,51])).
+et_clause_scope(et_ocs028_2022_101,general).
+action_type(conduct_functionality_tests).
+action_label(conduct_functionality_tests,'Conduct functionality tests').
+et_legal_relation(et_ocs028_2022_101,duty_to_act,banco_nacional_de_desenvolvimento_economico_e_social_bndes,conduct_functionality_tests,after_implementation_stage_completion,general).
+et_action_target(et_ocs028_2022_101,conduct_functionality_tests,customer_microsoft_365_solution).
+
+clause_of(et_ocs028_2022_102,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_102,'ET – item 4.15 (PDF p. 51)','4.15. Durante o período de Testes de funcionalidade, o CONTRATADO deverá\nsolucionar quaisquer problemas detectados pela equipe técnica do BNDES, referentes às\nfuncionalidades implantadas com a configuração da solução contratada até o fim do prazo\nestabelecido no item 4.12.').
+et_provenance(et_ocs028_2022_102,et_ocs_028_2022,paragraphs([232])).
+et_provenance_page(et_ocs028_2022_102,et_ocs_028_2022,pages([51])).
+et_clause_scope(et_ocs028_2022_102,general).
+action_type(resolve_functionality_test_problems).
+action_label(resolve_functionality_test_problems,'Resolve functionality test problems').
+et_legal_relation(et_ocs028_2022_102,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,resolve_functionality_test_problems,if_problem_detected_in_functionality_tests,general).
+et_action_target(et_ocs028_2022_102,resolve_functionality_test_problems,customer_microsoft_365_solution).
+
+clause_of(et_ocs028_2022_103,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_103,'ET – item 4.18 (PDF p. 51)','4.18. O CONTRATADO terá 10 (dez) dias a partir da solicitação de licenças para entregar\ndocumentação que comprove a contratação das Licenças de uso por subscrição da solução\nMicrosoft 365 E5 (conforme descrito nos itens 2.1 e 2.2.2) para o quantitativo solicitado pelo\nGestor do Contrato, junto à Microsoft, com início da vigência a partir da data de solicitação e\ntérmino coincidente com as licenças do Lote 1.').
+et_provenance(et_ocs028_2022_103,et_ocs_028_2022,paragraphs([235])).
+et_provenance_page(et_ocs028_2022_103,et_ocs_028_2022,pages([51])).
+et_clause_scope(et_ocs028_2022_103,general).
+action_type(submit_additional_m365_subscription_evidence).
+action_label(submit_additional_m365_subscription_evidence,'Submit additional m365 subscription evidence').
+et_legal_relation(et_ocs028_2022_103,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,submit_additional_m365_subscription_evidence,within_days_after_license_request(10),general).
+et_action_target(et_ocs028_2022_103,submit_additional_m365_subscription_evidence,m365_licenses).
+
+clause_of(et_ocs028_2022_104,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_104,'ET – item 4.21 (PDF p. 51), item 4.21 (PDF p. 52)','4.21. O CONTRATADO deverá concluir a prestação do Serviço de Treinamento da\nsolução contratada, conforme detalhado na especificação do objeto, em até 60 (sessenta)\ndias, contados a partir da data de Assinatura do contrato. O prazo para conclusão poderá\nser estendido pelo gestor do contrato, desde que seja devidamente justificado pelo\nCONTRATADO e aceito pelo Gestor do contrato.').
+et_provenance(et_ocs028_2022_104,et_ocs_028_2022,paragraphs([239,240])).
+et_provenance_page(et_ocs028_2022_104,et_ocs_028_2022,pages([51,52])).
+et_clause_scope(et_ocs028_2022_104,general).
+action_type(complete_requested_training).
+action_label(complete_requested_training,'Complete requested training').
+et_legal_relation(et_ocs028_2022_104,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,complete_requested_training,within_days_after_signature(60),general).
+et_action_target(et_ocs028_2022_104,complete_requested_training,training_service).
+
+clause_of(et_ocs028_2022_105,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_105,'ET – item 4.22.1 (PDF p. 52)','4.22.1. Caso o treinamento não seja aprovado, deverá ser analisada a causa da\n          reprovação e ajustado o treinamento, que deverá ser repetido pelo\n          CONTRATADO, sem qualquer custo adicional ao BNDES.').
+et_provenance(et_ocs028_2022_105,et_ocs_028_2022,paragraphs([242])).
+et_provenance_page(et_ocs028_2022_105,et_ocs_028_2022,pages([52])).
+et_clause_scope(et_ocs028_2022_105,general).
+action_type(repeat_unapproved_training_without_extra_cost).
+action_label(repeat_unapproved_training_without_extra_cost,'Repeat unapproved training without extra cost').
+et_legal_relation(et_ocs028_2022_105,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,repeat_unapproved_training_without_extra_cost,if_training_rejected,general).
+et_action_target(et_ocs028_2022_105,repeat_unapproved_training_without_extra_cost,training_service).
+
+clause_of(et_ocs028_2022_106,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_106,'ET – item 4.23 (PDF p. 52)','4.23. O CONTRATADO deverá providenciar a substituição proativa de qualquer um dos\nprofissionais envolvidos no projeto por outro profissional, por motivo de ausência de\nqualquer natureza. A substituição não resultará em adiamento dos prazos definidos para\nconclusão dos serviços.').
+et_provenance(et_ocs028_2022_106,et_ocs_028_2022,paragraphs([244])).
+et_provenance_page(et_ocs028_2022_106,et_ocs_028_2022,pages([52])).
+et_clause_scope(et_ocs028_2022_106,general).
+action_type(proactively_replace_absent_project_personnel_without_delay).
+action_label(proactively_replace_absent_project_personnel_without_delay,'Proactively replace absent project personnel without delay').
+et_legal_relation(et_ocs028_2022_106,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,proactively_replace_absent_project_personnel_without_delay,if_staff_absent,general).
+et_action_target(et_ocs028_2022_106,proactively_replace_absent_project_personnel_without_delay,technical_staff).
+
+clause_of(et_ocs028_2022_107,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_107,'ET – item 4.24 (PDF p. 52)','4.24. A utilização de serviços da Microsoft, como o Fast Track (serviço de consultoria), não\nexime o CONTRATADO de suas responsabilidades, como Implantação e Operação\nAssistida da solução.').
+et_provenance(et_ocs028_2022_107,et_ocs_028_2022,paragraphs([245])).
+et_provenance_page(et_ocs028_2022_107,et_ocs_028_2022,pages([52])).
+et_clause_scope(et_ocs028_2022_107,general).
+action_type(retain_implementation_and_assisted_operation_responsibility_when_using_fast_track).
+action_label(retain_implementation_and_assisted_operation_responsibility_when_using_fast_track,'Retain implementation and assisted operation responsibility when using fast track').
+et_legal_relation(et_ocs028_2022_107,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,retain_implementation_and_assisted_operation_responsibility_when_using_fast_track,none,general).
+et_action_target(et_ocs028_2022_107,retain_implementation_and_assisted_operation_responsibility_when_using_fast_track,implementation_service).
+legal_relation_instance(et_ocs028_2022_107,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,retain_implementation_and_assisted_operation_responsibility_when_using_fast_track).
+
+clause_of(et_ocs028_2022_108,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_108,'ET – item 5.2 (PDF p. 52)','5.2.   O início do pagamento mensal dos valores referentes às Licenças de uso por\nsubscrição do Microsoft 365 será efetuado 5 (cinco) dias úteis após a emissão do Termo\nde Recebimento das Licenças de uso M365 referentes a cada lote entregue.').
+et_provenance(et_ocs028_2022_108,et_ocs_028_2022,paragraphs([248])).
+et_provenance_page(et_ocs028_2022_108,et_ocs_028_2022,pages([52])).
+et_clause_scope(et_ocs028_2022_108,general).
+action_type(pay_monthly_m365_license_subscriptions).
+action_label(pay_monthly_m365_license_subscriptions,'Pay monthly m365 license subscriptions').
+et_legal_relation(et_ocs028_2022_108,duty_to_act,banco_nacional_de_desenvolvimento_economico_e_social_bndes,pay_monthly_m365_license_subscriptions,within_working_days_after_acceptance(5),general).
+et_action_target(et_ocs028_2022_108,pay_monthly_m365_license_subscriptions,m365_licenses).
+
+clause_of(et_ocs028_2022_109,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_109,'ET – item 5.3 (PDF p. 52)','5.3.   O início do pagamento mensal dos valores referentes às Licenças de uso por\nsubscrição do Common Area Phone (CAP) será efetuado 5 (cinco) dias úteis após a\nemissão do Termo de Recebimento das Licenças CAP referentes a cada lote entregue.').
+et_provenance(et_ocs028_2022_109,et_ocs_028_2022,paragraphs([249])).
+et_provenance_page(et_ocs028_2022_109,et_ocs_028_2022,pages([52])).
+et_clause_scope(et_ocs028_2022_109,general).
+action_type(pay_monthly_cap_license_subscriptions).
+action_label(pay_monthly_cap_license_subscriptions,'Pay monthly cap license subscriptions').
+et_legal_relation(et_ocs028_2022_109,duty_to_act,banco_nacional_de_desenvolvimento_economico_e_social_bndes,pay_monthly_cap_license_subscriptions,within_working_days_after_acceptance(5),general).
+et_action_target(et_ocs028_2022_109,pay_monthly_cap_license_subscriptions,cap_licenses).
+
+clause_of(et_ocs028_2022_110,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_110,'ET – item 5.4 (PDF p. 52)','5.4.   Os pagamentos dos valores referentes ao Serviço de Treinamento serão efetuados\n5 (cinco) dias úteis após a emissão do Termo de Recebimento do Serviço de\nTreinamento correspondente a cada turma solicitada e concluída.').
+et_provenance(et_ocs028_2022_110,et_ocs_028_2022,paragraphs([250])).
+et_provenance_page(et_ocs028_2022_110,et_ocs_028_2022,pages([52])).
+et_clause_scope(et_ocs028_2022_110,general).
+action_type(pay_accepted_training).
+action_label(pay_accepted_training,'Pay accepted training').
+et_legal_relation(et_ocs028_2022_110,duty_to_act,banco_nacional_de_desenvolvimento_economico_e_social_bndes,pay_accepted_training,within_working_days_after_acceptance(5),general).
+et_action_target(et_ocs028_2022_110,pay_accepted_training,training_service).
+
+clause_of(et_ocs028_2022_111,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_111,'ET – item 5.5 (PDF p. 53)','5.5.  O pagamento do valor referente ao Serviço de Implantação será efetuado após a\nemissão do Termo de Recebimento Definitivo.').
+et_provenance(et_ocs028_2022_111,et_ocs_028_2022,paragraphs([251])).
+et_provenance_page(et_ocs028_2022_111,et_ocs_028_2022,pages([53])).
+et_clause_scope(et_ocs028_2022_111,general).
+action_type(pay_implementation_service).
+action_label(pay_implementation_service,'Pay implementation service').
+et_legal_relation(et_ocs028_2022_111,duty_to_act,banco_nacional_de_desenvolvimento_economico_e_social_bndes,pay_implementation_service,after_final_acceptance,general).
+et_action_target(et_ocs028_2022_111,pay_implementation_service,implementation_service).
+
+clause_of(et_ocs028_2022_112,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_112,'ET – item 5.7 (PDF p. 53)','5.7.   Além de outras hipóteses previstas em lei ou no Contrato, o BNDES poderá\ndescontar, do montante expresso no documento fiscal ou equivalente legal, os valores\nreferentes a ajustes de pagamento, multas, indenizações apuradas em processo\nadministrativo, bem como qualquer obrigação que decorra do descumprimento da legislação\npelo CONTRATADO.').
+et_provenance(et_ocs028_2022_112,et_ocs_028_2022,paragraphs([253])).
+et_provenance_page(et_ocs028_2022_112,et_ocs_028_2022,pages([53])).
+et_clause_scope(et_ocs028_2022_112,general).
+action_type(deduct_adjustments_fines_and_indemnities).
+action_label(deduct_adjustments_fines_and_indemnities,'Deduct adjustments fines and indemnities').
+et_legal_relation(et_ocs028_2022_112,right_to_action,banco_nacional_de_desenvolvimento_economico_e_social_bndes,deduct_adjustments_fines_and_indemnities,if_applicable,general).
+et_action_target(et_ocs028_2022_112,deduct_adjustments_fines_and_indemnities,contract_payment).
+
+clause_of(et_ocs028_2022_113,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_113,'ET – item 11.1 (PDF p. 56)','11.1. O CONTRATADO deverá prestar garantia contratual, no prazo de até 10 (dez) dias\núteis, contados da convocação pelo BNDES, sob pena de aplicação das penalidades\ncontratualmente previstas, observadas as condições fixadas pelo BNDES para a sua\naceitação, no valor correspondente a 5% (cinco por cento) do valor do Contrato, que lhe\nserá devolvida após a verificação do cumprimento fiel, correto e integral dos termos\ncontratuais.').
+et_provenance(et_ocs028_2022_113,et_ocs_028_2022,paragraphs([271])).
+et_provenance_page(et_ocs028_2022_113,et_ocs_028_2022,pages([56])).
+et_clause_scope(et_ocs028_2022_113,general).
+et_legal_relation(et_ocs028_2022_113,duty_to_act,telsinc_comercio_de_equipamentos_de_informatica_ltda,provide_contractual_guarantee,within_working_days_after_invocation(10),general).
+et_action_target(et_ocs028_2022_113,provide_contractual_guarantee,contractual_guarantee).
+
+clause_of(et_ocs028_2022_114,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_114,'ET – item 12.1 (PDF p. 56), item 12.1.1 (PDF p. 56), item 12.1.2 (PDF p. 56), item 12.1.3 (PDF p. 56), item 12.1.4 (PDF p. 56), item 12.1.5 (PDF p. 56)','12.1. Na hipótese de o CONTRATADO deixar de garantir os níveis de serviço mínimos\nprevistos no item 3.1, por problemas alheios ao BNDES, ficará sujeito à aplicação de\ndesconto na fatura mensal, referente ao licenciamento por subscrição, conforme os\npercentuais definidos a seguir:\n\n                Severidade                      Percentual de ajuste\n                                    de 5% (cinco por cento) por hora de atraso no\n                 Crítica (1)\n                                                     início do atendimento\n                                      de 3% (três por cento) por dia de atraso no\n                  Alta (2)\n                                                      início do atendimento\n12.1.1. Os percentuais de desconto estipulados na tabela acima serão aplicados por\n           hora (ou fração de hora) ou dia, conforme o caso, excedente aos prazos de\n           resposta estabelecidos no item 3.1. Tais descontos serão aplicados sobre o valor\n           da fatura mensal referente às licenças de uso por subscrição.\n12.1.2. Para todos os chamados, em caso de frações de hora, os descontos\n           estabelecidos na tabela acima serão calculados proporcionalmente.\n12.1.3. Os tempos de atendimento e, consequentemente, seus descontos serão\n           aplicados de forma independente para cada um dos chamados, ainda que\n           ocorram em intervalos de tempo concomitantes.\n12.1.4. Os descontos serão efetuados na fatura mensal correspondente à competência\n           imediatamente posterior ou em fatura subsequente àquela da ocorrência de\n           violação dos níveis.\n12.1.5. Os descontos efetuados na fatura mensal do serviço serão limitados em 30%\n           (trinta por cento) de seu valor. Ultrapassado este limite, o CONTRATADO fica\n           sujeito à aplicação das penalidades descritas no item 13.1.').
+et_provenance(et_ocs028_2022_114,et_ocs_028_2022,paragraphs([273,274,275,276,277,278])).
+et_provenance_page(et_ocs028_2022_114,et_ocs_028_2022,pages([56])).
+et_clause_scope(et_ocs028_2022_114,general).
+action_type(apply_sla_payment_adjustments).
+action_label(apply_sla_payment_adjustments,'Apply sla payment adjustments').
+et_legal_relation(et_ocs028_2022_114,right_to_action,banco_nacional_de_desenvolvimento_economico_e_social_bndes,apply_sla_payment_adjustments,if_sla_breach_external_to_bndes,general).
+et_action_target(et_ocs028_2022_114,apply_sla_payment_adjustments,contract_payment).
+
+clause_of(et_ocs028_2022_115,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_115,'ET – item 12.2 (PDF p. 56), item 12.2.1 (PDF p. 57), item 12.2.2 (PDF p. 57)','12.2. Na hipótese de o CONTRATADO deixar de cumprir os prazos estipulados para a\nprestação dos Serviços de Implantação e Treinamento, ficará sujeito a ajuste de pagamento\nde:\n12.2.1. 0,5% (zero vírgula cinco por cento), por dia de atraso, para prestação dos\n           Serviços de Treinamento, em relação ao(s) prazo(s) previsto(s) no(s) item(ns)\n           4.21 e 2.4.8 das Especificações Técnicas, incidente sobre o valor total pago pelo\n           Serviço de Treinamento, limitado a 10% (dez por cento) do valor total do\n           Serviço de Treinamento;\n12.2.2. 0,5% (zero vírgula cinco por cento), por dia de atraso, para prestação dos\n           Serviços de Implantação, em relação ao(s) prazo(s) previsto(s) no(s) item(ns)\n           4.2, 4.3, 4.4, 4.5, 4.9.1 e 4.18 das Especificações Técnicas, incidente sobre o\n           valor total pago pelo Serviço de Implantação, limitado a 10% (dez por cento) do\n           valor total do Serviço de Implantação,').
+et_provenance(et_ocs028_2022_115,et_ocs_028_2022,paragraphs([279,280,281])).
+et_provenance_page(et_ocs028_2022_115,et_ocs_028_2022,pages([56,57])).
+et_clause_scope(et_ocs028_2022_115,general).
+action_type(apply_delayed_implementation_or_training_payment_adjustments).
+action_label(apply_delayed_implementation_or_training_payment_adjustments,'Apply delayed implementation or training payment adjustments').
+et_legal_relation(et_ocs028_2022_115,right_to_action,banco_nacional_de_desenvolvimento_economico_e_social_bndes,apply_delayed_implementation_or_training_payment_adjustments,if_service_deadline_breach,general).
+et_action_target(et_ocs028_2022_115,apply_delayed_implementation_or_training_payment_adjustments,contract_payment).
+
+clause_of(et_ocs028_2022_116,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_116,'ET – item 12.3 (PDF p. 57)','12.3. Na hipótese de o CONTRATADO deixar de cumprir os prazos estipulados nos itens\n2.6.5, 3.5 e 3.6, ficará sujeito a ajuste de pagamento de até 1% (um por cento), por dia de\natraso, sobre o valor da fatura mensal correspondente.').
+et_provenance(et_ocs028_2022_116,et_ocs_028_2022,paragraphs([282])).
+et_provenance_page(et_ocs028_2022_116,et_ocs_028_2022,pages([57])).
+et_clause_scope(et_ocs028_2022_116,general).
+action_type(apply_notification_deadline_payment_adjustments).
+action_label(apply_notification_deadline_payment_adjustments,'Apply notification deadline payment adjustments').
+et_legal_relation(et_ocs028_2022_116,right_to_action,banco_nacional_de_desenvolvimento_economico_e_social_bndes,apply_notification_deadline_payment_adjustments,if_notification_deadline_breach,general).
+et_action_target(et_ocs028_2022_116,apply_notification_deadline_payment_adjustments,contract_payment).
+
+clause_of(et_ocs028_2022_117,contrato_ocs_028_2022).
+contract_clause(contrato_ocs_028_2022,et_ocs028_2022_117,'ET – item 13.1 (PDF p. 57)','13.1. Em caso de inexecução total ou parcial do Contrato, inclusive de descumprimento de\nexigência expressamente formulada pelo BNDES ou de inobservância de qualquer\nobrigação legal, bem como em caso de mora, sem motivo justificado, o CONTRATADO\nficará sujeito às seguintes penalidades, observados os limites e condições previstos no\nContrato:\n\n      a)   Advertência;\n\n      b)    MULTA DE ATÉ 10% (dez por cento), incidente sobre o valor global do Contrato,\n      em virtude de qualquer descumprimento contratual, apurada de acordo com a\n      gravidade da infração;\n\n      c)    Suspensão temporária de participação em licitação e impedimento de contratar\n      com o BNDES, por prazo não superior a 2 (dois) anos, apurado de acordo com a\n      gravidade da infração;\n\n      d)   O total das multas aplicadas não poderá exceder o montante de 30% (trinta por\n      cento) do valor global do contrato durante a vigência contratual.').
+et_provenance(et_ocs028_2022_117,et_ocs_028_2022,paragraphs([285])).
+et_provenance_page(et_ocs028_2022_117,et_ocs_028_2022,pages([57])).
+et_clause_scope(et_ocs028_2022_117,general).
+action_type(apply_contractual_penalties).
+action_label(apply_contractual_penalties,'Apply contractual penalties').
+et_legal_relation(et_ocs028_2022_117,right_to_action,banco_nacional_de_desenvolvimento_economico_e_social_bndes,apply_contractual_penalties,if_unjustified_contractual_noncompliance,general).
+et_action_target(et_ocs028_2022_117,apply_contractual_penalties,contract_penalties).
+et_specification(et_ocs028_2022_spec_001,customer_microsoft_365_solution,https_tls_1_2_or_later,required,general).
+et_provenance(et_ocs028_2022_spec_001,et_ocs_028_2022,paragraphs([21])).
+et_provenance_page(et_ocs028_2022_spec_001,et_ocs_028_2022,pages([26])).
+et_specification(et_ocs028_2022_spec_002,customer_microsoft_365_solution,extended_validation_tls_certificate,required,general).
+et_provenance(et_ocs028_2022_spec_002,et_ocs_028_2022,paragraphs([22])).
+et_provenance_page(et_ocs028_2022_spec_002,et_ocs_028_2022,pages([26])).
+et_specification(et_ocs028_2022_spec_003,customer_microsoft_365_solution,automated_password_guessing_mitigation,required,general).
+et_provenance(et_ocs028_2022_spec_003,et_ocs_028_2022,paragraphs([23])).
+et_provenance_page(et_ocs028_2022_spec_003,et_ocs_028_2022,pages([26])).
+et_specification(et_ocs028_2022_spec_004,customer_microsoft_365_solution,multi_factor_authentication,required,general).
+et_provenance(et_ocs028_2022_spec_004,et_ocs_028_2022,paragraphs([24])).
+et_provenance_page(et_ocs028_2022_spec_004,et_ocs_028_2022,pages([26])).
+et_specification(et_ocs028_2022_spec_005,customer_microsoft_365_solution,federated_authentication_and_authorization_with_customer_ad,required,general).
+et_provenance(et_ocs028_2022_spec_005,et_ocs_028_2022,paragraphs([25])).
+et_provenance_page(et_ocs028_2022_spec_005,et_ocs_028_2022,pages([26])).
+et_specification(et_ocs028_2022_spec_006,customer_microsoft_365_solution,compromised_credential_detection,required,general).
+et_provenance(et_ocs028_2022_spec_006,et_ocs_028_2022,paragraphs([26])).
+et_provenance_page(et_ocs028_2022_spec_006,et_ocs_028_2022,pages([26])).
+et_specification(et_ocs028_2022_spec_007,customer_microsoft_365_solution,access_audit_logging,required,general).
+et_provenance(et_ocs028_2022_spec_007,et_ocs_028_2022,paragraphs([27])).
+et_provenance_page(et_ocs028_2022_spec_007,et_ocs_028_2022,pages([26])).
+et_specification(et_ocs028_2022_spec_008,customer_microsoft_365_solution,external_ip_masking_permission,permitted,general).
+et_provenance(et_ocs028_2022_spec_008,et_ocs_028_2022,paragraphs([28])).
+et_provenance_page(et_ocs028_2022_spec_008,et_ocs_028_2022,pages([26])).
+et_specification(et_ocs028_2022_spec_009,customer_microsoft_365_solution,utc_synchronized_trusted_time,required,general).
+et_provenance(et_ocs028_2022_spec_009,et_ocs_028_2022,paragraphs([29])).
+et_provenance_page(et_ocs028_2022_spec_009,et_ocs_028_2022,pages([26])).
+et_specification(et_ocs028_2022_spec_010,customer_microsoft_365_solution,customer_access_log_query_and_export,required,general).
+et_provenance(et_ocs028_2022_spec_010,et_ocs_028_2022,paragraphs([30,31])).
+et_provenance_page(et_ocs028_2022_spec_010,et_ocs_028_2022,pages([26,27])).
+et_specification(et_ocs028_2022_spec_011,customer_microsoft_365_solution,automatic_log_export_to_customer_it,required,general).
+et_provenance(et_ocs028_2022_spec_011,et_ocs_028_2022,paragraphs([32])).
+et_provenance_page(et_ocs028_2022_spec_011,et_ocs_028_2022,pages([27])).
+et_specification(et_ocs028_2022_spec_012,customer_microsoft_365_solution,five_year_retention_and_query_if_export_not_possible,required_if_export_not_possible,general).
+et_provenance(et_ocs028_2022_spec_012,et_ocs_028_2022,paragraphs([33])).
+et_provenance_page(et_ocs028_2022_spec_012,et_ocs_028_2022,pages([27])).
+et_specification(et_ocs028_2022_spec_013,customer_microsoft_365_solution,encrypted_corporate_data_storage_at_rest,required,general).
+et_provenance(et_ocs028_2022_spec_013,et_ocs_028_2022,paragraphs([34])).
+et_provenance_page(et_ocs028_2022_spec_013,et_ocs_028_2022,pages([27])).
+et_specification(et_ocs028_2022_spec_014,customer_microsoft_365_solution,record_and_block_unauthorized_file_transmission,required,general).
+et_provenance(et_ocs028_2022_spec_014,et_ocs_028_2022,paragraphs([35])).
+et_provenance_page(et_ocs028_2022_spec_014,et_ocs_028_2022,pages([27])).
+et_specification(et_ocs028_2022_spec_015,customer_microsoft_365_solution,file_transmission_policy_criteria,required,general).
+et_provenance(et_ocs028_2022_spec_015,et_ocs_028_2022,paragraphs([36])).
+et_provenance_page(et_ocs028_2022_spec_015,et_ocs_028_2022,pages([27])).
+et_specification(et_ocs028_2022_spec_016,customer_microsoft_365_solution,information_barriers,required,general).
+et_provenance(et_ocs028_2022_spec_016,et_ocs_028_2022,paragraphs([37])).
+et_provenance_page(et_ocs028_2022_spec_016,et_ocs_028_2022,pages([27])).
+et_specification(et_ocs028_2022_spec_017,customer_microsoft_365_solution,information_barrier_organizational_attributes,required,general).
+et_provenance(et_ocs028_2022_spec_017,et_ocs_028_2022,paragraphs([38])).
+et_provenance_page(et_ocs028_2022_spec_017,et_ocs_028_2022,pages([27])).
+et_specification(et_ocs028_2022_spec_018,customer_microsoft_365_solution,independent_periodic_security_audits,required,general).
+et_provenance(et_ocs028_2022_spec_018,et_ocs_028_2022,paragraphs([39])).
+et_provenance_page(et_ocs028_2022_spec_018,et_ocs_028_2022,pages([27])).
+et_specification(et_ocs028_2022_spec_019,customer_microsoft_365_solution,central_bank_supervisory_access,required,general).
+et_provenance(et_ocs028_2022_spec_019,et_ocs_028_2022,paragraphs([40,41])).
+et_provenance_page(et_ocs028_2022_spec_019,et_ocs_028_2022,pages([27,28])).
+et_specification(et_ocs028_2022_spec_020,customer_microsoft_365_solution,resolution_authority_access_if_resolution_declared,required_if_resolution_declared,general).
+et_provenance(et_ocs028_2022_spec_020,et_ocs_028_2022,paragraphs([42])).
+et_provenance_page(et_ocs028_2022_spec_020,et_ocs_028_2022,pages([28])).
+et_specification(et_ocs028_2022_spec_021,customer_microsoft_365_solution,change_management,required,general).
+et_provenance(et_ocs028_2022_spec_021,et_ocs_028_2022,paragraphs([43])).
+et_provenance_page(et_ocs028_2022_spec_021,et_ocs_028_2022,pages([28])).
+et_specification(et_ocs028_2022_spec_022,customer_microsoft_365_solution,customer_security_control_training,required,general).
+et_provenance(et_ocs028_2022_spec_022,et_ocs_028_2022,paragraphs([44])).
+et_provenance_page(et_ocs028_2022_spec_022,et_ocs_028_2022,pages([28])).
+et_specification(et_ocs028_2022_spec_023,customer_microsoft_365_solution,realtime_email_inspection,required,general).
+et_provenance(et_ocs028_2022_spec_023,et_ocs_028_2022,paragraphs([45])).
+et_provenance_page(et_ocs028_2022_spec_023,et_ocs_028_2022,pages([28])).
+et_specification(et_ocs028_2022_spec_024,customer_microsoft_365_solution,email_inspection_criteria,required,general).
+et_provenance(et_ocs028_2022_spec_024,et_ocs_028_2022,paragraphs([46])).
+et_provenance_page(et_ocs028_2022_spec_024,et_ocs_028_2022,pages([28])).
+et_specification(et_ocs028_2022_spec_025,customer_microsoft_365_solution,email_retention_minimum_100gb_per_user,required,general).
+et_provenance(et_ocs028_2022_spec_025,et_ocs_028_2022,paragraphs([47])).
+et_provenance_page(et_ocs028_2022_spec_025,et_ocs_028_2022,pages([28])).
+et_specification(et_ocs028_2022_spec_026,customer_microsoft_365_solution,email_search_criteria,required,general).
+et_provenance(et_ocs028_2022_spec_026,et_ocs_028_2022,paragraphs([48])).
+et_provenance_page(et_ocs028_2022_spec_026,et_ocs_028_2022,pages([29])).
+et_specification(et_ocs028_2022_spec_027,customer_microsoft_365_solution,email_activity_logs_minimum_30_days,required,general).
+et_provenance(et_ocs028_2022_spec_027,et_ocs_028_2022,paragraphs([49])).
+et_provenance_page(et_ocs028_2022_spec_027,et_ocs_028_2022,pages([29])).
+et_specification(et_ocs028_2022_spec_028,customer_microsoft_365_solution,external_email_access_ip_masking_permission,permitted,general).
+et_provenance(et_ocs028_2022_spec_028,et_ocs_028_2022,paragraphs([50])).
+et_provenance_page(et_ocs028_2022_spec_028,et_ocs_028_2022,pages([29])).
+et_specification(et_ocs028_2022_spec_029,customer_microsoft_365_solution,spam_source_blocking,required,general).
+et_provenance(et_ocs028_2022_spec_029,et_ocs_028_2022,paragraphs([51])).
+et_provenance_page(et_ocs028_2022_spec_029,et_ocs_028_2022,pages([29])).
+et_specification(et_ocs028_2022_spec_030,customer_microsoft_365_solution,automatic_spam_classification,required,general).
+et_provenance(et_ocs028_2022_spec_030,et_ocs_028_2022,paragraphs([52])).
+et_provenance_page(et_ocs028_2022_spec_030,et_ocs_028_2022,pages([29])).
+et_specification(et_ocs028_2022_spec_031,customer_microsoft_365_solution,phishing_detection_and_blocking,required,general).
+et_provenance(et_ocs028_2022_spec_031,et_ocs_028_2022,paragraphs([53])).
+et_provenance_page(et_ocs028_2022_spec_031,et_ocs_028_2022,pages([29])).
+et_specification(et_ocs028_2022_spec_032,customer_microsoft_365_solution,user_spam_classification_feedback,required,general).
+et_provenance(et_ocs028_2022_spec_032,et_ocs_028_2022,paragraphs([54])).
+et_provenance_page(et_ocs028_2022_spec_032,et_ocs_028_2022,pages([29])).
+et_specification(et_ocs028_2022_spec_033,customer_microsoft_365_solution,malicious_email_link_inspection,required,general).
+et_provenance(et_ocs028_2022_spec_033,et_ocs_028_2022,paragraphs([55])).
+et_provenance_page(et_ocs028_2022_spec_033,et_ocs_028_2022,pages([29])).
+et_specification(et_ocs028_2022_spec_034,customer_microsoft_365_solution,malicious_email_attachment_inspection,required,general).
+et_provenance(et_ocs028_2022_spec_034,et_ocs_028_2022,paragraphs([56,57])).
+et_provenance_page(et_ocs028_2022_spec_034,et_ocs_028_2022,pages([29,30])).
+et_specification(et_ocs028_2022_spec_035,customer_microsoft_365_solution,email_attachment_type_blocking,required,general).
+et_provenance(et_ocs028_2022_spec_035,et_ocs_028_2022,paragraphs([58])).
+et_provenance_page(et_ocs028_2022_spec_035,et_ocs_028_2022,pages([30])).
+et_specification(et_ocs028_2022_spec_036,customer_microsoft_365_solution,dns_and_intelligence_spam_phishing_classification,required,general).
+et_provenance(et_ocs028_2022_spec_036,et_ocs_028_2022,paragraphs([59])).
+et_provenance_page(et_ocs028_2022_spec_036,et_ocs_028_2022,pages([30])).
+et_specification(et_ocs028_2022_spec_037,customer_microsoft_365_solution,email_sender_authentication_spf_dkim_dmarc,required,general).
+et_provenance(et_ocs028_2022_spec_037,et_ocs_028_2022,paragraphs([60])).
+et_provenance_page(et_ocs028_2022_spec_037,et_ocs_028_2022,pages([30])).
+et_specification(et_ocs028_2022_spec_038,customer_microsoft_365_solution,prioritize_secure_outbound_mail_protocols_if_supported,required,general).
+et_provenance(et_ocs028_2022_spec_038,et_ocs_028_2022,paragraphs([61])).
+et_provenance_page(et_ocs028_2022_spec_038,et_ocs_028_2022,pages([30])).
+et_specification(et_ocs028_2022_spec_039,customer_microsoft_365_solution,signed_or_encrypted_email_smime,required,general).
+et_provenance(et_ocs028_2022_spec_039,et_ocs_028_2022,paragraphs([62])).
+et_provenance_page(et_ocs028_2022_spec_039,et_ocs_028_2022,pages([30])).
+et_specification(et_ocs028_2022_spec_040,customer_microsoft_365_solution,mailbox_misuse_detection,required,general).
+et_provenance(et_ocs028_2022_spec_040,et_ocs_028_2022,paragraphs([63])).
+et_provenance_page(et_ocs028_2022_spec_040,et_ocs_028_2022,pages([30])).
+et_specification(et_ocs028_2022_spec_041,customer_microsoft_365_solution,user_email_information_classification,required,general).
+et_provenance(et_ocs028_2022_spec_041,et_ocs_028_2022,paragraphs([64])).
+et_provenance_page(et_ocs028_2022_spec_041,et_ocs_028_2022,pages([30])).
+et_specification(et_ocs028_2022_spec_042,customer_microsoft_365_solution,automatic_email_confidentiality_notice,required,general).
+et_provenance(et_ocs028_2022_spec_042,et_ocs_028_2022,paragraphs([65])).
+et_provenance_page(et_ocs028_2022_spec_042,et_ocs_028_2022,pages([30])).
+et_specification(et_ocs028_2022_spec_043,customer_microsoft_365_solution,restrict_external_email_delivery,required,general).
+et_provenance(et_ocs028_2022_spec_043,et_ocs_028_2022,paragraphs([66,67])).
+et_provenance_page(et_ocs028_2022_spec_043,et_ocs_028_2022,pages([30,31])).
+et_specification(et_ocs028_2022_spec_044,customer_microsoft_365_solution,realtime_instant_message_inspection,required,general).
+et_provenance(et_ocs028_2022_spec_044,et_ocs_028_2022,paragraphs([68])).
+et_provenance_page(et_ocs028_2022_spec_044,et_ocs_028_2022,pages([31])).
+et_specification(et_ocs028_2022_spec_045,customer_microsoft_365_solution,instant_message_inspection_criteria,required,general).
+et_provenance(et_ocs028_2022_spec_045,et_ocs_028_2022,paragraphs([69])).
+et_provenance_page(et_ocs028_2022_spec_045,et_ocs_028_2022,pages([31])).
+et_specification(et_ocs028_2022_spec_046,customer_microsoft_365_solution,instant_message_retention_minimum_90_days,required,general).
+et_provenance(et_ocs028_2022_spec_046,et_ocs_028_2022,paragraphs([70])).
+et_provenance_page(et_ocs028_2022_spec_046,et_ocs_028_2022,pages([31])).
+et_specification(et_ocs028_2022_spec_047,customer_microsoft_365_solution,instant_message_search_and_export,required,general).
+et_provenance(et_ocs028_2022_spec_047,et_ocs_028_2022,paragraphs([71])).
+et_provenance_page(et_ocs028_2022_spec_047,et_ocs_028_2022,pages([31])).
+et_specification(et_ocs028_2022_spec_048,customer_microsoft_365_solution,malicious_instant_message_link_inspection,required,general).
+et_provenance(et_ocs028_2022_spec_048,et_ocs_028_2022,paragraphs([72])).
+et_provenance_page(et_ocs028_2022_spec_048,et_ocs_028_2022,pages([31])).
+et_specification(et_ocs028_2022_spec_049,customer_microsoft_365_solution,malicious_instant_message_attachment_inspection,required,general).
+et_provenance(et_ocs028_2022_spec_049,et_ocs_028_2022,paragraphs([73])).
+et_provenance_page(et_ocs028_2022_spec_049,et_ocs_028_2022,pages([31])).
+et_specification(et_ocs028_2022_spec_050,customer_microsoft_365_solution,instant_message_attachment_type_blocking,required,general).
+et_provenance(et_ocs028_2022_spec_050,et_ocs_028_2022,paragraphs([74])).
+et_provenance_page(et_ocs028_2022_spec_050,et_ocs_028_2022,pages([31])).
+et_specification(et_ocs028_2022_spec_051,customer_microsoft_365_solution,restrict_external_instant_messages,required,general).
+et_provenance(et_ocs028_2022_spec_051,et_ocs_028_2022,paragraphs([75])).
+et_provenance_page(et_ocs028_2022_spec_051,et_ocs_028_2022,pages([31])).
+et_specification(et_ocs028_2022_spec_052,customer_microsoft_365_solution,meeting_recording_and_availability,required,general).
+et_provenance(et_ocs028_2022_spec_052,et_ocs_028_2022,paragraphs([76])).
+et_provenance_page(et_ocs028_2022_spec_052,et_ocs_028_2022,pages([31])).
+et_specification(et_ocs028_2022_spec_053,customer_microsoft_365_solution,recording_access_controls,required,general).
+et_provenance(et_ocs028_2022_spec_053,et_ocs_028_2022,paragraphs([77,78])).
+et_provenance_page(et_ocs028_2022_spec_053,et_ocs_028_2022,pages([31,32])).
+et_specification(et_ocs028_2022_spec_054,customer_microsoft_365_solution,recording_notification,required,general).
+et_provenance(et_ocs028_2022_spec_054,et_ocs_028_2022,paragraphs([79])).
+et_provenance_page(et_ocs028_2022_spec_054,et_ocs_028_2022,pages([32])).
+et_specification(et_ocs028_2022_spec_055,customer_microsoft_365_solution,meeting_participant_interaction_and_access_logs,required,general).
+et_provenance(et_ocs028_2022_spec_055,et_ocs_028_2022,paragraphs([80])).
+et_provenance_page(et_ocs028_2022_spec_055,et_ocs_028_2022,pages([32])).
+et_specification(et_ocs028_2022_spec_056,customer_microsoft_365_solution,external_meeting_ip_masking_permission,permitted,general).
+et_provenance(et_ocs028_2022_spec_056,et_ocs_028_2022,paragraphs([81])).
+et_provenance_page(et_ocs028_2022_spec_056,et_ocs_028_2022,pages([32])).
+et_specification(et_ocs028_2022_spec_057,customer_microsoft_365_solution,controlled_meeting_admission,required,general).
+et_provenance(et_ocs028_2022_spec_057,et_ocs_028_2022,paragraphs([82])).
+et_provenance_page(et_ocs028_2022_spec_057,et_ocs_028_2022,pages([32])).
+et_specification(et_ocs028_2022_spec_058,customer_microsoft_365_solution,author_document_information_classification,required,general).
+et_provenance(et_ocs028_2022_spec_058,et_ocs_028_2022,paragraphs([83])).
+et_provenance_page(et_ocs028_2022_spec_058,et_ocs_028_2022,pages([32])).
+et_specification(et_ocs028_2022_spec_059,customer_microsoft_365_solution,automated_batch_document_classification,required,general).
+et_provenance(et_ocs028_2022_spec_059,et_ocs_028_2022,paragraphs([84])).
+et_provenance_page(et_ocs028_2022_spec_059,et_ocs_028_2022,pages([32])).
+et_specification(et_ocs028_2022_spec_060,customer_microsoft_365_solution,restrict_document_batch_classification_to_customer_designated_users,required,general).
+et_provenance(et_ocs028_2022_spec_060,et_ocs_028_2022,paragraphs([85])).
+et_provenance_page(et_ocs028_2022_spec_060,et_ocs_028_2022,pages([32])).
+et_specification(et_ocs028_2022_spec_061,customer_microsoft_365_solution,configurable_document_classification_mapping,required,general).
+et_provenance(et_ocs028_2022_spec_061,et_ocs_028_2022,paragraphs([86])).
+et_provenance_page(et_ocs028_2022_spec_061,et_ocs_028_2022,pages([32])).
+et_specification(et_ocs028_2022_spec_062,customer_microsoft_365_solution,document_print_watermark_with_pdf_limitation,required,general).
+et_provenance(et_ocs028_2022_spec_062,et_ocs_028_2022,paragraphs([87])).
+et_provenance_page(et_ocs028_2022_spec_062,et_ocs_028_2022,pages([32])).
+et_specification(et_ocs028_2022_spec_063,customer_microsoft_365_solution,shared_file_inspection,required,general).
+et_provenance(et_ocs028_2022_spec_063,et_ocs_028_2022,paragraphs([88])).
+et_provenance_page(et_ocs028_2022_spec_063,et_ocs_028_2022,pages([33])).
+et_specification(et_ocs028_2022_spec_064,customer_microsoft_365_solution,shared_file_inspection_criteria,required,general).
+et_provenance(et_ocs028_2022_spec_064,et_ocs_028_2022,paragraphs([89])).
+et_provenance_page(et_ocs028_2022_spec_064,et_ocs_028_2022,pages([33])).
+et_specification(et_ocs028_2022_spec_065,customer_microsoft_365_solution,file_sharing_history_retention_minimum_90_days,required,general).
+et_provenance(et_ocs028_2022_spec_065,et_ocs_028_2022,paragraphs([90])).
+et_provenance_page(et_ocs028_2022_spec_065,et_ocs_028_2022,pages([33])).
+et_specification(et_ocs028_2022_spec_066,customer_microsoft_365_solution,external_file_access_ip_masking_permission,permitted,general).
+et_provenance(et_ocs028_2022_spec_066,et_ocs_028_2022,paragraphs([91])).
+et_provenance_page(et_ocs028_2022_spec_066,et_ocs_028_2022,pages([33])).
+et_specification(et_ocs028_2022_spec_067,customer_microsoft_365_solution,customer_file_access_log_query_and_export,required,general).
+et_provenance(et_ocs028_2022_spec_067,et_ocs_028_2022,paragraphs([92])).
+et_provenance_page(et_ocs028_2022_spec_067,et_ocs_028_2022,pages([33])).
+et_specification(et_ocs028_2022_spec_068,customer_microsoft_365_solution,file_sharing_type_blocking,required,general).
+et_provenance(et_ocs028_2022_spec_068,et_ocs_028_2022,paragraphs([93])).
+et_provenance_page(et_ocs028_2022_spec_068,et_ocs_028_2022,pages([33])).
+et_specification(et_ocs028_2022_spec_069,customer_microsoft_365_solution,malicious_file_and_storage_misuse_detection,required,general).
+et_provenance(et_ocs028_2022_spec_069,et_ocs_028_2022,paragraphs([94])).
+et_provenance_page(et_ocs028_2022_spec_069,et_ocs_028_2022,pages([33])).
+et_specification(et_ocs028_2022_spec_070,customer_microsoft_365_solution,active_share_and_access_report,required,general).
+et_provenance(et_ocs028_2022_spec_070,et_ocs_028_2022,paragraphs([95])).
+et_provenance_page(et_ocs028_2022_spec_070,et_ocs_028_2022,pages([33])).
+et_specification(et_ocs028_2022_spec_071,customer_microsoft_365_solution,automated_batch_office_pdf_file_classification,required,general).
+et_provenance(et_ocs028_2022_spec_071,et_ocs_028_2022,paragraphs([96,97])).
+et_provenance_page(et_ocs028_2022_spec_071,et_ocs_028_2022,pages([33,34])).
+et_specification(et_ocs028_2022_spec_072,customer_microsoft_365_solution,restrict_file_batch_classification_to_customer_designated_users,required,general).
+et_provenance(et_ocs028_2022_spec_072,et_ocs_028_2022,paragraphs([98])).
+et_provenance_page(et_ocs028_2022_spec_072,et_ocs_028_2022,pages([34])).
+et_specification(et_ocs028_2022_spec_073,customer_microsoft_365_solution,configurable_file_classification_mapping,required,general).
+et_provenance(et_ocs028_2022_spec_073,et_ocs_028_2022,paragraphs([99])).
+et_provenance_page(et_ocs028_2022_spec_073,et_ocs_028_2022,pages([34])).
+et_specification(et_ocs028_2022_spec_074,customer_microsoft_365_solution,realtime_endpoint_malicious_code_detection,required,general).
+et_provenance(et_ocs028_2022_spec_074,et_ocs_028_2022,paragraphs([100])).
+et_provenance_page(et_ocs028_2022_spec_074,et_ocs_028_2022,pages([34])).
+et_specification(et_ocs028_2022_spec_075,customer_microsoft_365_solution,endpoint_vulnerability_and_configuration_detection,required,general).
+et_provenance(et_ocs028_2022_spec_075,et_ocs_028_2022,paragraphs([101])).
+et_provenance_page(et_ocs028_2022_spec_075,et_ocs_028_2022,pages([34])).
+et_specification(et_ocs028_2022_spec_076,customer_microsoft_365_solution,automatic_threat_containment,required,general).
+et_provenance(et_ocs028_2022_spec_076,et_ocs_028_2022,paragraphs([102])).
+et_provenance_page(et_ocs028_2022_spec_076,et_ocs_028_2022,pages([34])).
+et_specification(et_ocs028_2022_spec_077,customer_microsoft_365_solution,centralized_security_management_dashboard,required,general).
+et_provenance(et_ocs028_2022_spec_077,et_ocs_028_2022,paragraphs([103])).
+et_provenance_page(et_ocs028_2022_spec_077,et_ocs_028_2022,pages([34])).
+et_specification(et_ocs028_2022_spec_078,customer_microsoft_365_solution,remote_endpoint_investigation_and_containment,required,general).
+et_provenance(et_ocs028_2022_spec_078,et_ocs_028_2022,paragraphs([104])).
+et_provenance_page(et_ocs028_2022_spec_078,et_ocs_028_2022,pages([34])).
+et_specification(et_ocs028_2022_spec_079,customer_microsoft_365_solution,endpoint_threat_exposure_assessment,required,general).
+et_provenance(et_ocs028_2022_spec_079,et_ocs_028_2022,paragraphs([105])).
+et_provenance_page(et_ocs028_2022_spec_079,et_ocs_028_2022,pages([34])).
+et_specification(et_ocs028_2022_spec_080,customer_microsoft_365_solution,remote_shell_and_file_transfer_capability,required,general).
+et_provenance(et_ocs028_2022_spec_080,et_ocs_028_2022,paragraphs([106])).
+et_provenance_page(et_ocs028_2022_spec_080,et_ocs_028_2022,pages([35])).
+et_specification(et_ocs028_2022_spec_081,customer_microsoft_365_solution,remote_endpoint_executable_sandbox_analysis,required,general).
+et_provenance(et_ocs028_2022_spec_081,et_ocs_028_2022,paragraphs([107])).
+et_provenance_page(et_ocs028_2022_spec_081,et_ocs_028_2022,pages([35])).
+et_specification(et_ocs028_2022_spec_082,customer_microsoft_365_solution,custom_indicators_of_compromise,required,general).
+et_provenance(et_ocs028_2022_spec_082,et_ocs_028_2022,paragraphs([108])).
+et_provenance_page(et_ocs028_2022_spec_082,et_ocs_028_2022,pages([35])).
+et_specification(et_ocs028_2022_spec_083,customer_microsoft_365_solution,hash_based_executable_indicators,required,general).
+et_provenance(et_ocs028_2022_spec_083,et_ocs_028_2022,paragraphs([109])).
+et_provenance_page(et_ocs028_2022_spec_083,et_ocs_028_2022,pages([35])).
+et_specification(et_ocs028_2022_spec_084,customer_microsoft_365_solution,remote_custom_threat_queries,required,general).
+et_provenance(et_ocs028_2022_spec_084,et_ocs_028_2022,paragraphs([110])).
+et_provenance_page(et_ocs028_2022_spec_084,et_ocs_028_2022,pages([35])).
+et_specification(et_ocs028_2022_spec_085,customer_microsoft_365_solution,collect_threat_investigation_information,required,general).
+et_provenance(et_ocs028_2022_spec_085,et_ocs_028_2022,paragraphs([111])).
+et_provenance_page(et_ocs028_2022_spec_085,et_ocs_028_2022,pages([35])).
+et_specification(et_ocs028_2022_spec_086,customer_microsoft_365_solution,endpoint_network_traffic_filtering_rules,required,general).
+et_provenance(et_ocs028_2022_spec_086,et_ocs_028_2022,paragraphs([112])).
+et_provenance_page(et_ocs028_2022_spec_086,et_ocs_028_2022,pages([35])).
+et_specification(et_ocs028_2022_spec_087,customer_microsoft_365_solution,malicious_website_access_blocking,required,general).
+et_provenance(et_ocs028_2022_spec_087,et_ocs_028_2022,paragraphs([113])).
+et_provenance_page(et_ocs028_2022_spec_087,et_ocs_028_2022,pages([35])).
+et_specification(et_ocs028_2022_spec_088,customer_microsoft_365_solution,non_business_website_category_blocking,required,general).
+et_provenance(et_ocs028_2022_spec_088,et_ocs_028_2022,paragraphs([114])).
+et_provenance_page(et_ocs028_2022_spec_088,et_ocs_028_2022,pages([35])).
+et_specification(et_ocs028_2022_spec_089,customer_microsoft_365_solution,endpoint_attack_surface_reduction,required,general).
+et_provenance(et_ocs028_2022_spec_089,et_ocs_028_2022,paragraphs([115])).
+et_provenance_page(et_ocs028_2022_spec_089,et_ocs_028_2022,pages([35])).
+et_specification(et_ocs028_2022_spec_090,customer_data,hosting_infrastructure,alternative(provider_infrastructure,third_party_infrastructure_used_by_provider),general).
+et_provenance(et_ocs028_2022_spec_090,et_ocs_028_2022,paragraphs([16,17,18])).
+et_provenance_page(et_ocs028_2022_spec_090,et_ocs_028_2022,pages([25])).
+et_specification(et_ocs028_2022_spec_091,customer_data,storage_processing_location,brazil_including_replicas_and_backups,general).
+et_provenance(et_ocs028_2022_spec_091,et_ocs_028_2022,paragraphs([16])).
+et_provenance_page(et_ocs028_2022_spec_091,et_ocs_028_2022,pages([25])).
+et_specification(et_ocs028_2022_spec_092,customer_data,hosting_legal_responsibility,contracted_provider,general).
+et_provenance(et_ocs028_2022_spec_092,et_ocs_028_2022,paragraphs([14,16,17,18])).
+et_provenance_page(et_ocs028_2022_spec_092,et_ocs_028_2022,pages([25])).
+et_specification(et_ocs028_2022_spec_093,customer_data,infrastructure_actual_operator,not_identified_by_these_items,general).
+et_provenance(et_ocs028_2022_spec_093,et_ocs_028_2022,paragraphs([16,17,18])).
+et_provenance_page(et_ocs028_2022_spec_093,et_ocs_028_2022,pages([25])).
+et_specification(et_ocs028_2022_spec_094,customer_data,secure_removal_and_export,upon_customer_request,general).
+et_provenance(et_ocs028_2022_spec_094,et_ocs_028_2022,paragraphs([17,18])).
+et_provenance_page(et_ocs028_2022_spec_094,et_ocs_028_2022,pages([25])).
+et_specification(et_ocs028_2022_spec_095,m365_licenses,maximum_quantity,quantity(3500,users,maximum),general).
+et_provenance(et_ocs028_2022_spec_095,et_ocs_028_2022,paragraphs([5,256,257])).
+et_provenance_page(et_ocs028_2022_spec_095,et_ocs_028_2022,pages([23,53,54])).
+et_specification(et_ocs028_2022_spec_096,cap_licenses,maximum_quantity,quantity(600,devices,maximum),general).
+et_provenance(et_ocs028_2022_spec_096,et_ocs_028_2022,paragraphs([5,256,257])).
+et_provenance_page(et_ocs028_2022_spec_096,et_ocs_028_2022,pages([23,53,54])).
+et_specification(et_ocs028_2022_spec_097,training_service,maximum_classes,quantity(5,classes,maximum),general).
+et_provenance(et_ocs028_2022_spec_097,et_ocs_028_2022,paragraphs([117])).
+et_provenance_page(et_ocs028_2022_spec_097,et_ocs_028_2022,pages([36])).
+et_specification(et_ocs028_2022_spec_098,training_service,maximum_participants_per_class,quantity(12,participants,maximum),general).
+et_provenance(et_ocs028_2022_spec_098,et_ocs_028_2022,paragraphs([117])).
+et_provenance_page(et_ocs028_2022_spec_098,et_ocs_028_2022,pages([36])).
+et_specification(et_ocs028_2022_spec_099,training_service,minimum_hours_per_class,quantity(20,hours,minimum),general).
+et_provenance(et_ocs028_2022_spec_099,et_ocs_028_2022,paragraphs([119])).
+et_provenance_page(et_ocs028_2022_spec_099,et_ocs_028_2022,pages([36])).
+et_specification(et_ocs028_2022_spec_100,training_service,schedule,schedule(working_days,10,20,maximum_daily_hours(4)),general).
+et_provenance(et_ocs028_2022_spec_100,et_ocs_028_2022,paragraphs([121])).
+et_provenance_page(et_ocs028_2022_spec_100,et_ocs_028_2022,pages([36])).
+et_specification(et_ocs028_2022_spec_101,training_environment,separation,distinct_from_implementation_environment,general).
+et_provenance(et_ocs028_2022_spec_101,et_ocs_028_2022,paragraphs([125])).
+et_provenance_page(et_ocs028_2022_spec_101,et_ocs_028_2022,pages([36])).
+et_specification(et_ocs028_2022_spec_102,implementation,access_policy,least_privilege_required,general).
+et_provenance(et_ocs028_2022_spec_102,et_ocs_028_2022,paragraphs([145])).
+et_provenance_page(et_ocs028_2022_spec_102,et_ocs_028_2022,pages([40])).
+et_specification(et_ocs028_2022_spec_103,implementation,access_exception,customer_may_withhold_if_confidentiality_cannot_be_maintained,general).
+et_provenance(et_ocs028_2022_spec_103,et_ocs_028_2022,paragraphs([146])).
+et_provenance_page(et_ocs028_2022_spec_103,et_ocs_028_2022,pages([41])).
+et_specification(et_ocs028_2022_spec_104,implementation,content_migration_scope,excluded_except_explicit_cases,general).
+et_provenance(et_ocs028_2022_spec_104,et_ocs_028_2022,paragraphs([155])).
+et_provenance_page(et_ocs028_2022_spec_104,et_ocs_028_2022,pages([42])).
+et_specification(et_ocs028_2022_spec_105,customer_mailboxes,migration_alternative,approximately(5000,mailboxes),general).
+et_provenance(et_ocs028_2022_spec_105,et_ocs_028_2022,paragraphs([152])).
+et_provenance_page(et_ocs028_2022_spec_105,et_ocs_028_2022,pages([41])).
+et_specification(et_ocs028_2022_spec_106,implementation,audit_alternative,minimum_secure_score_percent(70),general).
+et_provenance(et_ocs028_2022_spec_106,et_ocs_028_2022,paragraphs([161])).
+et_provenance_page(et_ocs028_2022_spec_106,et_ocs_028_2022,pages([44])).
+et_specification(et_ocs028_2022_spec_107,assisted_operation,duration_stage_one,quantity(30,days,duration),general).
+et_provenance(et_ocs028_2022_spec_107,et_ocs_028_2022,paragraphs([165])).
+et_provenance_page(et_ocs028_2022_spec_107,et_ocs_028_2022,pages([44])).
+et_specification(et_ocs028_2022_spec_108,assisted_operation,duration_stage_two,quantity(60,days,duration),general).
+et_provenance(et_ocs028_2022_spec_108,et_ocs_028_2022,paragraphs([166])).
+et_provenance_page(et_ocs028_2022_spec_108,et_ocs_028_2022,pages([44])).
+et_specification(et_ocs028_2022_spec_109,assisted_operation,hours,schedule(working_days,10,19,brasilia_time),general).
+et_provenance(et_ocs028_2022_spec_109,et_ocs_028_2022,paragraphs([167])).
+et_provenance_page(et_ocs028_2022_spec_109,et_ocs_028_2022,pages([45])).
+et_specification(et_ocs028_2022_spec_110,assisted_operation,maximum_response_time,quantity(1,working_day,maximum),general).
+et_provenance(et_ocs028_2022_spec_110,et_ocs_028_2022,paragraphs([168])).
+et_provenance_page(et_ocs028_2022_spec_110,et_ocs_028_2022,pages([45])).
+et_specification(et_ocs028_2022_spec_111,assisted_operation,on_site_availability,at_customer_discretion_first_30_days_of_each_stage,general).
+et_provenance(et_ocs028_2022_spec_111,et_ocs_028_2022,paragraphs([169])).
+et_provenance_page(et_ocs028_2022_spec_111,et_ocs_028_2022,pages([45])).
+et_specification(et_ocs028_2022_spec_112,technical_support,remote_access_mode,passive_screen_viewing_only_under_customer_supervision,general).
+et_provenance(et_ocs028_2022_spec_112,et_ocs_028_2022,paragraphs([198])).
+et_provenance_page(et_ocs028_2022_spec_112,et_ocs_028_2022,pages([48])).
+et_specification(et_ocs028_2022_spec_113,technical_support,solution_application_actor,customer_technician_following_provider_instructions,general).
+et_provenance(et_ocs028_2022_spec_113,et_ocs_028_2022,paragraphs([198])).
+et_provenance_page(et_ocs028_2022_spec_113,et_ocs_028_2022,pages([48])).
+et_specification(et_ocs028_2022_spec_114,technical_support,availability,availability(24,7),general).
+et_provenance(et_ocs028_2022_spec_114,et_ocs_028_2022,paragraphs([191])).
+et_provenance_page(et_ocs028_2022_spec_114,et_ocs_028_2022,pages([47])).
+et_specification(et_ocs028_2022_spec_115,implementation_service,subcontract_permission,permitted_excluding_tender_participants,general).
+et_provenance(et_ocs028_2022_spec_115,et_ocs_028_2022,paragraphs([171,172])).
+et_provenance_page(et_ocs028_2022_spec_115,et_ocs_028_2022,pages([45])).
+et_specification(et_ocs028_2022_spec_116,training_service,subcontract_permission,permitted_excluding_tender_participants,general).
+et_provenance(et_ocs028_2022_spec_116,et_ocs_028_2022,paragraphs([132,133])).
+et_provenance_page(et_ocs028_2022_spec_116,et_ocs_028_2022,pages([39])).
+et_specification(et_ocs028_2022_spec_117,contract,duration,quantity(36,months,initial_duration),general).
+et_provenance(et_ocs028_2022_spec_117,et_ocs_028_2022,paragraphs([203])).
+et_provenance_page(et_ocs028_2022_spec_117,et_ocs_028_2022,pages([48])).
+et_specification(et_ocs028_2022_spec_118,contract,maximum_duration,quantity(60,months,including_extensions),general).
+et_provenance(et_ocs028_2022_spec_118,et_ocs_028_2022,paragraphs([203])).
+et_provenance_page(et_ocs028_2022_spec_118,et_ocs_028_2022,pages([48])).
+et_specification(et_ocs028_2022_spec_119,contract,estimated_maximum_price,currency(brl_cents,2779047174,procurement_estimate),general).
+et_provenance(et_ocs028_2022_spec_119,et_ocs_028_2022,paragraphs([256,257])).
+et_provenance_page(et_ocs028_2022_spec_119,et_ocs_028_2022,pages([53,54])).
+et_specification(et_ocs028_2022_spec_120,contractual_guarantee,amount,percentage(5,contract_value),general).
+et_provenance(et_ocs028_2022_spec_120,et_ocs_028_2022,paragraphs([271])).
+et_provenance_page(et_ocs028_2022_spec_120,et_ocs_028_2022,pages([56])).
+et_specification(et_ocs028_2022_spec_121,contract_payment,monthly_sla_discount_limit,percentage(30,monthly_invoice),general).
+et_provenance(et_ocs028_2022_spec_121,et_ocs_028_2022,paragraphs([278])).
+et_provenance_page(et_ocs028_2022_spec_121,et_ocs_028_2022,pages([56])).
+et_specification(et_ocs028_2022_spec_122,contract_payment,training_and_implementation_delay_discount,basis_points(50,per_day),general).
+et_provenance(et_ocs028_2022_spec_122,et_ocs_028_2022,paragraphs([280,281])).
+et_provenance_page(et_ocs028_2022_spec_122,et_ocs_028_2022,pages([57])).
+et_specification(et_ocs028_2022_spec_123,contract_payment,training_and_implementation_delay_discount_limit,percentage(10,service_value),general).
+et_provenance(et_ocs028_2022_spec_123,et_ocs_028_2022,paragraphs([280,281])).
+et_provenance_page(et_ocs028_2022_spec_123,et_ocs_028_2022,pages([57])).
+et_specification(et_ocs028_2022_spec_124,contract_payment,notification_delay_discount,percentage(1,monthly_invoice_per_day_max),general).
+et_provenance(et_ocs028_2022_spec_124,et_ocs_028_2022,paragraphs([282])).
+et_provenance_page(et_ocs028_2022_spec_124,et_ocs_028_2022,pages([57])).
+et_specification(et_ocs028_2022_spec_125,contract_penalties,fine_limit,percentage(10,global_contract_value),general).
+et_provenance(et_ocs028_2022_spec_125,et_ocs_028_2022,paragraphs([285])).
+et_provenance_page(et_ocs028_2022_spec_125,et_ocs_028_2022,pages([57])).
+et_specification(et_ocs028_2022_spec_126,contract_penalties,aggregate_fine_limit,percentage(30,global_contract_value),general).
+et_provenance(et_ocs028_2022_spec_126,et_ocs_028_2022,paragraphs([285])).
+et_provenance_page(et_ocs028_2022_spec_126,et_ocs_028_2022,pages([57])).
+et_specification(et_ocs028_2022_spec_127,customer_microsoft_365_solution,minimum_functional_capability,'Microsoft Outlook e Exchange Online com 100GB de armazenamento por caixa e retenção ilimitada de e-mails;',general).
+et_provenance(et_ocs028_2022_spec_127,et_ocs_028_2022,paragraphs([10])).
+et_provenance_page(et_ocs028_2022_spec_127,et_ocs_028_2022,pages([24])).
+et_specification(et_ocs028_2022_spec_128,customer_microsoft_365_solution,minimum_functional_capability,'One Drive com 5TB de armazenamento por usuário;',general).
+et_provenance(et_ocs028_2022_spec_128,et_ocs_028_2022,paragraphs([10])).
+et_provenance_page(et_ocs028_2022_spec_128,et_ocs_028_2022,pages([24])).
+et_specification(et_ocs028_2022_spec_129,customer_microsoft_365_solution,minimum_functional_capability,'Exchange Online Protection, Safe links, Safe Attachments e Anti-Phishing. Serviço de proteção contra ameaças no serviço de e-mail;',general).
+et_provenance(et_ocs028_2022_spec_129,et_ocs_028_2022,paragraphs([10])).
+et_provenance_page(et_ocs028_2022_spec_129,et_ocs_028_2022,pages([24])).
+et_specification(et_ocs028_2022_spec_130,customer_microsoft_365_solution,minimum_functional_capability,'Advanced eDiscovery para pesquisa e auditoria de e-mails, arquivos e chats;',general).
+et_provenance(et_ocs028_2022_spec_130,et_ocs_028_2022,paragraphs([10])).
+et_provenance_page(et_ocs028_2022_spec_130,et_ocs_028_2022,pages([24])).
+et_specification(et_ocs028_2022_spec_131,customer_microsoft_365_solution,minimum_functional_capability,'Microsoft Sharepoint Online com armazenamento de 1TB mais 10GB por usuário;',general).
+et_provenance(et_ocs028_2022_spec_131,et_ocs_028_2022,paragraphs([10])).
+et_provenance_page(et_ocs028_2022_spec_131,et_ocs_028_2022,pages([24])).
+et_specification(et_ocs028_2022_spec_132,customer_microsoft_365_solution,minimum_functional_capability,'Microsoft Teams para troca de mensagens e reuniões por vídeo pela web, com capacidade de 1.000 participantes com áudio e vídeo por reunião;',general).
+et_provenance(et_ocs028_2022_spec_132,et_ocs_028_2022,paragraphs([10])).
+et_provenance_page(et_ocs028_2022_spec_132,et_ocs_028_2022,pages([24])).
+et_specification(et_ocs028_2022_spec_133,customer_microsoft_365_solution,minimum_functional_capability,'Microsoft Office Professional Plus. Suite de escritório para edição de documentos com possibilidade de instalação nas estações de trabalho e trabalho off-line;',general).
+et_provenance(et_ocs028_2022_spec_133,et_ocs_028_2022,paragraphs([10])).
+et_provenance_page(et_ocs028_2022_spec_133,et_ocs_028_2022,pages([24])).
+et_specification(et_ocs028_2022_spec_134,customer_microsoft_365_solution,minimum_functional_capability,'Power Apps e Power Automate para desenvolvimento de aplicações e automações integradas aos demais serviços;',general).
+et_provenance(et_ocs028_2022_spec_134,et_ocs_028_2022,paragraphs([10])).
+et_provenance_page(et_ocs028_2022_spec_134,et_ocs_028_2022,pages([24])).
+et_specification(et_ocs028_2022_spec_135,customer_microsoft_365_solution,minimum_functional_capability,'Criação de formulários com o Microsoft Forms;',general).
+et_provenance(et_ocs028_2022_spec_135,et_ocs_028_2022,paragraphs([10])).
+et_provenance_page(et_ocs028_2022_spec_135,et_ocs_028_2022,pages([24])).
+et_specification(et_ocs028_2022_spec_136,customer_microsoft_365_solution,minimum_functional_capability,'Microsoft Stream e Sway que reúnem serviço de streaming de vídeo, recursos de conversão de voz em texto, retenção de conhecimento e engajamento em treinamentos e cursos, criação e compartilhamento de relatórios interativos, histórias pessoais e apresentações, armazenamento de vídeos e transcrição automática em português e inglês;',general).
+et_provenance(et_ocs028_2022_spec_136,et_ocs_028_2022,paragraphs([10])).
+et_provenance_page(et_ocs028_2022_spec_136,et_ocs_028_2022,pages([24])).
+et_specification(et_ocs028_2022_spec_137,customer_microsoft_365_solution,minimum_functional_capability,'Dashboard personalizável para o usuário com o Microsoft Delve;',general).
+et_provenance(et_ocs028_2022_spec_137,et_ocs_028_2022,paragraphs([10])).
+et_provenance_page(et_ocs028_2022_spec_137,et_ocs_028_2022,pages([24])).
+et_specification(et_ocs028_2022_spec_138,customer_microsoft_365_solution,minimum_functional_capability,'Microsoft Planner e Microsoft To Do que reúnem planos e planejamentos pessoais e de equipes com controle de atividades, organização e atribuição de tarefas.',general).
+et_provenance(et_ocs028_2022_spec_138,et_ocs_028_2022,paragraphs([10])).
+et_provenance_page(et_ocs028_2022_spec_138,et_ocs_028_2022,pages([24])).
+et_specification(et_ocs028_2022_spec_139,customer_microsoft_365_solution,minimum_functional_capability,'Microsoft Intune para gerenciamento de dispositivos móveis;',general).
+et_provenance(et_ocs028_2022_spec_139,et_ocs_028_2022,paragraphs([10])).
+et_provenance_page(et_ocs028_2022_spec_139,et_ocs_028_2022,pages([24])).
+et_specification(et_ocs028_2022_spec_140,customer_microsoft_365_solution,minimum_functional_capability,'Microsoft Endpoint Configuration Manager para gerenciamento de endpoints;',general).
+et_provenance(et_ocs028_2022_spec_140,et_ocs_028_2022,paragraphs([10])).
+et_provenance_page(et_ocs028_2022_spec_140,et_ocs_028_2022,pages([24])).
+et_specification(et_ocs028_2022_spec_141,customer_microsoft_365_solution,minimum_functional_capability,'Windows Autopilot para distribuição de imagens Windows 10 para desktops e notebooks;',general).
+et_provenance(et_ocs028_2022_spec_141,et_ocs_028_2022,paragraphs([10])).
+et_provenance_page(et_ocs028_2022_spec_141,et_ocs_028_2022,pages([24])).
+et_specification(et_ocs028_2022_spec_142,customer_microsoft_365_solution,minimum_functional_capability,'Loja de aplicativos personalizável com o Microsoft Store for Business;',general).
+et_provenance(et_ocs028_2022_spec_142,et_ocs_028_2022,paragraphs([10])).
+et_provenance_page(et_ocs028_2022_spec_142,et_ocs_028_2022,pages([24])).
+et_specification(et_ocs028_2022_spec_143,customer_microsoft_365_solution,minimum_functional_capability,'Azure Active Directory para gerenciamento de usuários e grupos com sincronização com AD on-premises;',general).
+et_provenance(et_ocs028_2022_spec_143,et_ocs_028_2022,paragraphs([10])).
+et_provenance_page(et_ocs028_2022_spec_143,et_ocs_028_2022,pages([24])).
+et_specification(et_ocs028_2022_spec_144,customer_microsoft_365_solution,minimum_functional_capability,'Proteção de Informações do Azure;',general).
+et_provenance(et_ocs028_2022_spec_144,et_ocs_028_2022,paragraphs([10])).
+et_provenance_page(et_ocs028_2022_spec_144,et_ocs_028_2022,pages([24])).
+et_specification(et_ocs028_2022_spec_145,customer_microsoft_365_solution,minimum_functional_capability,'Agente de segurança de acesso à nuvem (CASB) com o Microsoft Cloud App Security;',general).
+et_provenance(et_ocs028_2022_spec_145,et_ocs_028_2022,paragraphs([10])).
+et_provenance_page(et_ocs028_2022_spec_145,et_ocs_028_2022,pages([24])).
+et_specification(et_ocs028_2022_spec_146,customer_microsoft_365_solution,minimum_functional_capability,'Gerenciamento de identidade do Azure;',general).
+et_provenance(et_ocs028_2022_spec_146,et_ocs_028_2022,paragraphs([10])).
+et_provenance_page(et_ocs028_2022_spec_146,et_ocs_028_2022,pages([24])).
+et_specification(et_ocs028_2022_spec_147,customer_microsoft_365_solution,minimum_functional_capability,'Classificação automática de informações;',general).
+et_provenance(et_ocs028_2022_spec_147,et_ocs_028_2022,paragraphs([10])).
+et_provenance_page(et_ocs028_2022_spec_147,et_ocs_028_2022,pages([24])).
+et_specification(et_ocs028_2022_spec_148,customer_microsoft_365_solution,minimum_functional_capability,'Prevenção à perda de dados (DLP) em todos os serviços;',general).
+et_provenance(et_ocs028_2022_spec_148,et_ocs_028_2022,paragraphs([10])).
+et_provenance_page(et_ocs028_2022_spec_148,et_ocs_028_2022,pages([24])).
+et_specification(et_ocs028_2022_spec_149,customer_microsoft_365_solution,minimum_functional_capability,'Sistema de Detecção e Resposta (EDR) para incidentes de segurança integrado aos endpoints;',general).
+et_provenance(et_ocs028_2022_spec_149,et_ocs_028_2022,paragraphs([10])).
+et_provenance_page(et_ocs028_2022_spec_149,et_ocs_028_2022,pages([24])).
+et_specification(et_ocs028_2022_spec_150,customer_microsoft_365_solution,minimum_functional_capability,'Gerenciamento de conformidade avançado;',general).
+et_provenance(et_ocs028_2022_spec_150,et_ocs_028_2022,paragraphs([10])).
+et_provenance_page(et_ocs028_2022_spec_150,et_ocs_028_2022,pages([24])).
+et_specification(et_ocs028_2022_spec_151,customer_microsoft_365_solution,minimum_functional_capability,'Fluxo de aprovação de acesso aos dados de cliente com o Customer Lockbox;',general).
+et_provenance(et_ocs028_2022_spec_151,et_ocs_028_2022,paragraphs([10])).
+et_provenance_page(et_ocs028_2022_spec_151,et_ocs_028_2022,pages([24])).
+et_specification(et_ocs028_2022_spec_152,customer_microsoft_365_solution,minimum_functional_capability,'Mecanismo de autenticação Multifator e acesso condicional;',general).
+et_provenance(et_ocs028_2022_spec_152,et_ocs_028_2022,paragraphs([10])).
+et_provenance_page(et_ocs028_2022_spec_152,et_ocs_028_2022,pages([24])).
+et_specification(et_ocs028_2022_spec_153,customer_microsoft_365_solution,minimum_functional_capability,'Proteção avançada do Microsoft 365 com as funcionalidades de Safe Links, Safe',general).
+et_provenance(et_ocs028_2022_spec_153,et_ocs_028_2022,paragraphs([10])).
+et_provenance_page(et_ocs028_2022_spec_153,et_ocs_028_2022,pages([24])).
+et_specification(et_ocs028_2022_spec_154,customer_microsoft_365_solution,minimum_functional_capability,'Windows Defender para proteção de endpoint;',general).
+et_provenance(et_ocs028_2022_spec_154,et_ocs_028_2022,paragraphs([11])).
+et_provenance_page(et_ocs028_2022_spec_154,et_ocs_028_2022,pages([25])).
+et_specification(et_ocs028_2022_spec_155,customer_microsoft_365_solution,minimum_functional_capability,'Phone System para telefonia VOIP integrada ao Teams;',general).
+et_provenance(et_ocs028_2022_spec_155,et_ocs_028_2022,paragraphs([11])).
+et_provenance_page(et_ocs028_2022_spec_155,et_ocs_028_2022,pages([25])).
+et_specification(et_ocs028_2022_spec_156,customer_microsoft_365_solution,minimum_functional_capability,'AudioConferencing para realização de audioconferências integradas ao Teams;',general).
+et_provenance(et_ocs028_2022_spec_156,et_ocs_028_2022,paragraphs([11])).
+et_provenance_page(et_ocs028_2022_spec_156,et_ocs_028_2022,pages([25])).
+et_specification(et_ocs028_2022_spec_157,customer_microsoft_365_solution,minimum_functional_capability,'Power BI Pro para coleta, análise e visualização de dados de diversas fontes;',general).
+et_provenance(et_ocs028_2022_spec_157,et_ocs_028_2022,paragraphs([11])).
+et_provenance_page(et_ocs028_2022_spec_157,et_ocs_028_2022,pages([25])).
+et_specification(et_ocs028_2022_spec_158,customer_microsoft_365_solution,minimum_functional_capability,'My Analytics para gestão de tempo e melhoria de desempenho individual.',general).
+et_provenance(et_ocs028_2022_spec_158,et_ocs_028_2022,paragraphs([11])).
+et_provenance_page(et_ocs028_2022_spec_158,et_ocs_028_2022,pages([25])).
+et_specification(et_ocs028_2022_spec_159,training_service,curriculum_topic,'Gerenciamento de usuários, grupos e licenças do Microsoft 365 e configuração da administração delegada.',general).
+et_provenance(et_ocs028_2022_spec_159,et_ocs_028_2022,paragraphs([128])).
+et_provenance_page(et_ocs028_2022_spec_159,et_ocs_028_2022,pages([37])).
+et_specification(et_ocs028_2022_spec_160,training_service,curriculum_topic,'Planejamento e configuração da conectividade do cliente com o Microsoft 365.',general).
+et_provenance(et_ocs028_2022_spec_160,et_ocs_028_2022,paragraphs([128])).
+et_provenance_page(et_ocs028_2022_spec_160,et_ocs_028_2022,pages([37])).
+et_specification(et_ocs028_2022_spec_161,training_service,curriculum_topic,'Planejamento e configuração da sincronização de diretórios entre o Microsoft Azure AD e o AD DS local.',general).
+et_provenance(et_ocs028_2022_spec_161,et_ocs_028_2022,paragraphs([128])).
+et_provenance_page(et_ocs028_2022_spec_161,et_ocs_028_2022,pages([37])).
+et_specification(et_ocs028_2022_spec_162,training_service,curriculum_topic,'Planejamento e implantação do Office 365 ProPlus.',general).
+et_provenance(et_ocs028_2022_spec_162,et_ocs_028_2022,paragraphs([128])).
+et_provenance_page(et_ocs028_2022_spec_162,et_ocs_028_2022,pages([37])).
+et_specification(et_ocs028_2022_spec_163,training_service,curriculum_topic,'Planejamento e configuração os serviços do Exchange Online.',general).
+et_provenance(et_ocs028_2022_spec_163,et_ocs_028_2022,paragraphs([128])).
+et_provenance_page(et_ocs028_2022_spec_163,et_ocs_028_2022,pages([37])).
+et_specification(et_ocs028_2022_spec_164,training_service,curriculum_topic,'Planejamento e configuração do Microsoft Teams.',general).
+et_provenance(et_ocs028_2022_spec_164,et_ocs_028_2022,paragraphs([128])).
+et_provenance_page(et_ocs028_2022_spec_164,et_ocs_028_2022,pages([37])).
+et_specification(et_ocs028_2022_spec_165,training_service,curriculum_topic,'Planejamento e configuração do Microsoft SharePoint Online.',general).
+et_provenance(et_ocs028_2022_spec_165,et_ocs_028_2022,paragraphs([128])).
+et_provenance_page(et_ocs028_2022_spec_165,et_ocs_028_2022,pages([37])).
+et_specification(et_ocs028_2022_spec_166,training_service,curriculum_topic,'Planejamento e configuração da integração entre o Microsoft 365 e o Microsoft Azure Information Protection.',general).
+et_provenance(et_ocs028_2022_spec_166,et_ocs_028_2022,paragraphs([128])).
+et_provenance_page(et_ocs028_2022_spec_166,et_ocs_028_2022,pages([37])).
+et_specification(et_ocs028_2022_spec_167,training_service,curriculum_topic,'Monitoração e analise dos serviços do Microsoft 365 e solução de problemas do Microsoft 365.',general).
+et_provenance(et_ocs028_2022_spec_167,et_ocs_028_2022,paragraphs([128])).
+et_provenance_page(et_ocs028_2022_spec_167,et_ocs_028_2022,pages([37])).
+et_specification(et_ocs028_2022_spec_168,training_service,curriculum_topic,'Planejamento e implementação da federação de identidade entre o AD DS local e o Azure AD.',general).
+et_provenance(et_ocs028_2022_spec_168,et_ocs_028_2022,paragraphs([128])).
+et_provenance_page(et_ocs028_2022_spec_168,et_ocs_028_2022,pages([37])).
+et_specification(et_ocs028_2022_spec_169,training_service,curriculum_topic,'Configurando o Microsoft Analytics.',general).
+et_provenance(et_ocs028_2022_spec_169,et_ocs_028_2022,paragraphs([128])).
+et_provenance_page(et_ocs028_2022_spec_169,et_ocs_028_2022,pages([37])).
+et_specification(et_ocs028_2022_spec_170,training_service,curriculum_topic,'Pesquisar Conteúdo no Centro de Segurança e Conformidade.',general).
+et_provenance(et_ocs028_2022_spec_170,et_ocs_028_2022,paragraphs([128])).
+et_provenance_page(et_ocs028_2022_spec_170,et_ocs_028_2022,pages([37])).
+et_specification(et_ocs028_2022_spec_171,training_service,curriculum_topic,'Auditoria de investigações de log.',general).
+et_provenance(et_ocs028_2022_spec_171,et_ocs_028_2022,paragraphs([128])).
+et_provenance_page(et_ocs028_2022_spec_171,et_ocs_028_2022,pages([37])).
+et_specification(et_ocs028_2022_spec_172,training_service,curriculum_topic,'Gerenciando a descoberta eletrônica avançada.',general).
+et_provenance(et_ocs028_2022_spec_172,et_ocs_028_2022,paragraphs([128])).
+et_provenance_page(et_ocs028_2022_spec_172,et_ocs_028_2022,pages([37])).
+et_specification(et_ocs028_2022_spec_173,training_service,curriculum_topic,'Arquivamento e retenção no Exchange.',general).
+et_provenance(et_ocs028_2022_spec_173,et_ocs_028_2022,paragraphs([128])).
+et_provenance_page(et_ocs028_2022_spec_173,et_ocs_028_2022,pages([37])).
+et_specification(et_ocs028_2022_spec_174,training_service,curriculum_topic,'Planejamento e gerenciamento de dispositivos móveis.',general).
+et_provenance(et_ocs028_2022_spec_174,et_ocs_028_2022,paragraphs([128])).
+et_provenance_page(et_ocs028_2022_spec_174,et_ocs_028_2022,pages([37])).
+et_specification(et_ocs028_2022_spec_175,training_service,curriculum_topic,'Planejamento e gerenciamento do Microsoft Endpoint Configuration Manager.',general).
+et_provenance(et_ocs028_2022_spec_175,et_ocs_028_2022,paragraphs([128])).
+et_provenance_page(et_ocs028_2022_spec_175,et_ocs_028_2022,pages([37])).
+et_specification(et_ocs028_2022_spec_176,training_service,curriculum_topic,'Planejamento, publicação e gestão de loja com aplicativos corporativos e de mercado.',general).
+et_provenance(et_ocs028_2022_spec_176,et_ocs_028_2022,paragraphs([128])).
+et_provenance_page(et_ocs028_2022_spec_176,et_ocs_028_2022,pages([37])).
+et_specification(et_ocs028_2022_spec_177,training_service,curriculum_topic,'Planejamento, criação e gestão de imagem para preparação de novos equipamentos Windows 10.',general).
+et_provenance(et_ocs028_2022_spec_177,et_ocs_028_2022,paragraphs([128])).
+et_provenance_page(et_ocs028_2022_spec_177,et_ocs_028_2022,pages([37])).
+et_specification(et_ocs028_2022_spec_178,training_service,curriculum_topic,'Planejamento e gerenciamento de telefonia VOIP com Phone System e AudioConferencing.',general).
+et_provenance(et_ocs028_2022_spec_178,et_ocs_028_2022,paragraphs([129])).
+et_provenance_page(et_ocs028_2022_spec_178,et_ocs_028_2022,pages([38])).
+et_specification(et_ocs028_2022_spec_179,training_service,curriculum_topic,'Planejamento e configuração do Power BI Pro. T2 – Segurança do Microsoft 365 (até 2 turmas)',general).
+et_provenance(et_ocs028_2022_spec_179,et_ocs_028_2022,paragraphs([129])).
+et_provenance_page(et_ocs028_2022_spec_179,et_ocs_028_2022,pages([38])).
+et_specification(et_ocs028_2022_spec_180,training_service,curriculum_topic,'Conceitos de gerenciamento de identidade e acesso.',general).
+et_provenance(et_ocs028_2022_spec_180,et_ocs_028_2022,paragraphs([129])).
+et_provenance_page(et_ocs028_2022_spec_180,et_ocs_028_2022,pages([38])).
+et_specification(et_ocs028_2022_spec_181,training_service,curriculum_topic,'Segurança Zero Trust.',general).
+et_provenance(et_ocs028_2022_spec_181,et_ocs_028_2022,paragraphs([129])).
+et_provenance_page(et_ocs028_2022_spec_181,et_ocs_028_2022,pages([38])).
+et_specification(et_ocs028_2022_spec_182,training_service,curriculum_topic,'Contas de usuário no Microsoft 365.',general).
+et_provenance(et_ocs028_2022_spec_182,et_ocs_028_2022,paragraphs([129])).
+et_provenance_page(et_ocs028_2022_spec_182,et_ocs_028_2022,pages([38])).
+et_specification(et_ocs028_2022_spec_183,training_service,curriculum_topic,'Funções de administrador e grupos de segurança no Microsoft 365.',general).
+et_provenance(et_ocs028_2022_spec_183,et_ocs_028_2022,paragraphs([129])).
+et_provenance_page(et_ocs028_2022_spec_183,et_ocs_028_2022,pages([38])).
+et_specification(et_ocs028_2022_spec_184,training_service,curriculum_topic,'Gerenciamento de senhas no Microsoft 365.',general).
+et_provenance(et_ocs028_2022_spec_184,et_ocs_028_2022,paragraphs([129])).
+et_provenance_page(et_ocs028_2022_spec_184,et_ocs_028_2022,pages([38])).
+et_specification(et_ocs028_2022_spec_185,training_service,curriculum_topic,'Proteção de identidade do Azure AD.',general).
+et_provenance(et_ocs028_2022_spec_185,et_ocs_028_2022,paragraphs([129])).
+et_provenance_page(et_ocs028_2022_spec_185,et_ocs_028_2022,pages([38])).
+et_specification(et_ocs028_2022_spec_186,training_service,curriculum_topic,'Planejamento e implantação do Azure AD Connect.',general).
+et_provenance(et_ocs028_2022_spec_186,et_ocs_028_2022,paragraphs([129])).
+et_provenance_page(et_ocs028_2022_spec_186,et_ocs_028_2022,pages([38])).
+et_specification(et_ocs028_2022_spec_187,training_service,curriculum_topic,'Gerenciamento de identidades.',general).
+et_provenance(et_ocs028_2022_spec_187,et_ocs_028_2022,paragraphs([129])).
+et_provenance_page(et_ocs028_2022_spec_187,et_ocs_028_2022,pages([38])).
+et_specification(et_ocs028_2022_spec_188,training_service,curriculum_topic,'Acesso condicional.',general).
+et_provenance(et_ocs028_2022_spec_188,et_ocs_028_2022,paragraphs([129])).
+et_provenance_page(et_ocs028_2022_spec_188,et_ocs_028_2022,pages([38])).
+et_specification(et_ocs028_2022_spec_189,training_service,curriculum_topic,'Microsoft Secure Score.',general).
+et_provenance(et_ocs028_2022_spec_189,et_ocs_028_2022,paragraphs([129])).
+et_provenance_page(et_ocs028_2022_spec_189,et_ocs_028_2022,pages([38])).
+et_specification(et_ocs028_2022_spec_190,training_service,curriculum_topic,'Exchange Online Protection e Microsoft 365 Advanced Threat Protection.',general).
+et_provenance(et_ocs028_2022_spec_190,et_ocs_028_2022,paragraphs([129])).
+et_provenance_page(et_ocs028_2022_spec_190,et_ocs_028_2022,pages([38])).
+et_specification(et_ocs028_2022_spec_191,training_service,curriculum_topic,'Azure Advanced Threat Protection.',general).
+et_provenance(et_ocs028_2022_spec_191,et_ocs_028_2022,paragraphs([129])).
+et_provenance_page(et_ocs028_2022_spec_191,et_ocs_028_2022,pages([38])).
+et_specification(et_ocs028_2022_spec_192,training_service,curriculum_topic,'Microsoft Defender Advanced Threat Protection.',general).
+et_provenance(et_ocs028_2022_spec_192,et_ocs_028_2022,paragraphs([129])).
+et_provenance_page(et_ocs028_2022_spec_192,et_ocs_028_2022,pages([38])).
+et_specification(et_ocs028_2022_spec_193,training_service,curriculum_topic,'Uso do painel de segurança.',general).
+et_provenance(et_ocs028_2022_spec_193,et_ocs_028_2022,paragraphs([129])).
+et_provenance_page(et_ocs028_2022_spec_193,et_ocs_028_2022,pages([38])).
+et_specification(et_ocs028_2022_spec_194,training_service,curriculum_topic,'Investigação e resposta a ameaças do Microsoft 365.',general).
+et_provenance(et_ocs028_2022_spec_194,et_ocs_028_2022,paragraphs([129])).
+et_provenance_page(et_ocs028_2022_spec_194,et_ocs_028_2022,pages([38])).
+et_specification(et_ocs028_2022_spec_195,training_service,curriculum_topic,'Configurando o Advanced Threat Analytics.',general).
+et_provenance(et_ocs028_2022_spec_195,et_ocs_028_2022,paragraphs([129])).
+et_provenance_page(et_ocs028_2022_spec_195,et_ocs_028_2022,pages([38])).
+et_specification(et_ocs028_2022_spec_196,training_service,curriculum_topic,'Planejar e Gerenciar dispositivos móveis com segurança.',general).
+et_provenance(et_ocs028_2022_spec_196,et_ocs_028_2022,paragraphs([129])).
+et_provenance_page(et_ocs028_2022_spec_196,et_ocs_028_2022,pages([38])).
+et_specification(et_ocs028_2022_spec_197,training_service,curriculum_topic,'Proteção avançada de informações do Azure.',general).
+et_provenance(et_ocs028_2022_spec_197,et_ocs_028_2022,paragraphs([129])).
+et_provenance_page(et_ocs028_2022_spec_197,et_ocs_028_2022,pages([38])).
+et_specification(et_ocs028_2022_spec_198,training_service,curriculum_topic,'Proteção de informações do Windows.',general).
+et_provenance(et_ocs028_2022_spec_198,et_ocs_028_2022,paragraphs([129])).
+et_provenance_page(et_ocs028_2022_spec_198,et_ocs_028_2022,pages([38])).
+et_specification(et_ocs028_2022_spec_199,training_service,curriculum_topic,'Criptografia de mensagens do Microsoft 365.',general).
+et_provenance(et_ocs028_2022_spec_199,et_ocs_028_2022,paragraphs([129])).
+et_provenance_page(et_ocs028_2022_spec_199,et_ocs_028_2022,pages([38])).
+et_specification(et_ocs028_2022_spec_200,training_service,curriculum_topic,'Políticas de prevenção de perda de dados.',general).
+et_provenance(et_ocs028_2022_spec_200,et_ocs_028_2022,paragraphs([129])).
+et_provenance_page(et_ocs028_2022_spec_200,et_ocs_028_2022,pages([38])).
+et_specification(et_ocs028_2022_spec_201,training_service,curriculum_topic,'Planejamento e segurança de aplicativos na nuvem (Microsoft Cloud App Secutiry).',general).
+et_provenance(et_ocs028_2022_spec_201,et_ocs_028_2022,paragraphs([129])).
+et_provenance_page(et_ocs028_2022_spec_201,et_ocs_028_2022,pages([38])).
+et_specification(et_ocs028_2022_spec_202,training_service,curriculum_topic,'Planejar requisitos de conformidade.',general).
+et_provenance(et_ocs028_2022_spec_202,et_ocs_028_2022,paragraphs([129])).
+et_provenance_page(et_ocs028_2022_spec_202,et_ocs_028_2022,pages([38])).
+et_specification(et_ocs028_2022_spec_203,training_service,curriculum_topic,'Solucionando problemas de governança de dados.',general).
+et_provenance(et_ocs028_2022_spec_203,et_ocs_028_2022,paragraphs([129])).
+et_provenance_page(et_ocs028_2022_spec_203,et_ocs_028_2022,pages([38])).
+et_specification(et_ocs028_2022_spec_204,training_service,curriculum_topic,'Uso do Centro de conformidade do Microsoft 365.',general).
+et_provenance(et_ocs028_2022_spec_204,et_ocs_028_2022,paragraphs([129])).
+et_provenance_page(et_ocs028_2022_spec_204,et_ocs_028_2022,pages([38])).
+et_specification(et_ocs028_2022_spec_205,training_service,curriculum_topic,'Auditoria de investigações de log.',general).
+et_provenance(et_ocs028_2022_spec_205,et_ocs_028_2022,paragraphs([129])).
+et_provenance_page(et_ocs028_2022_spec_205,et_ocs_028_2022,pages([38])).
+et_specification(et_ocs028_2022_spec_206,training_service,curriculum_topic,'Descoberta eletrônica avançada. T3 – Solucionando problemas no Microsoft 365 (1 turma)',general).
+et_provenance(et_ocs028_2022_spec_206,et_ocs_028_2022,paragraphs([129])).
+et_provenance_page(et_ocs028_2022_spec_206,et_ocs_028_2022,pages([38])).
+et_specification(et_ocs028_2022_spec_207,training_service,curriculum_topic,'Visão geral dos serviços do Microsoft 365',general).
+et_provenance(et_ocs028_2022_spec_207,et_ocs_028_2022,paragraphs([129])).
+et_provenance_page(et_ocs028_2022_spec_207,et_ocs_028_2022,pages([38])).
+et_specification(et_ocs028_2022_spec_208,training_service,curriculum_topic,'Gerenciando o Microsoft 365 com os portais administrativos',general).
+et_provenance(et_ocs028_2022_spec_208,et_ocs_028_2022,paragraphs([129])).
+et_provenance_page(et_ocs028_2022_spec_208,et_ocs_028_2022,pages([38])).
+et_specification(et_ocs028_2022_spec_209,training_service,curriculum_topic,'Gerenciando o Microsoft 365 com o Windows PowerShell',general).
+et_provenance(et_ocs028_2022_spec_209,et_ocs_028_2022,paragraphs([130])).
+et_provenance_page(et_ocs028_2022_spec_209,et_ocs_028_2022,pages([39])).
+et_specification(et_ocs028_2022_spec_210,training_service,curriculum_topic,'Gerenciando o acesso administrativo no Microsoft 365',general).
+et_provenance(et_ocs028_2022_spec_210,et_ocs_028_2022,paragraphs([130])).
+et_provenance_page(et_ocs028_2022_spec_210,et_ocs_028_2022,pages([39])).
+et_specification(et_ocs028_2022_spec_211,training_service,curriculum_topic,'Solucionando problemas de administração no Microsoft 365',general).
+et_provenance(et_ocs028_2022_spec_211,et_ocs_028_2022,paragraphs([130])).
+et_provenance_page(et_ocs028_2022_spec_211,et_ocs_028_2022,pages([39])).
+et_specification(et_ocs028_2022_spec_212,training_service,curriculum_topic,'Visão geral da sincronização de diretórios e visão geral da federação',general).
+et_provenance(et_ocs028_2022_spec_212,et_ocs_028_2022,paragraphs([130])).
+et_provenance_page(et_ocs028_2022_spec_212,et_ocs_028_2022,pages([39])).
+et_specification(et_ocs028_2022_spec_213,training_service,curriculum_topic,'Gerenciamento do Azure AD Connect',general).
+et_provenance(et_ocs028_2022_spec_213,et_ocs_028_2022,paragraphs([130])).
+et_provenance_page(et_ocs028_2022_spec_213,et_ocs_028_2022,pages([39])).
+et_specification(et_ocs028_2022_spec_214,training_service,curriculum_topic,'Gerenciando objetos de usuários e grupos no Microsoft 365',general).
+et_provenance(et_ocs028_2022_spec_214,et_ocs_028_2022,paragraphs([130])).
+et_provenance_page(et_ocs028_2022_spec_214,et_ocs_028_2022,pages([39])).
+et_specification(et_ocs028_2022_spec_215,training_service,curriculum_topic,'Solucionando problemas de objetos e sincronização de diretórios no Microsoft 365',general).
+et_provenance(et_ocs028_2022_spec_215,et_ocs_028_2022,paragraphs([130])).
+et_provenance_page(et_ocs028_2022_spec_215,et_ocs_028_2022,pages([39])).
+et_specification(et_ocs028_2022_spec_216,training_service,curriculum_topic,'Visão geral do gerenciamento do Exchange Online',general).
+et_provenance(et_ocs028_2022_spec_216,et_ocs_028_2022,paragraphs([130])).
+et_provenance_page(et_ocs028_2022_spec_216,et_ocs_028_2022,pages([39])).
+et_specification(et_ocs028_2022_spec_217,training_service,curriculum_topic,'Administrando destinatários do Exchange Online',general).
+et_provenance(et_ocs028_2022_spec_217,et_ocs_028_2022,paragraphs([130])).
+et_provenance_page(et_ocs028_2022_spec_217,et_ocs_028_2022,pages([39])).
+et_specification(et_ocs028_2022_spec_218,training_service,curriculum_topic,'Administrando políticas de acesso para cliente no Exchange Online',general).
+et_provenance(et_ocs028_2022_spec_218,et_ocs_028_2022,paragraphs([130])).
+et_provenance_page(et_ocs028_2022_spec_218,et_ocs_028_2022,pages([39])).
+et_specification(et_ocs028_2022_spec_219,training_service,curriculum_topic,'Solução de problemas do Exchange Online',general).
+et_provenance(et_ocs028_2022_spec_219,et_ocs_028_2022,paragraphs([130])).
+et_provenance_page(et_ocs028_2022_spec_219,et_ocs_028_2022,pages([39])).
+et_specification(et_ocs028_2022_spec_220,training_service,curriculum_topic,'Visão geral do Teams',general).
+et_provenance(et_ocs028_2022_spec_220,et_ocs_028_2022,paragraphs([130])).
+et_provenance_page(et_ocs028_2022_spec_220,et_ocs_028_2022,pages([39])).
+et_specification(et_ocs028_2022_spec_221,training_service,curriculum_topic,'Administrando e gerenciando o Teams',general).
+et_provenance(et_ocs028_2022_spec_221,et_ocs_028_2022,paragraphs([130])).
+et_provenance_page(et_ocs028_2022_spec_221,et_ocs_028_2022,pages([39])).
+et_specification(et_ocs028_2022_spec_222,training_service,curriculum_topic,'Solução de problemas do Teams',general).
+et_provenance(et_ocs028_2022_spec_222,et_ocs_028_2022,paragraphs([130])).
+et_provenance_page(et_ocs028_2022_spec_222,et_ocs_028_2022,pages([39])).
+et_specification(et_ocs028_2022_spec_223,training_service,curriculum_topic,'Visão geral do gerenciamento do SharePoint Online',general).
+et_provenance(et_ocs028_2022_spec_223,et_ocs_028_2022,paragraphs([130])).
+et_provenance_page(et_ocs028_2022_spec_223,et_ocs_028_2022,pages([39])).
+et_specification(et_ocs028_2022_spec_224,training_service,curriculum_topic,'Administrando conjuntos de sites do SharePoint Online',general).
+et_provenance(et_ocs028_2022_spec_224,et_ocs_028_2022,paragraphs([130])).
+et_provenance_page(et_ocs028_2022_spec_224,et_ocs_028_2022,pages([39])).
+et_specification(et_ocs028_2022_spec_225,training_service,curriculum_topic,'Administrando usuários externos no SharePoint Online',general).
+et_provenance(et_ocs028_2022_spec_225,et_ocs_028_2022,paragraphs([130])).
+et_provenance_page(et_ocs028_2022_spec_225,et_ocs_028_2022,pages([39])).
+et_specification(et_ocs028_2022_spec_226,training_service,curriculum_topic,'Configurando o OneDrive for Business',general).
+et_provenance(et_ocs028_2022_spec_226,et_ocs_028_2022,paragraphs([130])).
+et_provenance_page(et_ocs028_2022_spec_226,et_ocs_028_2022,pages([39])).
+et_specification(et_ocs028_2022_spec_227,training_service,curriculum_topic,'Solucionando problemas do SharePoint Online e One Drive',general).
+et_provenance(et_ocs028_2022_spec_227,et_ocs_028_2022,paragraphs([130])).
+et_provenance_page(et_ocs028_2022_spec_227,et_ocs_028_2022,pages([39])).
+et_specification(et_ocs028_2022_spec_228,training_service,curriculum_topic,'Visão geral do Office 365 ProPlus',general).
+et_provenance(et_ocs028_2022_spec_228,et_ocs_028_2022,paragraphs([130])).
+et_provenance_page(et_ocs028_2022_spec_228,et_ocs_028_2022,pages([39])).
+et_specification(et_ocs028_2022_spec_229,training_service,curriculum_topic,'Gerenciando implantações do Office 365 ProPlus orientadas ao usuário',general).
+et_provenance(et_ocs028_2022_spec_229,et_ocs_028_2022,paragraphs([130])).
+et_provenance_page(et_ocs028_2022_spec_229,et_ocs_028_2022,pages([39])).
+et_specification(et_ocs028_2022_spec_230,training_service,curriculum_topic,'Solucionando problemas de implantações do Office 365 ProPlus',general).
+et_provenance(et_ocs028_2022_spec_230,et_ocs_028_2022,paragraphs([130])).
+et_provenance_page(et_ocs028_2022_spec_230,et_ocs_028_2022,pages([39])).
+et_specification(et_ocs028_2022_spec_231,training_service,curriculum_topic,'Visão geral e solução de problemas do Phone System e Audioconferencing.',general).
+et_provenance(et_ocs028_2022_spec_231,et_ocs_028_2022,paragraphs([130])).
+et_provenance_page(et_ocs028_2022_spec_231,et_ocs_028_2022,pages([39])).
+et_specification(et_ocs028_2022_spec_232,implementation_service,implementation_plan_component,'Implantação e sincronização do diretório Microsoft Azure Active Directory com o Active Directory do BNDES;',general).
+et_provenance(et_ocs028_2022_spec_232,et_ocs_028_2022,paragraphs([153])).
+et_provenance_page(et_ocs028_2022_spec_232,et_ocs_028_2022,pages([41])).
+et_specification(et_ocs028_2022_spec_233,implementation_service,implementation_plan_component,'Implantação do Office ProPlus (Nuvem e Local);',general).
+et_provenance(et_ocs028_2022_spec_233,et_ocs_028_2022,paragraphs([153])).
+et_provenance_page(et_ocs028_2022_spec_233,et_ocs_028_2022,pages([41])).
+et_specification(et_ocs028_2022_spec_234,implementation_service,implementation_plan_component,'Implantação do Microsoft Exchange Online;',general).
+et_provenance(et_ocs028_2022_spec_234,et_ocs_028_2022,paragraphs([154])).
+et_provenance_page(et_ocs028_2022_spec_234,et_ocs_028_2022,pages([42])).
+et_specification(et_ocs028_2022_spec_235,implementation_service,implementation_plan_component,'Implantação do Microsoft Teams;',general).
+et_provenance(et_ocs028_2022_spec_235,et_ocs_028_2022,paragraphs([154])).
+et_provenance_page(et_ocs028_2022_spec_235,et_ocs_028_2022,pages([42])).
+et_specification(et_ocs028_2022_spec_236,implementation_service,implementation_plan_component,'Implantação do Microsoft Sharepoint Online e One Drive;',general).
+et_provenance(et_ocs028_2022_spec_236,et_ocs_028_2022,paragraphs([154])).
+et_provenance_page(et_ocs028_2022_spec_236,et_ocs_028_2022,pages([42])).
+et_specification(et_ocs028_2022_spec_237,implementation_service,implementation_plan_component,'Implantação do Microsoft Analytics;',general).
+et_provenance(et_ocs028_2022_spec_237,et_ocs_028_2022,paragraphs([154])).
+et_provenance_page(et_ocs028_2022_spec_237,et_ocs_028_2022,pages([42])).
+et_specification(et_ocs028_2022_spec_238,implementation_service,implementation_plan_component,'Implantação do Microsoft Power Apps e Power Automate',general).
+et_provenance(et_ocs028_2022_spec_238,et_ocs_028_2022,paragraphs([154])).
+et_provenance_page(et_ocs028_2022_spec_238,et_ocs_028_2022,pages([42])).
+et_specification(et_ocs028_2022_spec_239,implementation_service,implementation_plan_component,'Implantação do Microsoft Sway',general).
+et_provenance(et_ocs028_2022_spec_239,et_ocs_028_2022,paragraphs([154])).
+et_provenance_page(et_ocs028_2022_spec_239,et_ocs_028_2022,pages([42])).
+et_specification(et_ocs028_2022_spec_240,implementation_service,implementation_plan_component,'Implantação do Microsoft Delve',general).
+et_provenance(et_ocs028_2022_spec_240,et_ocs_028_2022,paragraphs([154])).
+et_provenance_page(et_ocs028_2022_spec_240,et_ocs_028_2022,pages([42])).
+et_specification(et_ocs028_2022_spec_241,implementation_service,implementation_plan_component,'Implantação do Microsoft Endpoint Configuration Manager',general).
+et_provenance(et_ocs028_2022_spec_241,et_ocs_028_2022,paragraphs([154])).
+et_provenance_page(et_ocs028_2022_spec_241,et_ocs_028_2022,pages([42])).
+et_specification(et_ocs028_2022_spec_242,implementation_service,implementation_plan_component,'Implantação do Microsoft Cloud App Secutiry;',general).
+et_provenance(et_ocs028_2022_spec_242,et_ocs_028_2022,paragraphs([154])).
+et_provenance_page(et_ocs028_2022_spec_242,et_ocs_028_2022,pages([42])).
+et_specification(et_ocs028_2022_spec_243,implementation_service,implementation_plan_component,'Implantação do Enterprise Mobility + Security (Intune, Azure Information Protection, Azure ATP, Azure e Multi-factor Autentication) com migração das políticas de segurança legado;',general).
+et_provenance(et_ocs028_2022_spec_243,et_ocs_028_2022,paragraphs([154])).
+et_provenance_page(et_ocs028_2022_spec_243,et_ocs_028_2022,pages([42])).
+et_specification(et_ocs028_2022_spec_244,implementation_service,implementation_plan_component,'Implantação do Microsoft Defender ATP (DLP e EDR);',general).
+et_provenance(et_ocs028_2022_spec_244,et_ocs_028_2022,paragraphs([154])).
+et_provenance_page(et_ocs028_2022_spec_244,et_ocs_028_2022,pages([42])).
+et_specification(et_ocs028_2022_spec_245,implementation_service,implementation_plan_component,'Implantação do Acesso Condicional (Zero trust);',general).
+et_provenance(et_ocs028_2022_spec_245,et_ocs_028_2022,paragraphs([154])).
+et_provenance_page(et_ocs028_2022_spec_245,et_ocs_028_2022,pages([42])).
+et_specification(et_ocs028_2022_spec_246,implementation_service,implementation_plan_component,'Implantação do Microsoft Customer Lockbox;',general).
+et_provenance(et_ocs028_2022_spec_246,et_ocs_028_2022,paragraphs([154])).
+et_provenance_page(et_ocs028_2022_spec_246,et_ocs_028_2022,pages([42])).
+et_specification(et_ocs028_2022_spec_247,implementation_service,implementation_plan_component,'Implantação do Phone System e Audioconferencing;',general).
+et_provenance(et_ocs028_2022_spec_247,et_ocs_028_2022,paragraphs([154])).
+et_provenance_page(et_ocs028_2022_spec_247,et_ocs_028_2022,pages([42])).
+et_specification(et_ocs028_2022_spec_248,implementation_service,implementation_plan_component,'Implantação do Power BI Pro.',general).
+et_provenance(et_ocs028_2022_spec_248,et_ocs_028_2022,paragraphs([154])).
+et_provenance_page(et_ocs028_2022_spec_248,et_ocs_028_2022,pages([42])).
+et_specification(et_ocs028_2022_spec_249,implementation_service,additional_implementation_plan_component,'Instalação de aplicativos através da loja interna para computadores e dispositivos móveis e migração da loja atual.',general).
+et_provenance(et_ocs028_2022_spec_249,et_ocs_028_2022,paragraphs([156])).
+et_provenance_page(et_ocs028_2022_spec_249,et_ocs_028_2022,pages([42])).
+et_specification(et_ocs028_2022_spec_250,implementation_service,additional_implementation_plan_component,'VPN por aplicativo para computadores e dispositivos móveis.',general).
+et_provenance(et_ocs028_2022_spec_250,et_ocs_028_2022,paragraphs([156])).
+et_provenance_page(et_ocs028_2022_spec_250,et_ocs_028_2022,pages([42])).
+et_specification(et_ocs028_2022_spec_251,implementation_service,additional_implementation_plan_component,'Configuração e preparação de imagem para deploy de novos equipamentos (computadores com Windows 10), bem como migração/adequação das imagens atuais.',general).
+et_provenance(et_ocs028_2022_spec_251,et_ocs_028_2022,paragraphs([156])).
+et_provenance_page(et_ocs028_2022_spec_251,et_ocs_028_2022,pages([42])).
+et_specification(et_ocs028_2022_spec_252,implementation_service,additional_implementation_plan_component,'Política para registro de dispositivos BYOD (Windows 10 e dispositivos móveis) e restrições de acesso (DLP e EDR).',general).
+et_provenance(et_ocs028_2022_spec_252,et_ocs_028_2022,paragraphs([156])).
+et_provenance_page(et_ocs028_2022_spec_252,et_ocs_028_2022,pages([42])).
+et_specification(et_ocs028_2022_spec_253,implementation_service,additional_implementation_plan_component,'Página de autoatendimento para usuários finais, com tarefas simples como reset de senha, adicionar, excluir e configurar dispositivos móveis e criação de caixa de e-mail corporativa para projetos.',general).
+et_provenance(et_ocs028_2022_spec_253,et_ocs_028_2022,paragraphs([156])).
+et_provenance_page(et_ocs028_2022_spec_253,et_ocs_028_2022,pages([42])).
+et_specification(et_ocs028_2022_spec_254,implementation_service,additional_implementation_plan_component,'Migração/implantação de todos os ramais, assim como os grupos de ramais e URAs no Microsoft Phone System.',general).
+et_provenance(et_ocs028_2022_spec_254,et_ocs_028_2022,paragraphs([156])).
+et_provenance_page(et_ocs028_2022_spec_254,et_ocs_028_2022,pages([42])).
+et_specification(et_ocs028_2022_spec_255,implementation_service,additional_implementation_plan_component,'Migração/implantação das regras de segurança atuais para a nova solução (DLP, EDR, filtragem de e-mails, políticas de estações e dispositivos móveis, políticas do AD, etc).',general).
+et_provenance(et_ocs028_2022_spec_255,et_ocs_028_2022,paragraphs([156])).
+et_provenance_page(et_ocs028_2022_spec_255,et_ocs_028_2022,pages([42])).
+et_specification(et_ocs028_2022_spec_256,implementation_service,additional_implementation_plan_component,'Criação das regras de automação atuais na nova solução, tais como, criação/desativação automática de usuários/serviços e atualização de dados cadastrais com base em fonte de dados pré-definida, no mínimo diariamente.',general).
+et_provenance(et_ocs028_2022_spec_256,et_ocs_028_2022,paragraphs([157])).
+et_provenance_page(et_ocs028_2022_spec_256,et_ocs_028_2022,pages([43])).
+et_specification(et_ocs028_2022_spec_257,implementation_service,additional_implementation_plan_component,'Criação, exclusão e atualização automática de grupos de segurança e distribuição com base em atributos como lotação (departamento), cargo, função, etc, para uso em atribuição de permissões de acesso à arquivos, conteúdos, caixas de correio, serviços, aplicativos na Loja, políticas, etc.',general).
+et_provenance(et_ocs028_2022_spec_257,et_ocs_028_2022,paragraphs([157])).
+et_provenance_page(et_ocs028_2022_spec_257,et_ocs_028_2022,pages([43])).
+et_specification(et_ocs028_2022_spec_258,implementation_service,additional_implementation_plan_component,'Criação e configuração de papéis (roles) para administração da solução contratada para, no mínimo, Administradores do BNDES, Gerência de Segurança da Informação, Service Desk nível 2 e Service Desk nível 1, com adoção do conceito de privilégio mínimo necessário para a correta execução de suas atividades e seguindo as boas práticas recomendadas pelo fabricante da solução e BNDES.',general).
+et_provenance(et_ocs028_2022_spec_258,et_ocs_028_2022,paragraphs([157])).
+et_provenance_page(et_ocs028_2022_spec_258,et_ocs_028_2022,pages([43])).
+et_specification(et_ocs028_2022_spec_259,implementation_service,additional_implementation_plan_component,'Políticas e procedimentos para importação de arquivamento local e online de mensagens de e-mail HCL Domino/Notes para o Exchange Online.',general).
+et_provenance(et_ocs028_2022_spec_259,et_ocs_028_2022,paragraphs([157])).
+et_provenance_page(et_ocs028_2022_spec_259,et_ocs_028_2022,pages([43])).
+et_specification(et_ocs028_2022_spec_260,implementation_service,additional_implementation_plan_component,'Políticas e procedimentos para transferência de arquivos da nossa rede para os serviços OneDrive e SharePoint Online.',general).
+et_provenance(et_ocs028_2022_spec_260,et_ocs_028_2022,paragraphs([157])).
+et_provenance_page(et_ocs028_2022_spec_260,et_ocs_028_2022,pages([43])).
+et_specification(et_ocs028_2022_spec_261,implementation_service,additional_implementation_plan_component,'Políticas e procedimentos para validação dos usuários com acesso administrativo na solução.',general).
+et_provenance(et_ocs028_2022_spec_261,et_ocs_028_2022,paragraphs([157])).
+et_provenance_page(et_ocs028_2022_spec_261,et_ocs_028_2022,pages([43])).
+et_specification(et_ocs028_2022_spec_262,implementation_service,additional_implementation_plan_component,'Políticas e procedimentos para detecção de intrusão, acesso irregular e/ou suspeito, com notificação customizada para destinatários pré-definidos / automático por critérios definidos e opção de acionar bloqueio preventivo automático.',general).
+et_provenance(et_ocs028_2022_spec_262,et_ocs_028_2022,paragraphs([157])).
+et_provenance_page(et_ocs028_2022_spec_262,et_ocs_028_2022,pages([43])).
+et_specification(et_ocs028_2022_spec_263,implementation_service,additional_implementation_plan_component,'Políticas que garantam registro de auditoria de todas as ações executadas no ambiente, seja como administrador, seja como usuário. Deve ser possível rastrear alterações no ambiente, especialmente concessão de novos acessos administrativos e alterações que impliquem em redução de segurança.',general).
+et_provenance(et_ocs028_2022_spec_263,et_ocs_028_2022,paragraphs([157])).
+et_provenance_page(et_ocs028_2022_spec_263,et_ocs_028_2022,pages([43])).
+et_specification(et_ocs028_2022_spec_264,implementation_service,additional_implementation_plan_component,'Políticas, procedimentos e guias para uso do Microsoft Teams como ferramenta de interação dos usuários com as equipes de suporte, como o Service Desk, ferramentas de autoatendimento e Assistente Virtual.',general).
+et_provenance(et_ocs028_2022_spec_264,et_ocs_028_2022,paragraphs([157])).
+et_provenance_page(et_ocs028_2022_spec_264,et_ocs_028_2022,pages([43])).
+et_specification(et_ocs028_2022_spec_265,implementation_service,additional_implementation_plan_component,'Procedimentos e guias para utilização do Windows Autopilot em conjunto com o Intune para distribuição de imagens Windows 10 para desktops e notebooks.',general).
+et_provenance(et_ocs028_2022_spec_265,et_ocs_028_2022,paragraphs([157])).
+et_provenance_page(et_ocs028_2022_spec_265,et_ocs_028_2022,pages([43])).
+et_specification(et_ocs028_2022_spec_266,implementation_service,additional_implementation_plan_component,'Procedimentos e guias para abertura e acompanhamento de chamados com o CONTRATADO e FABRICANTE, por usuários finais, Service Desk e equipe técnica do BNDES.',general).
+et_provenance(et_ocs028_2022_spec_266,et_ocs_028_2022,paragraphs([157])).
+et_provenance_page(et_ocs028_2022_spec_266,et_ocs_028_2022,pages([43])).
+et_specification(et_ocs028_2022_spec_267,implementation_documentation,required_deliverable,'Arquitetura (desenho), roteiros de implantação e configurações de cada serviço e funcionalidade que compõe a solução;',general).
+et_provenance(et_ocs028_2022_spec_267,et_ocs_028_2022,paragraphs([162])).
+et_provenance_page(et_ocs028_2022_spec_267,et_ocs_028_2022,pages([44])).
+et_specification(et_ocs028_2022_spec_268,implementation_documentation,required_deliverable,'Roteiro de importação de arquivos locais do tipo HCL Notes (Extensão .NSF) para Exchange Online para utilização dos usuários finais;',general).
+et_provenance(et_ocs028_2022_spec_268,et_ocs_028_2022,paragraphs([162])).
+et_provenance_page(et_ocs028_2022_spec_268,et_ocs_028_2022,pages([44])).
+et_specification(et_ocs028_2022_spec_269,implementation_documentation,required_deliverable,'Guias, vídeo-aulas e boas práticas para tarefas do dia-a-dia que podem ser executadas pelo Service Desk do BNDES;',general).
+et_provenance(et_ocs028_2022_spec_269,et_ocs_028_2022,paragraphs([162])).
+et_provenance_page(et_ocs028_2022_spec_269,et_ocs_028_2022,pages([44])).
+et_specification(et_ocs028_2022_spec_270,implementation_documentation,required_deliverable,'Guias, vídeo-aulas e boas práticas para utilização dos principais serviços pelos usuários finais da solução, como Exchange Online, Office ProPlus, One Drive Online, SharePoint Online, Teams e Phone System.',general).
+et_provenance(et_ocs028_2022_spec_270,et_ocs_028_2022,paragraphs([162])).
+et_provenance_page(et_ocs028_2022_spec_270,et_ocs_028_2022,pages([44])).
+et_specification(et_ocs028_2022_spec_271,technical_specification,source_requirement_item,item('1.1','1.1.   Contratação de licenças de uso por subscrição para solução de colaboração,\nprodutividade e comunicação, serviços de implantação e treinamento, conforme as\ncondições constantes destas Especificações Técnicas.'),general).
+et_provenance(et_ocs028_2022_spec_271,et_ocs_028_2022,paragraphs([3])).
+et_provenance_page(et_ocs028_2022_spec_271,et_ocs_028_2022,pages([23])).
+et_specification(et_ocs028_2022_spec_272,technical_specification,source_requirement_item,item('2.1','2.1.      O objeto é composto por:\n\n       [Tabela 2.1 — transcrição visual dos campos legíveis; não texto literal extraído]\n  1 | MS-A131 | Microsoft M365E5 Full USL Unified Shared ALNG Monthlysub PerUsr | solução integrada de colaboração, produtividade e comunicação | licença | até 3.500\n  2 | MS-A697 | Microsoft CommonAreaPhone ShrdSvr AllLng MonthlySubscriptions-VolumeLicense MVL 1License PerDvc | telefones de uso compartilhado | licença | até 600\n  3 | treinamento | turma | até 5 turmas de 12 alunos\n  4 | implantação | serviço | 1'),general).
+et_provenance(et_ocs028_2022_spec_272,et_ocs_028_2022,paragraphs([5])).
+et_provenance_page(et_ocs028_2022_spec_272,et_ocs_028_2022,pages([23])).
+et_specification(et_ocs028_2022_spec_273,technical_specification,source_requirement_item,item('2.2','2.2.      REQUISITOS FUNCIONAIS'),general).
+et_provenance(et_ocs028_2022_spec_273,et_ocs_028_2022,paragraphs([6])).
+et_provenance_page(et_ocs028_2022_spec_273,et_ocs_028_2022,pages([23])).
+et_specification(et_ocs028_2022_spec_274,technical_specification,source_requirement_item,item('2.2.1','2.2.1. O CONTRATADO poderá oferecer produto superior, que englobe todos os\n             produtos, serviços e funcionalidades encontrados nos itens listados no item 2.1 e\n             minimamente descritos no item 2.2.3, além de todos os requisitos de segurança\n             listados do item 2.3.2 até o item 2.3.73, desde que a proposta não ultrapasse os\n             valores máximos listados no item 7.1'),general).
+et_provenance(et_ocs028_2022_spec_274,et_ocs_028_2022,paragraphs([7])).
+et_provenance_page(et_ocs028_2022_spec_274,et_ocs_028_2022,pages([23])).
+et_specification(et_ocs028_2022_spec_275,technical_specification,source_requirement_item,item('2.2.2','2.2.2. O CONTRATADO deverá manter todos os serviços, funcionalidades, limites de\n             armazenamento e qualquer outra característica dos produtos listados no item 2.1\n             e minimamente descritos no item 2.2.3, além de todos os requisitos de segurança\n             listados do item 2.3 durante toda a vigência do contrato. Qualquer mudança que\n             acarrete perda de serviço, funcionalidade ou qualquer característica do produto\n             originalmente contratado deverá ser reposto pelo CONTRATADO com produto\n             semelhante ou superior.'),general).
+et_provenance(et_ocs028_2022_spec_275,et_ocs_028_2022,paragraphs([8])).
+et_provenance_page(et_ocs028_2022_spec_275,et_ocs_028_2022,pages([23])).
+et_specification(et_ocs028_2022_spec_276,technical_specification,source_requirement_item,item('2.2.3','2.2.3. A SOLUÇÃO CONTRATADA deverá contemplar, no mínimo, os serviços,\nfuncionalidades e limites mínimos abaixo no momento da assinatura do contrato\n       e durante toda sua vigência:\n\n•   Microsoft Outlook e Exchange Online com 100GB de armazenamento por caixa e\n    retenção ilimitada de e-mails;\n•   One Drive com 5TB de armazenamento por usuário;\n•   Exchange Online Protection, Safe links, Safe Attachments e Anti-Phishing. Serviço\n    de proteção contra ameaças no serviço de e-mail;\n•   Advanced eDiscovery para pesquisa e auditoria de e-mails, arquivos e chats;\n•   Microsoft Sharepoint Online com armazenamento de 1TB mais 10GB por usuário;\n•   Microsoft Teams para troca de mensagens e reuniões por vídeo pela web, com\n    capacidade de 1.000 participantes com áudio e vídeo por reunião;\n•   Microsoft Office Professional Plus. Suite de escritório para edição de documentos\n    com possibilidade de instalação nas estações de trabalho e trabalho off-line;\n•   Power Apps e Power Automate para desenvolvimento de aplicações e automações\n    integradas aos demais serviços;\n•   Criação de formulários com o Microsoft Forms;\n•   Microsoft Stream e Sway que reúnem serviço de streaming de vídeo, recursos de\n    conversão de voz em texto, retenção de conhecimento e engajamento em\n    treinamentos e cursos, criação e compartilhamento de relatórios interativos, histórias\n    pessoais e apresentações, armazenamento de vídeos e transcrição automática em\n    português e inglês;\n•   Dashboard personalizável para o usuário com o Microsoft Delve;\n•   Microsoft Planner e Microsoft To Do que reúnem planos e planejamentos pessoais e\n    de equipes com controle de atividades, organização e atribuição de tarefas.\n•   Microsoft Intune para gerenciamento de dispositivos móveis;\n•   Microsoft Endpoint Configuration Manager para gerenciamento de endpoints;\n•   Windows Autopilot para distribuição de imagens Windows 10 para desktops e\n    notebooks;\n•   Loja de aplicativos personalizável com o Microsoft Store for Business;\n•   Azure Active Directory para gerenciamento de usuários e grupos com sincronização\n    com AD on-premises;\n•   Proteção de Informações do Azure;\n•   Agente de segurança de acesso à nuvem (CASB) com o Microsoft Cloud App\n    Security;\n•   Gerenciamento de identidade do Azure;\n•   Classificação automática de informações;\n•   Prevenção à perda de dados (DLP) em todos os serviços;\n•   Sistema de Detecção e Resposta (EDR) para incidentes de segurança integrado aos\n    endpoints;\n•   Gerenciamento de conformidade avançado;\n•   Fluxo de aprovação de acesso aos dados de cliente com o Customer Lockbox;\n•   Mecanismo de autenticação Multifator e acesso condicional;\n•   Proteção avançada do Microsoft 365 com as funcionalidades de Safe Links, Safe\nAttachments, Anti-Phishing, Attack Simulator, Automated Investigation e Response,\n        Threat Explorer e Threat Trackers;\n   •    Windows Defender para proteção de endpoint;\n   •    Phone System para telefonia VOIP integrada ao Teams;\n   •    AudioConferencing para realização de audioconferências integradas ao Teams;\n   •    Power BI Pro para coleta, análise e visualização de dados de diversas fontes;\n   •    My Analytics para gestão de tempo e melhoria de desempenho individual.'),general).
+et_provenance(et_ocs028_2022_spec_276,et_ocs_028_2022,paragraphs([9,10,11])).
+et_provenance_page(et_ocs028_2022_spec_276,et_ocs_028_2022,pages([23,24,25])).
+et_specification(et_ocs028_2022_spec_277,technical_specification,source_requirement_item,item('2.3','2.3.    REQUISITOS DE SEGURANÇA'),general).
+et_provenance(et_ocs028_2022_spec_277,et_ocs_028_2022,paragraphs([12])).
+et_provenance_page(et_ocs028_2022_spec_277,et_ocs_028_2022,pages([25])).
+et_specification(et_ocs028_2022_spec_278,technical_specification,source_requirement_item,item('2.3.1','2.3.1. Além dos requisitos funcionais, a SOLUÇÃO CONTRATADA deve cumprir\n            todos os requisitos de segurança da informação listados abaixo.\n\nGERAIS'),general).
+et_provenance(et_ocs028_2022_spec_278,et_ocs_028_2022,paragraphs([13])).
+et_provenance_page(et_ocs028_2022_spec_278,et_ocs_028_2022,pages([25])).
+et_specification(et_ocs028_2022_spec_279,technical_specification,source_requirement_item,item('2.3.2','2.3.2. O CONTRATADO é responsável por assegurar a preservação da\n            confidencialidade, da integridade e da disponibilidade das informações do\n            BNDES manejadas no âmbito da prestação dos serviços contratados.'),general).
+et_provenance(et_ocs028_2022_spec_279,et_ocs_028_2022,paragraphs([14])).
+et_provenance_page(et_ocs028_2022_spec_279,et_ocs_028_2022,pages([25])).
+et_specification(et_ocs028_2022_spec_280,technical_specification,source_requirement_item,item('2.3.2.1','2.3.2.1. O CONTRATADO é responsável por assegurar o isolamento das\n                      informações do BNDES e dos recursos utilizados na prestação dos\n                      serviços para o BNDES a fim de evitar o acesso indevido ou impacto à\n                      disponibilidade por ação de outros clientes do CONTRATADO.'),general).
+et_provenance(et_ocs028_2022_spec_280,et_ocs_028_2022,paragraphs([15])).
+et_provenance_page(et_ocs028_2022_spec_280,et_ocs_028_2022,pages([25])).
+et_specification(et_ocs028_2022_spec_281,technical_specification,source_requirement_item,item('2.3.3','2.3.3. O CONTRATADO deve utilizar apenas infraestrutura de Tecnologia da\n            Informação (TI) localizada em território nacional para armazenar e processar as\n            informações manejadas no âmbito da prestação dos serviços, incluindo eventuais\n            réplicas e cópias de segurança.'),general).
+et_provenance(et_ocs028_2022_spec_281,et_ocs_028_2022,paragraphs([16])).
+et_provenance_page(et_ocs028_2022_spec_281,et_ocs_028_2022,pages([25])).
+et_specification(et_ocs028_2022_spec_282,technical_specification,source_requirement_item,item('2.3.4','2.3.4. O CONTRATADO deve, quando solicitado pelo BNDES e sem ônus para o\n            BNDES, realizar a remoção definitiva (de forma irrecuperável parcial ou\n            totalmente) das informações manejadas durante a prestação dos serviços que\n            estejam armazenadas na infraestrutura do CONTRATADO ou na infraestrutura\n            de terceiros utilizada pelo CONTRATADO.'),general).
+et_provenance(et_ocs028_2022_spec_282,et_ocs_028_2022,paragraphs([17])).
+et_provenance_page(et_ocs028_2022_spec_282,et_ocs_028_2022,pages([25])).
+et_specification(et_ocs028_2022_spec_283,technical_specification,source_requirement_item,item('2.3.5','2.3.5. O CONTRATADO deve, quando solicitado pelo BNDES e sem ônus para o\n            BNDES, providenciar a exportação das informações manejadas durante a\n            prestação dos serviços que estejam armazenadas na infraestrutura do\n            CONTRATADO ou na infraestrutura de terceiros utilizada pelo CONTRATADO a\n            fim de permitir a migração para outros prestadores de serviço.'),general).
+et_provenance(et_ocs028_2022_spec_283,et_ocs_028_2022,paragraphs([18])).
+et_provenance_page(et_ocs028_2022_spec_283,et_ocs_028_2022,pages([25])).
+et_specification(et_ocs028_2022_spec_284,technical_specification,source_requirement_item,item('2.3.6','2.3.6. O CONTRATADO deve disponibilizar os contatos (números de telefones e\n            endereços de correio eletrônico) que podem ser acionados pelo BNDES em caso\nde incidentes de Segurança da Informação, bem como indicar procedimentos que\n     eventualmente precisarão ser observados pelo BNDES ao realizar esse\n     acionamento.'),general).
+et_provenance(et_ocs028_2022_spec_284,et_ocs_028_2022,paragraphs([19,20])).
+et_provenance_page(et_ocs028_2022_spec_284,et_ocs_028_2022,pages([25,26])).
+et_specification(et_ocs028_2022_spec_285,technical_specification,source_requirement_item,item('2.3.7','2.3.7. A SOLUÇÃO CONTRATADA deve viabilizar o acesso aos serviços da\n     plataforma por meio de HTTP sobre Tranport Layer Security (TLS) versão 1.2 ou\n     superior (HTTPS).'),general).
+et_provenance(et_ocs028_2022_spec_285,et_ocs_028_2022,paragraphs([21])).
+et_provenance_page(et_ocs028_2022_spec_285,et_ocs_028_2022,pages([26])).
+et_specification(et_ocs028_2022_spec_286,technical_specification,source_requirement_item,item('2.3.8','2.3.8. A SOLUÇÃO CONTRATADA deve dispor de certificado digital com validação\n     estendida (EV SSL), emitido por Autoridade Certificadora (AC) nativamente\n     reconhecida como confiável pelos principais navegadores na Internet.'),general).
+et_provenance(et_ocs028_2022_spec_286,et_ocs_028_2022,paragraphs([22])).
+et_provenance_page(et_ocs028_2022_spec_286,et_ocs_028_2022,pages([26])).
+et_specification(et_ocs028_2022_spec_287,technical_specification,source_requirement_item,item('2.3.9','2.3.9. A SOLUÇÃO CONTRATADA deve dispor de controle para mitigar a realização\n     de ataques automatizados de força-bruta ou adivinhação de senhas, como por\n     exemplo utilizar CAPTCHA (Completely Automated Public Turing test to tell\n     Computers and Humans Apart).'),general).
+et_provenance(et_ocs028_2022_spec_287,et_ocs_028_2022,paragraphs([23])).
+et_provenance_page(et_ocs028_2022_spec_287,et_ocs_028_2022,pages([26])).
+et_specification(et_ocs028_2022_spec_288,technical_specification,source_requirement_item,item('2.3.10','2.3.10. A SOLUÇÃO CONTRATADA deve permitir a utilização de múltiplos fatores de\n     autenticação (multi-factor authentication) para acesso à solução.'),general).
+et_provenance(et_ocs028_2022_spec_288,et_ocs_028_2022,paragraphs([24])).
+et_provenance_page(et_ocs028_2022_spec_288,et_ocs_028_2022,pages([26])).
+et_specification(et_ocs028_2022_spec_289,technical_specification,source_requirement_item,item('2.3.11','2.3.11. A SOLUÇÃO CONTRATADA deve permitir a utilização de autenticação e\n     autorização federadas, integradas com o repositório corporativo de credenciais\n     de acesso do BNDES (Active Directory) por meio de protocolos abertos como\n     SAML ou OAuth2 com OpenID Connect.'),general).
+et_provenance(et_ocs028_2022_spec_289,et_ocs_028_2022,paragraphs([25])).
+et_provenance_page(et_ocs028_2022_spec_289,et_ocs_028_2022,pages([26])).
+et_specification(et_ocs028_2022_spec_290,technical_specification,source_requirement_item,item('2.3.12','2.3.12. A SOLUÇÃO CONTRATADA deve identificar automaticamente, por meio de\n     heurísticas e análise comportamental, indícios do comprometimento e do uso\n     indevido de credenciais de acesso à solução.'),general).
+et_provenance(et_ocs028_2022_spec_290,et_ocs_028_2022,paragraphs([26])).
+et_provenance_page(et_ocs028_2022_spec_290,et_ocs_028_2022,pages([26])).
+et_specification(et_ocs028_2022_spec_291,technical_specification,source_requirement_item,item('2.3.13','2.3.13. A SOLUÇÃO CONTRATADA deve permitir o registro e a preservação dos\n     registros de todos os acessos à solução, incluindo a identificação de cada usuário\n     (“quem”), as ações realizadas por cada usuário (“o que”) durante o acesso, a\n     indicação da data e da hora nos quais cada ação foi realizada (“quando”) e a\n     origem (endereço IP) a partir da qual o acesso foi realizado.'),general).
+et_provenance(et_ocs028_2022_spec_291,et_ocs_028_2022,paragraphs([27])).
+et_provenance_page(et_ocs028_2022_spec_291,et_ocs_028_2022,pages([26])).
+et_specification(et_ocs028_2022_spec_292,technical_specification,source_requirement_item,item('2.3.13.1','2.3.13.1. A SOLUÇÃO CONTRATADA pode, por questões de privacidade\n               dos usuários, manter registros de endereços IP externos ao BNDES de\n               forma mascarada, isto é, com alguma parte do endereço IP suprimida.'),general).
+et_provenance(et_ocs028_2022_spec_292,et_ocs_028_2022,paragraphs([28])).
+et_provenance_page(et_ocs028_2022_spec_292,et_ocs_028_2022,pages([26])).
+et_specification(et_ocs028_2022_spec_293,technical_specification,source_requirement_item,item('2.3.13.2','2.3.13.2. A SOLUÇÃO CONTRATADA deve assegurar que a indicação da\n               data e da hora nos quais cada ação foi realizada (“quando”) seja\n               realizada por padrão no fuso Universal Time Coordinated (UTC) e\n               esteja sincronizada com fontes confiáveis de tempo.'),general).
+et_provenance(et_ocs028_2022_spec_293,et_ocs_028_2022,paragraphs([29])).
+et_provenance_page(et_ocs028_2022_spec_293,et_ocs_028_2022,pages([26])).
+et_specification(et_ocs028_2022_spec_294,technical_specification,source_requirement_item,item('2.3.13.3','2.3.13.3. A SOLUÇÃO CONTRATADA deve permitir que o BNDES consulte\ne exporte os registros de acesso à solução, bem como oferecer\n               funcionalidade de busca que permita selecionar (filtrar) registros\n               específicos, minimamente de acordo os seguintes critérios:\n               identificador do usuário, data e hora, origem (endereço IP).'),general).
+et_provenance(et_ocs028_2022_spec_294,et_ocs_028_2022,paragraphs([30,31])).
+et_provenance_page(et_ocs028_2022_spec_294,et_ocs_028_2022,pages([26,27])).
+et_specification(et_ocs028_2022_spec_295,technical_specification,source_requirement_item,item('2.3.14','2.3.14. Todos os registros de log, atividades e acessos previstos nesta Especificação\n     Técnica devem ser exportados automaticamente para a estrutura de TI do\n     BNDES.'),general).
+et_provenance(et_ocs028_2022_spec_295,et_ocs_028_2022,paragraphs([32])).
+et_provenance_page(et_ocs028_2022_spec_295,et_ocs_028_2022,pages([27])).
+et_specification(et_ocs028_2022_spec_296,technical_specification,source_requirement_item,item('2.3.14.1','2.3.14.1. Caso não seja possível, a solução deverá garantir a retenção e\n                consulta destas informações por, no mínimo, 5 (cinco) anos.'),general).
+et_provenance(et_ocs028_2022_spec_296,et_ocs_028_2022,paragraphs([33])).
+et_provenance_page(et_ocs028_2022_spec_296,et_ocs_028_2022,pages([27])).
+et_specification(et_ocs028_2022_spec_297,technical_specification,source_requirement_item,item('2.3.15','2.3.15. A SOLUÇÃO CONTRATADA deve armazenar os dados corporativos do\n     BNDES (em repouso) com a utilização de criptografia, sem que isso inviabilize a\n     utilização dos serviços contratados, a fim de mitigar o risco de acesso indevido\n     por terceiros não-autorizados.'),general).
+et_provenance(et_ocs028_2022_spec_297,et_ocs_028_2022,paragraphs([34])).
+et_provenance_page(et_ocs028_2022_spec_297,et_ocs_028_2022,pages([27])).
+et_specification(et_ocs028_2022_spec_298,technical_specification,source_requirement_item,item('2.3.16','2.3.16. A SOLUÇÃO CONTRATADA deve permitir, para todos os serviços da solução\n     que permitam a transmissão de arquivos, a definição de regras para registrar e\n     bloquear tentativas de transmissão para destinatários não-autorizados.'),general).
+et_provenance(et_ocs028_2022_spec_298,et_ocs_028_2022,paragraphs([35])).
+et_provenance_page(et_ocs028_2022_spec_298,et_ocs_028_2022,pages([27])).
+et_specification(et_ocs028_2022_spec_299,technical_specification,source_requirement_item,item('2.3.16.1','2.3.16.1. A SOLUÇÃO CONTRATADA deve permitir, minimamente, a\n                definição de regras de acordo com os critérios a seguir: classificação\n                da informação, restrição de acesso à informação, localização\n                geográfica e atributos organizacionais (tais como natureza do vínculo\n                com o BNDES, lotação, função executiva e demais atributos\n                diretamente associados às identidades corporativas dos usuários dos\n                serviços).'),general).
+et_provenance(et_ocs028_2022_spec_299,et_ocs_028_2022,paragraphs([36])).
+et_provenance_page(et_ocs028_2022_spec_299,et_ocs_028_2022,pages([27])).
+et_specification(et_ocs028_2022_spec_300,technical_specification,source_requirement_item,item('2.3.17','2.3.17. A SOLUÇÃO CONTRATADA deve permitir a definição de regras para\n     restringir a comunicação e a colaboração ("barreiras de informação") entre\n     usuários ou entre conjuntos de usuários dos serviços contratados.'),general).
+et_provenance(et_ocs028_2022_spec_300,et_ocs_028_2022,paragraphs([37])).
+et_provenance_page(et_ocs028_2022_spec_300,et_ocs_028_2022,pages([27])).
+et_specification(et_ocs028_2022_spec_301,technical_specification,source_requirement_item,item('2.3.17.1','2.3.17.1. A SOLUÇÃO CONTRATADA deve permitir, minimamente, a\n                 definição de regras de acordo com atributos organizacionais (tais como\n                 natureza do vínculo com o BNDES, lotação, função executiva e demais\n                 atributos diretamente associados às identidades corporativas dos\n                 usuários dos serviços).'),general).
+et_provenance(et_ocs028_2022_spec_301,et_ocs_028_2022,paragraphs([38])).
+et_provenance_page(et_ocs028_2022_spec_301,et_ocs_028_2022,pages([27])).
+et_specification(et_ocs028_2022_spec_302,technical_specification,source_requirement_item,item('2.3.18','2.3.18. A SOLUÇÃO CONTRATADA deve realizar, por meio de empresa\n     independente, auditorias periódicas dos seus controles de Segurança da\n     Informação e apresentar, sempre que solicitado pelo BNDES, os relatórios mais\n     recentes com os resultados dessas auditorias.'),general).
+et_provenance(et_ocs028_2022_spec_302,et_ocs_028_2022,paragraphs([39])).
+et_provenance_page(et_ocs028_2022_spec_302,et_ocs_028_2022,pages([27])).
+et_specification(et_ocs028_2022_spec_303,technical_specification,source_requirement_item,item('2.3.19','2.3.19. A SOLUÇÃO CONTRATADA deve facultar ao Banco Central do Brasil o\n     acesso aos contratos e aos acordos firmados com o BNDES para a prestação de\n     serviços, à documentação e às informações referentes aos serviços prestados,\naos dados armazenados e às informações sobre o seu processamento, às cópias\n         de segurança dos dados e das informações, bem como aos códigos de acesso\n         aos dados e às informações.'),general).
+et_provenance(et_ocs028_2022_spec_303,et_ocs_028_2022,paragraphs([40,41])).
+et_provenance_page(et_ocs028_2022_spec_303,et_ocs_028_2022,pages([27,28])).
+et_specification(et_ocs028_2022_spec_304,technical_specification,source_requirement_item,item('2.3.20','2.3.20. Em caso da decretação de regime de resolução do BNDES pelo Banco Central\n         do Brasil, a SOLUÇÃO CONTRATADA deve conceder acesso pleno e irrestrito\n         do responsável pelo regime de resolução aos contratos, aos acordos, à\n         documentação e às informações referentes aos serviços prestados, aos dados\n         armazenados e às informações sobre seus processamentos, às cópias de\n         segurança dos dados e das informações, bem como aos códigos de acesso que\n         estejam em poder da SOLUÇÃO CONTRATADA; além de observar os demais\n         requisitos aplicáveis e dispostos na regulamentação do Banco Central do Brasil\n         que trata da contratação de serviços de processamento e armazenamento de\n         dados e de computação em nuvem em vigor (atualmente a Resolução nº 4.658\n         publicada pelo Banco Central do Brasil em 26 de abril de 2018 com alteração\n         subsequente dada pela Resolução nº 4.752 de 26 de setembro de 2019).'),general).
+et_provenance(et_ocs028_2022_spec_304,et_ocs_028_2022,paragraphs([42])).
+et_provenance_page(et_ocs028_2022_spec_304,et_ocs_028_2022,pages([28])).
+et_specification(et_ocs028_2022_spec_305,technical_specification,source_requirement_item,item('2.3.21','2.3.21. O CONTRATADO deve dispor de processo(s) de gestão de mudança,\n         sobretudo no tocante à implantação, atualização e manutenção dos recursos\n         utilizados na prestação dos serviços para o BNDES, a fim de evitar impacto à\n         disponibilidade dos serviços contratados.'),general).
+et_provenance(et_ocs028_2022_spec_305,et_ocs_028_2022,paragraphs([43])).
+et_provenance_page(et_ocs028_2022_spec_305,et_ocs_028_2022,pages([28])).
+et_specification(et_ocs028_2022_spec_306,technical_specification,source_requirement_item,item('2.3.22','2.3.22. O CONTRATADO deve oferecer ao BNDES capacitação suficiente para\n         permitir a compreensão e a utilização eficaz dos recursos (controles)\n         disponibilizados na solução que são necessários para atender requisitos de\n         Segurança da Informação do BNDES.\n\nCORREIO ELETRÔNICO'),general).
+et_provenance(et_ocs028_2022_spec_306,et_ocs_028_2022,paragraphs([44])).
+et_provenance_page(et_ocs028_2022_spec_306,et_ocs_028_2022,pages([28])).
+et_specification(et_ocs028_2022_spec_307,technical_specification,source_requirement_item,item('2.3.23','2.3.23. Permitir a inspeção em tempo real, com vistas ao registro e ao tratamento\n         tempestivo, de mensagens de correio eletrônico (metadados, corpo da\n         mensagem e anexos) enviadas e recebidas através do correio eletrônico\n         corporativo.'),general).
+et_provenance(et_ocs028_2022_spec_307,et_ocs_028_2022,paragraphs([45])).
+et_provenance_page(et_ocs028_2022_spec_307,et_ocs_028_2022,pages([28])).
+et_specification(et_ocs028_2022_spec_308,technical_specification,source_requirement_item,item('2.3.23.1','2.3.23.1. Permitir a definição de critérios para a inspeção de mensagens de\n                    correio eletrônico incluindo, minimamente, os seguintes critérios:\n                    endereço de origem (remetente), domínio do endereço de origem,\n                    endereço de destino (destinatário), palavra-chave no assunto, palavra-\n                    chave no corpo da mensagem, palavra-chave em arquivo anexo,\n                    classificação da informação de arquivo anexo e classificação da\n                    informação da mensagem.'),general).
+et_provenance(et_ocs028_2022_spec_308,et_ocs_028_2022,paragraphs([46])).
+et_provenance_page(et_ocs028_2022_spec_308,et_ocs_028_2022,pages([28])).
+et_specification(et_ocs028_2022_spec_309,technical_specification,source_requirement_item,item('2.3.24','2.3.24. Permitir o registro e a retenção de pelo menos 100GB (por usuário) de\n         mensagens de correio eletrônico (incluindo metadados, corpo da mensagem e\n         anexos) enviadas e recebidas através do correio eletrônico corporativo.'),general).
+et_provenance(et_ocs028_2022_spec_309,et_ocs_028_2022,paragraphs([47])).
+et_provenance_page(et_ocs028_2022_spec_309,et_ocs_028_2022,pages([28])).
+et_specification(et_ocs028_2022_spec_310,technical_specification,source_requirement_item,item('2.3.24.1','2.3.24.1. Permitir a pesquisa dos registros de mensagens de correio\n                            eletrônico enviadas e recebidas através do correio eletrônico\n                            corporativo incluindo, minimamente, os seguintes critérios: endereço de\n                            origem (remetente), domínio do endereço de origem, endereço de\n                            destino (destinatário), palavra-chave no assunto, palavra-chave no\n                            corpo da mensagem e palavra-chave em arquivo anexo.'),general).
+et_provenance(et_ocs028_2022_spec_310,et_ocs_028_2022,paragraphs([48])).
+et_provenance_page(et_ocs028_2022_spec_310,et_ocs_028_2022,pages([29])).
+et_specification(et_ocs028_2022_spec_311,technical_specification,source_requirement_item,item('2.3.25','2.3.25. Permitir o registro e a preservação dos registros (por pelo menos 30 dias) dos\n             eventos de envio, recebimento e leitura de mensagens, bem como de abertura de\n             anexos, no correio eletrônico corporativo, incluindo a data/hora de ocorrência de\n             cada evento, a identificação do responsável pela execução do evento e o\n             endereço IP a partir do qual o responsável pelo evento realizou o acesso.'),general).
+et_provenance(et_ocs028_2022_spec_311,et_ocs_028_2022,paragraphs([49])).
+et_provenance_page(et_ocs028_2022_spec_311,et_ocs_028_2022,pages([29])).
+et_specification(et_ocs028_2022_spec_312,technical_specification,source_requirement_item,item('2.3.25.1','2.3.25.1A SOLUÇÃO CONTRATADA pode, por questões de privacidade dos usuários,\n          manter registros de endereços IP externos ao BNDES de forma mascarada, isto\n          é, com alguma parte do endereço IP suprimida.'),general).
+et_provenance(et_ocs028_2022_spec_312,et_ocs_028_2022,paragraphs([50])).
+et_provenance_page(et_ocs028_2022_spec_312,et_ocs_028_2022,pages([29])).
+et_specification(et_ocs028_2022_spec_313,technical_specification,source_requirement_item,item('2.3.26','2.3.26. Permitir o bloqueio do recebimento de mensagens de correio eletrônico\n             originadas de remetentes, domínios ou endereços IP associados ao envio de\n             spam.'),general).
+et_provenance(et_ocs028_2022_spec_313,et_ocs_028_2022,paragraphs([51])).
+et_provenance_page(et_ocs028_2022_spec_313,et_ocs_028_2022,pages([29])).
+et_specification(et_ocs028_2022_spec_314,technical_specification,source_requirement_item,item('2.3.27','2.3.27. Identificar automaticamente, por meio de heurísticas e padrões pré-\n             configurados, mensagens de correio eletrônico de spam; permitir a alteração do\n             título das mensagens identificadas para rotular como spam, bem como a\n             movimentação automática para uma pasta destinada ao armazenamento de\n             spam.'),general).
+et_provenance(et_ocs028_2022_spec_314,et_ocs_028_2022,paragraphs([52])).
+et_provenance_page(et_ocs028_2022_spec_314,et_ocs_028_2022,pages([29])).
+et_specification(et_ocs028_2022_spec_315,technical_specification,source_requirement_item,item('2.3.28','2.3.28. Identificar e bloquear automaticamente, com base em heurísticas e padrões\n             pré-configurados, mensagens de correio eletrônico de phishing1.'),general).
+et_provenance(et_ocs028_2022_spec_315,et_ocs_028_2022,paragraphs([53])).
+et_provenance_page(et_ocs028_2022_spec_315,et_ocs_028_2022,pages([29])).
+et_specification(et_ocs028_2022_spec_316,technical_specification,source_requirement_item,item('2.3.29','2.3.29. Disponibilizar autosserviços que permitam aos usuários do correio eletrônico\n             corporativo submeter mensagens legítimas indevidamente classificadas como\n             spam (falsos positivos) e mensagens de spam que não foram devidamente\n             identificadas (falsos negativos) para calibrar, individualmente, as heurísticas de\n             classificação de spam.'),general).
+et_provenance(et_ocs028_2022_spec_316,et_ocs_028_2022,paragraphs([54])).
+et_provenance_page(et_ocs028_2022_spec_316,et_ocs_028_2022,pages([29])).
+et_specification(et_ocs028_2022_spec_317,technical_specification,source_requirement_item,item('2.3.30','2.3.30. Permitir a inspeção de links (web) em mensagens de correio eletrônico\n             entrantes e armazenadas a fim de bloquear o acesso a conteúdo malicioso\n             identificado por meio de heurísticas e padrões pré-configurados.'),general).
+et_provenance(et_ocs028_2022_spec_317,et_ocs_028_2022,paragraphs([55])).
+et_provenance_page(et_ocs028_2022_spec_317,et_ocs_028_2022,pages([29])).
+et_specification(et_ocs028_2022_spec_318,technical_specification,source_requirement_item,item('2.3.31','2.3.31. Permitir a inspeção de arquivos anexos em mensagens de correio eletrônico\n\n1\n  Phishing - tipo de golpe realizado normalmente por meios eletrônicos (e-mail e mensagens instantâneas), que usa truques de engenharia\nsocial para enganar suas vítimas e obter delas dados privados, em geral senhas e códigos de acesso.\nentrantes e armazenadas a fim de bloquear o acesso a conteúdo malicioso (vírus,\n     spyware, malware, etc.) identificado por meio de heurísticas e padrões pré-\n     configurados.'),general).
+et_provenance(et_ocs028_2022_spec_318,et_ocs_028_2022,paragraphs([56,57])).
+et_provenance_page(et_ocs028_2022_spec_318,et_ocs_028_2022,pages([29,30])).
+et_specification(et_ocs028_2022_spec_319,technical_specification,source_requirement_item,item('2.3.32','2.3.32. Permitir a inspeção de arquivos anexos em mensagens de correio eletrônico a\n     fim de bloquear o envio e o recebimento de arquivos de tipos específicos (como,\n     por exemplo, arquivos executáveis) independentemente da extensão do arquivo.'),general).
+et_provenance(et_ocs028_2022_spec_319,et_ocs_028_2022,paragraphs([58])).
+et_provenance_page(et_ocs028_2022_spec_319,et_ocs_028_2022,pages([30])).
+et_specification(et_ocs028_2022_spec_320,technical_specification,source_requirement_item,item('2.3.33','2.3.33. Permitir a utilização combinada de informações de DNS e de inteligência (SPF\n     - Sender Policy Framework, DKIM – Domain Keys Identified Mail, DMARC -\n     Domain-based Message Authentication, Reporting and Conformance, listas de\n     domínios e endereços IP associados ao envio de spam, listas de endereços IP\n     associados a atividades maliciosas) para influenciar a classificação de\n     mensagens de correio eletrônico como spam ou phishing.'),general).
+et_provenance(et_ocs028_2022_spec_320,et_ocs_028_2022,paragraphs([59])).
+et_provenance_page(et_ocs028_2022_spec_320,et_ocs_028_2022,pages([30])).
+et_specification(et_ocs028_2022_spec_321,technical_specification,source_requirement_item,item('2.3.34','2.3.34. Permitir, para o envio de mensagens de correio eletrônico do BNDES, a\n     utilização de controles que apoiem a validação da autenticidade da origem das\n     mensagens, incluindo SPF - Sender Policy Framework, DKIM - Domain Keys\n     Identified Mail, DMARC - Domain-based Message Authentication, Reporting and\n     Conformance.'),general).
+et_provenance(et_ocs028_2022_spec_321,et_ocs_028_2022,paragraphs([60])).
+et_provenance_page(et_ocs028_2022_spec_321,et_ocs_028_2022,pages([30])).
+et_specification(et_ocs028_2022_spec_322,technical_specification,source_requirement_item,item('2.3.35','2.3.35. Permitir a priorização automática de protocolos seguros (como por exemplo\n     SMTPS - Simple Mail Transfer Protocol Secure) para a transmissão de\n     mensagens de correio eletrônico para destinos externos ao BNDES, quando\n     houver suporte na infraestrutura responsável por receber as mensagens.'),general).
+et_provenance(et_ocs028_2022_spec_322,et_ocs_028_2022,paragraphs([61])).
+et_provenance_page(et_ocs028_2022_spec_322,et_ocs_028_2022,pages([30])).
+et_specification(et_ocs028_2022_spec_323,technical_specification,source_requirement_item,item('2.3.36','2.3.36. Permitir o envio de mensagens de correio eletrônico cifradas ou assinadas\n     digitalmente com certificados digitais (padrão S/MIME - Secure/Multipurpose\n     Internet Mail Extensions).'),general).
+et_provenance(et_ocs028_2022_spec_323,et_ocs_028_2022,paragraphs([62])).
+et_provenance_page(et_ocs028_2022_spec_323,et_ocs_028_2022,pages([30])).
+et_specification(et_ocs028_2022_spec_324,technical_specification,source_requirement_item,item('2.3.37','2.3.37. Identificar automaticamente, por meio de heurísticas e análise comportamental,\n     indícios de uso indevido de caixas postais (endereços) do correio eletrônico\n     corporativo.'),general).
+et_provenance(et_ocs028_2022_spec_324,et_ocs_028_2022,paragraphs([63])).
+et_provenance_page(et_ocs028_2022_spec_324,et_ocs_028_2022,pages([30])).
+et_specification(et_ocs028_2022_spec_325,technical_specification,source_requirement_item,item('2.3.38','2.3.38. Permitir a classificação da informação de mensagens de correio eletrônico, a\n     partir de um conjunto pré-definido de classificações, pelos próprios usuários do\n     serviço de correio eletrônico corporativo.'),general).
+et_provenance(et_ocs028_2022_spec_325,et_ocs_028_2022,paragraphs([64])).
+et_provenance_page(et_ocs028_2022_spec_325,et_ocs_028_2022,pages([30])).
+et_specification(et_ocs028_2022_spec_326,technical_specification,source_requirement_item,item('2.3.39','2.3.39. Permitir a inclusão automática, ao final do corpo das mensagens enviadas a\n     partir do correio eletrônico corporativo, de aviso padrão sobre a confidencialidade\n     e a exclusividade de utilização do conteúdo das mensagens pelos destinatários\n     legítimos.'),general).
+et_provenance(et_ocs028_2022_spec_326,et_ocs_028_2022,paragraphs([65])).
+et_provenance_page(et_ocs028_2022_spec_326,et_ocs_028_2022,pages([30])).
+et_specification(et_ocs028_2022_spec_327,technical_specification,source_requirement_item,item('2.3.40','2.3.40. Permitir, para um conjunto de usuários ou de grupos de usuários, o bloqueio do\nenvio de mensagens de correio eletrônico para destinatários externos ao BNDES.\n\nMENSAGERIA INSTANTÂNEA'),general).
+et_provenance(et_ocs028_2022_spec_327,et_ocs_028_2022,paragraphs([66,67])).
+et_provenance_page(et_ocs028_2022_spec_327,et_ocs_028_2022,pages([30,31])).
+et_specification(et_ocs028_2022_spec_328,technical_specification,source_requirement_item,item('2.3.41','2.3.41. Permitir a inspeção em tempo real, com vistas ao registro e ao tratamento\n         tempestivo, de mensagens instantâneas (metadados, corpo da mensagem e\n         anexos) enviadas e recebidas.'),general).
+et_provenance(et_ocs028_2022_spec_328,et_ocs_028_2022,paragraphs([68])).
+et_provenance_page(et_ocs028_2022_spec_328,et_ocs_028_2022,pages([31])).
+et_specification(et_ocs028_2022_spec_329,technical_specification,source_requirement_item,item('2.3.41.1','2.3.41.1. Permitir a definição de critérios para a inspeção de mensagens\n                    instantâneas incluindo, minimamente, os seguintes critérios:\n                    identificador do emitente da mensagem, identificador do destinatário da\n                    mensagem, palavra-chave no corpo da mensagem, palavra-chave em\n                    arquivo anexo, classificação da informação de arquivo anexo.'),general).
+et_provenance(et_ocs028_2022_spec_329,et_ocs_028_2022,paragraphs([69])).
+et_provenance_page(et_ocs028_2022_spec_329,et_ocs_028_2022,pages([31])).
+et_specification(et_ocs028_2022_spec_330,technical_specification,source_requirement_item,item('2.3.42','2.3.42. Permitir o registro e a retenção por pelo menos 90 dias de mensagens\n         instantâneas (incluindo metadados, corpo da mensagem e anexos) enviadas e\n         recebidas.'),general).
+et_provenance(et_ocs028_2022_spec_330,et_ocs_028_2022,paragraphs([70])).
+et_provenance_page(et_ocs028_2022_spec_330,et_ocs_028_2022,pages([31])).
+et_specification(et_ocs028_2022_spec_331,technical_specification,source_requirement_item,item('2.3.42.1','2.3.42.1. Permitir a pesquisa e exportação dos registros de mensagens\n                    instantâneas enviadas e recebidas incluindo, minimamente, os\n                    seguintes critérios: identificador do emitente da mensagem,\n                    identificador do destinatário da mensagem, palavra-chave no corpo da\n                    mensagem, palavra-chave em arquivo anexo.'),general).
+et_provenance(et_ocs028_2022_spec_331,et_ocs_028_2022,paragraphs([71])).
+et_provenance_page(et_ocs028_2022_spec_331,et_ocs_028_2022,pages([31])).
+et_specification(et_ocs028_2022_spec_332,technical_specification,source_requirement_item,item('2.3.43','2.3.43. Permitir a inspeção de links (web) em mensagens instantâneas entrantes e\n         armazenadas a fim de bloquear o acesso a conteúdo malicioso identificado por\n         meio de heurísticas e padrões pré-configurados.'),general).
+et_provenance(et_ocs028_2022_spec_332,et_ocs_028_2022,paragraphs([72])).
+et_provenance_page(et_ocs028_2022_spec_332,et_ocs_028_2022,pages([31])).
+et_specification(et_ocs028_2022_spec_333,technical_specification,source_requirement_item,item('2.3.44','2.3.44. Permitir a inspeção de arquivos anexos em mensagens instantâneas entrantes\n         e armazenadas a fim de bloquear o acesso a conteúdo malicioso (vírus, spyware,\n         malware, etc.) identificado por meio de heurísticas e padrões pré-configurados.'),general).
+et_provenance(et_ocs028_2022_spec_333,et_ocs_028_2022,paragraphs([73])).
+et_provenance_page(et_ocs028_2022_spec_333,et_ocs_028_2022,pages([31])).
+et_specification(et_ocs028_2022_spec_334,technical_specification,source_requirement_item,item('2.3.45','2.3.45. Permitir a inspeção de arquivos anexos em mensagens instantâneas a fim de\n         bloquear o envio e o recebimento de arquivos de tipos específicos (como, por\n         exemplo, arquivos executáveis) independentemente da extensão do arquivo.'),general).
+et_provenance(et_ocs028_2022_spec_334,et_ocs_028_2022,paragraphs([74])).
+et_provenance_page(et_ocs028_2022_spec_334,et_ocs_028_2022,pages([31])).
+et_specification(et_ocs028_2022_spec_335,technical_specification,source_requirement_item,item('2.3.46','2.3.46. Permitir, para um conjunto de usuários ou de grupos de usuários, o bloqueio do\n         envio de mensagens instantâneas para destinatários externos ao BNDES.\n\nWEBCONFERÊNCIA'),general).
+et_provenance(et_ocs028_2022_spec_335,et_ocs_028_2022,paragraphs([75])).
+et_provenance_page(et_ocs028_2022_spec_335,et_ocs_028_2022,pages([31])).
+et_specification(et_ocs028_2022_spec_336,technical_specification,source_requirement_item,item('2.3.47','2.3.47. Permitir a gravação das reuniões e a posterior disponibilização do(s) arquivo(s)\n         da gravação para os participantes ou, minimamente, para os organizadores da\n         reunião.'),general).
+et_provenance(et_ocs028_2022_spec_336,et_ocs_028_2022,paragraphs([76])).
+et_provenance_page(et_ocs028_2022_spec_336,et_ocs_028_2022,pages([31])).
+et_specification(et_ocs028_2022_spec_337,technical_specification,source_requirement_item,item('2.3.47.1','2.3.47.1. Permitir a definição de regras de controle de acesso aos arquivos de\n                    gravação das reuniões a fim de mitigar o risco de acesso indevido por\nterceiros não-autorizados.'),general).
+et_provenance(et_ocs028_2022_spec_337,et_ocs_028_2022,paragraphs([77,78])).
+et_provenance_page(et_ocs028_2022_spec_337,et_ocs_028_2022,pages([31,32])).
+et_specification(et_ocs028_2022_spec_338,technical_specification,source_requirement_item,item('2.3.47.2','2.3.47.2. Permitir a indicação, por meio de avisos exibidos aos participantes\n                   da reunião, sobre gravações em andamento.'),general).
+et_provenance(et_ocs028_2022_spec_338,et_ocs_028_2022,paragraphs([79])).
+et_provenance_page(et_ocs028_2022_spec_338,et_ocs_028_2022,pages([32])).
+et_specification(et_ocs028_2022_spec_339,technical_specification,source_requirement_item,item('2.3.48','2.3.48. Permitir o registro, para cada reunião realizada, de quem foram os\n         participantes da reunião, das datas e horários de entrada e saída de cada\n         participante na reunião, das datas e horários de início e conclusão da reunião,\n         das interações entre participantes (como, por exemplo, mensagens de texto\n         enviadas e recebidas), bem como dos endereços de origem (endereços IP) a\n         partir dos quais cada participante acessou a reunião.'),general).
+et_provenance(et_ocs028_2022_spec_339,et_ocs_028_2022,paragraphs([80])).
+et_provenance_page(et_ocs028_2022_spec_339,et_ocs_028_2022,pages([32])).
+et_specification(et_ocs028_2022_spec_340,technical_specification,source_requirement_item,item('2.3.48.1','2.3.48.1. A SOLUÇÃO CONTRATADA pode, por questões de privacidade\n                    dos usuários, manter registros de endereços IP externos ao BNDES de\n                    forma mascarada, isto é, com alguma parte do endereço IP suprimida.'),general).
+et_provenance(et_ocs028_2022_spec_340,et_ocs_028_2022,paragraphs([81])).
+et_provenance_page(et_ocs028_2022_spec_340,et_ocs_028_2022,pages([32])).
+et_specification(et_ocs028_2022_spec_341,technical_specification,source_requirement_item,item('2.3.49','2.3.49. Permitir que o acesso às reuniões seja controlado por meio de senha,\n         funcionalidade de lobby ou recurso similar que permita admissão controlada dos\n         participantes.\n\nSUÍTE DE ESCRITÓRIO (DOCUMENTOS ELETRÔNICOS)'),general).
+et_provenance(et_ocs028_2022_spec_341,et_ocs_028_2022,paragraphs([82])).
+et_provenance_page(et_ocs028_2022_spec_341,et_ocs_028_2022,pages([32])).
+et_specification(et_ocs028_2022_spec_342,technical_specification,source_requirement_item,item('2.3.50','2.3.50. Permitir a inclusão individual de metadados em documentos, pelos próprios\n         autores, para indicar a classificação da informação e a restrição de acesso.'),general).
+et_provenance(et_ocs028_2022_spec_342,et_ocs_028_2022,paragraphs([83])).
+et_provenance_page(et_ocs028_2022_spec_342,et_ocs_028_2022,pages([32])).
+et_specification(et_ocs028_2022_spec_343,technical_specification,source_requirement_item,item('2.3.51','2.3.51. Permitir a inclusão automática, em lote, de metadados em documentos não-\n         classificados para indicar a classificação da informação e a restrição de acesso.'),general).
+et_provenance(et_ocs028_2022_spec_343,et_ocs_028_2022,paragraphs([84])).
+et_provenance_page(et_ocs028_2022_spec_343,et_ocs_028_2022,pages([32])).
+et_specification(et_ocs028_2022_spec_344,technical_specification,source_requirement_item,item('2.3.51.1','2.3.51.1. A inclusão automática, em lote, de metadados de classificação da\n                    informação e restrição de acesso deve ser restrita apenas para\n                    usuários ou grupos de usuários previamente definidos pelo BNDES.'),general).
+et_provenance(et_ocs028_2022_spec_344,et_ocs_028_2022,paragraphs([85])).
+et_provenance_page(et_ocs028_2022_spec_344,et_ocs_028_2022,pages([32])).
+et_specification(et_ocs028_2022_spec_345,technical_specification,source_requirement_item,item('2.3.51.2','2.3.51.2. A inclusão automática, em lote, de metadados de classificação da\n                    informação e restrição de acesso deve permitir a configuração de\n                    padrões de mapeamento para definir qual é a classificação da\n                    informação e a restrição de acesso com base, minimamente, nos\n                    seguintes critérios: palavra-chave ou expressão no nome do\n                    documento, palavra-chave ou expressão no conteúdo do documento.'),general).
+et_provenance(et_ocs028_2022_spec_345,et_ocs_028_2022,paragraphs([86])).
+et_provenance_page(et_ocs028_2022_spec_345,et_ocs_028_2022,pages([32])).
+et_specification(et_ocs028_2022_spec_346,technical_specification,source_requirement_item,item('2.3.52','2.3.52. Permitir a inclusão automática de marca d´água na impressão de documentos,\n         inclusive em formato Portable Document Format (PDF), indicando a classificação\n         da informação e o identificador do usuário responsável pela impressão. A\n         inclusão de marca d´água em PDF pré-existente (não criado na própria solução)\n         fica impossibilitado pelas características do formato.\n\nARMAZENAMENTO E COMPARTILHAMENTO DE ARQUIVOS'),general).
+et_provenance(et_ocs028_2022_spec_346,et_ocs_028_2022,paragraphs([87])).
+et_provenance_page(et_ocs028_2022_spec_346,et_ocs_028_2022,pages([32])).
+et_specification(et_ocs028_2022_spec_347,technical_specification,source_requirement_item,item('2.3.53','2.3.53. Permitir a inspeção de arquivos compartilhados, enviados e recebidos,\n     incluindo metadados e conteúdo, com vistas ao registro e ao tratamento\n     tempestivo de compartilhamentos.'),general).
+et_provenance(et_ocs028_2022_spec_347,et_ocs_028_2022,paragraphs([88])).
+et_provenance_page(et_ocs028_2022_spec_347,et_ocs_028_2022,pages([33])).
+et_specification(et_ocs028_2022_spec_348,technical_specification,source_requirement_item,item('2.3.53.1','2.3.53.1. Permitir a definição de critérios para a inspeção de arquivos\n                compartilhados incluindo, minimamente, os seguintes critérios: palavra-\n                chave no nome do arquivo, palavra-chave no conteúdo do arquivo,\n                classificação da informação no arquivo, tipo do arquivo\n                (independentemente da extensão), identificador do usuário responsável\n                pelo armazenamento e compartilhamento do arquivo.'),general).
+et_provenance(et_ocs028_2022_spec_348,et_ocs_028_2022,paragraphs([89])).
+et_provenance_page(et_ocs028_2022_spec_348,et_ocs_028_2022,pages([33])).
+et_specification(et_ocs028_2022_spec_349,technical_specification,source_requirement_item,item('2.3.54','2.3.54. Permitir o registro e a preservação dos registros (por pelo menos 90 dias) do\n     histórico de compartilhamento de arquivos, enviados e recebidos, incluindo a\n     identificação do usuário responsável por criar o compartilhamento, a identificação\n     dos usuários que enviaram arquivos para o compartilhamento ou recuperaram\n     arquivos do compartilhamento, as permissões (de leitura e escrita) atribuídas ao\n     compartilhamento na criação e eventuais alterações subsequentes, os nomes\n     dos arquivos compartilhados, bem como todos os acessos ao compartilhamento,\n     incluindo data e hora de cada acesso, além do endereço de origem (endereço IP)\n     do acesso.'),general).
+et_provenance(et_ocs028_2022_spec_349,et_ocs_028_2022,paragraphs([90])).
+et_provenance_page(et_ocs028_2022_spec_349,et_ocs_028_2022,pages([33])).
+et_specification(et_ocs028_2022_spec_350,technical_specification,source_requirement_item,item('2.3.54.1','2.3.54.1. A SOLUÇÃO CONTRATADA pode, por questões de privacidade\n               dos usuários, manter registros de endereços IP externos ao BNDES de\n               forma mascarada, isto é, com alguma parte do endereço IP suprimida.'),general).
+et_provenance(et_ocs028_2022_spec_350,et_ocs_028_2022,paragraphs([91])).
+et_provenance_page(et_ocs028_2022_spec_350,et_ocs_028_2022,pages([33])).
+et_specification(et_ocs028_2022_spec_351,technical_specification,source_requirement_item,item('2.3.54.2','2.3.54.2. A SOLUÇÃO CONTRATADA deve permitir que o BNDES consulte\n               e exporte os registros de acesso à plataforma, bem como oferecer\n               funcionalidade de busca que permita selecionar (filtrar) registros\n               específicos, minimamente de acordo os seguintes critérios:\n               identificador do usuário, data e hora, origem (endereço IP) e tipos de\n               arquivo.'),general).
+et_provenance(et_ocs028_2022_spec_351,et_ocs_028_2022,paragraphs([92])).
+et_provenance_page(et_ocs028_2022_spec_351,et_ocs_028_2022,pages([33])).
+et_specification(et_ocs028_2022_spec_352,technical_specification,source_requirement_item,item('2.3.55','2.3.55. Permitir o bloqueio do compartilhamento de arquivos de tipos pré-definidos\n     (como arquivos executáveis, por exemplo).'),general).
+et_provenance(et_ocs028_2022_spec_352,et_ocs_028_2022,paragraphs([93])).
+et_provenance_page(et_ocs028_2022_spec_352,et_ocs_028_2022,pages([33])).
+et_specification(et_ocs028_2022_spec_353,technical_specification,source_requirement_item,item('2.3.56','2.3.56. Identificar automaticamente, por meio de heurísticas e análise comportamental,\n     indícios de arquivos maliciosos ou do uso indevido do serviço de armazenamento\n     e compartilhamento de arquivos, a fim de permitir a notificação e o bloqueio\n     preventivo do acesso ou do compartilhamento.'),general).
+et_provenance(et_ocs028_2022_spec_353,et_ocs_028_2022,paragraphs([94])).
+et_provenance_page(et_ocs028_2022_spec_353,et_ocs_028_2022,pages([33])).
+et_specification(et_ocs028_2022_spec_354,technical_specification,source_requirement_item,item('2.3.57','2.3.57. Permitir a geração de relatórios que apresentem a listagem de\n     compartilhamentos ativos, os usuários responsáveis pela criação dos\n     compartilhamentos, os usuários que possuem acesso aos compartilhamentos e\n     os arquivos armazenados em cada compartilhamento.'),general).
+et_provenance(et_ocs028_2022_spec_354,et_ocs_028_2022,paragraphs([95])).
+et_provenance_page(et_ocs028_2022_spec_354,et_ocs_028_2022,pages([33])).
+et_specification(et_ocs028_2022_spec_355,technical_specification,source_requirement_item,item('2.3.58','2.3.58. Permitir a inclusão automática, em lote, de metadados em arquivos de\ndocumentos eletrônicos (formatos Microsoft Office e PDF) não-classificados para\n            indicar a classificação da informação e a restrição de acesso.'),general).
+et_provenance(et_ocs028_2022_spec_355,et_ocs_028_2022,paragraphs([96,97])).
+et_provenance_page(et_ocs028_2022_spec_355,et_ocs_028_2022,pages([33,34])).
+et_specification(et_ocs028_2022_spec_356,technical_specification,source_requirement_item,item('2.3.58.1','2.3.58.1. A inclusão automática, em lote, de metadados de classificação da\n                       informação e restrição de acesso deve ser restrita apenas para\n                       usuários ou grupos de usuários previamente definidos pelo BNDES.'),general).
+et_provenance(et_ocs028_2022_spec_356,et_ocs_028_2022,paragraphs([98])).
+et_provenance_page(et_ocs028_2022_spec_356,et_ocs_028_2022,pages([34])).
+et_specification(et_ocs028_2022_spec_357,technical_specification,source_requirement_item,item('2.3.58.2','2.3.58.2. A inclusão automática, em lote, de metadados de classificação da\n                       informação e restrição de acesso deve permitir a configuração de\n                       padrões de mapeamento para definir qual é a classificação da\n                       informação e a restrição de acesso com base, minimamente, nos\n                       seguintes critérios: palavra-chave ou expressão no nome do arquivo,\n                       palavra-chave ou expressão no conteúdo do arquivo.\n\nESTAÇÕES DE TRABALHO2 (ENDPOINT)'),general).
+et_provenance(et_ocs028_2022_spec_357,et_ocs_028_2022,paragraphs([99])).
+et_provenance_page(et_ocs028_2022_spec_357,et_ocs_028_2022,pages([34])).
+et_specification(et_ocs028_2022_spec_358,technical_specification,source_requirement_item,item('2.3.59','2.3.59. Permitir a identificação automática e em tempo real, com base em heurísticas,\n           padrões pré-configurados e análise comportamental, de ameaças associadas à\n           execução de código malicioso3 .'),general).
+et_provenance(et_ocs028_2022_spec_358,et_ocs_028_2022,paragraphs([100])).
+et_provenance_page(et_ocs028_2022_spec_358,et_ocs_028_2022,pages([34])).
+et_specification(et_ocs028_2022_spec_359,technical_specification,source_requirement_item,item('2.3.60','2.3.60. Permitir a identificação automática, com base em padrões pré-configurados, de\n           vulnerabilidades e configurações que potencialmente contribuem para a\n           exposição de estações de trabalho a ameaças.'),general).
+et_provenance(et_ocs028_2022_spec_359,et_ocs_028_2022,paragraphs([101])).
+et_provenance_page(et_ocs028_2022_spec_359,et_ocs_028_2022,pages([34])).
+et_specification(et_ocs028_2022_spec_360,technical_specification,source_requirement_item,item('2.3.61','2.3.61. Permitir a contenção ou o bloqueio, de forma automática, das ameaças\n           identificadas.'),general).
+et_provenance(et_ocs028_2022_spec_360,et_ocs_028_2022,paragraphs([102])).
+et_provenance_page(et_ocs028_2022_spec_360,et_ocs_028_2022,pages([34])).
+et_specification(et_ocs028_2022_spec_361,technical_specification,source_requirement_item,item('2.3.62','2.3.62. Disponibilizar uma interface de gerência centralizada com painéis para a\n           visualização de ameaças, alertas ativos, estações de trabalho considerados mais\n           vulneráveis, usuários potencialmente mais expostos a ameaças e\n           recomendações para aprimorar a segurança das estações de trabalho.'),general).
+et_provenance(et_ocs028_2022_spec_361,et_ocs_028_2022,paragraphs([103])).
+et_provenance_page(et_ocs028_2022_spec_361,et_ocs_028_2022,pages([34])).
+et_specification(et_ocs028_2022_spec_362,technical_specification,source_requirement_item,item('2.3.63','2.3.63. Permitir o disparo remoto, por meio de interface centralizada de gerência, de\n           ações para investigação e contenção de ameaças identificadas, como por\n           exemplo execução de varredura para buscar por código malicioso, restrição para\n           execução de software e isolamento da estação de trabalho da rede (sem prejuízo\n           à comunicação com a interface centralizada de gerência).'),general).
+et_provenance(et_ocs028_2022_spec_362,et_ocs_028_2022,paragraphs([104])).
+et_provenance_page(et_ocs028_2022_spec_362,et_ocs_028_2022,pages([34])).
+et_specification(et_ocs028_2022_spec_363,technical_specification,source_requirement_item,item('2.3.64','2.3.64. Permitir a avaliação do grau de exposição da estação de trabalho a ameaças\n           com base no software instalado, em recomendações de segurança e em\n           vulnerabilidades identificadas.\n\n\n\n2\n  O termo “Estações de trabalho” abrange computadores de mesa e notebooks.\n3\n  Código malicioso é um tipo de código de computador nocivo que tem como objetivo criar vulnerabilidades no\nsistema, gerando backdoors, violações de segurança, roubo de dados e informações, além de outros danos\npossíveis à sistemas de arquivos e computadores. Exemplos: Vírus, Spywares, Keyloggers e Worms.'),general).
+et_provenance(et_ocs028_2022_spec_363,et_ocs_028_2022,paragraphs([105])).
+et_provenance_page(et_ocs028_2022_spec_363,et_ocs_028_2022,pages([34])).
+et_specification(et_ocs028_2022_spec_364,technical_specification,source_requirement_item,item('2.3.65','2.3.65. Permitir o disparo remoto de interface de linha de comando (shell) para\n            interagir diretamente com a estação de trabalho, incluindo a possibilidade de\n            transmitir arquivos.'),general).
+et_provenance(et_ocs028_2022_spec_364,et_ocs_028_2022,paragraphs([106])).
+et_provenance_page(et_ocs028_2022_spec_364,et_ocs_028_2022,pages([35])).
+et_specification(et_ocs028_2022_spec_365,technical_specification,source_requirement_item,item('2.3.66','2.3.66. Permitir a avaliação, disparada remotamente, em ambiente isolado (sandbox),\n            de arquivos executáveis armazenados na estação de trabalho a fim de identificar\n            comportamentos potencialmente maliciosos.'),general).
+et_provenance(et_ocs028_2022_spec_365,et_ocs_028_2022,paragraphs([107])).
+et_provenance_page(et_ocs028_2022_spec_365,et_ocs_028_2022,pages([35])).
+et_specification(et_ocs028_2022_spec_366,technical_specification,source_requirement_item,item('2.3.67','2.3.67. Permitir a configuração de Indicadores de Comprometimento (Indicator of\n            Compromise – IoC) personalizados e a ação a ser tomada quando cada IoC for\n            identificado.'),general).
+et_provenance(et_ocs028_2022_spec_366,et_ocs_028_2022,paragraphs([108])).
+et_provenance_page(et_ocs028_2022_spec_366,et_ocs_028_2022,pages([35])).
+et_specification(et_ocs028_2022_spec_367,technical_specification,source_requirement_item,item('2.3.67.1','2.3.67.1. Permitir, para arquivos executáveis, a configurações de Indicadores\n                       de Comprometimento (Indicator of Compromise – IOC) baseados no\n                       hash do conteúdo do arquivo.'),general).
+et_provenance(et_ocs028_2022_spec_367,et_ocs_028_2022,paragraphs([109])).
+et_provenance_page(et_ocs028_2022_spec_367,et_ocs_028_2022,pages([35])).
+et_specification(et_ocs028_2022_spec_368,technical_specification,source_requirement_item,item('2.3.68','2.3.68. Permitir a definição e a execução remota de consultas personalizadas para\n            identificar ameaças, bem como para apoiar a investigação de incidentes e a\n            coleta de evidências em estações de trabalho.'),general).
+et_provenance(et_ocs028_2022_spec_368,et_ocs_028_2022,paragraphs([110])).
+et_provenance_page(et_ocs028_2022_spec_368,et_ocs_028_2022,pages([35])).
+et_specification(et_ocs028_2022_spec_369,technical_specification,source_requirement_item,item('2.3.69','2.3.69. Permitir a coleta de informações (investigação) de arquivos, dispositivos,\n            endereços de rede (endereços IP), domínios (DNS) Internet e contas de usuários\n            associados a ameaças identificadas.'),general).
+et_provenance(et_ocs028_2022_spec_369,et_ocs_028_2022,paragraphs([111])).
+et_provenance_page(et_ocs028_2022_spec_369,et_ocs_028_2022,pages([35])).
+et_specification(et_ocs028_2022_spec_370,technical_specification,source_requirement_item,item('2.3.70','2.3.70. Permitir a configuração de regras de filtragem de tráfego de rede para as\n            estações de trabalho.'),general).
+et_provenance(et_ocs028_2022_spec_370,et_ocs_028_2022,paragraphs([112])).
+et_provenance_page(et_ocs028_2022_spec_370,et_ocs_028_2022,pages([35])).
+et_specification(et_ocs028_2022_spec_371,technical_specification,source_requirement_item,item('2.3.71','2.3.71. Permitir a inspeção de acessos a websites na Internet a fim de bloquear o\n            acesso a endereços (URLs) e conteúdos suspeitos ou potencialmente maliciosos\n            (tanto no tocante à disponibilização de códigos maliciosos, quanto à associação\n            com campanhas de phishing).'),general).
+et_provenance(et_ocs028_2022_spec_371,et_ocs_028_2022,paragraphs([113])).
+et_provenance_page(et_ocs028_2022_spec_371,et_ocs_028_2022,pages([35])).
+et_specification(et_ocs028_2022_spec_372,technical_specification,source_requirement_item,item('2.3.72','2.3.72. Permitir a inspeção de acessos a websites na Internet a fim de bloquear o\n            acesso a endereços (URLs) ou domínios (DNS) cuja categorização do conteúdo\n            não esteja alinhada às atividades profissionais desenvolvidas no BNDES ou aos\n            interesses corporativos.'),general).
+et_provenance(et_ocs028_2022_spec_372,et_ocs_028_2022,paragraphs([114])).
+et_provenance_page(et_ocs028_2022_spec_372,et_ocs_028_2022,pages([35])).
+et_specification(et_ocs028_2022_spec_373,technical_specification,source_requirement_item,item('2.3.73','2.3.73. Permitir a configuração de regras para a redução da superfície de ataque de\n            estações de trabalho, incluindo o bloqueio de comportamentos suspeitos em\n            software.'),general).
+et_provenance(et_ocs028_2022_spec_373,et_ocs_028_2022,paragraphs([115])).
+et_provenance_page(et_ocs028_2022_spec_373,et_ocs_028_2022,pages([35])).
+et_specification(et_ocs028_2022_spec_374,technical_specification,source_requirement_item,item('2.4','2.4.    SERVIÇO DE TREINAMENTO'),general).
+et_provenance(et_ocs028_2022_spec_374,et_ocs_028_2022,paragraphs([116])).
+et_provenance_page(et_ocs028_2022_spec_374,et_ocs_028_2022,pages([35])).
+et_specification(et_ocs028_2022_spec_375,technical_specification,source_requirement_item,item('2.4.1','2.4.1. O CONTRATADO deverá prestar treinamento na solução contratada para até 5\n     (cinco) turmas, cada turma composta por até 12 (doze) participantes.'),general).
+et_provenance(et_ocs028_2022_spec_375,et_ocs_028_2022,paragraphs([117])).
+et_provenance_page(et_ocs028_2022_spec_375,et_ocs_028_2022,pages([36])).
+et_specification(et_ocs028_2022_spec_376,technical_specification,source_requirement_item,item('2.4.2','2.4.2. O treinamento para cada turma poderá ocorrer em diferentes semanas, a critério\n     do BNDES.'),general).
+et_provenance(et_ocs028_2022_spec_376,et_ocs_028_2022,paragraphs([118])).
+et_provenance_page(et_ocs028_2022_spec_376,et_ocs_028_2022,pages([36])).
+et_specification(et_ocs028_2022_spec_377,technical_specification,source_requirement_item,item('2.4.3','2.4.3. A carga horária mínima do treinamento é de 20 (vinte) horas para cada turma.'),general).
+et_provenance(et_ocs028_2022_spec_377,et_ocs_028_2022,paragraphs([119])).
+et_provenance_page(et_ocs028_2022_spec_377,et_ocs_028_2022,pages([36])).
+et_specification(et_ocs028_2022_spec_378,technical_specification,source_requirement_item,item('2.4.4','2.4.4. O treinamento será ministrado online. Toda a infraestrutura de acesso remoto,\n     laboratório e materiais didáticos necessários para o treinamento são de\n     responsabilidade do CONTRATADO, não cabendo ao BNDES nenhum custo\n     extra com esses ambientes de treinamento ou materiais didáticos.'),general).
+et_provenance(et_ocs028_2022_spec_378,et_ocs_028_2022,paragraphs([120])).
+et_provenance_page(et_ocs028_2022_spec_378,et_ocs_028_2022,pages([36])).
+et_specification(et_ocs028_2022_spec_379,technical_specification,source_requirement_item,item('2.4.5','2.4.5. A definição do horário em que ocorrerá o treinamento de cada turma será\n     acordada entre o BNDES e o CONTRATADO, sendo que deverão ocorrer\n     obrigatoriamente em dias úteis, no horário compreendido entre 10h e 20h, com\n     cada aula diária tendo a duração máxima de 4 (quatro) horas.'),general).
+et_provenance(et_ocs028_2022_spec_379,et_ocs_028_2022,paragraphs([121])).
+et_provenance_page(et_ocs028_2022_spec_379,et_ocs_028_2022,pages([36])).
+et_specification(et_ocs028_2022_spec_380,technical_specification,source_requirement_item,item('2.4.6','2.4.6. O treinamento deverá ser ministrado por instrutor(es) devidamente\n     preparados(s), com comprovação documental de que possui(em) treinamento\n     oficial da Microsoft da solução ofertada.'),general).
+et_provenance(et_ocs028_2022_spec_380,et_ocs_028_2022,paragraphs([122])).
+et_provenance_page(et_ocs028_2022_spec_380,et_ocs_028_2022,pages([36])).
+et_specification(et_ocs028_2022_spec_381,technical_specification,source_requirement_item,item('2.4.7','2.4.7. A solicitação de treinamento para cada turma será enviada pelo Gestor do\n     contrato através de e-mail. O Gestor do contrato convocará as turmas conforme\n     necessidade e interesse do BNDES, não se obrigando a convocação de todas as\n     turmas.'),general).
+et_provenance(et_ocs028_2022_spec_381,et_ocs_028_2022,paragraphs([123])).
+et_provenance_page(et_ocs028_2022_spec_381,et_ocs_028_2022,pages([36])).
+et_specification(et_ocs028_2022_spec_382,technical_specification,source_requirement_item,item('2.4.8','2.4.8. O CONTRATADO deverá submeter ao BNDES em até 5 (cinco) dias úteis,\n     contados a partir da Solicitação do Treinamento, os seguintes itens:\n\n\n        •      Cronograma de execução do serviço de treinamento;\n        •      A ementa e o material didático do treinamento para análise e\n               aprovação do BNDES;\n        •      Relação dos profissionais que irão ministrar o treinamento, com a\n               comprovação documental aludida no item 2.4.6;\n        •      Descrição completa do ambiente de treinamento e formas de acesso.'),general).
+et_provenance(et_ocs028_2022_spec_382,et_ocs_028_2022,paragraphs([124])).
+et_provenance_page(et_ocs028_2022_spec_382,et_ocs_028_2022,pages([36])).
+et_specification(et_ocs028_2022_spec_383,technical_specification,source_requirement_item,item('2.4.9','2.4.9. O ambiente computacional do treinamento deverá ser distinto do ambiente\n     computacional em implantação. Caberá ao CONTRATADO instalar e configurar\n     este ambiente computacional exclusivamente para o treinamento.'),general).
+et_provenance(et_ocs028_2022_spec_383,et_ocs_028_2022,paragraphs([125])).
+et_provenance_page(et_ocs028_2022_spec_383,et_ocs_028_2022,pages([36])).
+et_specification(et_ocs028_2022_spec_384,technical_specification,source_requirement_item,item('2.4.10','2.4.10. O CONTRATADO deverá fornecer material didático em português ou inglês e\n          somente em mídia digital.'),general).
+et_provenance(et_ocs028_2022_spec_384,et_ocs_028_2022,paragraphs([126])).
+et_provenance_page(et_ocs028_2022_spec_384,et_ocs_028_2022,pages([37])).
+et_specification(et_ocs028_2022_spec_385,technical_specification,source_requirement_item,item('2.4.11','2.4.11. Caso o conteúdo programático, material didático ou instrutores do treinamento\n          não sejam aprovados, o CONTRATADO deverá providenciar os ajustes e\n          correções solicitadas pelo BNDES, sem que isto venha a justificar qualquer\n          dilação nos prazos, aumento dos custos previstos e alteração dos compromissos\n          assumidos junto ao BNDES.'),general).
+et_provenance(et_ocs028_2022_spec_385,et_ocs_028_2022,paragraphs([127])).
+et_provenance_page(et_ocs028_2022_spec_385,et_ocs_028_2022,pages([37])).
+et_specification(et_ocs028_2022_spec_386,technical_specification,source_requirement_item,item('2.4.12','2.4.12. As turmas serão divididas por conteúdo e deverão abranger parte teórica e\n          prática que, minimamente, contemplem os seguintes tópicos:\n\n\nT1 – Administração do Microsoft 365 (até 2 turmas)\n\n\n•      Gerenciamento de usuários, grupos e licenças do Microsoft 365 e configuração da\nadministração delegada.\n•      Planejamento e configuração da conectividade do cliente com o Microsoft 365.\n•      Planejamento e configuração da sincronização de diretórios entre o Microsoft Azure\nAD e o AD DS local.\n•      Planejamento e implantação do Office 365 ProPlus.\n•      Planejamento e configuração os serviços do Exchange Online.\n•      Planejamento e configuração do Microsoft Teams.\n•      Planejamento e configuração do Microsoft SharePoint Online.\n•      Planejamento e configuração da integração entre o Microsoft 365 e o Microsoft Azure\nInformation Protection.\n•     Monitoração e analise dos serviços do Microsoft 365 e solução de problemas do\nMicrosoft 365.\n•     Planejamento e implementação da federação de identidade entre o AD DS local e o\nAzure AD.\n•      Configurando o Microsoft Analytics.\n•      Pesquisar Conteúdo no Centro de Segurança e Conformidade.\n•      Auditoria de investigações de log.\n•      Gerenciando a descoberta eletrônica avançada.\n•      Arquivamento e retenção no Exchange.\n•      Planejamento e gerenciamento de dispositivos móveis.\n•      Planejamento e gerenciamento do Microsoft Endpoint Configuration Manager.\n•     Planejamento, publicação e gestão de loja com aplicativos corporativos e de\nmercado.\n•     Planejamento, criação e gestão de imagem para preparação de novos equipamentos\nWindows 10.\n•     Planejamento e gerenciamento de telefonia VOIP com Phone System e\nAudioConferencing.\n•     Planejamento e configuração do Power BI Pro.\n\n\n\nT2 – Segurança do Microsoft 365 (até 2 turmas)\n\n\n•     Conceitos de gerenciamento de identidade e acesso.\n•     Segurança Zero Trust.\n•     Contas de usuário no Microsoft 365.\n•     Funções de administrador e grupos de segurança no Microsoft 365.\n•     Gerenciamento de senhas no Microsoft 365.\n•     Proteção de identidade do Azure AD.\n•     Planejamento e implantação do Azure AD Connect.\n•     Gerenciamento de identidades.\n•     Acesso condicional.\n•     Microsoft Secure Score.\n•     Exchange Online Protection e Microsoft 365 Advanced Threat Protection.\n•     Azure Advanced Threat Protection.\n•     Microsoft Defender Advanced Threat Protection.\n•     Uso do painel de segurança.\n•     Investigação e resposta a ameaças do Microsoft 365.\n•     Configurando o Advanced Threat Analytics.\n•     Planejar e Gerenciar dispositivos móveis com segurança.\n•     Proteção avançada de informações do Azure.\n•     Proteção de informações do Windows.\n•     Criptografia de mensagens do Microsoft 365.\n•     Políticas de prevenção de perda de dados.\n•     Planejamento e segurança de aplicativos na nuvem (Microsoft Cloud App Secutiry).\n•     Planejar requisitos de conformidade.\n•     Solucionando problemas de governança de dados.\n•     Uso do Centro de conformidade do Microsoft 365.\n•     Auditoria de investigações de log.\n•     Descoberta eletrônica avançada.\n\n\nT3 – Solucionando problemas no Microsoft 365 (1 turma)\n\n\n•     Visão geral dos serviços do Microsoft 365\n•     Gerenciando o Microsoft 365 com os portais administrativos\n•    Gerenciando o Microsoft 365 com o Windows PowerShell\n•    Gerenciando o acesso administrativo no Microsoft 365\n•    Solucionando problemas de administração no Microsoft 365\n•    Visão geral da sincronização de diretórios e visão geral da federação\n•    Gerenciamento do Azure AD Connect\n•    Gerenciando objetos de usuários e grupos no Microsoft 365\n•    Solucionando problemas de objetos e sincronização de diretórios no Microsoft 365\n•    Visão geral do gerenciamento do Exchange Online\n•    Administrando destinatários do Exchange Online\n•    Administrando políticas de acesso para cliente no Exchange Online\n•    Solução de problemas do Exchange Online\n•    Visão geral do Teams\n•    Administrando e gerenciando o Teams\n•    Solução de problemas do Teams\n•    Visão geral do gerenciamento do SharePoint Online\n•    Administrando conjuntos de sites do SharePoint Online\n•    Administrando usuários externos no SharePoint Online\n•    Configurando o OneDrive for Business\n•    Solucionando problemas do SharePoint Online e One Drive\n•    Visão geral do Office 365 ProPlus\n•    Gerenciando implantações do Office 365 ProPlus orientadas ao usuário\n•    Solucionando problemas de implantações do Office 365 ProPlus\n•    Visão geral e solução de problemas do Phone System e Audioconferencing.'),general).
+et_provenance(et_ocs028_2022_spec_386,et_ocs_028_2022,paragraphs([128,129,130])).
+et_provenance_page(et_ocs028_2022_spec_386,et_ocs_028_2022,pages([37,38,39])).
+et_specification(et_ocs028_2022_spec_387,technical_specification,source_requirement_item,item('2.4.13','2.4.13. É permitido ao CONTRATADO fornecer treinamento oficial Microsoft desde\n         que contemple todos os tópicos expostos no item acima.'),general).
+et_provenance(et_ocs028_2022_spec_387,et_ocs_028_2022,paragraphs([131])).
+et_provenance_page(et_ocs028_2022_spec_387,et_ocs_028_2022,pages([39])).
+et_specification(et_ocs028_2022_spec_388,technical_specification,source_requirement_item,item('2.4.14','2.4.14. É permitido ao CONTRATADO subcontratar o serviço de treinamento.'),general).
+et_provenance(et_ocs028_2022_spec_388,et_ocs_028_2022,paragraphs([132])).
+et_provenance_page(et_ocs028_2022_spec_388,et_ocs_028_2022,pages([39])).
+et_specification(et_ocs028_2022_spec_389,technical_specification,source_requirement_item,item('2.4.14.1','2.4.14.1. Não poderá ser subcontratada empresa que tenha participado do\n                   procedimento licitatório.'),general).
+et_provenance(et_ocs028_2022_spec_389,et_ocs_028_2022,paragraphs([133])).
+et_provenance_page(et_ocs028_2022_spec_389,et_ocs_028_2022,pages([39])).
+et_specification(et_ocs028_2022_spec_390,technical_specification,source_requirement_item,item('2.4.15','2.4.15. Em caso de subcontratação do serviço de treinamento, o licitante deverá\n         apresentar declaração, no momento em que o serviço de treinamento for\n         demandado, firmada por seu Representante Legal, informando que haverá\n         subcontratação, contendo nome, CNPJ, endereço e telefone da(s) empresa(s)\n         subcontratada(s) e a parte do serviço que lhe cabe; detalhamento dos serviços a\n         serem subcontratados; e valor total da subcontratação, observado o valor\n         máximo deste serviço.'),general).
+et_provenance(et_ocs028_2022_spec_390,et_ocs_028_2022,paragraphs([134])).
+et_provenance_page(et_ocs028_2022_spec_390,et_ocs_028_2022,pages([39])).
+et_specification(et_ocs028_2022_spec_391,technical_specification,source_requirement_item,item('2.4.16','2.4.16. Deverão ser apresentados, também, os seguintes documentos da(s)\n            sociedade(s) subcontratada(s):'),general).
+et_provenance(et_ocs028_2022_spec_391,et_ocs_028_2022,paragraphs([135])).
+et_provenance_page(et_ocs028_2022_spec_391,et_ocs_028_2022,pages([40])).
+et_specification(et_ocs028_2022_spec_392,technical_specification,source_requirement_item,item('2.4.16.1','2.4.16.1. Comprovação da regularidade fiscal, através do SICAF e/ou através\n                      das certidões que estarão previstas no Edital;'),general).
+et_provenance(et_ocs028_2022_spec_392,et_ocs_028_2022,paragraphs([136])).
+et_provenance_page(et_ocs028_2022_spec_392,et_ocs_028_2022,pages([40])).
+et_specification(et_ocs028_2022_spec_393,technical_specification,source_requirement_item,item('2.4.16.2','2.4.16.2. Certidão negativa de pedido de falência, concordata ou recuperação\n                      judicial ou extrajudicial, expedida na sede da pessoa jurídica;'),general).
+et_provenance(et_ocs028_2022_spec_393,et_ocs_028_2022,paragraphs([137])).
+et_provenance_page(et_ocs028_2022_spec_393,et_ocs_028_2022,pages([40])).
+et_specification(et_ocs028_2022_spec_394,technical_specification,source_requirement_item,item('2.4.16.3','2.4.16.3. Termo de Confidencialidade assinado pelo Representante Legal da\n                      Subcontratada, conforme modelo a ser anexado ao Edital;'),general).
+et_provenance(et_ocs028_2022_spec_394,et_ocs_028_2022,paragraphs([138])).
+et_provenance_page(et_ocs028_2022_spec_394,et_ocs_028_2022,pages([40])).
+et_specification(et_ocs028_2022_spec_395,technical_specification,source_requirement_item,item('2.4.16.4','2.4.16.4. Atestado de capacidade técnica, conforme item 9.3.'),general).
+et_provenance(et_ocs028_2022_spec_395,et_ocs_028_2022,paragraphs([139])).
+et_provenance_page(et_ocs028_2022_spec_395,et_ocs_028_2022,pages([40])).
+et_specification(et_ocs028_2022_spec_396,technical_specification,source_requirement_item,item('2.5','2.5.    SERVIÇO DE IMPLANTAÇÃO'),general).
+et_provenance(et_ocs028_2022_spec_396,et_ocs_028_2022,paragraphs([140])).
+et_provenance_page(et_ocs028_2022_spec_396,et_ocs_028_2022,pages([40])).
+et_specification(et_ocs028_2022_spec_397,technical_specification,source_requirement_item,item('2.5.1','2.5.1. O CONTRATADO deverá se reunir com a equipe técnica do BNDES e elaborar\n            um Plano de Implantação, contendo as etapas, modelos, arquiteturas,\n            funcionalidades e configurações que serão implantadas. Esse documento deverá\n            considerar os requisitos técnicos especificados neste documento, bem como\n            deverá conter no mínimo a descrição das configurações recomendadas para a\n            solução contratada.'),general).
+et_provenance(et_ocs028_2022_spec_397,et_ocs_028_2022,paragraphs([141])).
+et_provenance_page(et_ocs028_2022_spec_397,et_ocs_028_2022,pages([40])).
+et_specification(et_ocs028_2022_spec_398,technical_specification,source_requirement_item,item('2.5.2','2.5.2. A Implantação será realizada por pessoal técnico especializado fornecido pelo\n            CONTRATADO que poderá, a critério do CONTRATADO, contar com a\n            consultoria de serviço especializado da Microsoft (Fast Track) e será realizada\n            em dias e horários previamente estipulados pelo BNDES, podendo inclusive\n            ocorrer fora do horário comercial e/ou em dias não úteis, de modo a minimizar o\n            impacto na disponibilidade do ambiente computacional do BNDES.'),general).
+et_provenance(et_ocs028_2022_spec_398,et_ocs_028_2022,paragraphs([142])).
+et_provenance_page(et_ocs028_2022_spec_398,et_ocs_028_2022,pages([40])).
+et_specification(et_ocs028_2022_spec_399,technical_specification,source_requirement_item,item('2.5.3','2.5.3. Todo o processo de Implantação deverá ser acompanhado por técnicos do\n            BNDES e o CONTRATADO deverá repassar conhecimentos dos componentes\n            da solução contratada durante a implantação.'),general).
+et_provenance(et_ocs028_2022_spec_399,et_ocs_028_2022,paragraphs([143])).
+et_provenance_page(et_ocs028_2022_spec_399,et_ocs_028_2022,pages([40])).
+et_specification(et_ocs028_2022_spec_400,technical_specification,source_requirement_item,item('2.5.4','2.5.4. O CONTRATADO deverá realizar todas as configurações planejadas para a\n            solução contratada de forma a implantar a solução com todas as funcionalidades\n            especificadas neste documento e de acordo com a arquitetura planejada junto\n            com a equipe do BNDES no Plano de Implantação.'),general).
+et_provenance(et_ocs028_2022_spec_400,et_ocs_028_2022,paragraphs([144])).
+et_provenance_page(et_ocs028_2022_spec_400,et_ocs_028_2022,pages([40])).
+et_specification(et_ocs028_2022_spec_401,technical_specification,source_requirement_item,item('2.5.5','2.5.5. Serão concedidos aos profissionais do CONTRATADO somente os privilégios\n            estritamente necessários para a prestação dos serviços na infraestrutura de TI do\n            BNDES.'),general).
+et_provenance(et_ocs028_2022_spec_401,et_ocs_028_2022,paragraphs([145])).
+et_provenance_page(et_ocs028_2022_spec_401,et_ocs_028_2022,pages([40])).
+et_specification(et_ocs028_2022_spec_402,technical_specification,source_requirement_item,item('2.5.5.1','2.5.5.1. Nos casos em que não for possível manter a confidencialidade das\n                    informações, o BNDES pode optar por não conceder acesso, sendo as\n                    operações de implantação executadas por técnicos do BNDES, sob\n                    orientações do CONTRATADO.'),general).
+et_provenance(et_ocs028_2022_spec_402,et_ocs_028_2022,paragraphs([146])).
+et_provenance_page(et_ocs028_2022_spec_402,et_ocs_028_2022,pages([41])).
+et_specification(et_ocs028_2022_spec_403,technical_specification,source_requirement_item,item('2.5.6','2.5.6. A Implantação da solução contratada deverá seguir todos os procedimentos\n          internos do BNDES, incluindo os processos de registro de mudanças, liberações\n          e tratamento de incidentes.'),general).
+et_provenance(et_ocs028_2022_spec_403,et_ocs_028_2022,paragraphs([147])).
+et_provenance_page(et_ocs028_2022_spec_403,et_ocs_028_2022,pages([41])).
+et_specification(et_ocs028_2022_spec_404,technical_specification,source_requirement_item,item('2.5.7','2.5.7. Os erros e problemas da solução contratada que ocorrerem durante sua\n          implantação deverão ser tratados e resolvidos pelo CONTRATADO.'),general).
+et_provenance(et_ocs028_2022_spec_404,et_ocs_028_2022,paragraphs([148])).
+et_provenance_page(et_ocs028_2022_spec_404,et_ocs_028_2022,pages([41])).
+et_specification(et_ocs028_2022_spec_405,technical_specification,source_requirement_item,item('2.5.8','2.5.8. O CONTRATADO deverá fornecer Ferramenta para importação de arquivos\n          no padrão HCL Notes (arquivos de extensão NSF) para o serviço Exchange\n          Online. Deve ser capaz de importar arquivos NSF de servidores HCL Domino e\n          de um sistema de arquivo qualquer (armazenamento local ou de rede).'),general).
+et_provenance(et_ocs028_2022_spec_405,et_ocs_028_2022,paragraphs([149])).
+et_provenance_page(et_ocs028_2022_spec_405,et_ocs_028_2022,pages([41])).
+et_specification(et_ocs028_2022_spec_406,technical_specification,source_requirement_item,item('2.5.8.1','2.5.8.1. O CONTRATADO deverá entregar comprovação do licenciamento da\n                    ferramenta pelo período de vigência do contrato e aderente ao\n                    quantitativo de usuários dos serviços deste contrato.'),general).
+et_provenance(et_ocs028_2022_spec_406,et_ocs_028_2022,paragraphs([150])).
+et_provenance_page(et_ocs028_2022_spec_406,et_ocs_028_2022,pages([41])).
+et_specification(et_ocs028_2022_spec_407,technical_specification,source_requirement_item,item('2.5.8.2','2.5.8.2. O CONTRATADO deverá fornecer guias de uso da ferramenta que\n                    possibilitem os usuários finais a utilizar a ferramenta a qualquer tempo\n                    para importar seus arquivos para o serviço Exchange Online, de forma\n                    que não seja necessário apoio técnico para sua execução, tampouco\n                    uso de permissões administrativas/avançadas ou distintas daquelas\n                    normalmente atribuídas a usuários finais.'),general).
+et_provenance(et_ocs028_2022_spec_407,et_ocs_028_2022,paragraphs([151])).
+et_provenance_page(et_ocs028_2022_spec_407,et_ocs_028_2022,pages([41])).
+et_specification(et_ocs028_2022_spec_408,technical_specification,source_requirement_item,item('2.5.8.3','2.5.8.3. O CONTRATADO poderá, como alternativa ao fornecimento da\n                    Ferramenta para importação de arquivos no padrão HCL Notes,\n                    executar a migração de todas as caixas de correio (aproximadamente\n                    5000 caixas de correio) para o serviço Exchange Online. Caberá nesse\n                    caso ao CONTRATADO prover todos os meios necessários ao\n                    processo, assim como executar todo o procedimento de migração das\n                    caixas de correio.'),general).
+et_provenance(et_ocs028_2022_spec_408,et_ocs_028_2022,paragraphs([152])).
+et_provenance_page(et_ocs028_2022_spec_408,et_ocs_028_2022,pages([41])).
+et_specification(et_ocs028_2022_spec_409,technical_specification,source_requirement_item,item('2.5.9','2.5.9. A seguir são descritos os principais pontos que devem ser cobertos pelo Plano\n          de Implantação:\n\n\n•      Implantação e sincronização do diretório Microsoft Azure Active Directory com o\nActive Directory do BNDES;\n•     Implantação do Office ProPlus (Nuvem e Local);\n•      Implantação do Microsoft Exchange Online;\n•      Implantação do Microsoft Teams;\n•      Implantação do Microsoft Sharepoint Online e One Drive;\n•      Implantação do Microsoft Analytics;\n•      Implantação do Microsoft Power Apps e Power Automate\n•      Implantação do Microsoft Sway\n•      Implantação do Microsoft Delve\n•      Implantação do Microsoft Endpoint Configuration Manager\n•      Implantação do Microsoft Cloud App Secutiry;\n•      Implantação do Enterprise Mobility + Security (Intune, Azure Information Protection,\nAzure ATP, Azure e Multi-factor Autentication) com migração das políticas de segurança\nlegado;\n•      Implantação do Microsoft Defender ATP (DLP e EDR);\n•      Implantação do Acesso Condicional (Zero trust);\n•      Implantação do Microsoft Customer Lockbox;\n•      Implantação do Phone System e Audioconferencing;\n•      Implantação do Power BI Pro.'),general).
+et_provenance(et_ocs028_2022_spec_409,et_ocs_028_2022,paragraphs([153,154])).
+et_provenance_page(et_ocs028_2022_spec_409,et_ocs_028_2022,pages([41,42])).
+et_specification(et_ocs028_2022_spec_410,technical_specification,source_requirement_item,item('2.5.9.1','2.5.9.1. Entende-se por Implantação, a disponibilização das principais\n                     características do serviço aos usuários finais e, sempre que possível,\n                     alinhadas às configurações dos serviços atuais. Não faz parte da\n                     implantação a migração de conteúdo, ressalvados os casos\n                     explicitamente listados nestas Especificações Técnicas.'),general).
+et_provenance(et_ocs028_2022_spec_410,et_ocs_028_2022,paragraphs([155])).
+et_provenance_page(et_ocs028_2022_spec_410,et_ocs_028_2022,pages([42])).
+et_specification(et_ocs028_2022_spec_411,technical_specification,source_requirement_item,item('2.5.10','2.5.10. Além destes pontos principais, devem fazer parte do Plano de Implantação:\n\n\n•     Instalação de aplicativos através da loja interna para computadores e dispositivos\nmóveis e migração da loja atual.\n•      VPN por aplicativo para computadores e dispositivos móveis.\n•     Configuração e preparação de imagem para deploy de novos equipamentos\n(computadores com Windows 10), bem como migração/adequação das imagens atuais.\n•       Política para registro de dispositivos BYOD (Windows 10 e dispositivos móveis) e\nrestrições de acesso (DLP e EDR).\n•      Página de autoatendimento para usuários finais, com tarefas simples como reset de\nsenha, adicionar, excluir e configurar dispositivos móveis e criação de caixa de e-mail\ncorporativa para projetos.\n•      Migração/implantação de todos os ramais, assim como os grupos de ramais e URAs\nno Microsoft Phone System.\n•      Migração/implantação das regras de segurança atuais para a nova solução (DLP,\nEDR, filtragem de e-mails, políticas de estações e dispositivos móveis, políticas do AD, etc).\n•      Criação das regras de automação atuais na nova solução, tais como,\ncriação/desativação automática de usuários/serviços e atualização de dados cadastrais com\nbase em fonte de dados pré-definida, no mínimo diariamente.\n•       Criação, exclusão e atualização automática de grupos de segurança e distribuição\ncom base em atributos como lotação (departamento), cargo, função, etc, para uso em\natribuição de permissões de acesso à arquivos, conteúdos, caixas de correio, serviços,\naplicativos na Loja, políticas, etc.\n•      Criação e configuração de papéis (roles) para administração da solução contratada\npara, no mínimo, Administradores do BNDES, Gerência de Segurança da Informação,\nService Desk nível 2 e Service Desk nível 1, com adoção do conceito de privilégio mínimo\nnecessário para a correta execução de suas atividades e seguindo as boas práticas\nrecomendadas pelo fabricante da solução e BNDES.\n•    Políticas e procedimentos para importação de arquivamento local e online de\nmensagens de e-mail HCL Domino/Notes para o Exchange Online.\n•      Políticas e procedimentos para transferência de arquivos da nossa rede para os\nserviços OneDrive e SharePoint Online.\n•      Políticas e procedimentos para validação dos usuários com acesso administrativo na\nsolução.\n•      Políticas e procedimentos para detecção de intrusão, acesso irregular e/ou suspeito,\ncom notificação customizada para destinatários pré-definidos / automático por critérios\ndefinidos e opção de acionar bloqueio preventivo automático.\n•      Políticas que garantam registro de auditoria de todas as ações executadas no\nambiente, seja como administrador, seja como usuário. Deve ser possível rastrear\nalterações no ambiente, especialmente concessão de novos acessos administrativos e\nalterações que impliquem em redução de segurança.\n•      Políticas, procedimentos e guias para uso do Microsoft Teams como ferramenta de\ninteração dos usuários com as equipes de suporte, como o Service Desk, ferramentas de\nautoatendimento e Assistente Virtual.\n•      Procedimentos e guias para utilização do Windows Autopilot em conjunto com o\nIntune para distribuição de imagens Windows 10 para desktops e notebooks.\n•    Procedimentos e guias para abertura e acompanhamento de chamados com o\nCONTRATADO e FABRICANTE, por usuários finais, Service Desk e equipe técnica do\nBNDES.'),general).
+et_provenance(et_ocs028_2022_spec_411,et_ocs_028_2022,paragraphs([156,157])).
+et_provenance_page(et_ocs028_2022_spec_411,et_ocs_028_2022,pages([42,43])).
+et_specification(et_ocs028_2022_spec_412,technical_specification,source_requirement_item,item('2.5.11','2.5.11. A implantação será dividida em duas etapas. Os serviços relacionados à\n          telefonia VOIP deverão ter prioridade na execução da implantação, enquanto os\n          outros serviços da solução terão um prazo maior para execução, conforme os\n          prazos descritos no item 4.4.'),general).
+et_provenance(et_ocs028_2022_spec_412,et_ocs_028_2022,paragraphs([158])).
+et_provenance_page(et_ocs028_2022_spec_412,et_ocs_028_2022,pages([43])).
+et_specification(et_ocs028_2022_spec_413,technical_specification,source_requirement_item,item('2.5.12','2.5.12. Ao final da implantação e antes da emissão do Termo de Recebimento\n          Provisório do Serviço de Implantação, o ambiente deverá ser inspecionado e\n          auditado por time de Engenharia de Suporte Premier Microsoft para certificar\nque as melhores práticas foram executadas e não há riscos de acesso indevido\n          ao ambiente. A resolução e tratamento de todas as recomendações e não-\n          conformidades apontadas nessa inspeção são condições para a conclusão e\n          emissão do Termo de Recebimento Provisório do Serviço de Implantação.\n          De acordo com a extensão dos apontamentos, e a critério do BNDES, poderá ser\n          solicitada nova auditoria do ambiente, até que não restem apontamentos e não-\n          conformidades.'),general).
+et_provenance(et_ocs028_2022_spec_413,et_ocs_028_2022,paragraphs([159,160])).
+et_provenance_page(et_ocs028_2022_spec_413,et_ocs_028_2022,pages([43,44])).
+et_specification(et_ocs028_2022_spec_414,technical_specification,source_requirement_item,item('2.5.12.1','2.5.12.1. Como alternativa ao fornecimento de auditoria por engenheiro de\n                    Suporte Premier Microsoft, o CONTRATADO deverá comprovar que o\n                    ambiente implantado no BNDES atingiu nota mínima de 70% do\n                    Microsoft Secure Score, que é a ferramenta integrada para medição de\n                    postura de segurança do ambiente.'),general).
+et_provenance(et_ocs028_2022_spec_414,et_ocs_028_2022,paragraphs([161])).
+et_provenance_page(et_ocs028_2022_spec_414,et_ocs_028_2022,pages([44])).
+et_specification(et_ocs028_2022_spec_415,technical_specification,source_requirement_item,item('2.5.13','2.5.13. Deverão ser disponibilizados pelo CONTRATADO ao final do Serviço de\n          Implantação:\n\n•      Arquitetura (desenho), roteiros de implantação e configurações de cada serviço e\nfuncionalidade que compõe a solução;\n•      Roteiro de importação de arquivos locais do tipo HCL Notes (Extensão .NSF) para\nExchange Online para utilização dos usuários finais;\n•      Guias, vídeo-aulas e boas práticas para tarefas do dia-a-dia que podem ser\nexecutadas pelo Service Desk do BNDES;\n•      Guias, vídeo-aulas e boas práticas para utilização dos principais serviços pelos\nusuários finais da solução, como Exchange Online, Office ProPlus, One Drive Online,\nSharePoint Online, Teams e Phone System.'),general).
+et_provenance(et_ocs028_2022_spec_415,et_ocs_028_2022,paragraphs([162])).
+et_provenance_page(et_ocs028_2022_spec_415,et_ocs_028_2022,pages([44])).
+et_specification(et_ocs028_2022_spec_416,technical_specification,source_requirement_item,item('2.5.13.1','2.5.13.1. A entrega de toda a documentação acima é obrigatória para a\n                    emissão do Termo de Recebimento Provisório do Serviço de\n                    Implantação da solução contratada.'),general).
+et_provenance(et_ocs028_2022_spec_416,et_ocs_028_2022,paragraphs([163])).
+et_provenance_page(et_ocs028_2022_spec_416,et_ocs_028_2022,pages([44])).
+et_specification(et_ocs028_2022_spec_417,technical_specification,source_requirement_item,item('2.5.14','2.5.14. Após a conclusão de cada etapa do Serviço de Implantação, o CONTRATADO\n          deverá prestar Operação Assistida auxiliando os técnicos do BNDES e\n          principalmente o Service Desk do BNDES a solucionar solicitações, dúvidas,\n          incidentes e problemas relacionados à solução contratada.'),general).
+et_provenance(et_ocs028_2022_spec_417,et_ocs_028_2022,paragraphs([164])).
+et_provenance_page(et_ocs028_2022_spec_417,et_ocs_028_2022,pages([44])).
+et_specification(et_ocs028_2022_spec_418,technical_specification,source_requirement_item,item('2.5.14.1','2.5.14.1. Ao final da primeira etapa da implantação, onde serão configurados\n                    os serviços de telefonia VOIP, serão prestados 30 dias de Operação\n                    Assistida.'),general).
+et_provenance(et_ocs028_2022_spec_418,et_ocs_028_2022,paragraphs([165])).
+et_provenance_page(et_ocs028_2022_spec_418,et_ocs_028_2022,pages([44])).
+et_specification(et_ocs028_2022_spec_419,technical_specification,source_requirement_item,item('2.5.14.2','2.5.14.2. Ao final da segunda etapa da implantação, onde serão configurados\n                    os demais serviços da solução contratada, serão prestados 60 dias de\n                    Operação Assistida.'),general).
+et_provenance(et_ocs028_2022_spec_419,et_ocs_028_2022,paragraphs([166])).
+et_provenance_page(et_ocs028_2022_spec_419,et_ocs_028_2022,pages([44])).
+et_specification(et_ocs028_2022_spec_420,technical_specification,source_requirement_item,item('2.5.14.3','2.5.14.3. A Operação Assistida ocorrerá em dias úteis, das 10 horas às 19\n               horas, horário de Brasília.'),general).
+et_provenance(et_ocs028_2022_spec_420,et_ocs_028_2022,paragraphs([167])).
+et_provenance_page(et_ocs028_2022_spec_420,et_ocs_028_2022,pages([45])).
+et_specification(et_ocs028_2022_spec_421,technical_specification,source_requirement_item,item('2.5.14.4','2.5.14.4. A Operação Assistida será mantida através de ligações telefônicas,\n               e-mails, chats e acesso remoto quando necessário. O CONTRATADO\n               deverá responder tempestivamente as solicitações do BNDES ou de\n               terceiros por ele indicados durante esse período. O prazo para\n               atendimento de solicitações durante o período de operação assistida é\n               de 1 (um) dia útil.'),general).
+et_provenance(et_ocs028_2022_spec_421,et_ocs_028_2022,paragraphs([168])).
+et_provenance_page(et_ocs028_2022_spec_421,et_ocs_028_2022,pages([45])).
+et_specification(et_ocs028_2022_spec_422,technical_specification,source_requirement_item,item('2.5.14.5','2.5.14.5. Durante os 30 primeiros dias de Operação Assistida, em cada\n               etapa de implantação, o CONTRATADO deverá, a critério do BNDES,\n               estar disponível presencialmente nas dependências do BNDES e no\n               site de atendimento remoto do Service Desk do BNDES.'),general).
+et_provenance(et_ocs028_2022_spec_422,et_ocs_028_2022,paragraphs([169])).
+et_provenance_page(et_ocs028_2022_spec_422,et_ocs_028_2022,pages([45])).
+et_specification(et_ocs028_2022_spec_423,technical_specification,source_requirement_item,item('2.5.14.6','2.5.14.6. O Service Desk do BNDES poderá acionar o CONTRATADO\n               sempre que os guias não forem suficientes para sanar dúvidas,\n               requisições e/ou incidentes. Caberá ao CONTRATADO a atualização\n               dos guias, procedimentos e documentações após cada uma destas\n               ocorrências.'),general).
+et_provenance(et_ocs028_2022_spec_423,et_ocs_028_2022,paragraphs([170])).
+et_provenance_page(et_ocs028_2022_spec_423,et_ocs_028_2022,pages([45])).
+et_specification(et_ocs028_2022_spec_424,technical_specification,source_requirement_item,item('2.5.15','2.5.15. É permitido ao CONTRATADO subcontratar o serviço de implantação.'),general).
+et_provenance(et_ocs028_2022_spec_424,et_ocs_028_2022,paragraphs([171])).
+et_provenance_page(et_ocs028_2022_spec_424,et_ocs_028_2022,pages([45])).
+et_specification(et_ocs028_2022_spec_425,technical_specification,source_requirement_item,item('2.5.15.1','2.5.15.1. Não poderá ser subcontratada empresa que tenha participado do\n               procedimento licitatório.'),general).
+et_provenance(et_ocs028_2022_spec_425,et_ocs_028_2022,paragraphs([172])).
+et_provenance_page(et_ocs028_2022_spec_425,et_ocs_028_2022,pages([45])).
+et_specification(et_ocs028_2022_spec_426,technical_specification,source_requirement_item,item('2.5.16','2.5.16. Em caso de subcontratação do serviço de implantação, o licitante deverá\n     apresentar declaração, no momento em que o serviço de implantação for\n     demandado, firmada por seu Representante Legal, informando que haverá\n     subcontratação, contendo nome, CNPJ, endereço e telefone da(s) empresa(s)\n     subcontratada(s) e a parte do serviço que lhe cabe; detalhamento dos serviços a\n     serem subcontratados; e valor total da subcontratação, observado o valor\n     máximo deste serviço.'),general).
+et_provenance(et_ocs028_2022_spec_426,et_ocs_028_2022,paragraphs([173])).
+et_provenance_page(et_ocs028_2022_spec_426,et_ocs_028_2022,pages([45])).
+et_specification(et_ocs028_2022_spec_427,technical_specification,source_requirement_item,item('2.5.17','2.5.17. Deverão ser apresentados, também, os seguintes documentos da(s)\n     sociedade(s) subcontratada(s):'),general).
+et_provenance(et_ocs028_2022_spec_427,et_ocs_028_2022,paragraphs([174])).
+et_provenance_page(et_ocs028_2022_spec_427,et_ocs_028_2022,pages([45])).
+et_specification(et_ocs028_2022_spec_428,technical_specification,source_requirement_item,item('2.5.17.1','2.5.17.1. Comprovação da regularidade fiscal, através do SICAF e/ou através\n               das certidões que estarão previstas no Edital;'),general).
+et_provenance(et_ocs028_2022_spec_428,et_ocs_028_2022,paragraphs([175])).
+et_provenance_page(et_ocs028_2022_spec_428,et_ocs_028_2022,pages([45])).
+et_specification(et_ocs028_2022_spec_429,technical_specification,source_requirement_item,item('2.5.17.2','2.5.17.2. Certidão negativa de pedido de falência, concordata ou recuperação\n               judicial ou extrajudicial, expedida na sede da pessoa jurídica;'),general).
+et_provenance(et_ocs028_2022_spec_429,et_ocs_028_2022,paragraphs([176])).
+et_provenance_page(et_ocs028_2022_spec_429,et_ocs_028_2022,pages([45])).
+et_specification(et_ocs028_2022_spec_430,technical_specification,source_requirement_item,item('2.5.17.3','2.5.17.3. Termo de Confidencialidade assinado pelo Representante Legal da\n                      Subcontratada, conforme modelo a ser anexado ao Edital.'),general).
+et_provenance(et_ocs028_2022_spec_430,et_ocs_028_2022,paragraphs([177])).
+et_provenance_page(et_ocs028_2022_spec_430,et_ocs_028_2022,pages([46])).
+et_specification(et_ocs028_2022_spec_431,technical_specification,source_requirement_item,item('2.5.17.4','2.5.17.4. Atestado de capacidade técnica, conforme item 9.3.'),general).
+et_provenance(et_ocs028_2022_spec_431,et_ocs_028_2022,paragraphs([178])).
+et_provenance_page(et_ocs028_2022_spec_431,et_ocs_028_2022,pages([46])).
+et_specification(et_ocs028_2022_spec_432,technical_specification,source_requirement_item,item('2.6','2.6.    SERVIÇO DE SUPORTE TÉCNICO'),general).
+et_provenance(et_ocs028_2022_spec_432,et_ocs_028_2022,paragraphs([179])).
+et_provenance_page(et_ocs028_2022_spec_432,et_ocs_028_2022,pages([46])).
+et_specification(et_ocs028_2022_spec_433,technical_specification,source_requirement_item,item('2.6.1','2.6.1. O Serviço de Suporte Técnico da Fabricante deverá fazer parte da solução\n            contratada na modalidade de subscrição de serviço e não caberá cobrança\n            adicional por qualquer serviço dessa natureza.'),general).
+et_provenance(et_ocs028_2022_spec_433,et_ocs_028_2022,paragraphs([180])).
+et_provenance_page(et_ocs028_2022_spec_433,et_ocs_028_2022,pages([46])).
+et_specification(et_ocs028_2022_spec_434,technical_specification,source_requirement_item,item('2.6.2','2.6.2. A prestação do Serviço de Suporte Técnico abrangerá a manutenção e\n            atualização de todos os componentes fornecidos como parte da solução\n            contratada.'),general).
+et_provenance(et_ocs028_2022_spec_434,et_ocs_028_2022,paragraphs([181])).
+et_provenance_page(et_ocs028_2022_spec_434,et_ocs_028_2022,pages([46])).
+et_specification(et_ocs028_2022_spec_435,technical_specification,source_requirement_item,item('2.6.3','2.6.3. Os chamados técnicos deverão atender aos Níveis Mínimos de Serviço,\n            consoante à tabela disposta no item 3.1.'),general).
+et_provenance(et_ocs028_2022_spec_435,et_ocs_028_2022,paragraphs([182])).
+et_provenance_page(et_ocs028_2022_spec_435,et_ocs_028_2022,pages([46])).
+et_specification(et_ocs028_2022_spec_436,technical_specification,source_requirement_item,item('2.6.4','2.6.4. São obrigações do CONTRATADO:'),general).
+et_provenance(et_ocs028_2022_spec_436,et_ocs_028_2022,paragraphs([183])).
+et_provenance_page(et_ocs028_2022_spec_436,et_ocs_028_2022,pages([46])).
+et_specification(et_ocs028_2022_spec_437,technical_specification,source_requirement_item,item('2.6.4.1','2.6.4.1. Comunicar ao BNDES a descoberta de problemas, bugs, limitações e\n                      falhas de segurança, em qualquer componente da solução contratada\n                      e em tempos adequados à gravidade, segurança e disponibilidade dos\n                      serviços e das informações do BNDES;'),general).
+et_provenance(et_ocs028_2022_spec_437,et_ocs_028_2022,paragraphs([184])).
+et_provenance_page(et_ocs028_2022_spec_437,et_ocs_028_2022,pages([46])).
+et_specification(et_ocs028_2022_spec_438,technical_specification,source_requirement_item,item('2.6.4.2','2.6.4.2. Responder a dúvidas e esclarecimentos relativos à utilização e\n                      configuração das funcionalidades e serviços do ambiente;'),general).
+et_provenance(et_ocs028_2022_spec_438,et_ocs_028_2022,paragraphs([185])).
+et_provenance_page(et_ocs028_2022_spec_438,et_ocs_028_2022,pages([46])).
+et_specification(et_ocs028_2022_spec_439,technical_specification,source_requirement_item,item('2.6.4.3','2.6.4.3. Resolver quaisquer problemas na solução contratada que limitem ou\n                      impeçam o seu funcionamento;'),general).
+et_provenance(et_ocs028_2022_spec_439,et_ocs_028_2022,paragraphs([186])).
+et_provenance_page(et_ocs028_2022_spec_439,et_ocs_028_2022,pages([46])).
+et_specification(et_ocs028_2022_spec_440,technical_specification,source_requirement_item,item('2.6.4.4','2.6.4.4. Configurar, atualizar e/ou substituir funcionalidades da solução\n                      contratada quando da constatação de falhas ou defeitos nestes itens;'),general).
+et_provenance(et_ocs028_2022_spec_440,et_ocs_028_2022,paragraphs([187])).
+et_provenance_page(et_ocs028_2022_spec_440,et_ocs_028_2022,pages([46])).
+et_specification(et_ocs028_2022_spec_441,technical_specification,source_requirement_item,item('2.6.5','2.6.5. O BNDES deverá ser comunicado de todas as vulnerabilidades de segurança\n            que venham a serem descobertas na solução contratada. O CONTRATADO terá\n            até 2 (dois) dias úteis, a partir da data de anúncio da vulnerabilidade pela\n            Fabricante da solução, para realizar a comunicação. A comunicação se dará\n            através de e-mail (ou ligação telefônica nos casos mais graves) para o Gestor do\n            contrato e deverá conter o planejamento e ações para mitigar ou eliminar a\n            vulnerabilidade. A comunicação deverá ocorrer no mesmo dia nos casos de falha\n            de segurança grave e exploração em andamento.'),general).
+et_provenance(et_ocs028_2022_spec_441,et_ocs_028_2022,paragraphs([188])).
+et_provenance_page(et_ocs028_2022_spec_441,et_ocs_028_2022,pages([46])).
+et_specification(et_ocs028_2022_spec_442,technical_specification,source_requirement_item,item('2.6.6','2.6.6. O CONTRATADO deverá atualizar os manuais e demais documentações\n            sempre que forem lançadas novas versões, sem ônus adicional ao BNDES. Tais\nversões devem estar disponíveis para consulta do BNDES pela internet ou serem\n          enviadas em formato digital.'),general).
+et_provenance(et_ocs028_2022_spec_442,et_ocs_028_2022,paragraphs([189,190])).
+et_provenance_page(et_ocs028_2022_spec_442,et_ocs_028_2022,pages([46,47])).
+et_specification(et_ocs028_2022_spec_443,technical_specification,source_requirement_item,item('2.6.7','2.6.7. O Serviço de Suporte Técnico deverá funcionar em regime de 24 (vinte e\n          quatro) horas por dia, 7 (sete) dias por semana (24 x 7) para chamadas de\n          assistência, inclusive em feriados e fins de semana.'),general).
+et_provenance(et_ocs028_2022_spec_443,et_ocs_028_2022,paragraphs([191])).
+et_provenance_page(et_ocs028_2022_spec_443,et_ocs_028_2022,pages([47])).
+et_specification(et_ocs028_2022_spec_444,technical_specification,source_requirement_item,item('2.6.8','2.6.8. O primeiro atendimento deverá ser feito em língua portuguesa.'),general).
+et_provenance(et_ocs028_2022_spec_444,et_ocs_028_2022,paragraphs([192])).
+et_provenance_page(et_ocs028_2022_spec_444,et_ocs_028_2022,pages([47])).
+et_specification(et_ocs028_2022_spec_445,technical_specification,source_requirement_item,item('2.6.9','2.6.9. O CONTRATADO deverá fornecer roteiro com todos os dados necessários para\n          abertura de chamados de Suporte Técnico da Fabricante.'),general).
+et_provenance(et_ocs028_2022_spec_445,et_ocs_028_2022,paragraphs([193])).
+et_provenance_page(et_ocs028_2022_spec_445,et_ocs_028_2022,pages([47])).
+et_specification(et_ocs028_2022_spec_446,technical_specification,source_requirement_item,item('3.1','3.1.   Ao abrir um chamado de suporte técnico, o BNDES poderá classificá-lo em três\nníveis de severidade possíveis. A tabela abaixo define o prazo máximo de início de\natendimento para cada tipo de incidente ou problema que possa ocorrer na solução\ncontratada.\n\n       Severidade                        Descrição                      Tempo de atendimento\n                      Falha crítica (ou risco iminente) da solução\n                      contratada que prejudique a própria solução\n                      ou de algum serviço de produção:\n                       • Indisponibilidade (total ou parcial) ou\n                           Desempenho excepcionalmente baixo de\n                           algum serviço de produção e que não\n                                                                      Disponibilidade: 24x7\n                           haja solução de contorno disponível.\n                       • Os dados críticos estão com um risco\n        Crítica (1)                                                   Início de atendimento: em até\n                           significativo de serem perdidos ou foram\n                                                                      1 hora.\n                           perdidos, sendo necessária a recuperação\n                           por meio de cópia de segurança\n                           (backup).\n                       • Interrupção severa das operações de\n                           negócio do BNDES.\n                       • Falha de segurança/vulnerabilidade com\n                           exploração ativa.\n                      Falha      grave     que    comprometa      o   Disponibilidade: 24x7\n                      funcionamento ou desempenho da solução\n         Alta (2)\n                      contratada ou de algum serviço em               Início de atendimento: em até\n                      produção, mas as operações não são              1 dia.\n                      interrompidas completamente.\n\n                                                                      Disponibilidade: 24x7\n                      Problemas com solução de contorno\n                      disponível e que não impactam o uso ou o        Início de atendimento: Sem\n        Média (3)\n                      desempenho da solução contratada ou dos         compromisso.\n                      serviços em produção.'),general).
+et_provenance(et_ocs028_2022_spec_446,et_ocs_028_2022,paragraphs([195])).
+et_provenance_page(et_ocs028_2022_spec_446,et_ocs_028_2022,pages([47])).
+et_specification(et_ocs028_2022_spec_447,technical_specification,source_requirement_item,item('3.2','3.2.   A tabela acima prevê os prazos limites para o início do atendimento. Nos casos de\nseveridade Crítica (1) ou Alta (2), o atendimento deve ser através de acesso remoto, item\n3.4. No caso de severidade Média (3), o atendimento pode ser feito via telefone ou e-mail.'),general).
+et_provenance(et_ocs028_2022_spec_447,et_ocs_028_2022,paragraphs([196])).
+et_provenance_page(et_ocs028_2022_spec_447,et_ocs_028_2022,pages([48])).
+et_specification(et_ocs028_2022_spec_448,technical_specification,source_requirement_item,item('3.3','3.3.   Os prazos máximos estipulados no item 3.1 poderão ser estendidos pelo Gestor do\nContrato, desde que motivadamente e sendo devidamente registrado nos documentos de\nacompanhamento do contrato.'),general).
+et_provenance(et_ocs028_2022_spec_448,et_ocs_028_2022,paragraphs([197])).
+et_provenance_page(et_ocs028_2022_spec_448,et_ocs_028_2022,pages([48])).
+et_specification(et_ocs028_2022_spec_449,technical_specification,source_requirement_item,item('3.4','3.4.   Será permitido acesso remoto a partir de redes externas ao BNDES para a prestação\nde suporte técnico. Porém, o acesso deve ser feito através de ferramenta de acesso remoto\npara uma estação de trabalho do BNDES, acompanhado por um técnico do BNDES e em\nmodo passivo (apenas visualizando a tela da estação de trabalho). O técnico do BNDES\natuará conforme instruções do técnico de suporte para coleta de informações e aplicação de\nsoluções.'),general).
+et_provenance(et_ocs028_2022_spec_449,et_ocs_028_2022,paragraphs([198])).
+et_provenance_page(et_ocs028_2022_spec_449,et_ocs_028_2022,pages([48])).
+et_specification(et_ocs028_2022_spec_450,technical_specification,source_requirement_item,item('3.5','3.5.   O CONTRATADO deverá avisar o BNDES sobre qualquer evento de\nindisponibilidade (total ou parcial) programada com, no mínimo, 5 (cinco) dias de\nantecedência à janela de indisponibilidade programada.'),general).
+et_provenance(et_ocs028_2022_spec_450,et_ocs_028_2022,paragraphs([199])).
+et_provenance_page(et_ocs028_2022_spec_450,et_ocs_028_2022,pages([48])).
+et_specification(et_ocs028_2022_spec_451,technical_specification,source_requirement_item,item('3.6','3.6.    O CONTRATADO deverá avisar o BNDES sobre qualquer descontinuidade (total ou\nparcial) do serviço com, no mínimo, 1 (um) ano de antecedência.'),general).
+et_provenance(et_ocs028_2022_spec_451,et_ocs_028_2022,paragraphs([200])).
+et_provenance_page(et_ocs028_2022_spec_451,et_ocs_028_2022,pages([48])).
+et_specification(et_ocs028_2022_spec_452,technical_specification,source_requirement_item,item('3.6.1','3.6.1. Em caso de descontinuidade de um serviço que compõe a solução e introdução\n          de um novo serviço, o CONTRATADO deverá realizar antes de sua efetivação:\n          planos de migração, adaptação, implantação e operação assistida, mediante\n          orientação e aprovação do BNDES.'),general).
+et_provenance(et_ocs028_2022_spec_452,et_ocs_028_2022,paragraphs([201])).
+et_provenance_page(et_ocs028_2022_spec_452,et_ocs_028_2022,pages([48])).
+et_specification(et_ocs028_2022_spec_453,technical_specification,source_requirement_item,item('4.1','4.1.   O contrato terá vigência de 36 (trinta e seis) meses, a contar da data de sua\nassinatura, com possibilidade de prorrogação até o limite de 60 (sessenta) meses.'),general).
+et_provenance(et_ocs028_2022_spec_453,et_ocs_028_2022,paragraphs([203])).
+et_provenance_page(et_ocs028_2022_spec_453,et_ocs_028_2022,pages([48])).
+et_specification(et_ocs028_2022_spec_454,technical_specification,source_requirement_item,item('4.2','4.2.  O CONTRATADO deverá executar, em até 5 (cinco) dias a partir da data de\nAssinatura do contrato, todas as seguintes atividades:'),general).
+et_provenance(et_ocs028_2022_spec_454,et_ocs_028_2022,paragraphs([204])).
+et_provenance_page(et_ocs028_2022_spec_454,et_ocs_028_2022,pages([48])).
+et_specification(et_ocs028_2022_spec_455,technical_specification,source_requirement_item,item('4.2.1','4.2.1. Realizar a Reunião de Abertura do Projeto com a equipe do BNDES, onde\n          serão apresentadas as equipes envolvidas e discutidos e esclarecidos todos os\n          questionamentos técnicos para execução do projeto;'),general).
+et_provenance(et_ocs028_2022_spec_455,et_ocs_028_2022,paragraphs([205])).
+et_provenance_page(et_ocs028_2022_spec_455,et_ocs_028_2022,pages([48])).
+et_specification(et_ocs028_2022_spec_456,technical_specification,source_requirement_item,item('4.2.2','4.2.2. Entregar documentação que comprove que o CONTRATADO é revenda\n          autorizada GP - Government Partners da Microsoft, demonstrando estar\n          habilitada pela Microsoft para atuar junto a instituições governamentais e cópia\nde declaração emitida pela Microsoft de que é uma revenda autorizada Microsoft\n           (LSP - Licensing Solution Provider), demonstrando desta forma estar habilitada a\n           operacionalizar contratos de licenciamento por volume Microsoft Enterprise\n           Agreement;'),general).
+et_provenance(et_ocs028_2022_spec_456,et_ocs_028_2022,paragraphs([206,207])).
+et_provenance_page(et_ocs028_2022_spec_456,et_ocs_028_2022,pages([48,49])).
+et_specification(et_ocs028_2022_spec_457,technical_specification,source_requirement_item,item('4.2.3','4.2.3. Entregar comprovação de vínculo dos profissionais, com o CONTRATADO ou\n            SUBCONTRATADO, que atuarão no projeto como (i) Gerente de Projeto:\n            responsável pelo gerenciamento e planejamento das atividades de entrega,\n            treinamento e Implantação da solução contratada por parte do CONTRATADO e\n            (ii) Gerente Técnico: responsável pela coordenação técnica da execução dos\n            serviços de treinamento, instalação e suporte durante o período de testes, com\n            comprovação documental de que possui certificação ou treinamento Microsoft\n            para a solução descrita no item 2.1;'),general).
+et_provenance(et_ocs028_2022_spec_457,et_ocs_028_2022,paragraphs([208])).
+et_provenance_page(et_ocs028_2022_spec_457,et_ocs_028_2022,pages([49])).
+et_specification(et_ocs028_2022_spec_458,technical_specification,source_requirement_item,item('4.2.4','4.2.4. Apresentar os Termos de Confidencialidade assinados pelos representantes\n            legais do CONTRATADO e pelos profissionais a serem alocados no BNDES,\n            conforme modelos constantes no Edital.'),general).
+et_provenance(et_ocs028_2022_spec_458,et_ocs_028_2022,paragraphs([209])).
+et_provenance_page(et_ocs028_2022_spec_458,et_ocs_028_2022,pages([49])).
+et_specification(et_ocs028_2022_spec_459,technical_specification,source_requirement_item,item('4.3','4.3.    O CONTRATADO terá 20 (vinte) dias para apresentar o Plano de Implantação a\npartir da data de Assinatura do contrato.'),general).
+et_provenance(et_ocs028_2022_spec_459,et_ocs_028_2022,paragraphs([210])).
+et_provenance_page(et_ocs028_2022_spec_459,et_ocs_028_2022,pages([49])).
+et_specification(et_ocs028_2022_spec_460,technical_specification,source_requirement_item,item('4.4','4.4.    O CONTRATADO deverá executar o Serviço de Implantação em duas etapas:'),general).
+et_provenance(et_ocs028_2022_spec_460,et_ocs_028_2022,paragraphs([211])).
+et_provenance_page(et_ocs028_2022_spec_460,et_ocs_028_2022,pages([49])).
+et_specification(et_ocs028_2022_spec_461,technical_specification,source_requirement_item,item('4.4.1','4.4.1. A primeira etapa deverá implantar os serviços de telefonia VOIP em até 180\n            (cento e oitenta) dias, contados a partir da data de Assinatura do contrato;'),general).
+et_provenance(et_ocs028_2022_spec_461,et_ocs_028_2022,paragraphs([212])).
+et_provenance_page(et_ocs028_2022_spec_461,et_ocs_028_2022,pages([49])).
+et_specification(et_ocs028_2022_spec_462,technical_specification,source_requirement_item,item('4.4.2','4.4.2. A segunda etapa deverá implantar os demais serviços da SOLUÇÃO\n            CONTRATADA em até 180 (cento e oitenta) dias, a partir da data de Assinatura\n            do contrato;'),general).
+et_provenance(et_ocs028_2022_spec_462,et_ocs_028_2022,paragraphs([213])).
+et_provenance_page(et_ocs028_2022_spec_462,et_ocs_028_2022,pages([49])).
+et_specification(et_ocs028_2022_spec_463,technical_specification,source_requirement_item,item('4.4.3','4.4.3. Os prazos de implantação poderão ser estendidos pelo Gestor do contrato,\n            desde que devidamente justificados e aceitos pelo Gestor do contrato;'),general).
+et_provenance(et_ocs028_2022_spec_463,et_ocs_028_2022,paragraphs([214])).
+et_provenance_page(et_ocs028_2022_spec_463,et_ocs_028_2022,pages([49])).
+et_specification(et_ocs028_2022_spec_464,technical_specification,source_requirement_item,item('4.4.4','4.4.4. A Operação Assistida ocorrerá durante 30 (trinta) dias ao final da primeira\n            etapa e durante 60 (sessenta) dias ao final da segunda etapa de implantação,\n            conforme item 2.5.14.'),general).
+et_provenance(et_ocs028_2022_spec_464,et_ocs_028_2022,paragraphs([215])).
+et_provenance_page(et_ocs028_2022_spec_464,et_ocs_028_2022,pages([49])).
+et_specification(et_ocs028_2022_spec_465,technical_specification,source_requirement_item,item('4.4.5','4.4.5. As etapas de implantação serão consideradas concluídas após comunicação do\n            CONTRATADO e aprovação do Gestor do contrato.'),general).
+et_provenance(et_ocs028_2022_spec_465,et_ocs_028_2022,paragraphs([216])).
+et_provenance_page(et_ocs028_2022_spec_465,et_ocs_028_2022,pages([49])).
+et_specification(et_ocs028_2022_spec_466,technical_specification,source_requirement_item,item('4.5','4.5.    Entregar em até 10 (dez) dias, contados a partir da data de aprovação do Plano de\nimplantação que será comunicada pelo Gestor do contrato, documentação, em meio\neletrônico, que comprove a contratação de licenças de uso por subscrição da solução\nMicrosoft 365 E5 (conforme descrito nos itens 2.1 e 2.2.2) para 500 (quinhentos) usuários,\njunto à Microsoft, por 36 (trinta e seis) meses;'),general).
+et_provenance(et_ocs028_2022_spec_466,et_ocs_028_2022,paragraphs([217,218])).
+et_provenance_page(et_ocs028_2022_spec_466,et_ocs_028_2022,pages([49,50])).
+et_specification(et_ocs028_2022_spec_467,technical_specification,source_requirement_item,item('4.6','4.6.    A equipe técnica do BNDES, sempre que julgar necessário, realizará consultas ao\nsítio da Microsoft na Internet, com o objetivo de esclarecer dúvidas quanto ao atendimento\ndos requisitos técnicos mínimos exigidos.'),general).
+et_provenance(et_ocs028_2022_spec_467,et_ocs_028_2022,paragraphs([219])).
+et_provenance_page(et_ocs028_2022_spec_467,et_ocs_028_2022,pages([50])).
+et_specification(et_ocs028_2022_spec_468,technical_specification,source_requirement_item,item('4.7','4.7.   A equipe técnica do BNDES realizará teste de acesso aos serviços da solução\ncontratada para comprovar o efetivo direito de uso do serviço em nuvem.'),general).
+et_provenance(et_ocs028_2022_spec_468,et_ocs_028_2022,paragraphs([220])).
+et_provenance_page(et_ocs028_2022_spec_468,et_ocs_028_2022,pages([50])).
+et_specification(et_ocs028_2022_spec_469,technical_specification,source_requirement_item,item('4.8','4.8.  Após a comprovação das Licenças de uso por subscrição, o BNDES emitirá o Termo\nde Recebimento das Licenças de uso M365 - Lote 1 em até 5 (cinco) dias;'),general).
+et_provenance(et_ocs028_2022_spec_469,et_ocs_028_2022,paragraphs([221])).
+et_provenance_page(et_ocs028_2022_spec_469,et_ocs_028_2022,pages([50])).
+et_specification(et_ocs028_2022_spec_470,technical_specification,source_requirement_item,item('4.8.1','4.8.1. A emissão do Termo de Recebimento das Licenças de uso M365 - Lote 1\n          constitui condição indispensável para o início do pagamento mensal das licenças\n          de uso por subscrição do Lote 1.'),general).
+et_provenance(et_ocs028_2022_spec_470,et_ocs_028_2022,paragraphs([222])).
+et_provenance_page(et_ocs028_2022_spec_470,et_ocs_028_2022,pages([50])).
+et_specification(et_ocs028_2022_spec_471,technical_specification,source_requirement_item,item('4.9','4.9.    As licenças chamadas de “Common Area Phone” (CAP), com o intuito de\ndisponibilizar telefones IPs em áreas de uso comum do BNDES, poderão ou não ser\nsolicitadas pelo Gestor do Contrato a qualquer tempo durante a vigência do contrato.'),general).
+et_provenance(et_ocs028_2022_spec_471,et_ocs_028_2022,paragraphs([223])).
+et_provenance_page(et_ocs028_2022_spec_471,et_ocs_028_2022,pages([50])).
+et_specification(et_ocs028_2022_spec_472,technical_specification,source_requirement_item,item('4.9.1','4.9.1. O CONTRATADO terá 10 (dez) dias a partir da solicitação de licenças CAP para\n          entregar documentação, em meio eletrônico, que comprove a contratação das\n          Licenças de uso por subscrição para o quantitativo solicitado pelo Gestor do\n          Contrato, junto à Microsoft, com início da vigência a partir da data de solicitação e\n          término coincidente com as licenças M365 do Lote 1;'),general).
+et_provenance(et_ocs028_2022_spec_472,et_ocs_028_2022,paragraphs([224])).
+et_provenance_page(et_ocs028_2022_spec_472,et_ocs_028_2022,pages([50])).
+et_specification(et_ocs028_2022_spec_473,technical_specification,source_requirement_item,item('4.9.2','4.9.2. Após a comprovação das Licenças de uso por subscrição das licenças CAP, o\n          BNDES emitirá o Termo de Recebimento das Licenças CAP em até 5 (cinco)\n          dias;'),general).
+et_provenance(et_ocs028_2022_spec_473,et_ocs_028_2022,paragraphs([225])).
+et_provenance_page(et_ocs028_2022_spec_473,et_ocs_028_2022,pages([50])).
+et_specification(et_ocs028_2022_spec_474,technical_specification,source_requirement_item,item('4.9.2.1','4.9.2.1. A emissão do Termo de Recebimento das Licenças CAP constitui\n                     condição indispensável para o início do pagamento mensal das\n                     licenças CAP de uso por subscrição.'),general).
+et_provenance(et_ocs028_2022_spec_474,et_ocs_028_2022,paragraphs([226])).
+et_provenance_page(et_ocs028_2022_spec_474,et_ocs_028_2022,pages([50])).
+et_specification(et_ocs028_2022_spec_475,technical_specification,source_requirement_item,item('4.10','4.10. Após a implantação e configuração de cada etapa da implantação, serão realizados\nTestes de funcionalidade.'),general).
+et_provenance(et_ocs028_2022_spec_475,et_ocs_028_2022,paragraphs([227])).
+et_provenance_page(et_ocs028_2022_spec_475,et_ocs_028_2022,pages([50])).
+et_specification(et_ocs028_2022_spec_476,technical_specification,source_requirement_item,item('4.11','4.11. Os testes serão guiados pela tabela de Testes de funcionalidade, Anexo I desta\nEspecificação Técnica. A tabela contém os principais serviços e funcionalidades da solução\ncontratada e uma breve explicação do que será testado.'),general).
+et_provenance(et_ocs028_2022_spec_476,et_ocs_028_2022,paragraphs([228])).
+et_provenance_page(et_ocs028_2022_spec_476,et_ocs_028_2022,pages([50])).
+et_specification(et_ocs028_2022_spec_477,technical_specification,source_requirement_item,item('4.12','4.12. Os Testes de Funcionalidade deverão ser realizados em até 15 (quinze) dias, a\npartir da data de conclusão da etapa de implantação, que será comunicada formalmente ao\nBNDES pelo CONTRATADO, através de e-mail para o Gestor do contrato.'),general).
+et_provenance(et_ocs028_2022_spec_477,et_ocs_028_2022,paragraphs([229])).
+et_provenance_page(et_ocs028_2022_spec_477,et_ocs_028_2022,pages([51])).
+et_specification(et_ocs028_2022_spec_478,technical_specification,source_requirement_item,item('4.13','4.13. Os Testes de funcionalidades serão conduzidos pela equipe técnica do BNDES\ncom acompanhamento técnico do CONTRATADO.'),general).
+et_provenance(et_ocs028_2022_spec_478,et_ocs_028_2022,paragraphs([230])).
+et_provenance_page(et_ocs028_2022_spec_478,et_ocs_028_2022,pages([51])).
+et_specification(et_ocs028_2022_spec_479,technical_specification,source_requirement_item,item('4.14','4.14. A equipe técnica do BNDES terá autonomia para decidir testar outros itens fora da\ntabela ou aprofundar os testes de algum item específico que precise ser melhor avaliado,\ndocumentando todos os resultados na tabela.'),general).
+et_provenance(et_ocs028_2022_spec_479,et_ocs_028_2022,paragraphs([231])).
+et_provenance_page(et_ocs028_2022_spec_479,et_ocs_028_2022,pages([51])).
+et_specification(et_ocs028_2022_spec_480,technical_specification,source_requirement_item,item('4.15','4.15. Durante o período de Testes de funcionalidade, o CONTRATADO deverá\nsolucionar quaisquer problemas detectados pela equipe técnica do BNDES, referentes às\nfuncionalidades implantadas com a configuração da solução contratada até o fim do prazo\nestabelecido no item 4.12.'),general).
+et_provenance(et_ocs028_2022_spec_480,et_ocs_028_2022,paragraphs([232])).
+et_provenance_page(et_ocs028_2022_spec_480,et_ocs_028_2022,pages([51])).
+et_specification(et_ocs028_2022_spec_481,technical_specification,source_requirement_item,item('4.16','4.16. Após a conclusão dos Testes de funcionalidade de todas as etapas da implantação\nserá emitido o Termo de Recebimento Provisório do Serviço de Implantação.'),general).
+et_provenance(et_ocs028_2022_spec_481,et_ocs_028_2022,paragraphs([233])).
+et_provenance_page(et_ocs028_2022_spec_481,et_ocs_028_2022,pages([51])).
+et_specification(et_ocs028_2022_spec_482,technical_specification,source_requirement_item,item('4.17','4.17. O CONTRATADO receberá por e-mail uma solicitação do quantitativo de licenças\nM365 do próximo lote. O BNDES não se obriga a solicitar o quantitativo total de licenças\nM365. As licenças poderão ou não ser solicitadas pelo Gestor do Contrato a qualquer tempo\ndurante a vigência do contrato.'),general).
+et_provenance(et_ocs028_2022_spec_482,et_ocs_028_2022,paragraphs([234])).
+et_provenance_page(et_ocs028_2022_spec_482,et_ocs_028_2022,pages([51])).
+et_specification(et_ocs028_2022_spec_483,technical_specification,source_requirement_item,item('4.18','4.18. O CONTRATADO terá 10 (dez) dias a partir da solicitação de licenças para entregar\ndocumentação que comprove a contratação das Licenças de uso por subscrição da solução\nMicrosoft 365 E5 (conforme descrito nos itens 2.1 e 2.2.2) para o quantitativo solicitado pelo\nGestor do Contrato, junto à Microsoft, com início da vigência a partir da data de solicitação e\ntérmino coincidente com as licenças do Lote 1.'),general).
+et_provenance(et_ocs028_2022_spec_483,et_ocs_028_2022,paragraphs([235])).
+et_provenance_page(et_ocs028_2022_spec_483,et_ocs_028_2022,pages([51])).
+et_specification(et_ocs028_2022_spec_484,technical_specification,source_requirement_item,item('4.19','4.19. Após a comprovação das Licenças de uso por subscrição, o BNDES emitirá o Termo\nde Recebimento das Licenças de uso M365 - Lote correspondente em até 5 (cinco) dias;'),general).
+et_provenance(et_ocs028_2022_spec_484,et_ocs_028_2022,paragraphs([236])).
+et_provenance_page(et_ocs028_2022_spec_484,et_ocs_028_2022,pages([51])).
+et_specification(et_ocs028_2022_spec_485,technical_specification,source_requirement_item,item('4.19.1','4.19.1. A emissão do Termo de Recebimento das Licenças de uso M365 - Lote\n          correspondente constitui condição indispensável para o início do pagamento\n          mensal das respectivas licenças.'),general).
+et_provenance(et_ocs028_2022_spec_485,et_ocs_028_2022,paragraphs([237])).
+et_provenance_page(et_ocs028_2022_spec_485,et_ocs_028_2022,pages([51])).
+et_specification(et_ocs028_2022_spec_486,technical_specification,source_requirement_item,item('4.20','4.20. O Termo de Recebimento Definitivo da Implantação será emitido em até 5 (cinco)\ndias após a conclusão da OPERAÇÃO ASSISTIDA da segunda etapa da implantação.'),general).
+et_provenance(et_ocs028_2022_spec_486,et_ocs_028_2022,paragraphs([238])).
+et_provenance_page(et_ocs028_2022_spec_486,et_ocs_028_2022,pages([51])).
+et_specification(et_ocs028_2022_spec_487,technical_specification,source_requirement_item,item('4.21','4.21. O CONTRATADO deverá concluir a prestação do Serviço de Treinamento da\nsolução contratada, conforme detalhado na especificação do objeto, em até 60 (sessenta)\ndias, contados a partir da data de Assinatura do contrato. O prazo para conclusão poderá\nser estendido pelo gestor do contrato, desde que seja devidamente justificado pelo\nCONTRATADO e aceito pelo Gestor do contrato.'),general).
+et_provenance(et_ocs028_2022_spec_487,et_ocs_028_2022,paragraphs([239,240])).
+et_provenance_page(et_ocs028_2022_spec_487,et_ocs_028_2022,pages([51,52])).
+et_specification(et_ocs028_2022_spec_488,technical_specification,source_requirement_item,item('4.22','4.22. Após o último dia de aula de cada turma, a equipe técnica do BNDES irá avaliar o\ntreinamento através de uma pesquisa com perguntas de 0 a 10 com os alunos. Ao final de\ncada turma, caso o treinamento seja aprovado (média 7 ou superior), o BNDES emitirá o\nTermo de Recebimento do Serviço de Treinamento correspondente àquela turma em\naté 5 (cinco) dias úteis.'),general).
+et_provenance(et_ocs028_2022_spec_488,et_ocs_028_2022,paragraphs([241])).
+et_provenance_page(et_ocs028_2022_spec_488,et_ocs_028_2022,pages([52])).
+et_specification(et_ocs028_2022_spec_489,technical_specification,source_requirement_item,item('4.22.1','4.22.1. Caso o treinamento não seja aprovado, deverá ser analisada a causa da\n          reprovação e ajustado o treinamento, que deverá ser repetido pelo\n          CONTRATADO, sem qualquer custo adicional ao BNDES.'),general).
+et_provenance(et_ocs028_2022_spec_489,et_ocs_028_2022,paragraphs([242])).
+et_provenance_page(et_ocs028_2022_spec_489,et_ocs_028_2022,pages([52])).
+et_specification(et_ocs028_2022_spec_490,technical_specification,source_requirement_item,item('4.22.2','4.22.2. A emissão do Termo de Recebimento do Serviço de Treinamento constitui\n          condição indispensável para o pagamento do respectivo valor ofertado.'),general).
+et_provenance(et_ocs028_2022_spec_490,et_ocs_028_2022,paragraphs([243])).
+et_provenance_page(et_ocs028_2022_spec_490,et_ocs_028_2022,pages([52])).
+et_specification(et_ocs028_2022_spec_491,technical_specification,source_requirement_item,item('4.23','4.23. O CONTRATADO deverá providenciar a substituição proativa de qualquer um dos\nprofissionais envolvidos no projeto por outro profissional, por motivo de ausência de\nqualquer natureza. A substituição não resultará em adiamento dos prazos definidos para\nconclusão dos serviços.'),general).
+et_provenance(et_ocs028_2022_spec_491,et_ocs_028_2022,paragraphs([244])).
+et_provenance_page(et_ocs028_2022_spec_491,et_ocs_028_2022,pages([52])).
+et_specification(et_ocs028_2022_spec_492,technical_specification,source_requirement_item,item('4.24','4.24. A utilização de serviços da Microsoft, como o Fast Track (serviço de consultoria), não\nexime o CONTRATADO de suas responsabilidades, como Implantação e Operação\nAssistida da solução.'),general).
+et_provenance(et_ocs028_2022_spec_492,et_ocs_028_2022,paragraphs([245])).
+et_provenance_page(et_ocs028_2022_spec_492,et_ocs_028_2022,pages([52])).
+et_specification(et_ocs028_2022_spec_493,technical_specification,source_requirement_item,item('5.1','5.1.   O BNDES efetuará o recebimento do objeto do Contrato, por intermédio da\nComissão de Recebimento designada para tal finalidade, observadas as seguintes\ncondições:'),general).
+et_provenance(et_ocs028_2022_spec_493,et_ocs_028_2022,paragraphs([247])).
+et_provenance_page(et_ocs028_2022_spec_493,et_ocs_028_2022,pages([52])).
+et_specification(et_ocs028_2022_spec_494,technical_specification,source_requirement_item,item('5.2','5.2.   O início do pagamento mensal dos valores referentes às Licenças de uso por\nsubscrição do Microsoft 365 será efetuado 5 (cinco) dias úteis após a emissão do Termo\nde Recebimento das Licenças de uso M365 referentes a cada lote entregue.'),general).
+et_provenance(et_ocs028_2022_spec_494,et_ocs_028_2022,paragraphs([248])).
+et_provenance_page(et_ocs028_2022_spec_494,et_ocs_028_2022,pages([52])).
+et_specification(et_ocs028_2022_spec_495,technical_specification,source_requirement_item,item('5.3','5.3.   O início do pagamento mensal dos valores referentes às Licenças de uso por\nsubscrição do Common Area Phone (CAP) será efetuado 5 (cinco) dias úteis após a\nemissão do Termo de Recebimento das Licenças CAP referentes a cada lote entregue.'),general).
+et_provenance(et_ocs028_2022_spec_495,et_ocs_028_2022,paragraphs([249])).
+et_provenance_page(et_ocs028_2022_spec_495,et_ocs_028_2022,pages([52])).
+et_specification(et_ocs028_2022_spec_496,technical_specification,source_requirement_item,item('5.4','5.4.   Os pagamentos dos valores referentes ao Serviço de Treinamento serão efetuados\n5 (cinco) dias úteis após a emissão do Termo de Recebimento do Serviço de\nTreinamento correspondente a cada turma solicitada e concluída.'),general).
+et_provenance(et_ocs028_2022_spec_496,et_ocs_028_2022,paragraphs([250])).
+et_provenance_page(et_ocs028_2022_spec_496,et_ocs_028_2022,pages([52])).
+et_specification(et_ocs028_2022_spec_497,technical_specification,source_requirement_item,item('5.5','5.5.  O pagamento do valor referente ao Serviço de Implantação será efetuado após a\nemissão do Termo de Recebimento Definitivo.'),general).
+et_provenance(et_ocs028_2022_spec_497,et_ocs_028_2022,paragraphs([251])).
+et_provenance_page(et_ocs028_2022_spec_497,et_ocs_028_2022,pages([53])).
+et_specification(et_ocs028_2022_spec_498,technical_specification,source_requirement_item,item('5.6','5.6.   Os pagamentos a serem efetuados em favor do CONTRATADO estarão sujeitos, no\nque couber, às retenções de tributos, nos termos da legislação tributária e com base nas\ninformações prestadas pelo CONTRATADO.'),general).
+et_provenance(et_ocs028_2022_spec_498,et_ocs_028_2022,paragraphs([252])).
+et_provenance_page(et_ocs028_2022_spec_498,et_ocs_028_2022,pages([53])).
+et_specification(et_ocs028_2022_spec_499,technical_specification,source_requirement_item,item('5.7','5.7.   Além de outras hipóteses previstas em lei ou no Contrato, o BNDES poderá\ndescontar, do montante expresso no documento fiscal ou equivalente legal, os valores\nreferentes a ajustes de pagamento, multas, indenizações apuradas em processo\nadministrativo, bem como qualquer obrigação que decorra do descumprimento da legislação\npelo CONTRATADO.'),general).
+et_provenance(et_ocs028_2022_spec_499,et_ocs_028_2022,paragraphs([253])).
+et_provenance_page(et_ocs028_2022_spec_499,et_ocs_028_2022,pages([53])).
+et_specification(et_ocs028_2022_spec_500,tender,source_requirement_item,item('7.1','7.1.  O valor máximo estimado da licitação é R$ 27.790.471,74 (vinte e sete milhões,\nsetecentos e noventa mil, quatrocentos e setenta e um reais e setenta e quatro centavos),\nobservados os seguintes preços unitários máximos:\n\n\n\n\n A. Licenças de uso por subscrição                                                             Resultado da pesquisa\n\n\n\n                                                                                  (b) Custo unitário    (a x b) Custo total mensal\n                               Itens                           (a) Quantidades\n                                                                                  mensal (máximo)               (máximo)\n\n Microsoft M365E5 Full USL Unified Shared ALNG\n                                                               3500 (usuários)   R$        211,06       R$     738.710,00\n Monthlysub PerUsr\n Microsoft CommonAreaPhone ShrdSvr AllLng\n MontrlhySubscriptions-VolumeLicense MVL                      600 (dispositivos) R$        24,99        R$     14.994,00\n 1License PerDvc\n Valor mensal do licenciamento                                                         R$      753.704,00\n Valor do licenciamento por 36 meses (A)                                              R$      27.133.344,00\nB. Serviço de treinamento na solução de colaboração, produtividade e comunicação como serviço em nuvem\n\n\n                           Itens                                 Quantidades            Custo unitário (máximo)\n\n                  Valor unitário por turma                          Até 5                  R$     29.676,74\n               Valor total do treinamento (B)                                   R$      148.383,70\n\nC. Serviço de implantação na solução de colaboração, produtividade e comunicação como serviço em nuvem\n\n\n                           Itens                                 Quantidades             Custo total (máximo)\n\n\n            Valor do serviço de implantação (C)                       1                    R$    508.744,04\n\n                                                                               R$     27.790.471,74\n           Valor Global da proposta (A + B + C)'),general).
+et_provenance(et_ocs028_2022_spec_500,et_ocs_028_2022,paragraphs([256,257])).
+et_provenance_page(et_ocs028_2022_spec_500,et_ocs_028_2022,pages([53,54])).
+et_specification(et_ocs028_2022_spec_501,tender,source_requirement_item,item('8.1','8.1.   O Licitante, quando convocado, deverá apresentar planilha(s) de preços, que\nindique(m) os valores unitários, totais, globais do objeto licitado, conforme modelo\ndisponibilizado pelo BNDES.'),general).
+et_provenance(et_ocs028_2022_spec_501,et_ocs_028_2022,paragraphs([259])).
+et_provenance_page(et_ocs028_2022_spec_501,et_ocs_028_2022,pages([54])).
+et_specification(et_ocs028_2022_spec_502,tender,source_requirement_item,item('8.2','8.2.   As descrições constantes na(s) planilha(s) de preços estão apresentadas de forma\nresumida, sendo obrigatória, portanto, a consulta ao descritivo contido nestas\nEspecificações Técnicas para a correta elaboração da proposta.'),general).
+et_provenance(et_ocs028_2022_spec_502,et_ocs_028_2022,paragraphs([260])).
+et_provenance_page(et_ocs028_2022_spec_502,et_ocs_028_2022,pages([54])).
+et_specification(et_ocs028_2022_spec_503,tender,source_requirement_item,item('8.3','8.3.   Deverão ser anexados à proposta, para fins de classificação do Licitante, os\nseguintes documentos:\n\n       a)   Planilha de preços (conforme modelo do Anexo II destas Especificações\n       Técnicas);\n\n       b)  Descrição detalhada com nome do produto/solução, códigos do fabricante,\n       modelo de licenciamento e quantidades ofertados;\n\n       c)   Declaração da licitante de que é revenda autorizada Microsoft do tipo GP -\n       Government Partner.'),general).
+et_provenance(et_ocs028_2022_spec_503,et_ocs_028_2022,paragraphs([261])).
+et_provenance_page(et_ocs028_2022_spec_503,et_ocs_028_2022,pages([54])).
+et_specification(et_ocs028_2022_spec_504,tender,source_requirement_item,item('9.1','9.1.    Para a comprovação da possibilidade de contratação de licenças de uso e da\ncontratação de obrigações os Licitantes deverão apresentar os documentos indicados no\nEdital.'),general).
+et_provenance(et_ocs028_2022_spec_504,et_ocs_028_2022,paragraphs([263])).
+et_provenance_page(et_ocs028_2022_spec_504,et_ocs_028_2022,pages([54])).
+et_specification(et_ocs028_2022_spec_505,tender,source_requirement_item,item('9.2','9.2.    Em relação à qualificação econômico-financeira, será necessário apresentar:\na)    certidão negativa de feitos de falência ou recuperação judicial, expedida pelo\n         cartório distribuidor da sede do Licitante; e\n\n         b)    balanço patrimonial e demonstrações contábeis referentes ao último exercício\n         social, comprovando índices de Liquidez Geral (LG), Liquidez Corrente (LC), e\n         Solvência Geral (SG) superiores a 1 (um) ou comprovação do requisito pela\n         demonstração de percentual do capital social ou patrimônio líquido, conforme disposto\n         em edital.'),general).
+et_provenance(et_ocs028_2022_spec_505,et_ocs_028_2022,paragraphs([264,265])).
+et_provenance_page(et_ocs028_2022_spec_505,et_ocs_028_2022,pages([54,55])).
+et_specification(et_ocs028_2022_spec_506,tender,source_requirement_item,item('9.3','9.3.   Para a comprovação da qualificação técnica deverão ser exigidos dos Licitantes os\nseguintes documentos:\n\n         a)     atestado(s) de capacidade técnica, expedido(s) por pessoa(s) jurídica(s) de\n         direito público ou privado, que comprove(m) que o Licitante executou serviço de\n         treinamento e implantação da solução Office 365 ou Microsoft 365, em ambiente com,\n         no mínimo, 1.000 (mil) usuários. No caso de subcontratação, o atestado técnico\n         apresentado deverá ser da empresa que de fato executará o serviço. Não serão\n         aceitos somatórios de atestados;\n\n         b)   não restará comprovada a qualificação técnica do Licitante se o objeto ou\n         parcela dele tiver sido executada por sociedade(s) subcontratada(s);\n\n         c)    as informações mínimas que não estejam expressamente indicadas no(s)\n         atestado(s) apresentado(s) pelo Licitante deverão ser comprovadas por meio de\n         documentação complementar anexada ao(s) atestado(s).'),general).
+et_provenance(et_ocs028_2022_spec_506,et_ocs_028_2022,paragraphs([266])).
+et_provenance_page(et_ocs028_2022_spec_506,et_ocs_028_2022,pages([55])).
+et_specification(et_ocs028_2022_spec_507,technical_specification,source_requirement_item,item('10.1','10.1. Não haverá reajuste anual de preços para a parcela de subscrição de licenças.\nConforme política comercial do fabricante da solução, licenças em contratos Enterprise\nAgreement Subscription (36 meses) possuem seus valores inalterados durante toda sua\nvigência4.'),general).
+et_provenance(et_ocs028_2022_spec_507,et_ocs_028_2022,paragraphs([268])).
+et_provenance_page(et_ocs028_2022_spec_507,et_ocs_028_2022,pages([55])).
+et_specification(et_ocs028_2022_spec_508,technical_specification,source_requirement_item,item('10.2','10.2. Em relação aos serviços de treinamento e implantação, estes serão demandados no\nprimeiro ano de vigência contratual, motivo pelo qual é dispensado o reajuste dos seus\nvalores.'),general).
+et_provenance(et_ocs028_2022_spec_508,et_ocs_028_2022,paragraphs([269])).
+et_provenance_page(et_ocs028_2022_spec_508,et_ocs_028_2022,pages([55])).
+et_specification(et_ocs028_2022_spec_509,technical_specification,source_requirement_item,item('11.1','11.1. O CONTRATADO deverá prestar garantia contratual, no prazo de até 10 (dez) dias\núteis, contados da convocação pelo BNDES, sob pena de aplicação das penalidades\ncontratualmente previstas, observadas as condições fixadas pelo BNDES para a sua\naceitação, no valor correspondente a 5% (cinco por cento) do valor do Contrato, que lhe\nserá devolvida após a verificação do cumprimento fiel, correto e integral dos termos\ncontratuais.'),general).
+et_provenance(et_ocs028_2022_spec_509,et_ocs_028_2022,paragraphs([271])).
+et_provenance_page(et_ocs028_2022_spec_509,et_ocs_028_2022,pages([56])).
+et_specification(et_ocs028_2022_spec_510,technical_specification,source_requirement_item,item('12.1','12.1. Na hipótese de o CONTRATADO deixar de garantir os níveis de serviço mínimos\nprevistos no item 3.1, por problemas alheios ao BNDES, ficará sujeito à aplicação de\ndesconto na fatura mensal, referente ao licenciamento por subscrição, conforme os\npercentuais definidos a seguir:\n\n                Severidade                      Percentual de ajuste\n                                    de 5% (cinco por cento) por hora de atraso no\n                 Crítica (1)\n                                                     início do atendimento\n                                      de 3% (três por cento) por dia de atraso no\n                  Alta (2)\n                                                      início do atendimento'),general).
+et_provenance(et_ocs028_2022_spec_510,et_ocs_028_2022,paragraphs([273])).
+et_provenance_page(et_ocs028_2022_spec_510,et_ocs_028_2022,pages([56])).
+et_specification(et_ocs028_2022_spec_511,technical_specification,source_requirement_item,item('12.1.1','12.1.1. Os percentuais de desconto estipulados na tabela acima serão aplicados por\n           hora (ou fração de hora) ou dia, conforme o caso, excedente aos prazos de\n           resposta estabelecidos no item 3.1. Tais descontos serão aplicados sobre o valor\n           da fatura mensal referente às licenças de uso por subscrição.'),general).
+et_provenance(et_ocs028_2022_spec_511,et_ocs_028_2022,paragraphs([274])).
+et_provenance_page(et_ocs028_2022_spec_511,et_ocs_028_2022,pages([56])).
+et_specification(et_ocs028_2022_spec_512,technical_specification,source_requirement_item,item('12.1.2','12.1.2. Para todos os chamados, em caso de frações de hora, os descontos\n           estabelecidos na tabela acima serão calculados proporcionalmente.'),general).
+et_provenance(et_ocs028_2022_spec_512,et_ocs_028_2022,paragraphs([275])).
+et_provenance_page(et_ocs028_2022_spec_512,et_ocs_028_2022,pages([56])).
+et_specification(et_ocs028_2022_spec_513,technical_specification,source_requirement_item,item('12.1.3','12.1.3. Os tempos de atendimento e, consequentemente, seus descontos serão\n           aplicados de forma independente para cada um dos chamados, ainda que\n           ocorram em intervalos de tempo concomitantes.'),general).
+et_provenance(et_ocs028_2022_spec_513,et_ocs_028_2022,paragraphs([276])).
+et_provenance_page(et_ocs028_2022_spec_513,et_ocs_028_2022,pages([56])).
+et_specification(et_ocs028_2022_spec_514,technical_specification,source_requirement_item,item('12.1.4','12.1.4. Os descontos serão efetuados na fatura mensal correspondente à competência\n           imediatamente posterior ou em fatura subsequente àquela da ocorrência de\n           violação dos níveis.'),general).
+et_provenance(et_ocs028_2022_spec_514,et_ocs_028_2022,paragraphs([277])).
+et_provenance_page(et_ocs028_2022_spec_514,et_ocs_028_2022,pages([56])).
+et_specification(et_ocs028_2022_spec_515,technical_specification,source_requirement_item,item('12.1.5','12.1.5. Os descontos efetuados na fatura mensal do serviço serão limitados em 30%\n           (trinta por cento) de seu valor. Ultrapassado este limite, o CONTRATADO fica\n           sujeito à aplicação das penalidades descritas no item 13.1.'),general).
+et_provenance(et_ocs028_2022_spec_515,et_ocs_028_2022,paragraphs([278])).
+et_provenance_page(et_ocs028_2022_spec_515,et_ocs_028_2022,pages([56])).
+et_specification(et_ocs028_2022_spec_516,technical_specification,source_requirement_item,item('12.2','12.2. Na hipótese de o CONTRATADO deixar de cumprir os prazos estipulados para a\nprestação dos Serviços de Implantação e Treinamento, ficará sujeito a ajuste de pagamento\nde:'),general).
+et_provenance(et_ocs028_2022_spec_516,et_ocs_028_2022,paragraphs([279])).
+et_provenance_page(et_ocs028_2022_spec_516,et_ocs_028_2022,pages([56])).
+et_specification(et_ocs028_2022_spec_517,technical_specification,source_requirement_item,item('12.2.1','12.2.1. 0,5% (zero vírgula cinco por cento), por dia de atraso, para prestação dos\n           Serviços de Treinamento, em relação ao(s) prazo(s) previsto(s) no(s) item(ns)\n           4.21 e 2.4.8 das Especificações Técnicas, incidente sobre o valor total pago pelo\n           Serviço de Treinamento, limitado a 10% (dez por cento) do valor total do\n           Serviço de Treinamento;'),general).
+et_provenance(et_ocs028_2022_spec_517,et_ocs_028_2022,paragraphs([280])).
+et_provenance_page(et_ocs028_2022_spec_517,et_ocs_028_2022,pages([57])).
+et_specification(et_ocs028_2022_spec_518,technical_specification,source_requirement_item,item('12.2.2','12.2.2. 0,5% (zero vírgula cinco por cento), por dia de atraso, para prestação dos\n           Serviços de Implantação, em relação ao(s) prazo(s) previsto(s) no(s) item(ns)\n           4.2, 4.3, 4.4, 4.5, 4.9.1 e 4.18 das Especificações Técnicas, incidente sobre o\n           valor total pago pelo Serviço de Implantação, limitado a 10% (dez por cento) do\n           valor total do Serviço de Implantação,'),general).
+et_provenance(et_ocs028_2022_spec_518,et_ocs_028_2022,paragraphs([281])).
+et_provenance_page(et_ocs028_2022_spec_518,et_ocs_028_2022,pages([57])).
+et_specification(et_ocs028_2022_spec_519,technical_specification,source_requirement_item,item('12.3','12.3. Na hipótese de o CONTRATADO deixar de cumprir os prazos estipulados nos itens\n2.6.5, 3.5 e 3.6, ficará sujeito a ajuste de pagamento de até 1% (um por cento), por dia de\natraso, sobre o valor da fatura mensal correspondente.'),general).
+et_provenance(et_ocs028_2022_spec_519,et_ocs_028_2022,paragraphs([282])).
+et_provenance_page(et_ocs028_2022_spec_519,et_ocs_028_2022,pages([57])).
+et_specification(et_ocs028_2022_spec_520,technical_specification,source_requirement_item,item('12.4','12.4. A aplicação dos descontos acima referidos não excluirá eventual aplicação das\npenalidades previstas no item 13.1 deste documento, caso sejam ultrapassados os limites\ndescritos nos itens 12.2.1, 12.2.2 e 12.3, depois de instaurado o devido Procedimento\nAdministrativo Punitivo.'),general).
+et_provenance(et_ocs028_2022_spec_520,et_ocs_028_2022,paragraphs([283])).
+et_provenance_page(et_ocs028_2022_spec_520,et_ocs_028_2022,pages([57])).
+et_specification(et_ocs028_2022_spec_521,technical_specification,source_requirement_item,item('13.1','13.1. Em caso de inexecução total ou parcial do Contrato, inclusive de descumprimento de\nexigência expressamente formulada pelo BNDES ou de inobservância de qualquer\nobrigação legal, bem como em caso de mora, sem motivo justificado, o CONTRATADO\nficará sujeito às seguintes penalidades, observados os limites e condições previstos no\nContrato:\n\n      a)   Advertência;\n\n      b)    MULTA DE ATÉ 10% (dez por cento), incidente sobre o valor global do Contrato,\n      em virtude de qualquer descumprimento contratual, apurada de acordo com a\n      gravidade da infração;\n\n      c)    Suspensão temporária de participação em licitação e impedimento de contratar\n      com o BNDES, por prazo não superior a 2 (dois) anos, apurado de acordo com a\n      gravidade da infração;\n\n      d)   O total das multas aplicadas não poderá exceder o montante de 30% (trinta por\n      cento) do valor global do contrato durante a vigência contratual.'),general).
+et_provenance(et_ocs028_2022_spec_521,et_ocs_028_2022,paragraphs([285])).
+et_provenance_page(et_ocs028_2022_spec_521,et_ocs_028_2022,pages([57])).
+et_ticket_sla(et_ocs028_2022_sla_1,contrato_ocs_028_2022,critica,quantity(1,hour,maximum_response_time),'Falha crítica ou iminente, indisponibilidade sem contorno, risco de perda de dados críticos, interrupção severa ou exploração ativa.').
+et_provenance(et_ocs028_2022_sla_1,et_ocs_028_2022,paragraphs([195])).
+et_provenance_page(et_ocs028_2022_sla_1,et_ocs_028_2022,pages([47])).
+et_ticket_sla(et_ocs028_2022_sla_2,contrato_ocs_028_2022,alta,quantity(1,day,maximum_response_time),'Falha grave sem interrupção completa.').
+et_provenance(et_ocs028_2022_sla_2,et_ocs_028_2022,paragraphs([195])).
+et_provenance_page(et_ocs028_2022_sla_2,et_ocs_028_2022,pages([47])).
+et_ticket_sla(et_ocs028_2022_sla_3,contrato_ocs_028_2022,media,no_response_time_commitment,'Problema com solução de contorno, sem impacto de uso ou desempenho.').
+et_provenance(et_ocs028_2022_sla_3,et_ocs_028_2022,paragraphs([195])).
+et_provenance_page(et_ocs028_2022_sla_3,et_ocs_028_2022,pages([47])).
+et_source_paragraph(et_ocs_028_2022,1,'ANEXO I – Termo de Referência').
+et_source_location(et_ocs_028_2022,1,pdf_page(23)).
+et_source_item(et_ocs_028_2022,1,'title').
+et_source_paragraph(et_ocs_028_2022,2,'1)        OBJETO').
+et_source_location(et_ocs_028_2022,2,pdf_page(23)).
+et_source_item(et_ocs_028_2022,2,'1').
+et_source_paragraph(et_ocs_028_2022,3,'1.1.   Contratação de licenças de uso por subscrição para solução de colaboração,\nprodutividade e comunicação, serviços de implantação e treinamento, conforme as\ncondições constantes destas Especificações Técnicas.').
+et_source_location(et_ocs_028_2022,3,pdf_page(23)).
+et_source_item(et_ocs_028_2022,3,'1.1').
+et_source_paragraph(et_ocs_028_2022,4,'2)        ESPECIFICAÇÃO DO OBJETO').
+et_source_location(et_ocs_028_2022,4,pdf_page(23)).
+et_source_item(et_ocs_028_2022,4,'2').
+et_source_paragraph(et_ocs_028_2022,5,'2.1.      O objeto é composto por:\n\n       [Tabela 2.1 — transcrição visual dos campos legíveis; não texto literal extraído]\n  1 | MS-A131 | Microsoft M365E5 Full USL Unified Shared ALNG Monthlysub PerUsr | solução integrada de colaboração, produtividade e comunicação | licença | até 3.500\n  2 | MS-A697 | Microsoft CommonAreaPhone ShrdSvr AllLng MonthlySubscriptions-VolumeLicense MVL 1License PerDvc | telefones de uso compartilhado | licença | até 600\n  3 | treinamento | turma | até 5 turmas de 12 alunos\n  4 | implantação | serviço | 1').
+et_source_location(et_ocs_028_2022,5,pdf_page(23)).
+et_source_item(et_ocs_028_2022,5,'2.1').
+et_source_paragraph(et_ocs_028_2022,6,'2.2.      REQUISITOS FUNCIONAIS').
+et_source_location(et_ocs_028_2022,6,pdf_page(23)).
+et_source_item(et_ocs_028_2022,6,'2.2').
+et_source_paragraph(et_ocs_028_2022,7,'2.2.1. O CONTRATADO poderá oferecer produto superior, que englobe todos os\n             produtos, serviços e funcionalidades encontrados nos itens listados no item 2.1 e\n             minimamente descritos no item 2.2.3, além de todos os requisitos de segurança\n             listados do item 2.3.2 até o item 2.3.73, desde que a proposta não ultrapasse os\n             valores máximos listados no item 7.1').
+et_source_location(et_ocs_028_2022,7,pdf_page(23)).
+et_source_item(et_ocs_028_2022,7,'2.2.1').
+et_source_paragraph(et_ocs_028_2022,8,'2.2.2. O CONTRATADO deverá manter todos os serviços, funcionalidades, limites de\n             armazenamento e qualquer outra característica dos produtos listados no item 2.1\n             e minimamente descritos no item 2.2.3, além de todos os requisitos de segurança\n             listados do item 2.3 durante toda a vigência do contrato. Qualquer mudança que\n             acarrete perda de serviço, funcionalidade ou qualquer característica do produto\n             originalmente contratado deverá ser reposto pelo CONTRATADO com produto\n             semelhante ou superior.').
+et_source_location(et_ocs_028_2022,8,pdf_page(23)).
+et_source_item(et_ocs_028_2022,8,'2.2.2').
+et_source_paragraph(et_ocs_028_2022,9,'2.2.3. A SOLUÇÃO CONTRATADA deverá contemplar, no mínimo, os serviços,').
+et_source_location(et_ocs_028_2022,9,pdf_page(23)).
+et_source_item(et_ocs_028_2022,9,'2.2.3').
+et_source_paragraph(et_ocs_028_2022,10,'funcionalidades e limites mínimos abaixo no momento da assinatura do contrato\n       e durante toda sua vigência:\n\n•   Microsoft Outlook e Exchange Online com 100GB de armazenamento por caixa e\n    retenção ilimitada de e-mails;\n•   One Drive com 5TB de armazenamento por usuário;\n•   Exchange Online Protection, Safe links, Safe Attachments e Anti-Phishing. Serviço\n    de proteção contra ameaças no serviço de e-mail;\n•   Advanced eDiscovery para pesquisa e auditoria de e-mails, arquivos e chats;\n•   Microsoft Sharepoint Online com armazenamento de 1TB mais 10GB por usuário;\n•   Microsoft Teams para troca de mensagens e reuniões por vídeo pela web, com\n    capacidade de 1.000 participantes com áudio e vídeo por reunião;\n•   Microsoft Office Professional Plus. Suite de escritório para edição de documentos\n    com possibilidade de instalação nas estações de trabalho e trabalho off-line;\n•   Power Apps e Power Automate para desenvolvimento de aplicações e automações\n    integradas aos demais serviços;\n•   Criação de formulários com o Microsoft Forms;\n•   Microsoft Stream e Sway que reúnem serviço de streaming de vídeo, recursos de\n    conversão de voz em texto, retenção de conhecimento e engajamento em\n    treinamentos e cursos, criação e compartilhamento de relatórios interativos, histórias\n    pessoais e apresentações, armazenamento de vídeos e transcrição automática em\n    português e inglês;\n•   Dashboard personalizável para o usuário com o Microsoft Delve;\n•   Microsoft Planner e Microsoft To Do que reúnem planos e planejamentos pessoais e\n    de equipes com controle de atividades, organização e atribuição de tarefas.\n•   Microsoft Intune para gerenciamento de dispositivos móveis;\n•   Microsoft Endpoint Configuration Manager para gerenciamento de endpoints;\n•   Windows Autopilot para distribuição de imagens Windows 10 para desktops e\n    notebooks;\n•   Loja de aplicativos personalizável com o Microsoft Store for Business;\n•   Azure Active Directory para gerenciamento de usuários e grupos com sincronização\n    com AD on-premises;\n•   Proteção de Informações do Azure;\n•   Agente de segurança de acesso à nuvem (CASB) com o Microsoft Cloud App\n    Security;\n•   Gerenciamento de identidade do Azure;\n•   Classificação automática de informações;\n•   Prevenção à perda de dados (DLP) em todos os serviços;\n•   Sistema de Detecção e Resposta (EDR) para incidentes de segurança integrado aos\n    endpoints;\n•   Gerenciamento de conformidade avançado;\n•   Fluxo de aprovação de acesso aos dados de cliente com o Customer Lockbox;\n•   Mecanismo de autenticação Multifator e acesso condicional;\n•   Proteção avançada do Microsoft 365 com as funcionalidades de Safe Links, Safe').
+et_source_location(et_ocs_028_2022,10,pdf_page(24)).
+et_source_item(et_ocs_028_2022,10,'2.2.3').
+et_source_paragraph(et_ocs_028_2022,11,'Attachments, Anti-Phishing, Attack Simulator, Automated Investigation e Response,\n        Threat Explorer e Threat Trackers;\n   •    Windows Defender para proteção de endpoint;\n   •    Phone System para telefonia VOIP integrada ao Teams;\n   •    AudioConferencing para realização de audioconferências integradas ao Teams;\n   •    Power BI Pro para coleta, análise e visualização de dados de diversas fontes;\n   •    My Analytics para gestão de tempo e melhoria de desempenho individual.').
+et_source_location(et_ocs_028_2022,11,pdf_page(25)).
+et_source_item(et_ocs_028_2022,11,'2.2.3').
+et_source_paragraph(et_ocs_028_2022,12,'2.3.    REQUISITOS DE SEGURANÇA').
+et_source_location(et_ocs_028_2022,12,pdf_page(25)).
+et_source_item(et_ocs_028_2022,12,'2.3').
+et_source_paragraph(et_ocs_028_2022,13,'2.3.1. Além dos requisitos funcionais, a SOLUÇÃO CONTRATADA deve cumprir\n            todos os requisitos de segurança da informação listados abaixo.\n\nGERAIS').
+et_source_location(et_ocs_028_2022,13,pdf_page(25)).
+et_source_item(et_ocs_028_2022,13,'2.3.1').
+et_source_paragraph(et_ocs_028_2022,14,'2.3.2. O CONTRATADO é responsável por assegurar a preservação da\n            confidencialidade, da integridade e da disponibilidade das informações do\n            BNDES manejadas no âmbito da prestação dos serviços contratados.').
+et_source_location(et_ocs_028_2022,14,pdf_page(25)).
+et_source_item(et_ocs_028_2022,14,'2.3.2').
+et_source_paragraph(et_ocs_028_2022,15,'2.3.2.1. O CONTRATADO é responsável por assegurar o isolamento das\n                      informações do BNDES e dos recursos utilizados na prestação dos\n                      serviços para o BNDES a fim de evitar o acesso indevido ou impacto à\n                      disponibilidade por ação de outros clientes do CONTRATADO.').
+et_source_location(et_ocs_028_2022,15,pdf_page(25)).
+et_source_item(et_ocs_028_2022,15,'2.3.2.1').
+et_source_paragraph(et_ocs_028_2022,16,'2.3.3. O CONTRATADO deve utilizar apenas infraestrutura de Tecnologia da\n            Informação (TI) localizada em território nacional para armazenar e processar as\n            informações manejadas no âmbito da prestação dos serviços, incluindo eventuais\n            réplicas e cópias de segurança.').
+et_source_location(et_ocs_028_2022,16,pdf_page(25)).
+et_source_item(et_ocs_028_2022,16,'2.3.3').
+et_source_paragraph(et_ocs_028_2022,17,'2.3.4. O CONTRATADO deve, quando solicitado pelo BNDES e sem ônus para o\n            BNDES, realizar a remoção definitiva (de forma irrecuperável parcial ou\n            totalmente) das informações manejadas durante a prestação dos serviços que\n            estejam armazenadas na infraestrutura do CONTRATADO ou na infraestrutura\n            de terceiros utilizada pelo CONTRATADO.').
+et_source_location(et_ocs_028_2022,17,pdf_page(25)).
+et_source_item(et_ocs_028_2022,17,'2.3.4').
+et_source_paragraph(et_ocs_028_2022,18,'2.3.5. O CONTRATADO deve, quando solicitado pelo BNDES e sem ônus para o\n            BNDES, providenciar a exportação das informações manejadas durante a\n            prestação dos serviços que estejam armazenadas na infraestrutura do\n            CONTRATADO ou na infraestrutura de terceiros utilizada pelo CONTRATADO a\n            fim de permitir a migração para outros prestadores de serviço.').
+et_source_location(et_ocs_028_2022,18,pdf_page(25)).
+et_source_item(et_ocs_028_2022,18,'2.3.5').
+et_source_paragraph(et_ocs_028_2022,19,'2.3.6. O CONTRATADO deve disponibilizar os contatos (números de telefones e\n            endereços de correio eletrônico) que podem ser acionados pelo BNDES em caso').
+et_source_location(et_ocs_028_2022,19,pdf_page(25)).
+et_source_item(et_ocs_028_2022,19,'2.3.6').
+et_source_paragraph(et_ocs_028_2022,20,'de incidentes de Segurança da Informação, bem como indicar procedimentos que\n     eventualmente precisarão ser observados pelo BNDES ao realizar esse\n     acionamento.').
+et_source_location(et_ocs_028_2022,20,pdf_page(26)).
+et_source_item(et_ocs_028_2022,20,'2.3.6').
+et_source_paragraph(et_ocs_028_2022,21,'2.3.7. A SOLUÇÃO CONTRATADA deve viabilizar o acesso aos serviços da\n     plataforma por meio de HTTP sobre Tranport Layer Security (TLS) versão 1.2 ou\n     superior (HTTPS).').
+et_source_location(et_ocs_028_2022,21,pdf_page(26)).
+et_source_item(et_ocs_028_2022,21,'2.3.7').
+et_source_paragraph(et_ocs_028_2022,22,'2.3.8. A SOLUÇÃO CONTRATADA deve dispor de certificado digital com validação\n     estendida (EV SSL), emitido por Autoridade Certificadora (AC) nativamente\n     reconhecida como confiável pelos principais navegadores na Internet.').
+et_source_location(et_ocs_028_2022,22,pdf_page(26)).
+et_source_item(et_ocs_028_2022,22,'2.3.8').
+et_source_paragraph(et_ocs_028_2022,23,'2.3.9. A SOLUÇÃO CONTRATADA deve dispor de controle para mitigar a realização\n     de ataques automatizados de força-bruta ou adivinhação de senhas, como por\n     exemplo utilizar CAPTCHA (Completely Automated Public Turing test to tell\n     Computers and Humans Apart).').
+et_source_location(et_ocs_028_2022,23,pdf_page(26)).
+et_source_item(et_ocs_028_2022,23,'2.3.9').
+et_source_paragraph(et_ocs_028_2022,24,'2.3.10. A SOLUÇÃO CONTRATADA deve permitir a utilização de múltiplos fatores de\n     autenticação (multi-factor authentication) para acesso à solução.').
+et_source_location(et_ocs_028_2022,24,pdf_page(26)).
+et_source_item(et_ocs_028_2022,24,'2.3.10').
+et_source_paragraph(et_ocs_028_2022,25,'2.3.11. A SOLUÇÃO CONTRATADA deve permitir a utilização de autenticação e\n     autorização federadas, integradas com o repositório corporativo de credenciais\n     de acesso do BNDES (Active Directory) por meio de protocolos abertos como\n     SAML ou OAuth2 com OpenID Connect.').
+et_source_location(et_ocs_028_2022,25,pdf_page(26)).
+et_source_item(et_ocs_028_2022,25,'2.3.11').
+et_source_paragraph(et_ocs_028_2022,26,'2.3.12. A SOLUÇÃO CONTRATADA deve identificar automaticamente, por meio de\n     heurísticas e análise comportamental, indícios do comprometimento e do uso\n     indevido de credenciais de acesso à solução.').
+et_source_location(et_ocs_028_2022,26,pdf_page(26)).
+et_source_item(et_ocs_028_2022,26,'2.3.12').
+et_source_paragraph(et_ocs_028_2022,27,'2.3.13. A SOLUÇÃO CONTRATADA deve permitir o registro e a preservação dos\n     registros de todos os acessos à solução, incluindo a identificação de cada usuário\n     (“quem”), as ações realizadas por cada usuário (“o que”) durante o acesso, a\n     indicação da data e da hora nos quais cada ação foi realizada (“quando”) e a\n     origem (endereço IP) a partir da qual o acesso foi realizado.').
+et_source_location(et_ocs_028_2022,27,pdf_page(26)).
+et_source_item(et_ocs_028_2022,27,'2.3.13').
+et_source_paragraph(et_ocs_028_2022,28,'2.3.13.1. A SOLUÇÃO CONTRATADA pode, por questões de privacidade\n               dos usuários, manter registros de endereços IP externos ao BNDES de\n               forma mascarada, isto é, com alguma parte do endereço IP suprimida.').
+et_source_location(et_ocs_028_2022,28,pdf_page(26)).
+et_source_item(et_ocs_028_2022,28,'2.3.13.1').
+et_source_paragraph(et_ocs_028_2022,29,'2.3.13.2. A SOLUÇÃO CONTRATADA deve assegurar que a indicação da\n               data e da hora nos quais cada ação foi realizada (“quando”) seja\n               realizada por padrão no fuso Universal Time Coordinated (UTC) e\n               esteja sincronizada com fontes confiáveis de tempo.').
+et_source_location(et_ocs_028_2022,29,pdf_page(26)).
+et_source_item(et_ocs_028_2022,29,'2.3.13.2').
+et_source_paragraph(et_ocs_028_2022,30,'2.3.13.3. A SOLUÇÃO CONTRATADA deve permitir que o BNDES consulte').
+et_source_location(et_ocs_028_2022,30,pdf_page(26)).
+et_source_item(et_ocs_028_2022,30,'2.3.13.3').
+et_source_paragraph(et_ocs_028_2022,31,'e exporte os registros de acesso à solução, bem como oferecer\n               funcionalidade de busca que permita selecionar (filtrar) registros\n               específicos, minimamente de acordo os seguintes critérios:\n               identificador do usuário, data e hora, origem (endereço IP).').
+et_source_location(et_ocs_028_2022,31,pdf_page(27)).
+et_source_item(et_ocs_028_2022,31,'2.3.13.3').
+et_source_paragraph(et_ocs_028_2022,32,'2.3.14. Todos os registros de log, atividades e acessos previstos nesta Especificação\n     Técnica devem ser exportados automaticamente para a estrutura de TI do\n     BNDES.').
+et_source_location(et_ocs_028_2022,32,pdf_page(27)).
+et_source_item(et_ocs_028_2022,32,'2.3.14').
+et_source_paragraph(et_ocs_028_2022,33,'2.3.14.1. Caso não seja possível, a solução deverá garantir a retenção e\n                consulta destas informações por, no mínimo, 5 (cinco) anos.').
+et_source_location(et_ocs_028_2022,33,pdf_page(27)).
+et_source_item(et_ocs_028_2022,33,'2.3.14.1').
+et_source_paragraph(et_ocs_028_2022,34,'2.3.15. A SOLUÇÃO CONTRATADA deve armazenar os dados corporativos do\n     BNDES (em repouso) com a utilização de criptografia, sem que isso inviabilize a\n     utilização dos serviços contratados, a fim de mitigar o risco de acesso indevido\n     por terceiros não-autorizados.').
+et_source_location(et_ocs_028_2022,34,pdf_page(27)).
+et_source_item(et_ocs_028_2022,34,'2.3.15').
+et_source_paragraph(et_ocs_028_2022,35,'2.3.16. A SOLUÇÃO CONTRATADA deve permitir, para todos os serviços da solução\n     que permitam a transmissão de arquivos, a definição de regras para registrar e\n     bloquear tentativas de transmissão para destinatários não-autorizados.').
+et_source_location(et_ocs_028_2022,35,pdf_page(27)).
+et_source_item(et_ocs_028_2022,35,'2.3.16').
+et_source_paragraph(et_ocs_028_2022,36,'2.3.16.1. A SOLUÇÃO CONTRATADA deve permitir, minimamente, a\n                definição de regras de acordo com os critérios a seguir: classificação\n                da informação, restrição de acesso à informação, localização\n                geográfica e atributos organizacionais (tais como natureza do vínculo\n                com o BNDES, lotação, função executiva e demais atributos\n                diretamente associados às identidades corporativas dos usuários dos\n                serviços).').
+et_source_location(et_ocs_028_2022,36,pdf_page(27)).
+et_source_item(et_ocs_028_2022,36,'2.3.16.1').
+et_source_paragraph(et_ocs_028_2022,37,'2.3.17. A SOLUÇÃO CONTRATADA deve permitir a definição de regras para\n     restringir a comunicação e a colaboração ("barreiras de informação") entre\n     usuários ou entre conjuntos de usuários dos serviços contratados.').
+et_source_location(et_ocs_028_2022,37,pdf_page(27)).
+et_source_item(et_ocs_028_2022,37,'2.3.17').
+et_source_paragraph(et_ocs_028_2022,38,'2.3.17.1. A SOLUÇÃO CONTRATADA deve permitir, minimamente, a\n                 definição de regras de acordo com atributos organizacionais (tais como\n                 natureza do vínculo com o BNDES, lotação, função executiva e demais\n                 atributos diretamente associados às identidades corporativas dos\n                 usuários dos serviços).').
+et_source_location(et_ocs_028_2022,38,pdf_page(27)).
+et_source_item(et_ocs_028_2022,38,'2.3.17.1').
+et_source_paragraph(et_ocs_028_2022,39,'2.3.18. A SOLUÇÃO CONTRATADA deve realizar, por meio de empresa\n     independente, auditorias periódicas dos seus controles de Segurança da\n     Informação e apresentar, sempre que solicitado pelo BNDES, os relatórios mais\n     recentes com os resultados dessas auditorias.').
+et_source_location(et_ocs_028_2022,39,pdf_page(27)).
+et_source_item(et_ocs_028_2022,39,'2.3.18').
+et_source_paragraph(et_ocs_028_2022,40,'2.3.19. A SOLUÇÃO CONTRATADA deve facultar ao Banco Central do Brasil o\n     acesso aos contratos e aos acordos firmados com o BNDES para a prestação de\n     serviços, à documentação e às informações referentes aos serviços prestados,').
+et_source_location(et_ocs_028_2022,40,pdf_page(27)).
+et_source_item(et_ocs_028_2022,40,'2.3.19').
+et_source_paragraph(et_ocs_028_2022,41,'aos dados armazenados e às informações sobre o seu processamento, às cópias\n         de segurança dos dados e das informações, bem como aos códigos de acesso\n         aos dados e às informações.').
+et_source_location(et_ocs_028_2022,41,pdf_page(28)).
+et_source_item(et_ocs_028_2022,41,'2.3.19').
+et_source_paragraph(et_ocs_028_2022,42,'2.3.20. Em caso da decretação de regime de resolução do BNDES pelo Banco Central\n         do Brasil, a SOLUÇÃO CONTRATADA deve conceder acesso pleno e irrestrito\n         do responsável pelo regime de resolução aos contratos, aos acordos, à\n         documentação e às informações referentes aos serviços prestados, aos dados\n         armazenados e às informações sobre seus processamentos, às cópias de\n         segurança dos dados e das informações, bem como aos códigos de acesso que\n         estejam em poder da SOLUÇÃO CONTRATADA; além de observar os demais\n         requisitos aplicáveis e dispostos na regulamentação do Banco Central do Brasil\n         que trata da contratação de serviços de processamento e armazenamento de\n         dados e de computação em nuvem em vigor (atualmente a Resolução nº 4.658\n         publicada pelo Banco Central do Brasil em 26 de abril de 2018 com alteração\n         subsequente dada pela Resolução nº 4.752 de 26 de setembro de 2019).').
+et_source_location(et_ocs_028_2022,42,pdf_page(28)).
+et_source_item(et_ocs_028_2022,42,'2.3.20').
+et_source_paragraph(et_ocs_028_2022,43,'2.3.21. O CONTRATADO deve dispor de processo(s) de gestão de mudança,\n         sobretudo no tocante à implantação, atualização e manutenção dos recursos\n         utilizados na prestação dos serviços para o BNDES, a fim de evitar impacto à\n         disponibilidade dos serviços contratados.').
+et_source_location(et_ocs_028_2022,43,pdf_page(28)).
+et_source_item(et_ocs_028_2022,43,'2.3.21').
+et_source_paragraph(et_ocs_028_2022,44,'2.3.22. O CONTRATADO deve oferecer ao BNDES capacitação suficiente para\n         permitir a compreensão e a utilização eficaz dos recursos (controles)\n         disponibilizados na solução que são necessários para atender requisitos de\n         Segurança da Informação do BNDES.\n\nCORREIO ELETRÔNICO').
+et_source_location(et_ocs_028_2022,44,pdf_page(28)).
+et_source_item(et_ocs_028_2022,44,'2.3.22').
+et_source_paragraph(et_ocs_028_2022,45,'2.3.23. Permitir a inspeção em tempo real, com vistas ao registro e ao tratamento\n         tempestivo, de mensagens de correio eletrônico (metadados, corpo da\n         mensagem e anexos) enviadas e recebidas através do correio eletrônico\n         corporativo.').
+et_source_location(et_ocs_028_2022,45,pdf_page(28)).
+et_source_item(et_ocs_028_2022,45,'2.3.23').
+et_source_paragraph(et_ocs_028_2022,46,'2.3.23.1. Permitir a definição de critérios para a inspeção de mensagens de\n                    correio eletrônico incluindo, minimamente, os seguintes critérios:\n                    endereço de origem (remetente), domínio do endereço de origem,\n                    endereço de destino (destinatário), palavra-chave no assunto, palavra-\n                    chave no corpo da mensagem, palavra-chave em arquivo anexo,\n                    classificação da informação de arquivo anexo e classificação da\n                    informação da mensagem.').
+et_source_location(et_ocs_028_2022,46,pdf_page(28)).
+et_source_item(et_ocs_028_2022,46,'2.3.23.1').
+et_source_paragraph(et_ocs_028_2022,47,'2.3.24. Permitir o registro e a retenção de pelo menos 100GB (por usuário) de\n         mensagens de correio eletrônico (incluindo metadados, corpo da mensagem e\n         anexos) enviadas e recebidas através do correio eletrônico corporativo.').
+et_source_location(et_ocs_028_2022,47,pdf_page(28)).
+et_source_item(et_ocs_028_2022,47,'2.3.24').
+et_source_paragraph(et_ocs_028_2022,48,'2.3.24.1. Permitir a pesquisa dos registros de mensagens de correio\n                            eletrônico enviadas e recebidas através do correio eletrônico\n                            corporativo incluindo, minimamente, os seguintes critérios: endereço de\n                            origem (remetente), domínio do endereço de origem, endereço de\n                            destino (destinatário), palavra-chave no assunto, palavra-chave no\n                            corpo da mensagem e palavra-chave em arquivo anexo.').
+et_source_location(et_ocs_028_2022,48,pdf_page(29)).
+et_source_item(et_ocs_028_2022,48,'2.3.24.1').
+et_source_paragraph(et_ocs_028_2022,49,'2.3.25. Permitir o registro e a preservação dos registros (por pelo menos 30 dias) dos\n             eventos de envio, recebimento e leitura de mensagens, bem como de abertura de\n             anexos, no correio eletrônico corporativo, incluindo a data/hora de ocorrência de\n             cada evento, a identificação do responsável pela execução do evento e o\n             endereço IP a partir do qual o responsável pelo evento realizou o acesso.').
+et_source_location(et_ocs_028_2022,49,pdf_page(29)).
+et_source_item(et_ocs_028_2022,49,'2.3.25').
+et_source_paragraph(et_ocs_028_2022,50,'2.3.25.1A SOLUÇÃO CONTRATADA pode, por questões de privacidade dos usuários,\n          manter registros de endereços IP externos ao BNDES de forma mascarada, isto\n          é, com alguma parte do endereço IP suprimida.').
+et_source_location(et_ocs_028_2022,50,pdf_page(29)).
+et_source_item(et_ocs_028_2022,50,'2.3.25.1').
+et_source_paragraph(et_ocs_028_2022,51,'2.3.26. Permitir o bloqueio do recebimento de mensagens de correio eletrônico\n             originadas de remetentes, domínios ou endereços IP associados ao envio de\n             spam.').
+et_source_location(et_ocs_028_2022,51,pdf_page(29)).
+et_source_item(et_ocs_028_2022,51,'2.3.26').
+et_source_paragraph(et_ocs_028_2022,52,'2.3.27. Identificar automaticamente, por meio de heurísticas e padrões pré-\n             configurados, mensagens de correio eletrônico de spam; permitir a alteração do\n             título das mensagens identificadas para rotular como spam, bem como a\n             movimentação automática para uma pasta destinada ao armazenamento de\n             spam.').
+et_source_location(et_ocs_028_2022,52,pdf_page(29)).
+et_source_item(et_ocs_028_2022,52,'2.3.27').
+et_source_paragraph(et_ocs_028_2022,53,'2.3.28. Identificar e bloquear automaticamente, com base em heurísticas e padrões\n             pré-configurados, mensagens de correio eletrônico de phishing1.').
+et_source_location(et_ocs_028_2022,53,pdf_page(29)).
+et_source_item(et_ocs_028_2022,53,'2.3.28').
+et_source_paragraph(et_ocs_028_2022,54,'2.3.29. Disponibilizar autosserviços que permitam aos usuários do correio eletrônico\n             corporativo submeter mensagens legítimas indevidamente classificadas como\n             spam (falsos positivos) e mensagens de spam que não foram devidamente\n             identificadas (falsos negativos) para calibrar, individualmente, as heurísticas de\n             classificação de spam.').
+et_source_location(et_ocs_028_2022,54,pdf_page(29)).
+et_source_item(et_ocs_028_2022,54,'2.3.29').
+et_source_paragraph(et_ocs_028_2022,55,'2.3.30. Permitir a inspeção de links (web) em mensagens de correio eletrônico\n             entrantes e armazenadas a fim de bloquear o acesso a conteúdo malicioso\n             identificado por meio de heurísticas e padrões pré-configurados.').
+et_source_location(et_ocs_028_2022,55,pdf_page(29)).
+et_source_item(et_ocs_028_2022,55,'2.3.30').
+et_source_paragraph(et_ocs_028_2022,56,'2.3.31. Permitir a inspeção de arquivos anexos em mensagens de correio eletrônico\n\n1\n  Phishing - tipo de golpe realizado normalmente por meios eletrônicos (e-mail e mensagens instantâneas), que usa truques de engenharia\nsocial para enganar suas vítimas e obter delas dados privados, em geral senhas e códigos de acesso.').
+et_source_location(et_ocs_028_2022,56,pdf_page(29)).
+et_source_item(et_ocs_028_2022,56,'2.3.31').
+et_source_paragraph(et_ocs_028_2022,57,'entrantes e armazenadas a fim de bloquear o acesso a conteúdo malicioso (vírus,\n     spyware, malware, etc.) identificado por meio de heurísticas e padrões pré-\n     configurados.').
+et_source_location(et_ocs_028_2022,57,pdf_page(30)).
+et_source_item(et_ocs_028_2022,57,'2.3.31').
+et_source_paragraph(et_ocs_028_2022,58,'2.3.32. Permitir a inspeção de arquivos anexos em mensagens de correio eletrônico a\n     fim de bloquear o envio e o recebimento de arquivos de tipos específicos (como,\n     por exemplo, arquivos executáveis) independentemente da extensão do arquivo.').
+et_source_location(et_ocs_028_2022,58,pdf_page(30)).
+et_source_item(et_ocs_028_2022,58,'2.3.32').
+et_source_paragraph(et_ocs_028_2022,59,'2.3.33. Permitir a utilização combinada de informações de DNS e de inteligência (SPF\n     - Sender Policy Framework, DKIM – Domain Keys Identified Mail, DMARC -\n     Domain-based Message Authentication, Reporting and Conformance, listas de\n     domínios e endereços IP associados ao envio de spam, listas de endereços IP\n     associados a atividades maliciosas) para influenciar a classificação de\n     mensagens de correio eletrônico como spam ou phishing.').
+et_source_location(et_ocs_028_2022,59,pdf_page(30)).
+et_source_item(et_ocs_028_2022,59,'2.3.33').
+et_source_paragraph(et_ocs_028_2022,60,'2.3.34. Permitir, para o envio de mensagens de correio eletrônico do BNDES, a\n     utilização de controles que apoiem a validação da autenticidade da origem das\n     mensagens, incluindo SPF - Sender Policy Framework, DKIM - Domain Keys\n     Identified Mail, DMARC - Domain-based Message Authentication, Reporting and\n     Conformance.').
+et_source_location(et_ocs_028_2022,60,pdf_page(30)).
+et_source_item(et_ocs_028_2022,60,'2.3.34').
+et_source_paragraph(et_ocs_028_2022,61,'2.3.35. Permitir a priorização automática de protocolos seguros (como por exemplo\n     SMTPS - Simple Mail Transfer Protocol Secure) para a transmissão de\n     mensagens de correio eletrônico para destinos externos ao BNDES, quando\n     houver suporte na infraestrutura responsável por receber as mensagens.').
+et_source_location(et_ocs_028_2022,61,pdf_page(30)).
+et_source_item(et_ocs_028_2022,61,'2.3.35').
+et_source_paragraph(et_ocs_028_2022,62,'2.3.36. Permitir o envio de mensagens de correio eletrônico cifradas ou assinadas\n     digitalmente com certificados digitais (padrão S/MIME - Secure/Multipurpose\n     Internet Mail Extensions).').
+et_source_location(et_ocs_028_2022,62,pdf_page(30)).
+et_source_item(et_ocs_028_2022,62,'2.3.36').
+et_source_paragraph(et_ocs_028_2022,63,'2.3.37. Identificar automaticamente, por meio de heurísticas e análise comportamental,\n     indícios de uso indevido de caixas postais (endereços) do correio eletrônico\n     corporativo.').
+et_source_location(et_ocs_028_2022,63,pdf_page(30)).
+et_source_item(et_ocs_028_2022,63,'2.3.37').
+et_source_paragraph(et_ocs_028_2022,64,'2.3.38. Permitir a classificação da informação de mensagens de correio eletrônico, a\n     partir de um conjunto pré-definido de classificações, pelos próprios usuários do\n     serviço de correio eletrônico corporativo.').
+et_source_location(et_ocs_028_2022,64,pdf_page(30)).
+et_source_item(et_ocs_028_2022,64,'2.3.38').
+et_source_paragraph(et_ocs_028_2022,65,'2.3.39. Permitir a inclusão automática, ao final do corpo das mensagens enviadas a\n     partir do correio eletrônico corporativo, de aviso padrão sobre a confidencialidade\n     e a exclusividade de utilização do conteúdo das mensagens pelos destinatários\n     legítimos.').
+et_source_location(et_ocs_028_2022,65,pdf_page(30)).
+et_source_item(et_ocs_028_2022,65,'2.3.39').
+et_source_paragraph(et_ocs_028_2022,66,'2.3.40. Permitir, para um conjunto de usuários ou de grupos de usuários, o bloqueio do').
+et_source_location(et_ocs_028_2022,66,pdf_page(30)).
+et_source_item(et_ocs_028_2022,66,'2.3.40').
+et_source_paragraph(et_ocs_028_2022,67,'envio de mensagens de correio eletrônico para destinatários externos ao BNDES.\n\nMENSAGERIA INSTANTÂNEA').
+et_source_location(et_ocs_028_2022,67,pdf_page(31)).
+et_source_item(et_ocs_028_2022,67,'2.3.40').
+et_source_paragraph(et_ocs_028_2022,68,'2.3.41. Permitir a inspeção em tempo real, com vistas ao registro e ao tratamento\n         tempestivo, de mensagens instantâneas (metadados, corpo da mensagem e\n         anexos) enviadas e recebidas.').
+et_source_location(et_ocs_028_2022,68,pdf_page(31)).
+et_source_item(et_ocs_028_2022,68,'2.3.41').
+et_source_paragraph(et_ocs_028_2022,69,'2.3.41.1. Permitir a definição de critérios para a inspeção de mensagens\n                    instantâneas incluindo, minimamente, os seguintes critérios:\n                    identificador do emitente da mensagem, identificador do destinatário da\n                    mensagem, palavra-chave no corpo da mensagem, palavra-chave em\n                    arquivo anexo, classificação da informação de arquivo anexo.').
+et_source_location(et_ocs_028_2022,69,pdf_page(31)).
+et_source_item(et_ocs_028_2022,69,'2.3.41.1').
+et_source_paragraph(et_ocs_028_2022,70,'2.3.42. Permitir o registro e a retenção por pelo menos 90 dias de mensagens\n         instantâneas (incluindo metadados, corpo da mensagem e anexos) enviadas e\n         recebidas.').
+et_source_location(et_ocs_028_2022,70,pdf_page(31)).
+et_source_item(et_ocs_028_2022,70,'2.3.42').
+et_source_paragraph(et_ocs_028_2022,71,'2.3.42.1. Permitir a pesquisa e exportação dos registros de mensagens\n                    instantâneas enviadas e recebidas incluindo, minimamente, os\n                    seguintes critérios: identificador do emitente da mensagem,\n                    identificador do destinatário da mensagem, palavra-chave no corpo da\n                    mensagem, palavra-chave em arquivo anexo.').
+et_source_location(et_ocs_028_2022,71,pdf_page(31)).
+et_source_item(et_ocs_028_2022,71,'2.3.42.1').
+et_source_paragraph(et_ocs_028_2022,72,'2.3.43. Permitir a inspeção de links (web) em mensagens instantâneas entrantes e\n         armazenadas a fim de bloquear o acesso a conteúdo malicioso identificado por\n         meio de heurísticas e padrões pré-configurados.').
+et_source_location(et_ocs_028_2022,72,pdf_page(31)).
+et_source_item(et_ocs_028_2022,72,'2.3.43').
+et_source_paragraph(et_ocs_028_2022,73,'2.3.44. Permitir a inspeção de arquivos anexos em mensagens instantâneas entrantes\n         e armazenadas a fim de bloquear o acesso a conteúdo malicioso (vírus, spyware,\n         malware, etc.) identificado por meio de heurísticas e padrões pré-configurados.').
+et_source_location(et_ocs_028_2022,73,pdf_page(31)).
+et_source_item(et_ocs_028_2022,73,'2.3.44').
+et_source_paragraph(et_ocs_028_2022,74,'2.3.45. Permitir a inspeção de arquivos anexos em mensagens instantâneas a fim de\n         bloquear o envio e o recebimento de arquivos de tipos específicos (como, por\n         exemplo, arquivos executáveis) independentemente da extensão do arquivo.').
+et_source_location(et_ocs_028_2022,74,pdf_page(31)).
+et_source_item(et_ocs_028_2022,74,'2.3.45').
+et_source_paragraph(et_ocs_028_2022,75,'2.3.46. Permitir, para um conjunto de usuários ou de grupos de usuários, o bloqueio do\n         envio de mensagens instantâneas para destinatários externos ao BNDES.\n\nWEBCONFERÊNCIA').
+et_source_location(et_ocs_028_2022,75,pdf_page(31)).
+et_source_item(et_ocs_028_2022,75,'2.3.46').
+et_source_paragraph(et_ocs_028_2022,76,'2.3.47. Permitir a gravação das reuniões e a posterior disponibilização do(s) arquivo(s)\n         da gravação para os participantes ou, minimamente, para os organizadores da\n         reunião.').
+et_source_location(et_ocs_028_2022,76,pdf_page(31)).
+et_source_item(et_ocs_028_2022,76,'2.3.47').
+et_source_paragraph(et_ocs_028_2022,77,'2.3.47.1. Permitir a definição de regras de controle de acesso aos arquivos de\n                    gravação das reuniões a fim de mitigar o risco de acesso indevido por').
+et_source_location(et_ocs_028_2022,77,pdf_page(31)).
+et_source_item(et_ocs_028_2022,77,'2.3.47.1').
+et_source_paragraph(et_ocs_028_2022,78,'terceiros não-autorizados.').
+et_source_location(et_ocs_028_2022,78,pdf_page(32)).
+et_source_item(et_ocs_028_2022,78,'2.3.47.1').
+et_source_paragraph(et_ocs_028_2022,79,'2.3.47.2. Permitir a indicação, por meio de avisos exibidos aos participantes\n                   da reunião, sobre gravações em andamento.').
+et_source_location(et_ocs_028_2022,79,pdf_page(32)).
+et_source_item(et_ocs_028_2022,79,'2.3.47.2').
+et_source_paragraph(et_ocs_028_2022,80,'2.3.48. Permitir o registro, para cada reunião realizada, de quem foram os\n         participantes da reunião, das datas e horários de entrada e saída de cada\n         participante na reunião, das datas e horários de início e conclusão da reunião,\n         das interações entre participantes (como, por exemplo, mensagens de texto\n         enviadas e recebidas), bem como dos endereços de origem (endereços IP) a\n         partir dos quais cada participante acessou a reunião.').
+et_source_location(et_ocs_028_2022,80,pdf_page(32)).
+et_source_item(et_ocs_028_2022,80,'2.3.48').
+et_source_paragraph(et_ocs_028_2022,81,'2.3.48.1. A SOLUÇÃO CONTRATADA pode, por questões de privacidade\n                    dos usuários, manter registros de endereços IP externos ao BNDES de\n                    forma mascarada, isto é, com alguma parte do endereço IP suprimida.').
+et_source_location(et_ocs_028_2022,81,pdf_page(32)).
+et_source_item(et_ocs_028_2022,81,'2.3.48.1').
+et_source_paragraph(et_ocs_028_2022,82,'2.3.49. Permitir que o acesso às reuniões seja controlado por meio de senha,\n         funcionalidade de lobby ou recurso similar que permita admissão controlada dos\n         participantes.\n\nSUÍTE DE ESCRITÓRIO (DOCUMENTOS ELETRÔNICOS)').
+et_source_location(et_ocs_028_2022,82,pdf_page(32)).
+et_source_item(et_ocs_028_2022,82,'2.3.49').
+et_source_paragraph(et_ocs_028_2022,83,'2.3.50. Permitir a inclusão individual de metadados em documentos, pelos próprios\n         autores, para indicar a classificação da informação e a restrição de acesso.').
+et_source_location(et_ocs_028_2022,83,pdf_page(32)).
+et_source_item(et_ocs_028_2022,83,'2.3.50').
+et_source_paragraph(et_ocs_028_2022,84,'2.3.51. Permitir a inclusão automática, em lote, de metadados em documentos não-\n         classificados para indicar a classificação da informação e a restrição de acesso.').
+et_source_location(et_ocs_028_2022,84,pdf_page(32)).
+et_source_item(et_ocs_028_2022,84,'2.3.51').
+et_source_paragraph(et_ocs_028_2022,85,'2.3.51.1. A inclusão automática, em lote, de metadados de classificação da\n                    informação e restrição de acesso deve ser restrita apenas para\n                    usuários ou grupos de usuários previamente definidos pelo BNDES.').
+et_source_location(et_ocs_028_2022,85,pdf_page(32)).
+et_source_item(et_ocs_028_2022,85,'2.3.51.1').
+et_source_paragraph(et_ocs_028_2022,86,'2.3.51.2. A inclusão automática, em lote, de metadados de classificação da\n                    informação e restrição de acesso deve permitir a configuração de\n                    padrões de mapeamento para definir qual é a classificação da\n                    informação e a restrição de acesso com base, minimamente, nos\n                    seguintes critérios: palavra-chave ou expressão no nome do\n                    documento, palavra-chave ou expressão no conteúdo do documento.').
+et_source_location(et_ocs_028_2022,86,pdf_page(32)).
+et_source_item(et_ocs_028_2022,86,'2.3.51.2').
+et_source_paragraph(et_ocs_028_2022,87,'2.3.52. Permitir a inclusão automática de marca d´água na impressão de documentos,\n         inclusive em formato Portable Document Format (PDF), indicando a classificação\n         da informação e o identificador do usuário responsável pela impressão. A\n         inclusão de marca d´água em PDF pré-existente (não criado na própria solução)\n         fica impossibilitado pelas características do formato.\n\nARMAZENAMENTO E COMPARTILHAMENTO DE ARQUIVOS').
+et_source_location(et_ocs_028_2022,87,pdf_page(32)).
+et_source_item(et_ocs_028_2022,87,'2.3.52').
+et_source_paragraph(et_ocs_028_2022,88,'2.3.53. Permitir a inspeção de arquivos compartilhados, enviados e recebidos,\n     incluindo metadados e conteúdo, com vistas ao registro e ao tratamento\n     tempestivo de compartilhamentos.').
+et_source_location(et_ocs_028_2022,88,pdf_page(33)).
+et_source_item(et_ocs_028_2022,88,'2.3.53').
+et_source_paragraph(et_ocs_028_2022,89,'2.3.53.1. Permitir a definição de critérios para a inspeção de arquivos\n                compartilhados incluindo, minimamente, os seguintes critérios: palavra-\n                chave no nome do arquivo, palavra-chave no conteúdo do arquivo,\n                classificação da informação no arquivo, tipo do arquivo\n                (independentemente da extensão), identificador do usuário responsável\n                pelo armazenamento e compartilhamento do arquivo.').
+et_source_location(et_ocs_028_2022,89,pdf_page(33)).
+et_source_item(et_ocs_028_2022,89,'2.3.53.1').
+et_source_paragraph(et_ocs_028_2022,90,'2.3.54. Permitir o registro e a preservação dos registros (por pelo menos 90 dias) do\n     histórico de compartilhamento de arquivos, enviados e recebidos, incluindo a\n     identificação do usuário responsável por criar o compartilhamento, a identificação\n     dos usuários que enviaram arquivos para o compartilhamento ou recuperaram\n     arquivos do compartilhamento, as permissões (de leitura e escrita) atribuídas ao\n     compartilhamento na criação e eventuais alterações subsequentes, os nomes\n     dos arquivos compartilhados, bem como todos os acessos ao compartilhamento,\n     incluindo data e hora de cada acesso, além do endereço de origem (endereço IP)\n     do acesso.').
+et_source_location(et_ocs_028_2022,90,pdf_page(33)).
+et_source_item(et_ocs_028_2022,90,'2.3.54').
+et_source_paragraph(et_ocs_028_2022,91,'2.3.54.1. A SOLUÇÃO CONTRATADA pode, por questões de privacidade\n               dos usuários, manter registros de endereços IP externos ao BNDES de\n               forma mascarada, isto é, com alguma parte do endereço IP suprimida.').
+et_source_location(et_ocs_028_2022,91,pdf_page(33)).
+et_source_item(et_ocs_028_2022,91,'2.3.54.1').
+et_source_paragraph(et_ocs_028_2022,92,'2.3.54.2. A SOLUÇÃO CONTRATADA deve permitir que o BNDES consulte\n               e exporte os registros de acesso à plataforma, bem como oferecer\n               funcionalidade de busca que permita selecionar (filtrar) registros\n               específicos, minimamente de acordo os seguintes critérios:\n               identificador do usuário, data e hora, origem (endereço IP) e tipos de\n               arquivo.').
+et_source_location(et_ocs_028_2022,92,pdf_page(33)).
+et_source_item(et_ocs_028_2022,92,'2.3.54.2').
+et_source_paragraph(et_ocs_028_2022,93,'2.3.55. Permitir o bloqueio do compartilhamento de arquivos de tipos pré-definidos\n     (como arquivos executáveis, por exemplo).').
+et_source_location(et_ocs_028_2022,93,pdf_page(33)).
+et_source_item(et_ocs_028_2022,93,'2.3.55').
+et_source_paragraph(et_ocs_028_2022,94,'2.3.56. Identificar automaticamente, por meio de heurísticas e análise comportamental,\n     indícios de arquivos maliciosos ou do uso indevido do serviço de armazenamento\n     e compartilhamento de arquivos, a fim de permitir a notificação e o bloqueio\n     preventivo do acesso ou do compartilhamento.').
+et_source_location(et_ocs_028_2022,94,pdf_page(33)).
+et_source_item(et_ocs_028_2022,94,'2.3.56').
+et_source_paragraph(et_ocs_028_2022,95,'2.3.57. Permitir a geração de relatórios que apresentem a listagem de\n     compartilhamentos ativos, os usuários responsáveis pela criação dos\n     compartilhamentos, os usuários que possuem acesso aos compartilhamentos e\n     os arquivos armazenados em cada compartilhamento.').
+et_source_location(et_ocs_028_2022,95,pdf_page(33)).
+et_source_item(et_ocs_028_2022,95,'2.3.57').
+et_source_paragraph(et_ocs_028_2022,96,'2.3.58. Permitir a inclusão automática, em lote, de metadados em arquivos de').
+et_source_location(et_ocs_028_2022,96,pdf_page(33)).
+et_source_item(et_ocs_028_2022,96,'2.3.58').
+et_source_paragraph(et_ocs_028_2022,97,'documentos eletrônicos (formatos Microsoft Office e PDF) não-classificados para\n            indicar a classificação da informação e a restrição de acesso.').
+et_source_location(et_ocs_028_2022,97,pdf_page(34)).
+et_source_item(et_ocs_028_2022,97,'2.3.58').
+et_source_paragraph(et_ocs_028_2022,98,'2.3.58.1. A inclusão automática, em lote, de metadados de classificação da\n                       informação e restrição de acesso deve ser restrita apenas para\n                       usuários ou grupos de usuários previamente definidos pelo BNDES.').
+et_source_location(et_ocs_028_2022,98,pdf_page(34)).
+et_source_item(et_ocs_028_2022,98,'2.3.58.1').
+et_source_paragraph(et_ocs_028_2022,99,'2.3.58.2. A inclusão automática, em lote, de metadados de classificação da\n                       informação e restrição de acesso deve permitir a configuração de\n                       padrões de mapeamento para definir qual é a classificação da\n                       informação e a restrição de acesso com base, minimamente, nos\n                       seguintes critérios: palavra-chave ou expressão no nome do arquivo,\n                       palavra-chave ou expressão no conteúdo do arquivo.\n\nESTAÇÕES DE TRABALHO2 (ENDPOINT)').
+et_source_location(et_ocs_028_2022,99,pdf_page(34)).
+et_source_item(et_ocs_028_2022,99,'2.3.58.2').
+et_source_paragraph(et_ocs_028_2022,100,'2.3.59. Permitir a identificação automática e em tempo real, com base em heurísticas,\n           padrões pré-configurados e análise comportamental, de ameaças associadas à\n           execução de código malicioso3 .').
+et_source_location(et_ocs_028_2022,100,pdf_page(34)).
+et_source_item(et_ocs_028_2022,100,'2.3.59').
+et_source_paragraph(et_ocs_028_2022,101,'2.3.60. Permitir a identificação automática, com base em padrões pré-configurados, de\n           vulnerabilidades e configurações que potencialmente contribuem para a\n           exposição de estações de trabalho a ameaças.').
+et_source_location(et_ocs_028_2022,101,pdf_page(34)).
+et_source_item(et_ocs_028_2022,101,'2.3.60').
+et_source_paragraph(et_ocs_028_2022,102,'2.3.61. Permitir a contenção ou o bloqueio, de forma automática, das ameaças\n           identificadas.').
+et_source_location(et_ocs_028_2022,102,pdf_page(34)).
+et_source_item(et_ocs_028_2022,102,'2.3.61').
+et_source_paragraph(et_ocs_028_2022,103,'2.3.62. Disponibilizar uma interface de gerência centralizada com painéis para a\n           visualização de ameaças, alertas ativos, estações de trabalho considerados mais\n           vulneráveis, usuários potencialmente mais expostos a ameaças e\n           recomendações para aprimorar a segurança das estações de trabalho.').
+et_source_location(et_ocs_028_2022,103,pdf_page(34)).
+et_source_item(et_ocs_028_2022,103,'2.3.62').
+et_source_paragraph(et_ocs_028_2022,104,'2.3.63. Permitir o disparo remoto, por meio de interface centralizada de gerência, de\n           ações para investigação e contenção de ameaças identificadas, como por\n           exemplo execução de varredura para buscar por código malicioso, restrição para\n           execução de software e isolamento da estação de trabalho da rede (sem prejuízo\n           à comunicação com a interface centralizada de gerência).').
+et_source_location(et_ocs_028_2022,104,pdf_page(34)).
+et_source_item(et_ocs_028_2022,104,'2.3.63').
+et_source_paragraph(et_ocs_028_2022,105,'2.3.64. Permitir a avaliação do grau de exposição da estação de trabalho a ameaças\n           com base no software instalado, em recomendações de segurança e em\n           vulnerabilidades identificadas.\n\n\n\n2\n  O termo “Estações de trabalho” abrange computadores de mesa e notebooks.\n3\n  Código malicioso é um tipo de código de computador nocivo que tem como objetivo criar vulnerabilidades no\nsistema, gerando backdoors, violações de segurança, roubo de dados e informações, além de outros danos\npossíveis à sistemas de arquivos e computadores. Exemplos: Vírus, Spywares, Keyloggers e Worms.').
+et_source_location(et_ocs_028_2022,105,pdf_page(34)).
+et_source_item(et_ocs_028_2022,105,'2.3.64').
+et_source_paragraph(et_ocs_028_2022,106,'2.3.65. Permitir o disparo remoto de interface de linha de comando (shell) para\n            interagir diretamente com a estação de trabalho, incluindo a possibilidade de\n            transmitir arquivos.').
+et_source_location(et_ocs_028_2022,106,pdf_page(35)).
+et_source_item(et_ocs_028_2022,106,'2.3.65').
+et_source_paragraph(et_ocs_028_2022,107,'2.3.66. Permitir a avaliação, disparada remotamente, em ambiente isolado (sandbox),\n            de arquivos executáveis armazenados na estação de trabalho a fim de identificar\n            comportamentos potencialmente maliciosos.').
+et_source_location(et_ocs_028_2022,107,pdf_page(35)).
+et_source_item(et_ocs_028_2022,107,'2.3.66').
+et_source_paragraph(et_ocs_028_2022,108,'2.3.67. Permitir a configuração de Indicadores de Comprometimento (Indicator of\n            Compromise – IoC) personalizados e a ação a ser tomada quando cada IoC for\n            identificado.').
+et_source_location(et_ocs_028_2022,108,pdf_page(35)).
+et_source_item(et_ocs_028_2022,108,'2.3.67').
+et_source_paragraph(et_ocs_028_2022,109,'2.3.67.1. Permitir, para arquivos executáveis, a configurações de Indicadores\n                       de Comprometimento (Indicator of Compromise – IOC) baseados no\n                       hash do conteúdo do arquivo.').
+et_source_location(et_ocs_028_2022,109,pdf_page(35)).
+et_source_item(et_ocs_028_2022,109,'2.3.67.1').
+et_source_paragraph(et_ocs_028_2022,110,'2.3.68. Permitir a definição e a execução remota de consultas personalizadas para\n            identificar ameaças, bem como para apoiar a investigação de incidentes e a\n            coleta de evidências em estações de trabalho.').
+et_source_location(et_ocs_028_2022,110,pdf_page(35)).
+et_source_item(et_ocs_028_2022,110,'2.3.68').
+et_source_paragraph(et_ocs_028_2022,111,'2.3.69. Permitir a coleta de informações (investigação) de arquivos, dispositivos,\n            endereços de rede (endereços IP), domínios (DNS) Internet e contas de usuários\n            associados a ameaças identificadas.').
+et_source_location(et_ocs_028_2022,111,pdf_page(35)).
+et_source_item(et_ocs_028_2022,111,'2.3.69').
+et_source_paragraph(et_ocs_028_2022,112,'2.3.70. Permitir a configuração de regras de filtragem de tráfego de rede para as\n            estações de trabalho.').
+et_source_location(et_ocs_028_2022,112,pdf_page(35)).
+et_source_item(et_ocs_028_2022,112,'2.3.70').
+et_source_paragraph(et_ocs_028_2022,113,'2.3.71. Permitir a inspeção de acessos a websites na Internet a fim de bloquear o\n            acesso a endereços (URLs) e conteúdos suspeitos ou potencialmente maliciosos\n            (tanto no tocante à disponibilização de códigos maliciosos, quanto à associação\n            com campanhas de phishing).').
+et_source_location(et_ocs_028_2022,113,pdf_page(35)).
+et_source_item(et_ocs_028_2022,113,'2.3.71').
+et_source_paragraph(et_ocs_028_2022,114,'2.3.72. Permitir a inspeção de acessos a websites na Internet a fim de bloquear o\n            acesso a endereços (URLs) ou domínios (DNS) cuja categorização do conteúdo\n            não esteja alinhada às atividades profissionais desenvolvidas no BNDES ou aos\n            interesses corporativos.').
+et_source_location(et_ocs_028_2022,114,pdf_page(35)).
+et_source_item(et_ocs_028_2022,114,'2.3.72').
+et_source_paragraph(et_ocs_028_2022,115,'2.3.73. Permitir a configuração de regras para a redução da superfície de ataque de\n            estações de trabalho, incluindo o bloqueio de comportamentos suspeitos em\n            software.').
+et_source_location(et_ocs_028_2022,115,pdf_page(35)).
+et_source_item(et_ocs_028_2022,115,'2.3.73').
+et_source_paragraph(et_ocs_028_2022,116,'2.4.    SERVIÇO DE TREINAMENTO').
+et_source_location(et_ocs_028_2022,116,pdf_page(35)).
+et_source_item(et_ocs_028_2022,116,'2.4').
+et_source_paragraph(et_ocs_028_2022,117,'2.4.1. O CONTRATADO deverá prestar treinamento na solução contratada para até 5\n     (cinco) turmas, cada turma composta por até 12 (doze) participantes.').
+et_source_location(et_ocs_028_2022,117,pdf_page(36)).
+et_source_item(et_ocs_028_2022,117,'2.4.1').
+et_source_paragraph(et_ocs_028_2022,118,'2.4.2. O treinamento para cada turma poderá ocorrer em diferentes semanas, a critério\n     do BNDES.').
+et_source_location(et_ocs_028_2022,118,pdf_page(36)).
+et_source_item(et_ocs_028_2022,118,'2.4.2').
+et_source_paragraph(et_ocs_028_2022,119,'2.4.3. A carga horária mínima do treinamento é de 20 (vinte) horas para cada turma.').
+et_source_location(et_ocs_028_2022,119,pdf_page(36)).
+et_source_item(et_ocs_028_2022,119,'2.4.3').
+et_source_paragraph(et_ocs_028_2022,120,'2.4.4. O treinamento será ministrado online. Toda a infraestrutura de acesso remoto,\n     laboratório e materiais didáticos necessários para o treinamento são de\n     responsabilidade do CONTRATADO, não cabendo ao BNDES nenhum custo\n     extra com esses ambientes de treinamento ou materiais didáticos.').
+et_source_location(et_ocs_028_2022,120,pdf_page(36)).
+et_source_item(et_ocs_028_2022,120,'2.4.4').
+et_source_paragraph(et_ocs_028_2022,121,'2.4.5. A definição do horário em que ocorrerá o treinamento de cada turma será\n     acordada entre o BNDES e o CONTRATADO, sendo que deverão ocorrer\n     obrigatoriamente em dias úteis, no horário compreendido entre 10h e 20h, com\n     cada aula diária tendo a duração máxima de 4 (quatro) horas.').
+et_source_location(et_ocs_028_2022,121,pdf_page(36)).
+et_source_item(et_ocs_028_2022,121,'2.4.5').
+et_source_paragraph(et_ocs_028_2022,122,'2.4.6. O treinamento deverá ser ministrado por instrutor(es) devidamente\n     preparados(s), com comprovação documental de que possui(em) treinamento\n     oficial da Microsoft da solução ofertada.').
+et_source_location(et_ocs_028_2022,122,pdf_page(36)).
+et_source_item(et_ocs_028_2022,122,'2.4.6').
+et_source_paragraph(et_ocs_028_2022,123,'2.4.7. A solicitação de treinamento para cada turma será enviada pelo Gestor do\n     contrato através de e-mail. O Gestor do contrato convocará as turmas conforme\n     necessidade e interesse do BNDES, não se obrigando a convocação de todas as\n     turmas.').
+et_source_location(et_ocs_028_2022,123,pdf_page(36)).
+et_source_item(et_ocs_028_2022,123,'2.4.7').
+et_source_paragraph(et_ocs_028_2022,124,'2.4.8. O CONTRATADO deverá submeter ao BNDES em até 5 (cinco) dias úteis,\n     contados a partir da Solicitação do Treinamento, os seguintes itens:\n\n\n        •      Cronograma de execução do serviço de treinamento;\n        •      A ementa e o material didático do treinamento para análise e\n               aprovação do BNDES;\n        •      Relação dos profissionais que irão ministrar o treinamento, com a\n               comprovação documental aludida no item 2.4.6;\n        •      Descrição completa do ambiente de treinamento e formas de acesso.').
+et_source_location(et_ocs_028_2022,124,pdf_page(36)).
+et_source_item(et_ocs_028_2022,124,'2.4.8').
+et_source_paragraph(et_ocs_028_2022,125,'2.4.9. O ambiente computacional do treinamento deverá ser distinto do ambiente\n     computacional em implantação. Caberá ao CONTRATADO instalar e configurar\n     este ambiente computacional exclusivamente para o treinamento.').
+et_source_location(et_ocs_028_2022,125,pdf_page(36)).
+et_source_item(et_ocs_028_2022,125,'2.4.9').
+et_source_paragraph(et_ocs_028_2022,126,'2.4.10. O CONTRATADO deverá fornecer material didático em português ou inglês e\n          somente em mídia digital.').
+et_source_location(et_ocs_028_2022,126,pdf_page(37)).
+et_source_item(et_ocs_028_2022,126,'2.4.10').
+et_source_paragraph(et_ocs_028_2022,127,'2.4.11. Caso o conteúdo programático, material didático ou instrutores do treinamento\n          não sejam aprovados, o CONTRATADO deverá providenciar os ajustes e\n          correções solicitadas pelo BNDES, sem que isto venha a justificar qualquer\n          dilação nos prazos, aumento dos custos previstos e alteração dos compromissos\n          assumidos junto ao BNDES.').
+et_source_location(et_ocs_028_2022,127,pdf_page(37)).
+et_source_item(et_ocs_028_2022,127,'2.4.11').
+et_source_paragraph(et_ocs_028_2022,128,'2.4.12. As turmas serão divididas por conteúdo e deverão abranger parte teórica e\n          prática que, minimamente, contemplem os seguintes tópicos:\n\n\nT1 – Administração do Microsoft 365 (até 2 turmas)\n\n\n•      Gerenciamento de usuários, grupos e licenças do Microsoft 365 e configuração da\nadministração delegada.\n•      Planejamento e configuração da conectividade do cliente com o Microsoft 365.\n•      Planejamento e configuração da sincronização de diretórios entre o Microsoft Azure\nAD e o AD DS local.\n•      Planejamento e implantação do Office 365 ProPlus.\n•      Planejamento e configuração os serviços do Exchange Online.\n•      Planejamento e configuração do Microsoft Teams.\n•      Planejamento e configuração do Microsoft SharePoint Online.\n•      Planejamento e configuração da integração entre o Microsoft 365 e o Microsoft Azure\nInformation Protection.\n•     Monitoração e analise dos serviços do Microsoft 365 e solução de problemas do\nMicrosoft 365.\n•     Planejamento e implementação da federação de identidade entre o AD DS local e o\nAzure AD.\n•      Configurando o Microsoft Analytics.\n•      Pesquisar Conteúdo no Centro de Segurança e Conformidade.\n•      Auditoria de investigações de log.\n•      Gerenciando a descoberta eletrônica avançada.\n•      Arquivamento e retenção no Exchange.\n•      Planejamento e gerenciamento de dispositivos móveis.\n•      Planejamento e gerenciamento do Microsoft Endpoint Configuration Manager.\n•     Planejamento, publicação e gestão de loja com aplicativos corporativos e de\nmercado.\n•     Planejamento, criação e gestão de imagem para preparação de novos equipamentos\nWindows 10.').
+et_source_location(et_ocs_028_2022,128,pdf_page(37)).
+et_source_item(et_ocs_028_2022,128,'2.4.12').
+et_source_paragraph(et_ocs_028_2022,129,'•     Planejamento e gerenciamento de telefonia VOIP com Phone System e\nAudioConferencing.\n•     Planejamento e configuração do Power BI Pro.\n\n\n\nT2 – Segurança do Microsoft 365 (até 2 turmas)\n\n\n•     Conceitos de gerenciamento de identidade e acesso.\n•     Segurança Zero Trust.\n•     Contas de usuário no Microsoft 365.\n•     Funções de administrador e grupos de segurança no Microsoft 365.\n•     Gerenciamento de senhas no Microsoft 365.\n•     Proteção de identidade do Azure AD.\n•     Planejamento e implantação do Azure AD Connect.\n•     Gerenciamento de identidades.\n•     Acesso condicional.\n•     Microsoft Secure Score.\n•     Exchange Online Protection e Microsoft 365 Advanced Threat Protection.\n•     Azure Advanced Threat Protection.\n•     Microsoft Defender Advanced Threat Protection.\n•     Uso do painel de segurança.\n•     Investigação e resposta a ameaças do Microsoft 365.\n•     Configurando o Advanced Threat Analytics.\n•     Planejar e Gerenciar dispositivos móveis com segurança.\n•     Proteção avançada de informações do Azure.\n•     Proteção de informações do Windows.\n•     Criptografia de mensagens do Microsoft 365.\n•     Políticas de prevenção de perda de dados.\n•     Planejamento e segurança de aplicativos na nuvem (Microsoft Cloud App Secutiry).\n•     Planejar requisitos de conformidade.\n•     Solucionando problemas de governança de dados.\n•     Uso do Centro de conformidade do Microsoft 365.\n•     Auditoria de investigações de log.\n•     Descoberta eletrônica avançada.\n\n\nT3 – Solucionando problemas no Microsoft 365 (1 turma)\n\n\n•     Visão geral dos serviços do Microsoft 365\n•     Gerenciando o Microsoft 365 com os portais administrativos').
+et_source_location(et_ocs_028_2022,129,pdf_page(38)).
+et_source_item(et_ocs_028_2022,129,'2.4.12').
+et_source_paragraph(et_ocs_028_2022,130,'•    Gerenciando o Microsoft 365 com o Windows PowerShell\n•    Gerenciando o acesso administrativo no Microsoft 365\n•    Solucionando problemas de administração no Microsoft 365\n•    Visão geral da sincronização de diretórios e visão geral da federação\n•    Gerenciamento do Azure AD Connect\n•    Gerenciando objetos de usuários e grupos no Microsoft 365\n•    Solucionando problemas de objetos e sincronização de diretórios no Microsoft 365\n•    Visão geral do gerenciamento do Exchange Online\n•    Administrando destinatários do Exchange Online\n•    Administrando políticas de acesso para cliente no Exchange Online\n•    Solução de problemas do Exchange Online\n•    Visão geral do Teams\n•    Administrando e gerenciando o Teams\n•    Solução de problemas do Teams\n•    Visão geral do gerenciamento do SharePoint Online\n•    Administrando conjuntos de sites do SharePoint Online\n•    Administrando usuários externos no SharePoint Online\n•    Configurando o OneDrive for Business\n•    Solucionando problemas do SharePoint Online e One Drive\n•    Visão geral do Office 365 ProPlus\n•    Gerenciando implantações do Office 365 ProPlus orientadas ao usuário\n•    Solucionando problemas de implantações do Office 365 ProPlus\n•    Visão geral e solução de problemas do Phone System e Audioconferencing.').
+et_source_location(et_ocs_028_2022,130,pdf_page(39)).
+et_source_item(et_ocs_028_2022,130,'2.4.12').
+et_source_paragraph(et_ocs_028_2022,131,'2.4.13. É permitido ao CONTRATADO fornecer treinamento oficial Microsoft desde\n         que contemple todos os tópicos expostos no item acima.').
+et_source_location(et_ocs_028_2022,131,pdf_page(39)).
+et_source_item(et_ocs_028_2022,131,'2.4.13').
+et_source_paragraph(et_ocs_028_2022,132,'2.4.14. É permitido ao CONTRATADO subcontratar o serviço de treinamento.').
+et_source_location(et_ocs_028_2022,132,pdf_page(39)).
+et_source_item(et_ocs_028_2022,132,'2.4.14').
+et_source_paragraph(et_ocs_028_2022,133,'2.4.14.1. Não poderá ser subcontratada empresa que tenha participado do\n                   procedimento licitatório.').
+et_source_location(et_ocs_028_2022,133,pdf_page(39)).
+et_source_item(et_ocs_028_2022,133,'2.4.14.1').
+et_source_paragraph(et_ocs_028_2022,134,'2.4.15. Em caso de subcontratação do serviço de treinamento, o licitante deverá\n         apresentar declaração, no momento em que o serviço de treinamento for\n         demandado, firmada por seu Representante Legal, informando que haverá\n         subcontratação, contendo nome, CNPJ, endereço e telefone da(s) empresa(s)\n         subcontratada(s) e a parte do serviço que lhe cabe; detalhamento dos serviços a\n         serem subcontratados; e valor total da subcontratação, observado o valor\n         máximo deste serviço.').
+et_source_location(et_ocs_028_2022,134,pdf_page(39)).
+et_source_item(et_ocs_028_2022,134,'2.4.15').
+et_source_paragraph(et_ocs_028_2022,135,'2.4.16. Deverão ser apresentados, também, os seguintes documentos da(s)\n            sociedade(s) subcontratada(s):').
+et_source_location(et_ocs_028_2022,135,pdf_page(40)).
+et_source_item(et_ocs_028_2022,135,'2.4.16').
+et_source_paragraph(et_ocs_028_2022,136,'2.4.16.1. Comprovação da regularidade fiscal, através do SICAF e/ou através\n                      das certidões que estarão previstas no Edital;').
+et_source_location(et_ocs_028_2022,136,pdf_page(40)).
+et_source_item(et_ocs_028_2022,136,'2.4.16.1').
+et_source_paragraph(et_ocs_028_2022,137,'2.4.16.2. Certidão negativa de pedido de falência, concordata ou recuperação\n                      judicial ou extrajudicial, expedida na sede da pessoa jurídica;').
+et_source_location(et_ocs_028_2022,137,pdf_page(40)).
+et_source_item(et_ocs_028_2022,137,'2.4.16.2').
+et_source_paragraph(et_ocs_028_2022,138,'2.4.16.3. Termo de Confidencialidade assinado pelo Representante Legal da\n                      Subcontratada, conforme modelo a ser anexado ao Edital;').
+et_source_location(et_ocs_028_2022,138,pdf_page(40)).
+et_source_item(et_ocs_028_2022,138,'2.4.16.3').
+et_source_paragraph(et_ocs_028_2022,139,'2.4.16.4. Atestado de capacidade técnica, conforme item 9.3.').
+et_source_location(et_ocs_028_2022,139,pdf_page(40)).
+et_source_item(et_ocs_028_2022,139,'2.4.16.4').
+et_source_paragraph(et_ocs_028_2022,140,'2.5.    SERVIÇO DE IMPLANTAÇÃO').
+et_source_location(et_ocs_028_2022,140,pdf_page(40)).
+et_source_item(et_ocs_028_2022,140,'2.5').
+et_source_paragraph(et_ocs_028_2022,141,'2.5.1. O CONTRATADO deverá se reunir com a equipe técnica do BNDES e elaborar\n            um Plano de Implantação, contendo as etapas, modelos, arquiteturas,\n            funcionalidades e configurações que serão implantadas. Esse documento deverá\n            considerar os requisitos técnicos especificados neste documento, bem como\n            deverá conter no mínimo a descrição das configurações recomendadas para a\n            solução contratada.').
+et_source_location(et_ocs_028_2022,141,pdf_page(40)).
+et_source_item(et_ocs_028_2022,141,'2.5.1').
+et_source_paragraph(et_ocs_028_2022,142,'2.5.2. A Implantação será realizada por pessoal técnico especializado fornecido pelo\n            CONTRATADO que poderá, a critério do CONTRATADO, contar com a\n            consultoria de serviço especializado da Microsoft (Fast Track) e será realizada\n            em dias e horários previamente estipulados pelo BNDES, podendo inclusive\n            ocorrer fora do horário comercial e/ou em dias não úteis, de modo a minimizar o\n            impacto na disponibilidade do ambiente computacional do BNDES.').
+et_source_location(et_ocs_028_2022,142,pdf_page(40)).
+et_source_item(et_ocs_028_2022,142,'2.5.2').
+et_source_paragraph(et_ocs_028_2022,143,'2.5.3. Todo o processo de Implantação deverá ser acompanhado por técnicos do\n            BNDES e o CONTRATADO deverá repassar conhecimentos dos componentes\n            da solução contratada durante a implantação.').
+et_source_location(et_ocs_028_2022,143,pdf_page(40)).
+et_source_item(et_ocs_028_2022,143,'2.5.3').
+et_source_paragraph(et_ocs_028_2022,144,'2.5.4. O CONTRATADO deverá realizar todas as configurações planejadas para a\n            solução contratada de forma a implantar a solução com todas as funcionalidades\n            especificadas neste documento e de acordo com a arquitetura planejada junto\n            com a equipe do BNDES no Plano de Implantação.').
+et_source_location(et_ocs_028_2022,144,pdf_page(40)).
+et_source_item(et_ocs_028_2022,144,'2.5.4').
+et_source_paragraph(et_ocs_028_2022,145,'2.5.5. Serão concedidos aos profissionais do CONTRATADO somente os privilégios\n            estritamente necessários para a prestação dos serviços na infraestrutura de TI do\n            BNDES.').
+et_source_location(et_ocs_028_2022,145,pdf_page(40)).
+et_source_item(et_ocs_028_2022,145,'2.5.5').
+et_source_paragraph(et_ocs_028_2022,146,'2.5.5.1. Nos casos em que não for possível manter a confidencialidade das\n                    informações, o BNDES pode optar por não conceder acesso, sendo as\n                    operações de implantação executadas por técnicos do BNDES, sob\n                    orientações do CONTRATADO.').
+et_source_location(et_ocs_028_2022,146,pdf_page(41)).
+et_source_item(et_ocs_028_2022,146,'2.5.5.1').
+et_source_paragraph(et_ocs_028_2022,147,'2.5.6. A Implantação da solução contratada deverá seguir todos os procedimentos\n          internos do BNDES, incluindo os processos de registro de mudanças, liberações\n          e tratamento de incidentes.').
+et_source_location(et_ocs_028_2022,147,pdf_page(41)).
+et_source_item(et_ocs_028_2022,147,'2.5.6').
+et_source_paragraph(et_ocs_028_2022,148,'2.5.7. Os erros e problemas da solução contratada que ocorrerem durante sua\n          implantação deverão ser tratados e resolvidos pelo CONTRATADO.').
+et_source_location(et_ocs_028_2022,148,pdf_page(41)).
+et_source_item(et_ocs_028_2022,148,'2.5.7').
+et_source_paragraph(et_ocs_028_2022,149,'2.5.8. O CONTRATADO deverá fornecer Ferramenta para importação de arquivos\n          no padrão HCL Notes (arquivos de extensão NSF) para o serviço Exchange\n          Online. Deve ser capaz de importar arquivos NSF de servidores HCL Domino e\n          de um sistema de arquivo qualquer (armazenamento local ou de rede).').
+et_source_location(et_ocs_028_2022,149,pdf_page(41)).
+et_source_item(et_ocs_028_2022,149,'2.5.8').
+et_source_paragraph(et_ocs_028_2022,150,'2.5.8.1. O CONTRATADO deverá entregar comprovação do licenciamento da\n                    ferramenta pelo período de vigência do contrato e aderente ao\n                    quantitativo de usuários dos serviços deste contrato.').
+et_source_location(et_ocs_028_2022,150,pdf_page(41)).
+et_source_item(et_ocs_028_2022,150,'2.5.8.1').
+et_source_paragraph(et_ocs_028_2022,151,'2.5.8.2. O CONTRATADO deverá fornecer guias de uso da ferramenta que\n                    possibilitem os usuários finais a utilizar a ferramenta a qualquer tempo\n                    para importar seus arquivos para o serviço Exchange Online, de forma\n                    que não seja necessário apoio técnico para sua execução, tampouco\n                    uso de permissões administrativas/avançadas ou distintas daquelas\n                    normalmente atribuídas a usuários finais.').
+et_source_location(et_ocs_028_2022,151,pdf_page(41)).
+et_source_item(et_ocs_028_2022,151,'2.5.8.2').
+et_source_paragraph(et_ocs_028_2022,152,'2.5.8.3. O CONTRATADO poderá, como alternativa ao fornecimento da\n                    Ferramenta para importação de arquivos no padrão HCL Notes,\n                    executar a migração de todas as caixas de correio (aproximadamente\n                    5000 caixas de correio) para o serviço Exchange Online. Caberá nesse\n                    caso ao CONTRATADO prover todos os meios necessários ao\n                    processo, assim como executar todo o procedimento de migração das\n                    caixas de correio.').
+et_source_location(et_ocs_028_2022,152,pdf_page(41)).
+et_source_item(et_ocs_028_2022,152,'2.5.8.3').
+et_source_paragraph(et_ocs_028_2022,153,'2.5.9. A seguir são descritos os principais pontos que devem ser cobertos pelo Plano\n          de Implantação:\n\n\n•      Implantação e sincronização do diretório Microsoft Azure Active Directory com o\nActive Directory do BNDES;\n•     Implantação do Office ProPlus (Nuvem e Local);').
+et_source_location(et_ocs_028_2022,153,pdf_page(41)).
+et_source_item(et_ocs_028_2022,153,'2.5.9').
+et_source_paragraph(et_ocs_028_2022,154,'•      Implantação do Microsoft Exchange Online;\n•      Implantação do Microsoft Teams;\n•      Implantação do Microsoft Sharepoint Online e One Drive;\n•      Implantação do Microsoft Analytics;\n•      Implantação do Microsoft Power Apps e Power Automate\n•      Implantação do Microsoft Sway\n•      Implantação do Microsoft Delve\n•      Implantação do Microsoft Endpoint Configuration Manager\n•      Implantação do Microsoft Cloud App Secutiry;\n•      Implantação do Enterprise Mobility + Security (Intune, Azure Information Protection,\nAzure ATP, Azure e Multi-factor Autentication) com migração das políticas de segurança\nlegado;\n•      Implantação do Microsoft Defender ATP (DLP e EDR);\n•      Implantação do Acesso Condicional (Zero trust);\n•      Implantação do Microsoft Customer Lockbox;\n•      Implantação do Phone System e Audioconferencing;\n•      Implantação do Power BI Pro.').
+et_source_location(et_ocs_028_2022,154,pdf_page(42)).
+et_source_item(et_ocs_028_2022,154,'2.5.9').
+et_source_paragraph(et_ocs_028_2022,155,'2.5.9.1. Entende-se por Implantação, a disponibilização das principais\n                     características do serviço aos usuários finais e, sempre que possível,\n                     alinhadas às configurações dos serviços atuais. Não faz parte da\n                     implantação a migração de conteúdo, ressalvados os casos\n                     explicitamente listados nestas Especificações Técnicas.').
+et_source_location(et_ocs_028_2022,155,pdf_page(42)).
+et_source_item(et_ocs_028_2022,155,'2.5.9.1').
+et_source_paragraph(et_ocs_028_2022,156,'2.5.10. Além destes pontos principais, devem fazer parte do Plano de Implantação:\n\n\n•     Instalação de aplicativos através da loja interna para computadores e dispositivos\nmóveis e migração da loja atual.\n•      VPN por aplicativo para computadores e dispositivos móveis.\n•     Configuração e preparação de imagem para deploy de novos equipamentos\n(computadores com Windows 10), bem como migração/adequação das imagens atuais.\n•       Política para registro de dispositivos BYOD (Windows 10 e dispositivos móveis) e\nrestrições de acesso (DLP e EDR).\n•      Página de autoatendimento para usuários finais, com tarefas simples como reset de\nsenha, adicionar, excluir e configurar dispositivos móveis e criação de caixa de e-mail\ncorporativa para projetos.\n•      Migração/implantação de todos os ramais, assim como os grupos de ramais e URAs\nno Microsoft Phone System.\n•      Migração/implantação das regras de segurança atuais para a nova solução (DLP,\nEDR, filtragem de e-mails, políticas de estações e dispositivos móveis, políticas do AD, etc).').
+et_source_location(et_ocs_028_2022,156,pdf_page(42)).
+et_source_item(et_ocs_028_2022,156,'2.5.10').
+et_source_paragraph(et_ocs_028_2022,157,'•      Criação das regras de automação atuais na nova solução, tais como,\ncriação/desativação automática de usuários/serviços e atualização de dados cadastrais com\nbase em fonte de dados pré-definida, no mínimo diariamente.\n•       Criação, exclusão e atualização automática de grupos de segurança e distribuição\ncom base em atributos como lotação (departamento), cargo, função, etc, para uso em\natribuição de permissões de acesso à arquivos, conteúdos, caixas de correio, serviços,\naplicativos na Loja, políticas, etc.\n•      Criação e configuração de papéis (roles) para administração da solução contratada\npara, no mínimo, Administradores do BNDES, Gerência de Segurança da Informação,\nService Desk nível 2 e Service Desk nível 1, com adoção do conceito de privilégio mínimo\nnecessário para a correta execução de suas atividades e seguindo as boas práticas\nrecomendadas pelo fabricante da solução e BNDES.\n•    Políticas e procedimentos para importação de arquivamento local e online de\nmensagens de e-mail HCL Domino/Notes para o Exchange Online.\n•      Políticas e procedimentos para transferência de arquivos da nossa rede para os\nserviços OneDrive e SharePoint Online.\n•      Políticas e procedimentos para validação dos usuários com acesso administrativo na\nsolução.\n•      Políticas e procedimentos para detecção de intrusão, acesso irregular e/ou suspeito,\ncom notificação customizada para destinatários pré-definidos / automático por critérios\ndefinidos e opção de acionar bloqueio preventivo automático.\n•      Políticas que garantam registro de auditoria de todas as ações executadas no\nambiente, seja como administrador, seja como usuário. Deve ser possível rastrear\nalterações no ambiente, especialmente concessão de novos acessos administrativos e\nalterações que impliquem em redução de segurança.\n•      Políticas, procedimentos e guias para uso do Microsoft Teams como ferramenta de\ninteração dos usuários com as equipes de suporte, como o Service Desk, ferramentas de\nautoatendimento e Assistente Virtual.\n•      Procedimentos e guias para utilização do Windows Autopilot em conjunto com o\nIntune para distribuição de imagens Windows 10 para desktops e notebooks.\n•    Procedimentos e guias para abertura e acompanhamento de chamados com o\nCONTRATADO e FABRICANTE, por usuários finais, Service Desk e equipe técnica do\nBNDES.').
+et_source_location(et_ocs_028_2022,157,pdf_page(43)).
+et_source_item(et_ocs_028_2022,157,'2.5.10').
+et_source_paragraph(et_ocs_028_2022,158,'2.5.11. A implantação será dividida em duas etapas. Os serviços relacionados à\n          telefonia VOIP deverão ter prioridade na execução da implantação, enquanto os\n          outros serviços da solução terão um prazo maior para execução, conforme os\n          prazos descritos no item 4.4.').
+et_source_location(et_ocs_028_2022,158,pdf_page(43)).
+et_source_item(et_ocs_028_2022,158,'2.5.11').
+et_source_paragraph(et_ocs_028_2022,159,'2.5.12. Ao final da implantação e antes da emissão do Termo de Recebimento\n          Provisório do Serviço de Implantação, o ambiente deverá ser inspecionado e\n          auditado por time de Engenharia de Suporte Premier Microsoft para certificar').
+et_source_location(et_ocs_028_2022,159,pdf_page(43)).
+et_source_item(et_ocs_028_2022,159,'2.5.12').
+et_source_paragraph(et_ocs_028_2022,160,'que as melhores práticas foram executadas e não há riscos de acesso indevido\n          ao ambiente. A resolução e tratamento de todas as recomendações e não-\n          conformidades apontadas nessa inspeção são condições para a conclusão e\n          emissão do Termo de Recebimento Provisório do Serviço de Implantação.\n          De acordo com a extensão dos apontamentos, e a critério do BNDES, poderá ser\n          solicitada nova auditoria do ambiente, até que não restem apontamentos e não-\n          conformidades.').
+et_source_location(et_ocs_028_2022,160,pdf_page(44)).
+et_source_item(et_ocs_028_2022,160,'2.5.12').
+et_source_paragraph(et_ocs_028_2022,161,'2.5.12.1. Como alternativa ao fornecimento de auditoria por engenheiro de\n                    Suporte Premier Microsoft, o CONTRATADO deverá comprovar que o\n                    ambiente implantado no BNDES atingiu nota mínima de 70% do\n                    Microsoft Secure Score, que é a ferramenta integrada para medição de\n                    postura de segurança do ambiente.').
+et_source_location(et_ocs_028_2022,161,pdf_page(44)).
+et_source_item(et_ocs_028_2022,161,'2.5.12.1').
+et_source_paragraph(et_ocs_028_2022,162,'2.5.13. Deverão ser disponibilizados pelo CONTRATADO ao final do Serviço de\n          Implantação:\n\n•      Arquitetura (desenho), roteiros de implantação e configurações de cada serviço e\nfuncionalidade que compõe a solução;\n•      Roteiro de importação de arquivos locais do tipo HCL Notes (Extensão .NSF) para\nExchange Online para utilização dos usuários finais;\n•      Guias, vídeo-aulas e boas práticas para tarefas do dia-a-dia que podem ser\nexecutadas pelo Service Desk do BNDES;\n•      Guias, vídeo-aulas e boas práticas para utilização dos principais serviços pelos\nusuários finais da solução, como Exchange Online, Office ProPlus, One Drive Online,\nSharePoint Online, Teams e Phone System.').
+et_source_location(et_ocs_028_2022,162,pdf_page(44)).
+et_source_item(et_ocs_028_2022,162,'2.5.13').
+et_source_paragraph(et_ocs_028_2022,163,'2.5.13.1. A entrega de toda a documentação acima é obrigatória para a\n                    emissão do Termo de Recebimento Provisório do Serviço de\n                    Implantação da solução contratada.').
+et_source_location(et_ocs_028_2022,163,pdf_page(44)).
+et_source_item(et_ocs_028_2022,163,'2.5.13.1').
+et_source_paragraph(et_ocs_028_2022,164,'2.5.14. Após a conclusão de cada etapa do Serviço de Implantação, o CONTRATADO\n          deverá prestar Operação Assistida auxiliando os técnicos do BNDES e\n          principalmente o Service Desk do BNDES a solucionar solicitações, dúvidas,\n          incidentes e problemas relacionados à solução contratada.').
+et_source_location(et_ocs_028_2022,164,pdf_page(44)).
+et_source_item(et_ocs_028_2022,164,'2.5.14').
+et_source_paragraph(et_ocs_028_2022,165,'2.5.14.1. Ao final da primeira etapa da implantação, onde serão configurados\n                    os serviços de telefonia VOIP, serão prestados 30 dias de Operação\n                    Assistida.').
+et_source_location(et_ocs_028_2022,165,pdf_page(44)).
+et_source_item(et_ocs_028_2022,165,'2.5.14.1').
+et_source_paragraph(et_ocs_028_2022,166,'2.5.14.2. Ao final da segunda etapa da implantação, onde serão configurados\n                    os demais serviços da solução contratada, serão prestados 60 dias de\n                    Operação Assistida.').
+et_source_location(et_ocs_028_2022,166,pdf_page(44)).
+et_source_item(et_ocs_028_2022,166,'2.5.14.2').
+et_source_paragraph(et_ocs_028_2022,167,'2.5.14.3. A Operação Assistida ocorrerá em dias úteis, das 10 horas às 19\n               horas, horário de Brasília.').
+et_source_location(et_ocs_028_2022,167,pdf_page(45)).
+et_source_item(et_ocs_028_2022,167,'2.5.14.3').
+et_source_paragraph(et_ocs_028_2022,168,'2.5.14.4. A Operação Assistida será mantida através de ligações telefônicas,\n               e-mails, chats e acesso remoto quando necessário. O CONTRATADO\n               deverá responder tempestivamente as solicitações do BNDES ou de\n               terceiros por ele indicados durante esse período. O prazo para\n               atendimento de solicitações durante o período de operação assistida é\n               de 1 (um) dia útil.').
+et_source_location(et_ocs_028_2022,168,pdf_page(45)).
+et_source_item(et_ocs_028_2022,168,'2.5.14.4').
+et_source_paragraph(et_ocs_028_2022,169,'2.5.14.5. Durante os 30 primeiros dias de Operação Assistida, em cada\n               etapa de implantação, o CONTRATADO deverá, a critério do BNDES,\n               estar disponível presencialmente nas dependências do BNDES e no\n               site de atendimento remoto do Service Desk do BNDES.').
+et_source_location(et_ocs_028_2022,169,pdf_page(45)).
+et_source_item(et_ocs_028_2022,169,'2.5.14.5').
+et_source_paragraph(et_ocs_028_2022,170,'2.5.14.6. O Service Desk do BNDES poderá acionar o CONTRATADO\n               sempre que os guias não forem suficientes para sanar dúvidas,\n               requisições e/ou incidentes. Caberá ao CONTRATADO a atualização\n               dos guias, procedimentos e documentações após cada uma destas\n               ocorrências.').
+et_source_location(et_ocs_028_2022,170,pdf_page(45)).
+et_source_item(et_ocs_028_2022,170,'2.5.14.6').
+et_source_paragraph(et_ocs_028_2022,171,'2.5.15. É permitido ao CONTRATADO subcontratar o serviço de implantação.').
+et_source_location(et_ocs_028_2022,171,pdf_page(45)).
+et_source_item(et_ocs_028_2022,171,'2.5.15').
+et_source_paragraph(et_ocs_028_2022,172,'2.5.15.1. Não poderá ser subcontratada empresa que tenha participado do\n               procedimento licitatório.').
+et_source_location(et_ocs_028_2022,172,pdf_page(45)).
+et_source_item(et_ocs_028_2022,172,'2.5.15.1').
+et_source_paragraph(et_ocs_028_2022,173,'2.5.16. Em caso de subcontratação do serviço de implantação, o licitante deverá\n     apresentar declaração, no momento em que o serviço de implantação for\n     demandado, firmada por seu Representante Legal, informando que haverá\n     subcontratação, contendo nome, CNPJ, endereço e telefone da(s) empresa(s)\n     subcontratada(s) e a parte do serviço que lhe cabe; detalhamento dos serviços a\n     serem subcontratados; e valor total da subcontratação, observado o valor\n     máximo deste serviço.').
+et_source_location(et_ocs_028_2022,173,pdf_page(45)).
+et_source_item(et_ocs_028_2022,173,'2.5.16').
+et_source_paragraph(et_ocs_028_2022,174,'2.5.17. Deverão ser apresentados, também, os seguintes documentos da(s)\n     sociedade(s) subcontratada(s):').
+et_source_location(et_ocs_028_2022,174,pdf_page(45)).
+et_source_item(et_ocs_028_2022,174,'2.5.17').
+et_source_paragraph(et_ocs_028_2022,175,'2.5.17.1. Comprovação da regularidade fiscal, através do SICAF e/ou através\n               das certidões que estarão previstas no Edital;').
+et_source_location(et_ocs_028_2022,175,pdf_page(45)).
+et_source_item(et_ocs_028_2022,175,'2.5.17.1').
+et_source_paragraph(et_ocs_028_2022,176,'2.5.17.2. Certidão negativa de pedido de falência, concordata ou recuperação\n               judicial ou extrajudicial, expedida na sede da pessoa jurídica;').
+et_source_location(et_ocs_028_2022,176,pdf_page(45)).
+et_source_item(et_ocs_028_2022,176,'2.5.17.2').
+et_source_paragraph(et_ocs_028_2022,177,'2.5.17.3. Termo de Confidencialidade assinado pelo Representante Legal da\n                      Subcontratada, conforme modelo a ser anexado ao Edital.').
+et_source_location(et_ocs_028_2022,177,pdf_page(46)).
+et_source_item(et_ocs_028_2022,177,'2.5.17.3').
+et_source_paragraph(et_ocs_028_2022,178,'2.5.17.4. Atestado de capacidade técnica, conforme item 9.3.').
+et_source_location(et_ocs_028_2022,178,pdf_page(46)).
+et_source_item(et_ocs_028_2022,178,'2.5.17.4').
+et_source_paragraph(et_ocs_028_2022,179,'2.6.    SERVIÇO DE SUPORTE TÉCNICO').
+et_source_location(et_ocs_028_2022,179,pdf_page(46)).
+et_source_item(et_ocs_028_2022,179,'2.6').
+et_source_paragraph(et_ocs_028_2022,180,'2.6.1. O Serviço de Suporte Técnico da Fabricante deverá fazer parte da solução\n            contratada na modalidade de subscrição de serviço e não caberá cobrança\n            adicional por qualquer serviço dessa natureza.').
+et_source_location(et_ocs_028_2022,180,pdf_page(46)).
+et_source_item(et_ocs_028_2022,180,'2.6.1').
+et_source_paragraph(et_ocs_028_2022,181,'2.6.2. A prestação do Serviço de Suporte Técnico abrangerá a manutenção e\n            atualização de todos os componentes fornecidos como parte da solução\n            contratada.').
+et_source_location(et_ocs_028_2022,181,pdf_page(46)).
+et_source_item(et_ocs_028_2022,181,'2.6.2').
+et_source_paragraph(et_ocs_028_2022,182,'2.6.3. Os chamados técnicos deverão atender aos Níveis Mínimos de Serviço,\n            consoante à tabela disposta no item 3.1.').
+et_source_location(et_ocs_028_2022,182,pdf_page(46)).
+et_source_item(et_ocs_028_2022,182,'2.6.3').
+et_source_paragraph(et_ocs_028_2022,183,'2.6.4. São obrigações do CONTRATADO:').
+et_source_location(et_ocs_028_2022,183,pdf_page(46)).
+et_source_item(et_ocs_028_2022,183,'2.6.4').
+et_source_paragraph(et_ocs_028_2022,184,'2.6.4.1. Comunicar ao BNDES a descoberta de problemas, bugs, limitações e\n                      falhas de segurança, em qualquer componente da solução contratada\n                      e em tempos adequados à gravidade, segurança e disponibilidade dos\n                      serviços e das informações do BNDES;').
+et_source_location(et_ocs_028_2022,184,pdf_page(46)).
+et_source_item(et_ocs_028_2022,184,'2.6.4.1').
+et_source_paragraph(et_ocs_028_2022,185,'2.6.4.2. Responder a dúvidas e esclarecimentos relativos à utilização e\n                      configuração das funcionalidades e serviços do ambiente;').
+et_source_location(et_ocs_028_2022,185,pdf_page(46)).
+et_source_item(et_ocs_028_2022,185,'2.6.4.2').
+et_source_paragraph(et_ocs_028_2022,186,'2.6.4.3. Resolver quaisquer problemas na solução contratada que limitem ou\n                      impeçam o seu funcionamento;').
+et_source_location(et_ocs_028_2022,186,pdf_page(46)).
+et_source_item(et_ocs_028_2022,186,'2.6.4.3').
+et_source_paragraph(et_ocs_028_2022,187,'2.6.4.4. Configurar, atualizar e/ou substituir funcionalidades da solução\n                      contratada quando da constatação de falhas ou defeitos nestes itens;').
+et_source_location(et_ocs_028_2022,187,pdf_page(46)).
+et_source_item(et_ocs_028_2022,187,'2.6.4.4').
+et_source_paragraph(et_ocs_028_2022,188,'2.6.5. O BNDES deverá ser comunicado de todas as vulnerabilidades de segurança\n            que venham a serem descobertas na solução contratada. O CONTRATADO terá\n            até 2 (dois) dias úteis, a partir da data de anúncio da vulnerabilidade pela\n            Fabricante da solução, para realizar a comunicação. A comunicação se dará\n            através de e-mail (ou ligação telefônica nos casos mais graves) para o Gestor do\n            contrato e deverá conter o planejamento e ações para mitigar ou eliminar a\n            vulnerabilidade. A comunicação deverá ocorrer no mesmo dia nos casos de falha\n            de segurança grave e exploração em andamento.').
+et_source_location(et_ocs_028_2022,188,pdf_page(46)).
+et_source_item(et_ocs_028_2022,188,'2.6.5').
+et_source_paragraph(et_ocs_028_2022,189,'2.6.6. O CONTRATADO deverá atualizar os manuais e demais documentações\n            sempre que forem lançadas novas versões, sem ônus adicional ao BNDES. Tais').
+et_source_location(et_ocs_028_2022,189,pdf_page(46)).
+et_source_item(et_ocs_028_2022,189,'2.6.6').
+et_source_paragraph(et_ocs_028_2022,190,'versões devem estar disponíveis para consulta do BNDES pela internet ou serem\n          enviadas em formato digital.').
+et_source_location(et_ocs_028_2022,190,pdf_page(47)).
+et_source_item(et_ocs_028_2022,190,'2.6.6').
+et_source_paragraph(et_ocs_028_2022,191,'2.6.7. O Serviço de Suporte Técnico deverá funcionar em regime de 24 (vinte e\n          quatro) horas por dia, 7 (sete) dias por semana (24 x 7) para chamadas de\n          assistência, inclusive em feriados e fins de semana.').
+et_source_location(et_ocs_028_2022,191,pdf_page(47)).
+et_source_item(et_ocs_028_2022,191,'2.6.7').
+et_source_paragraph(et_ocs_028_2022,192,'2.6.8. O primeiro atendimento deverá ser feito em língua portuguesa.').
+et_source_location(et_ocs_028_2022,192,pdf_page(47)).
+et_source_item(et_ocs_028_2022,192,'2.6.8').
+et_source_paragraph(et_ocs_028_2022,193,'2.6.9. O CONTRATADO deverá fornecer roteiro com todos os dados necessários para\n          abertura de chamados de Suporte Técnico da Fabricante.').
+et_source_location(et_ocs_028_2022,193,pdf_page(47)).
+et_source_item(et_ocs_028_2022,193,'2.6.9').
+et_source_paragraph(et_ocs_028_2022,194,'3)    NÍVEIS DE SERVIÇO').
+et_source_location(et_ocs_028_2022,194,pdf_page(47)).
+et_source_item(et_ocs_028_2022,194,'3').
+et_source_paragraph(et_ocs_028_2022,195,'3.1.   Ao abrir um chamado de suporte técnico, o BNDES poderá classificá-lo em três\nníveis de severidade possíveis. A tabela abaixo define o prazo máximo de início de\natendimento para cada tipo de incidente ou problema que possa ocorrer na solução\ncontratada.\n\n       Severidade                        Descrição                      Tempo de atendimento\n                      Falha crítica (ou risco iminente) da solução\n                      contratada que prejudique a própria solução\n                      ou de algum serviço de produção:\n                       • Indisponibilidade (total ou parcial) ou\n                           Desempenho excepcionalmente baixo de\n                           algum serviço de produção e que não\n                                                                      Disponibilidade: 24x7\n                           haja solução de contorno disponível.\n                       • Os dados críticos estão com um risco\n        Crítica (1)                                                   Início de atendimento: em até\n                           significativo de serem perdidos ou foram\n                                                                      1 hora.\n                           perdidos, sendo necessária a recuperação\n                           por meio de cópia de segurança\n                           (backup).\n                       • Interrupção severa das operações de\n                           negócio do BNDES.\n                       • Falha de segurança/vulnerabilidade com\n                           exploração ativa.\n                      Falha      grave     que    comprometa      o   Disponibilidade: 24x7\n                      funcionamento ou desempenho da solução\n         Alta (2)\n                      contratada ou de algum serviço em               Início de atendimento: em até\n                      produção, mas as operações não são              1 dia.\n                      interrompidas completamente.\n\n                                                                      Disponibilidade: 24x7\n                      Problemas com solução de contorno\n                      disponível e que não impactam o uso ou o        Início de atendimento: Sem\n        Média (3)\n                      desempenho da solução contratada ou dos         compromisso.\n                      serviços em produção.').
+et_source_location(et_ocs_028_2022,195,pdf_page(47)).
+et_source_item(et_ocs_028_2022,195,'3.1').
+et_source_paragraph(et_ocs_028_2022,196,'3.2.   A tabela acima prevê os prazos limites para o início do atendimento. Nos casos de\nseveridade Crítica (1) ou Alta (2), o atendimento deve ser através de acesso remoto, item\n3.4. No caso de severidade Média (3), o atendimento pode ser feito via telefone ou e-mail.').
+et_source_location(et_ocs_028_2022,196,pdf_page(48)).
+et_source_item(et_ocs_028_2022,196,'3.2').
+et_source_paragraph(et_ocs_028_2022,197,'3.3.   Os prazos máximos estipulados no item 3.1 poderão ser estendidos pelo Gestor do\nContrato, desde que motivadamente e sendo devidamente registrado nos documentos de\nacompanhamento do contrato.').
+et_source_location(et_ocs_028_2022,197,pdf_page(48)).
+et_source_item(et_ocs_028_2022,197,'3.3').
+et_source_paragraph(et_ocs_028_2022,198,'3.4.   Será permitido acesso remoto a partir de redes externas ao BNDES para a prestação\nde suporte técnico. Porém, o acesso deve ser feito através de ferramenta de acesso remoto\npara uma estação de trabalho do BNDES, acompanhado por um técnico do BNDES e em\nmodo passivo (apenas visualizando a tela da estação de trabalho). O técnico do BNDES\natuará conforme instruções do técnico de suporte para coleta de informações e aplicação de\nsoluções.').
+et_source_location(et_ocs_028_2022,198,pdf_page(48)).
+et_source_item(et_ocs_028_2022,198,'3.4').
+et_source_paragraph(et_ocs_028_2022,199,'3.5.   O CONTRATADO deverá avisar o BNDES sobre qualquer evento de\nindisponibilidade (total ou parcial) programada com, no mínimo, 5 (cinco) dias de\nantecedência à janela de indisponibilidade programada.').
+et_source_location(et_ocs_028_2022,199,pdf_page(48)).
+et_source_item(et_ocs_028_2022,199,'3.5').
+et_source_paragraph(et_ocs_028_2022,200,'3.6.    O CONTRATADO deverá avisar o BNDES sobre qualquer descontinuidade (total ou\nparcial) do serviço com, no mínimo, 1 (um) ano de antecedência.').
+et_source_location(et_ocs_028_2022,200,pdf_page(48)).
+et_source_item(et_ocs_028_2022,200,'3.6').
+et_source_paragraph(et_ocs_028_2022,201,'3.6.1. Em caso de descontinuidade de um serviço que compõe a solução e introdução\n          de um novo serviço, o CONTRATADO deverá realizar antes de sua efetivação:\n          planos de migração, adaptação, implantação e operação assistida, mediante\n          orientação e aprovação do BNDES.').
+et_source_location(et_ocs_028_2022,201,pdf_page(48)).
+et_source_item(et_ocs_028_2022,201,'3.6.1').
+et_source_paragraph(et_ocs_028_2022,202,'4)     PRAZOS, LOCAIS E CONDIÇÕES DE EXECUÇÃO DO OBJETO').
+et_source_location(et_ocs_028_2022,202,pdf_page(48)).
+et_source_item(et_ocs_028_2022,202,'4').
+et_source_paragraph(et_ocs_028_2022,203,'4.1.   O contrato terá vigência de 36 (trinta e seis) meses, a contar da data de sua\nassinatura, com possibilidade de prorrogação até o limite de 60 (sessenta) meses.').
+et_source_location(et_ocs_028_2022,203,pdf_page(48)).
+et_source_item(et_ocs_028_2022,203,'4.1').
+et_source_paragraph(et_ocs_028_2022,204,'4.2.  O CONTRATADO deverá executar, em até 5 (cinco) dias a partir da data de\nAssinatura do contrato, todas as seguintes atividades:').
+et_source_location(et_ocs_028_2022,204,pdf_page(48)).
+et_source_item(et_ocs_028_2022,204,'4.2').
+et_source_paragraph(et_ocs_028_2022,205,'4.2.1. Realizar a Reunião de Abertura do Projeto com a equipe do BNDES, onde\n          serão apresentadas as equipes envolvidas e discutidos e esclarecidos todos os\n          questionamentos técnicos para execução do projeto;').
+et_source_location(et_ocs_028_2022,205,pdf_page(48)).
+et_source_item(et_ocs_028_2022,205,'4.2.1').
+et_source_paragraph(et_ocs_028_2022,206,'4.2.2. Entregar documentação que comprove que o CONTRATADO é revenda\n          autorizada GP - Government Partners da Microsoft, demonstrando estar\n          habilitada pela Microsoft para atuar junto a instituições governamentais e cópia').
+et_source_location(et_ocs_028_2022,206,pdf_page(48)).
+et_source_item(et_ocs_028_2022,206,'4.2.2').
+et_source_paragraph(et_ocs_028_2022,207,'de declaração emitida pela Microsoft de que é uma revenda autorizada Microsoft\n           (LSP - Licensing Solution Provider), demonstrando desta forma estar habilitada a\n           operacionalizar contratos de licenciamento por volume Microsoft Enterprise\n           Agreement;').
+et_source_location(et_ocs_028_2022,207,pdf_page(49)).
+et_source_item(et_ocs_028_2022,207,'4.2.2').
+et_source_paragraph(et_ocs_028_2022,208,'4.2.3. Entregar comprovação de vínculo dos profissionais, com o CONTRATADO ou\n            SUBCONTRATADO, que atuarão no projeto como (i) Gerente de Projeto:\n            responsável pelo gerenciamento e planejamento das atividades de entrega,\n            treinamento e Implantação da solução contratada por parte do CONTRATADO e\n            (ii) Gerente Técnico: responsável pela coordenação técnica da execução dos\n            serviços de treinamento, instalação e suporte durante o período de testes, com\n            comprovação documental de que possui certificação ou treinamento Microsoft\n            para a solução descrita no item 2.1;').
+et_source_location(et_ocs_028_2022,208,pdf_page(49)).
+et_source_item(et_ocs_028_2022,208,'4.2.3').
+et_source_paragraph(et_ocs_028_2022,209,'4.2.4. Apresentar os Termos de Confidencialidade assinados pelos representantes\n            legais do CONTRATADO e pelos profissionais a serem alocados no BNDES,\n            conforme modelos constantes no Edital.').
+et_source_location(et_ocs_028_2022,209,pdf_page(49)).
+et_source_item(et_ocs_028_2022,209,'4.2.4').
+et_source_paragraph(et_ocs_028_2022,210,'4.3.    O CONTRATADO terá 20 (vinte) dias para apresentar o Plano de Implantação a\npartir da data de Assinatura do contrato.').
+et_source_location(et_ocs_028_2022,210,pdf_page(49)).
+et_source_item(et_ocs_028_2022,210,'4.3').
+et_source_paragraph(et_ocs_028_2022,211,'4.4.    O CONTRATADO deverá executar o Serviço de Implantação em duas etapas:').
+et_source_location(et_ocs_028_2022,211,pdf_page(49)).
+et_source_item(et_ocs_028_2022,211,'4.4').
+et_source_paragraph(et_ocs_028_2022,212,'4.4.1. A primeira etapa deverá implantar os serviços de telefonia VOIP em até 180\n            (cento e oitenta) dias, contados a partir da data de Assinatura do contrato;').
+et_source_location(et_ocs_028_2022,212,pdf_page(49)).
+et_source_item(et_ocs_028_2022,212,'4.4.1').
+et_source_paragraph(et_ocs_028_2022,213,'4.4.2. A segunda etapa deverá implantar os demais serviços da SOLUÇÃO\n            CONTRATADA em até 180 (cento e oitenta) dias, a partir da data de Assinatura\n            do contrato;').
+et_source_location(et_ocs_028_2022,213,pdf_page(49)).
+et_source_item(et_ocs_028_2022,213,'4.4.2').
+et_source_paragraph(et_ocs_028_2022,214,'4.4.3. Os prazos de implantação poderão ser estendidos pelo Gestor do contrato,\n            desde que devidamente justificados e aceitos pelo Gestor do contrato;').
+et_source_location(et_ocs_028_2022,214,pdf_page(49)).
+et_source_item(et_ocs_028_2022,214,'4.4.3').
+et_source_paragraph(et_ocs_028_2022,215,'4.4.4. A Operação Assistida ocorrerá durante 30 (trinta) dias ao final da primeira\n            etapa e durante 60 (sessenta) dias ao final da segunda etapa de implantação,\n            conforme item 2.5.14.').
+et_source_location(et_ocs_028_2022,215,pdf_page(49)).
+et_source_item(et_ocs_028_2022,215,'4.4.4').
+et_source_paragraph(et_ocs_028_2022,216,'4.4.5. As etapas de implantação serão consideradas concluídas após comunicação do\n            CONTRATADO e aprovação do Gestor do contrato.').
+et_source_location(et_ocs_028_2022,216,pdf_page(49)).
+et_source_item(et_ocs_028_2022,216,'4.4.5').
+et_source_paragraph(et_ocs_028_2022,217,'4.5.    Entregar em até 10 (dez) dias, contados a partir da data de aprovação do Plano de\nimplantação que será comunicada pelo Gestor do contrato, documentação, em meio\neletrônico, que comprove a contratação de licenças de uso por subscrição da solução').
+et_source_location(et_ocs_028_2022,217,pdf_page(49)).
+et_source_item(et_ocs_028_2022,217,'4.5').
+et_source_paragraph(et_ocs_028_2022,218,'Microsoft 365 E5 (conforme descrito nos itens 2.1 e 2.2.2) para 500 (quinhentos) usuários,\njunto à Microsoft, por 36 (trinta e seis) meses;').
+et_source_location(et_ocs_028_2022,218,pdf_page(50)).
+et_source_item(et_ocs_028_2022,218,'4.5').
+et_source_paragraph(et_ocs_028_2022,219,'4.6.    A equipe técnica do BNDES, sempre que julgar necessário, realizará consultas ao\nsítio da Microsoft na Internet, com o objetivo de esclarecer dúvidas quanto ao atendimento\ndos requisitos técnicos mínimos exigidos.').
+et_source_location(et_ocs_028_2022,219,pdf_page(50)).
+et_source_item(et_ocs_028_2022,219,'4.6').
+et_source_paragraph(et_ocs_028_2022,220,'4.7.   A equipe técnica do BNDES realizará teste de acesso aos serviços da solução\ncontratada para comprovar o efetivo direito de uso do serviço em nuvem.').
+et_source_location(et_ocs_028_2022,220,pdf_page(50)).
+et_source_item(et_ocs_028_2022,220,'4.7').
+et_source_paragraph(et_ocs_028_2022,221,'4.8.  Após a comprovação das Licenças de uso por subscrição, o BNDES emitirá o Termo\nde Recebimento das Licenças de uso M365 - Lote 1 em até 5 (cinco) dias;').
+et_source_location(et_ocs_028_2022,221,pdf_page(50)).
+et_source_item(et_ocs_028_2022,221,'4.8').
+et_source_paragraph(et_ocs_028_2022,222,'4.8.1. A emissão do Termo de Recebimento das Licenças de uso M365 - Lote 1\n          constitui condição indispensável para o início do pagamento mensal das licenças\n          de uso por subscrição do Lote 1.').
+et_source_location(et_ocs_028_2022,222,pdf_page(50)).
+et_source_item(et_ocs_028_2022,222,'4.8.1').
+et_source_paragraph(et_ocs_028_2022,223,'4.9.    As licenças chamadas de “Common Area Phone” (CAP), com o intuito de\ndisponibilizar telefones IPs em áreas de uso comum do BNDES, poderão ou não ser\nsolicitadas pelo Gestor do Contrato a qualquer tempo durante a vigência do contrato.').
+et_source_location(et_ocs_028_2022,223,pdf_page(50)).
+et_source_item(et_ocs_028_2022,223,'4.9').
+et_source_paragraph(et_ocs_028_2022,224,'4.9.1. O CONTRATADO terá 10 (dez) dias a partir da solicitação de licenças CAP para\n          entregar documentação, em meio eletrônico, que comprove a contratação das\n          Licenças de uso por subscrição para o quantitativo solicitado pelo Gestor do\n          Contrato, junto à Microsoft, com início da vigência a partir da data de solicitação e\n          término coincidente com as licenças M365 do Lote 1;').
+et_source_location(et_ocs_028_2022,224,pdf_page(50)).
+et_source_item(et_ocs_028_2022,224,'4.9.1').
+et_source_paragraph(et_ocs_028_2022,225,'4.9.2. Após a comprovação das Licenças de uso por subscrição das licenças CAP, o\n          BNDES emitirá o Termo de Recebimento das Licenças CAP em até 5 (cinco)\n          dias;').
+et_source_location(et_ocs_028_2022,225,pdf_page(50)).
+et_source_item(et_ocs_028_2022,225,'4.9.2').
+et_source_paragraph(et_ocs_028_2022,226,'4.9.2.1. A emissão do Termo de Recebimento das Licenças CAP constitui\n                     condição indispensável para o início do pagamento mensal das\n                     licenças CAP de uso por subscrição.').
+et_source_location(et_ocs_028_2022,226,pdf_page(50)).
+et_source_item(et_ocs_028_2022,226,'4.9.2.1').
+et_source_paragraph(et_ocs_028_2022,227,'4.10. Após a implantação e configuração de cada etapa da implantação, serão realizados\nTestes de funcionalidade.').
+et_source_location(et_ocs_028_2022,227,pdf_page(50)).
+et_source_item(et_ocs_028_2022,227,'4.10').
+et_source_paragraph(et_ocs_028_2022,228,'4.11. Os testes serão guiados pela tabela de Testes de funcionalidade, Anexo I desta\nEspecificação Técnica. A tabela contém os principais serviços e funcionalidades da solução\ncontratada e uma breve explicação do que será testado.').
+et_source_location(et_ocs_028_2022,228,pdf_page(50)).
+et_source_item(et_ocs_028_2022,228,'4.11').
+et_source_paragraph(et_ocs_028_2022,229,'4.12. Os Testes de Funcionalidade deverão ser realizados em até 15 (quinze) dias, a\npartir da data de conclusão da etapa de implantação, que será comunicada formalmente ao\nBNDES pelo CONTRATADO, através de e-mail para o Gestor do contrato.').
+et_source_location(et_ocs_028_2022,229,pdf_page(51)).
+et_source_item(et_ocs_028_2022,229,'4.12').
+et_source_paragraph(et_ocs_028_2022,230,'4.13. Os Testes de funcionalidades serão conduzidos pela equipe técnica do BNDES\ncom acompanhamento técnico do CONTRATADO.').
+et_source_location(et_ocs_028_2022,230,pdf_page(51)).
+et_source_item(et_ocs_028_2022,230,'4.13').
+et_source_paragraph(et_ocs_028_2022,231,'4.14. A equipe técnica do BNDES terá autonomia para decidir testar outros itens fora da\ntabela ou aprofundar os testes de algum item específico que precise ser melhor avaliado,\ndocumentando todos os resultados na tabela.').
+et_source_location(et_ocs_028_2022,231,pdf_page(51)).
+et_source_item(et_ocs_028_2022,231,'4.14').
+et_source_paragraph(et_ocs_028_2022,232,'4.15. Durante o período de Testes de funcionalidade, o CONTRATADO deverá\nsolucionar quaisquer problemas detectados pela equipe técnica do BNDES, referentes às\nfuncionalidades implantadas com a configuração da solução contratada até o fim do prazo\nestabelecido no item 4.12.').
+et_source_location(et_ocs_028_2022,232,pdf_page(51)).
+et_source_item(et_ocs_028_2022,232,'4.15').
+et_source_paragraph(et_ocs_028_2022,233,'4.16. Após a conclusão dos Testes de funcionalidade de todas as etapas da implantação\nserá emitido o Termo de Recebimento Provisório do Serviço de Implantação.').
+et_source_location(et_ocs_028_2022,233,pdf_page(51)).
+et_source_item(et_ocs_028_2022,233,'4.16').
+et_source_paragraph(et_ocs_028_2022,234,'4.17. O CONTRATADO receberá por e-mail uma solicitação do quantitativo de licenças\nM365 do próximo lote. O BNDES não se obriga a solicitar o quantitativo total de licenças\nM365. As licenças poderão ou não ser solicitadas pelo Gestor do Contrato a qualquer tempo\ndurante a vigência do contrato.').
+et_source_location(et_ocs_028_2022,234,pdf_page(51)).
+et_source_item(et_ocs_028_2022,234,'4.17').
+et_source_paragraph(et_ocs_028_2022,235,'4.18. O CONTRATADO terá 10 (dez) dias a partir da solicitação de licenças para entregar\ndocumentação que comprove a contratação das Licenças de uso por subscrição da solução\nMicrosoft 365 E5 (conforme descrito nos itens 2.1 e 2.2.2) para o quantitativo solicitado pelo\nGestor do Contrato, junto à Microsoft, com início da vigência a partir da data de solicitação e\ntérmino coincidente com as licenças do Lote 1.').
+et_source_location(et_ocs_028_2022,235,pdf_page(51)).
+et_source_item(et_ocs_028_2022,235,'4.18').
+et_source_paragraph(et_ocs_028_2022,236,'4.19. Após a comprovação das Licenças de uso por subscrição, o BNDES emitirá o Termo\nde Recebimento das Licenças de uso M365 - Lote correspondente em até 5 (cinco) dias;').
+et_source_location(et_ocs_028_2022,236,pdf_page(51)).
+et_source_item(et_ocs_028_2022,236,'4.19').
+et_source_paragraph(et_ocs_028_2022,237,'4.19.1. A emissão do Termo de Recebimento das Licenças de uso M365 - Lote\n          correspondente constitui condição indispensável para o início do pagamento\n          mensal das respectivas licenças.').
+et_source_location(et_ocs_028_2022,237,pdf_page(51)).
+et_source_item(et_ocs_028_2022,237,'4.19.1').
+et_source_paragraph(et_ocs_028_2022,238,'4.20. O Termo de Recebimento Definitivo da Implantação será emitido em até 5 (cinco)\ndias após a conclusão da OPERAÇÃO ASSISTIDA da segunda etapa da implantação.').
+et_source_location(et_ocs_028_2022,238,pdf_page(51)).
+et_source_item(et_ocs_028_2022,238,'4.20').
+et_source_paragraph(et_ocs_028_2022,239,'4.21. O CONTRATADO deverá concluir a prestação do Serviço de Treinamento da\nsolução contratada, conforme detalhado na especificação do objeto, em até 60 (sessenta)\ndias, contados a partir da data de Assinatura do contrato. O prazo para conclusão poderá').
+et_source_location(et_ocs_028_2022,239,pdf_page(51)).
+et_source_item(et_ocs_028_2022,239,'4.21').
+et_source_paragraph(et_ocs_028_2022,240,'ser estendido pelo gestor do contrato, desde que seja devidamente justificado pelo\nCONTRATADO e aceito pelo Gestor do contrato.').
+et_source_location(et_ocs_028_2022,240,pdf_page(52)).
+et_source_item(et_ocs_028_2022,240,'4.21').
+et_source_paragraph(et_ocs_028_2022,241,'4.22. Após o último dia de aula de cada turma, a equipe técnica do BNDES irá avaliar o\ntreinamento através de uma pesquisa com perguntas de 0 a 10 com os alunos. Ao final de\ncada turma, caso o treinamento seja aprovado (média 7 ou superior), o BNDES emitirá o\nTermo de Recebimento do Serviço de Treinamento correspondente àquela turma em\naté 5 (cinco) dias úteis.').
+et_source_location(et_ocs_028_2022,241,pdf_page(52)).
+et_source_item(et_ocs_028_2022,241,'4.22').
+et_source_paragraph(et_ocs_028_2022,242,'4.22.1. Caso o treinamento não seja aprovado, deverá ser analisada a causa da\n          reprovação e ajustado o treinamento, que deverá ser repetido pelo\n          CONTRATADO, sem qualquer custo adicional ao BNDES.').
+et_source_location(et_ocs_028_2022,242,pdf_page(52)).
+et_source_item(et_ocs_028_2022,242,'4.22.1').
+et_source_paragraph(et_ocs_028_2022,243,'4.22.2. A emissão do Termo de Recebimento do Serviço de Treinamento constitui\n          condição indispensável para o pagamento do respectivo valor ofertado.').
+et_source_location(et_ocs_028_2022,243,pdf_page(52)).
+et_source_item(et_ocs_028_2022,243,'4.22.2').
+et_source_paragraph(et_ocs_028_2022,244,'4.23. O CONTRATADO deverá providenciar a substituição proativa de qualquer um dos\nprofissionais envolvidos no projeto por outro profissional, por motivo de ausência de\nqualquer natureza. A substituição não resultará em adiamento dos prazos definidos para\nconclusão dos serviços.').
+et_source_location(et_ocs_028_2022,244,pdf_page(52)).
+et_source_item(et_ocs_028_2022,244,'4.23').
+et_source_paragraph(et_ocs_028_2022,245,'4.24. A utilização de serviços da Microsoft, como o Fast Track (serviço de consultoria), não\nexime o CONTRATADO de suas responsabilidades, como Implantação e Operação\nAssistida da solução.').
+et_source_location(et_ocs_028_2022,245,pdf_page(52)).
+et_source_item(et_ocs_028_2022,245,'4.24').
+et_source_paragraph(et_ocs_028_2022,246,'5)     RECEBIMENTO E CONDIÇÕES DE PAGAMENTO').
+et_source_location(et_ocs_028_2022,246,pdf_page(52)).
+et_source_item(et_ocs_028_2022,246,'5').
+et_source_paragraph(et_ocs_028_2022,247,'5.1.   O BNDES efetuará o recebimento do objeto do Contrato, por intermédio da\nComissão de Recebimento designada para tal finalidade, observadas as seguintes\ncondições:').
+et_source_location(et_ocs_028_2022,247,pdf_page(52)).
+et_source_item(et_ocs_028_2022,247,'5.1').
+et_source_paragraph(et_ocs_028_2022,248,'5.2.   O início do pagamento mensal dos valores referentes às Licenças de uso por\nsubscrição do Microsoft 365 será efetuado 5 (cinco) dias úteis após a emissão do Termo\nde Recebimento das Licenças de uso M365 referentes a cada lote entregue.').
+et_source_location(et_ocs_028_2022,248,pdf_page(52)).
+et_source_item(et_ocs_028_2022,248,'5.2').
+et_source_paragraph(et_ocs_028_2022,249,'5.3.   O início do pagamento mensal dos valores referentes às Licenças de uso por\nsubscrição do Common Area Phone (CAP) será efetuado 5 (cinco) dias úteis após a\nemissão do Termo de Recebimento das Licenças CAP referentes a cada lote entregue.').
+et_source_location(et_ocs_028_2022,249,pdf_page(52)).
+et_source_item(et_ocs_028_2022,249,'5.3').
+et_source_paragraph(et_ocs_028_2022,250,'5.4.   Os pagamentos dos valores referentes ao Serviço de Treinamento serão efetuados\n5 (cinco) dias úteis após a emissão do Termo de Recebimento do Serviço de\nTreinamento correspondente a cada turma solicitada e concluída.').
+et_source_location(et_ocs_028_2022,250,pdf_page(52)).
+et_source_item(et_ocs_028_2022,250,'5.4').
+et_source_paragraph(et_ocs_028_2022,251,'5.5.  O pagamento do valor referente ao Serviço de Implantação será efetuado após a\nemissão do Termo de Recebimento Definitivo.').
+et_source_location(et_ocs_028_2022,251,pdf_page(53)).
+et_source_item(et_ocs_028_2022,251,'5.5').
+et_source_paragraph(et_ocs_028_2022,252,'5.6.   Os pagamentos a serem efetuados em favor do CONTRATADO estarão sujeitos, no\nque couber, às retenções de tributos, nos termos da legislação tributária e com base nas\ninformações prestadas pelo CONTRATADO.').
+et_source_location(et_ocs_028_2022,252,pdf_page(53)).
+et_source_item(et_ocs_028_2022,252,'5.6').
+et_source_paragraph(et_ocs_028_2022,253,'5.7.   Além de outras hipóteses previstas em lei ou no Contrato, o BNDES poderá\ndescontar, do montante expresso no documento fiscal ou equivalente legal, os valores\nreferentes a ajustes de pagamento, multas, indenizações apuradas em processo\nadministrativo, bem como qualquer obrigação que decorra do descumprimento da legislação\npelo CONTRATADO.').
+et_source_location(et_ocs_028_2022,253,pdf_page(53)).
+et_source_item(et_ocs_028_2022,253,'5.7').
+et_source_paragraph(et_ocs_028_2022,254,'6) CRONOGRAMA\n[Quadro gráfico visual: assinatura, reunião, entregas/documentação, treinamento, plano de implantação, implantação etapas 1 e 2, operação assistida etapas 1 e 2, testes de funcionalidade, TRD. Prazos formalizados a partir do item 4, não das barras gráficas.]').
+et_source_location(et_ocs_028_2022,254,pdf_page(53)).
+et_source_item(et_ocs_028_2022,254,'6').
+et_source_paragraph(et_ocs_028_2022,255,'7)         VALOR ESTIMADO DA CONTRATAÇÃO').
+et_source_location(et_ocs_028_2022,255,pdf_page(53)).
+et_source_item(et_ocs_028_2022,255,'7').
+et_source_paragraph(et_ocs_028_2022,256,'7.1.  O valor máximo estimado da licitação é R$ 27.790.471,74 (vinte e sete milhões,\nsetecentos e noventa mil, quatrocentos e setenta e um reais e setenta e quatro centavos),\nobservados os seguintes preços unitários máximos:\n\n\n\n\n A. Licenças de uso por subscrição                                                             Resultado da pesquisa\n\n\n\n                                                                                  (b) Custo unitário    (a x b) Custo total mensal\n                               Itens                           (a) Quantidades\n                                                                                  mensal (máximo)               (máximo)\n\n Microsoft M365E5 Full USL Unified Shared ALNG\n                                                               3500 (usuários)   R$        211,06       R$     738.710,00\n Monthlysub PerUsr\n Microsoft CommonAreaPhone ShrdSvr AllLng\n MontrlhySubscriptions-VolumeLicense MVL                      600 (dispositivos) R$        24,99        R$     14.994,00\n 1License PerDvc\n Valor mensal do licenciamento                                                         R$      753.704,00\n Valor do licenciamento por 36 meses (A)                                              R$      27.133.344,00').
+et_source_location(et_ocs_028_2022,256,pdf_page(53)).
+et_source_item(et_ocs_028_2022,256,'7.1').
+et_source_paragraph(et_ocs_028_2022,257,'B. Serviço de treinamento na solução de colaboração, produtividade e comunicação como serviço em nuvem\n\n\n                           Itens                                 Quantidades            Custo unitário (máximo)\n\n                  Valor unitário por turma                          Até 5                  R$     29.676,74\n               Valor total do treinamento (B)                                   R$      148.383,70\n\nC. Serviço de implantação na solução de colaboração, produtividade e comunicação como serviço em nuvem\n\n\n                           Itens                                 Quantidades             Custo total (máximo)\n\n\n            Valor do serviço de implantação (C)                       1                    R$    508.744,04\n\n                                                                               R$     27.790.471,74\n           Valor Global da proposta (A + B + C)').
+et_source_location(et_ocs_028_2022,257,pdf_page(54)).
+et_source_item(et_ocs_028_2022,257,'7.1').
+et_source_paragraph(et_ocs_028_2022,258,'8)      DOCUMENTAÇÃO RELACIONADA À PROPOSTA').
+et_source_location(et_ocs_028_2022,258,pdf_page(54)).
+et_source_item(et_ocs_028_2022,258,'8').
+et_source_paragraph(et_ocs_028_2022,259,'8.1.   O Licitante, quando convocado, deverá apresentar planilha(s) de preços, que\nindique(m) os valores unitários, totais, globais do objeto licitado, conforme modelo\ndisponibilizado pelo BNDES.').
+et_source_location(et_ocs_028_2022,259,pdf_page(54)).
+et_source_item(et_ocs_028_2022,259,'8.1').
+et_source_paragraph(et_ocs_028_2022,260,'8.2.   As descrições constantes na(s) planilha(s) de preços estão apresentadas de forma\nresumida, sendo obrigatória, portanto, a consulta ao descritivo contido nestas\nEspecificações Técnicas para a correta elaboração da proposta.').
+et_source_location(et_ocs_028_2022,260,pdf_page(54)).
+et_source_item(et_ocs_028_2022,260,'8.2').
+et_source_paragraph(et_ocs_028_2022,261,'8.3.   Deverão ser anexados à proposta, para fins de classificação do Licitante, os\nseguintes documentos:\n\n       a)   Planilha de preços (conforme modelo do Anexo II destas Especificações\n       Técnicas);\n\n       b)  Descrição detalhada com nome do produto/solução, códigos do fabricante,\n       modelo de licenciamento e quantidades ofertados;\n\n       c)   Declaração da licitante de que é revenda autorizada Microsoft do tipo GP -\n       Government Partner.').
+et_source_location(et_ocs_028_2022,261,pdf_page(54)).
+et_source_item(et_ocs_028_2022,261,'8.3').
+et_source_paragraph(et_ocs_028_2022,262,'9)      DOCUMENTOS DE HABILITAÇÃO').
+et_source_location(et_ocs_028_2022,262,pdf_page(54)).
+et_source_item(et_ocs_028_2022,262,'9').
+et_source_paragraph(et_ocs_028_2022,263,'9.1.    Para a comprovação da possibilidade de contratação de licenças de uso e da\ncontratação de obrigações os Licitantes deverão apresentar os documentos indicados no\nEdital.').
+et_source_location(et_ocs_028_2022,263,pdf_page(54)).
+et_source_item(et_ocs_028_2022,263,'9.1').
+et_source_paragraph(et_ocs_028_2022,264,'9.2.    Em relação à qualificação econômico-financeira, será necessário apresentar:').
+et_source_location(et_ocs_028_2022,264,pdf_page(54)).
+et_source_item(et_ocs_028_2022,264,'9.2').
+et_source_paragraph(et_ocs_028_2022,265,'a)    certidão negativa de feitos de falência ou recuperação judicial, expedida pelo\n         cartório distribuidor da sede do Licitante; e\n\n         b)    balanço patrimonial e demonstrações contábeis referentes ao último exercício\n         social, comprovando índices de Liquidez Geral (LG), Liquidez Corrente (LC), e\n         Solvência Geral (SG) superiores a 1 (um) ou comprovação do requisito pela\n         demonstração de percentual do capital social ou patrimônio líquido, conforme disposto\n         em edital.').
+et_source_location(et_ocs_028_2022,265,pdf_page(55)).
+et_source_item(et_ocs_028_2022,265,'9.2').
+et_source_paragraph(et_ocs_028_2022,266,'9.3.   Para a comprovação da qualificação técnica deverão ser exigidos dos Licitantes os\nseguintes documentos:\n\n         a)     atestado(s) de capacidade técnica, expedido(s) por pessoa(s) jurídica(s) de\n         direito público ou privado, que comprove(m) que o Licitante executou serviço de\n         treinamento e implantação da solução Office 365 ou Microsoft 365, em ambiente com,\n         no mínimo, 1.000 (mil) usuários. No caso de subcontratação, o atestado técnico\n         apresentado deverá ser da empresa que de fato executará o serviço. Não serão\n         aceitos somatórios de atestados;\n\n         b)   não restará comprovada a qualificação técnica do Licitante se o objeto ou\n         parcela dele tiver sido executada por sociedade(s) subcontratada(s);\n\n         c)    as informações mínimas que não estejam expressamente indicadas no(s)\n         atestado(s) apresentado(s) pelo Licitante deverão ser comprovadas por meio de\n         documentação complementar anexada ao(s) atestado(s).').
+et_source_location(et_ocs_028_2022,266,pdf_page(55)).
+et_source_item(et_ocs_028_2022,266,'9.3').
+et_source_paragraph(et_ocs_028_2022,267,'10)        EQUILÍBRIO ECONÔMICO-FINANCEIRO').
+et_source_location(et_ocs_028_2022,267,pdf_page(55)).
+et_source_item(et_ocs_028_2022,267,'10').
+et_source_paragraph(et_ocs_028_2022,268,'10.1. Não haverá reajuste anual de preços para a parcela de subscrição de licenças.\nConforme política comercial do fabricante da solução, licenças em contratos Enterprise\nAgreement Subscription (36 meses) possuem seus valores inalterados durante toda sua\nvigência4.').
+et_source_location(et_ocs_028_2022,268,pdf_page(55)).
+et_source_item(et_ocs_028_2022,268,'10.1').
+et_source_paragraph(et_ocs_028_2022,269,'10.2. Em relação aos serviços de treinamento e implantação, estes serão demandados no\nprimeiro ano de vigência contratual, motivo pelo qual é dispensado o reajuste dos seus\nvalores.').
+et_source_location(et_ocs_028_2022,269,pdf_page(55)).
+et_source_item(et_ocs_028_2022,269,'10.2').
+et_source_paragraph(et_ocs_028_2022,270,'11)        GARANTIA CONTRATUAL\n\n\n\n\n4\n    https://www.microsoft.com/pt-br/licensing/licensing-programs/enterprise').
+et_source_location(et_ocs_028_2022,270,pdf_page(55)).
+et_source_item(et_ocs_028_2022,270,'11').
+et_source_paragraph(et_ocs_028_2022,271,'11.1. O CONTRATADO deverá prestar garantia contratual, no prazo de até 10 (dez) dias\núteis, contados da convocação pelo BNDES, sob pena de aplicação das penalidades\ncontratualmente previstas, observadas as condições fixadas pelo BNDES para a sua\naceitação, no valor correspondente a 5% (cinco por cento) do valor do Contrato, que lhe\nserá devolvida após a verificação do cumprimento fiel, correto e integral dos termos\ncontratuais.').
+et_source_location(et_ocs_028_2022,271,pdf_page(56)).
+et_source_item(et_ocs_028_2022,271,'11.1').
+et_source_paragraph(et_ocs_028_2022,272,'12)    AJUSTES DE PAGAMENTO').
+et_source_location(et_ocs_028_2022,272,pdf_page(56)).
+et_source_item(et_ocs_028_2022,272,'12').
+et_source_paragraph(et_ocs_028_2022,273,'12.1. Na hipótese de o CONTRATADO deixar de garantir os níveis de serviço mínimos\nprevistos no item 3.1, por problemas alheios ao BNDES, ficará sujeito à aplicação de\ndesconto na fatura mensal, referente ao licenciamento por subscrição, conforme os\npercentuais definidos a seguir:\n\n                Severidade                      Percentual de ajuste\n                                    de 5% (cinco por cento) por hora de atraso no\n                 Crítica (1)\n                                                     início do atendimento\n                                      de 3% (três por cento) por dia de atraso no\n                  Alta (2)\n                                                      início do atendimento').
+et_source_location(et_ocs_028_2022,273,pdf_page(56)).
+et_source_item(et_ocs_028_2022,273,'12.1').
+et_source_paragraph(et_ocs_028_2022,274,'12.1.1. Os percentuais de desconto estipulados na tabela acima serão aplicados por\n           hora (ou fração de hora) ou dia, conforme o caso, excedente aos prazos de\n           resposta estabelecidos no item 3.1. Tais descontos serão aplicados sobre o valor\n           da fatura mensal referente às licenças de uso por subscrição.').
+et_source_location(et_ocs_028_2022,274,pdf_page(56)).
+et_source_item(et_ocs_028_2022,274,'12.1.1').
+et_source_paragraph(et_ocs_028_2022,275,'12.1.2. Para todos os chamados, em caso de frações de hora, os descontos\n           estabelecidos na tabela acima serão calculados proporcionalmente.').
+et_source_location(et_ocs_028_2022,275,pdf_page(56)).
+et_source_item(et_ocs_028_2022,275,'12.1.2').
+et_source_paragraph(et_ocs_028_2022,276,'12.1.3. Os tempos de atendimento e, consequentemente, seus descontos serão\n           aplicados de forma independente para cada um dos chamados, ainda que\n           ocorram em intervalos de tempo concomitantes.').
+et_source_location(et_ocs_028_2022,276,pdf_page(56)).
+et_source_item(et_ocs_028_2022,276,'12.1.3').
+et_source_paragraph(et_ocs_028_2022,277,'12.1.4. Os descontos serão efetuados na fatura mensal correspondente à competência\n           imediatamente posterior ou em fatura subsequente àquela da ocorrência de\n           violação dos níveis.').
+et_source_location(et_ocs_028_2022,277,pdf_page(56)).
+et_source_item(et_ocs_028_2022,277,'12.1.4').
+et_source_paragraph(et_ocs_028_2022,278,'12.1.5. Os descontos efetuados na fatura mensal do serviço serão limitados em 30%\n           (trinta por cento) de seu valor. Ultrapassado este limite, o CONTRATADO fica\n           sujeito à aplicação das penalidades descritas no item 13.1.').
+et_source_location(et_ocs_028_2022,278,pdf_page(56)).
+et_source_item(et_ocs_028_2022,278,'12.1.5').
+et_source_paragraph(et_ocs_028_2022,279,'12.2. Na hipótese de o CONTRATADO deixar de cumprir os prazos estipulados para a\nprestação dos Serviços de Implantação e Treinamento, ficará sujeito a ajuste de pagamento\nde:').
+et_source_location(et_ocs_028_2022,279,pdf_page(56)).
+et_source_item(et_ocs_028_2022,279,'12.2').
+et_source_paragraph(et_ocs_028_2022,280,'12.2.1. 0,5% (zero vírgula cinco por cento), por dia de atraso, para prestação dos\n           Serviços de Treinamento, em relação ao(s) prazo(s) previsto(s) no(s) item(ns)\n           4.21 e 2.4.8 das Especificações Técnicas, incidente sobre o valor total pago pelo\n           Serviço de Treinamento, limitado a 10% (dez por cento) do valor total do\n           Serviço de Treinamento;').
+et_source_location(et_ocs_028_2022,280,pdf_page(57)).
+et_source_item(et_ocs_028_2022,280,'12.2.1').
+et_source_paragraph(et_ocs_028_2022,281,'12.2.2. 0,5% (zero vírgula cinco por cento), por dia de atraso, para prestação dos\n           Serviços de Implantação, em relação ao(s) prazo(s) previsto(s) no(s) item(ns)\n           4.2, 4.3, 4.4, 4.5, 4.9.1 e 4.18 das Especificações Técnicas, incidente sobre o\n           valor total pago pelo Serviço de Implantação, limitado a 10% (dez por cento) do\n           valor total do Serviço de Implantação,').
+et_source_location(et_ocs_028_2022,281,pdf_page(57)).
+et_source_item(et_ocs_028_2022,281,'12.2.2').
+et_source_paragraph(et_ocs_028_2022,282,'12.3. Na hipótese de o CONTRATADO deixar de cumprir os prazos estipulados nos itens\n2.6.5, 3.5 e 3.6, ficará sujeito a ajuste de pagamento de até 1% (um por cento), por dia de\natraso, sobre o valor da fatura mensal correspondente.').
+et_source_location(et_ocs_028_2022,282,pdf_page(57)).
+et_source_item(et_ocs_028_2022,282,'12.3').
+et_source_paragraph(et_ocs_028_2022,283,'12.4. A aplicação dos descontos acima referidos não excluirá eventual aplicação das\npenalidades previstas no item 13.1 deste documento, caso sejam ultrapassados os limites\ndescritos nos itens 12.2.1, 12.2.2 e 12.3, depois de instaurado o devido Procedimento\nAdministrativo Punitivo.').
+et_source_location(et_ocs_028_2022,283,pdf_page(57)).
+et_source_item(et_ocs_028_2022,283,'12.4').
+et_source_paragraph(et_ocs_028_2022,284,'13)    PENALIDADES').
+et_source_location(et_ocs_028_2022,284,pdf_page(57)).
+et_source_item(et_ocs_028_2022,284,'13').
+et_source_paragraph(et_ocs_028_2022,285,'13.1. Em caso de inexecução total ou parcial do Contrato, inclusive de descumprimento de\nexigência expressamente formulada pelo BNDES ou de inobservância de qualquer\nobrigação legal, bem como em caso de mora, sem motivo justificado, o CONTRATADO\nficará sujeito às seguintes penalidades, observados os limites e condições previstos no\nContrato:\n\n      a)   Advertência;\n\n      b)    MULTA DE ATÉ 10% (dez por cento), incidente sobre o valor global do Contrato,\n      em virtude de qualquer descumprimento contratual, apurada de acordo com a\n      gravidade da infração;\n\n      c)    Suspensão temporária de participação em licitação e impedimento de contratar\n      com o BNDES, por prazo não superior a 2 (dois) anos, apurado de acordo com a\n      gravidade da infração;\n\n      d)   O total das multas aplicadas não poderá exceder o montante de 30% (trinta por\n      cento) do valor global do contrato durante a vigência contratual.').
+et_source_location(et_ocs_028_2022,285,pdf_page(57)).
+et_source_item(et_ocs_028_2022,285,'13.1').
+% ===== END ET ENRICHMENT =====
